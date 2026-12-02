@@ -39,3 +39,33 @@ sync_portal_core*
 portal-core/brand-*.svg
 portal-core/generate_brand_icons.js
 portal-core/registry_builder.py
+
+# Agent / instruction files (keep local, never upload to GitHub)
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.gemini/
+.antigravity/
+prompts/
+
+# Local tooling, audits and specs
+.playwright-cli/
+
+# Scratch, caches and test artifacts
+package.json
+.pytest_cache/
+generate_*.py
+test_*.py
+*.txt
+extracted_diagrams/
+extracted_preview/
+.user_uploaded/
+.system_generated/
+
+# Secrets and editor/OS files
+.env
+.env.*
+
+# Raw source PDFs stay local
+*.pdf
