@@ -207,6 +207,81 @@ surgery_topics_json = json.dumps(surgery_topics)
 medicine_topics_json = json.dumps(medicine_topics)
 pathology_topics_json = json.dumps(pathology_topics)
 
+# Per-portal inline SVG icons for Year IV cards (keyed by portal key, shield fallback)
+PORTAL_ICONS = {
+    "prosthodontics": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44" fill="none" stroke="{accent}" stroke-width="4" stroke-linecap="round"/>'
+        '<line x1="12" y1="34" x2="52" y2="34" stroke="#f8fafc" stroke-width="2" stroke-dasharray="3 3"/>'
+        '<circle cx="32" cy="16" r="3.5" fill="#f8fafc"/>'
+        '</svg>'
+    ),
+    "omfs": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M18 46 L36 28 L42 18 L46 22 L38 30 L20 48 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
+        '<path d="M18 22 H28 M23 17 V27" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
+        '<line x1="34" y1="26" x2="40" y2="32" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "perio": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M22 18 C22 14 26 14 32 16 C38 14 42 14 42 18 C42 26 40 31 38 36 L36 48 L32 40 L28 48 L26 36 C24 31 22 26 22 18 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
+        '<path d="M14 33 Q23 27 32 33 Q41 39 50 33" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "ortho": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<rect x="14" y="22" width="12" height="12" rx="2.5" fill="none" stroke="{accent}" stroke-width="3"/>'
+        '<rect x="38" y="22" width="12" height="12" rx="2.5" fill="none" stroke="{accent}" stroke-width="3"/>'
+        '<line x1="10" y1="28" x2="54" y2="28" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
+        '<path d="M14 44 C22 50 42 50 50 44" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "omr": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M16 24 V16 H24 M40 16 H48 V24 M48 40 V48 H40 M24 48 H16 V40" fill="none" stroke="{accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="32" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.5"/>'
+        '<line x1="32" y1="20" x2="32" y2="44" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>'
+        '<line x1="20" y1="32" x2="44" y2="32" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "pedo": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M22 25 C22 19 27 18 32 21 C37 18 42 19 42 25 C42 33 39 40 37 47 C36 49 34 49 33 46 L32 41 L31 46 C30 49 28 49 27 47 C25 40 22 33 22 25 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
+        '<path d="M46 14 V20 M43 17 H49" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "endo": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<path d="M20 20 C20 14 26 14 32 17 C38 14 44 14 44 20 C44 29 41 37 39 48 C38 50 36 50 35 47 L32 37 L29 47 C28 50 26 50 25 48 C23 37 20 29 20 20 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
+        '<path d="M28 24 L30 33 L28 44 M36 24 L34 33 L36 44 M28 24 H36" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '</svg>'
+    ),
+    "phd": (
+        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+        '<circle cx="32" cy="32" r="16" fill="none" stroke="{accent}" stroke-width="3"/>'
+        '<ellipse cx="32" cy="32" rx="8" ry="16" fill="none" stroke="{accent}" stroke-width="2" stroke-opacity="0.8"/>'
+        '<path d="M26 32 H38 M32 26 V38" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+}
+
+_DEFAULT_PORTAL_ICON = (
+    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
+    '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
+    '<path d="M32 14 L46 20 V33 C46 42 40 48 32 51 C24 48 18 42 18 33 V20 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
+    '<path d="M27 32 H37 M32 27 V37" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
+    '</svg>'
+)
+
 # Dynamic Year IV HTML/JS fragments (generated purely from design-tokens.json + topics.snapshot.json)
 year4_segments_html = ""
 year4_breakdown_html = ""
@@ -220,12 +295,14 @@ for _k, _tok, _topics in year4_portals:
     _short = _tok.get("shortName", _name)
     _paper = _tok.get("paper", f"Year IV · {_short}")
     _accent = _tok["accentPrimary"]
+    _bg = _tok.get("accentContrast", "#082f49")
     _btn_bg = _tok.get("accentBtnBg", _accent)
     _btn_hover = _tok.get("accentBtnHover", _accent)
     _tag_bg = _tok.get("accentLight", "rgba(56, 189, 248, 0.12)")
     _tag_text = _tok.get("accentText", _accent)
     _url = _tok["liveUrl"]
     _pdf = _url.rstrip("/") + "/" + _tok.get("pdfName", "")
+    _icon_svg = PORTAL_ICONS.get(_k, _DEFAULT_PORTAL_ICON).format(accent=_accent, bg=_bg)
     _previews = _topics[:4]
     _bubbles = "".join(
         f'<a href="{p["url"]}" target="_blank" class="preview-bubble" title="{p["title"]}" data-testid="hub-topic-bubble">{get_short_title(p["title"])}</a>'
@@ -260,12 +337,7 @@ for _k, _tok, _topics in year4_portals:
                 </div>
                 <div class="card-identity-row">
                     <div class="card-logo-box" title="{_name}">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="64" height="64" rx="14" fill="#082f49" stroke="{_accent}" stroke-opacity="0.45" stroke-width="2"/>
-                            <path d="M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44" fill="none" stroke="{_accent}" stroke-width="4" stroke-linecap="round"/>
-                            <line x1="12" y1="34" x2="52" y2="34" stroke="#f8fafc" stroke-width="2" stroke-dasharray="3 3"/>
-                            <circle cx="32" cy="16" r="3.5" fill="#f8fafc"/>
-                        </svg>
+                        {_icon_svg}
                     </div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">{_short}</h2>
