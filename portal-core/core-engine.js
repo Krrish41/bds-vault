@@ -152,8 +152,28 @@
     },
 
     handleHashRoute() {
+      this._baseDocTitle = this._baseDocTitle || document.title;
+      const clearNotFound = () => {
+        const old = document.getElementById('coreNotFoundBanner');
+        if (old) old.remove();
+      };
+      const showNotFound = (slug) => {
+        clearNotFound();
+        document.title = `Topic Not Found — ${this._baseDocTitle}`;
+        const box = document.createElement('div');
+        box.id = 'coreNotFoundBanner';
+        box.setAttribute('data-testid', 'topic-not-found');
+        box.setAttribute('role', 'alert');
+        box.style.cssText = 'position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:95;width:min(480px,92vw);padding:20px 24px;border-radius:16px;background:#101322;border:1px solid rgba(255,255,255,0.18);box-shadow:0 16px 48px rgba(0,0,0,0.65);color:#f8fafc;text-align:center;';
+        const safeSlug = String(slug || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        box.innerHTML = `<h2 style="margin:0 0 8px;font-size:1.15rem;">Topic Not Found</h2><p style="margin:0 0 14px;color:#94a3b8;font-size:0.88rem;word-break:break-word;">No curriculum topic matches <code>${safeSlug}</code>.</p><a href="#/" style="display:inline-block;padding:8px 18px;border-radius:9999px;background:var(--accent-btn-bg,#0f766e);color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;">Return to Dashboard</a>`;
+        document.body.appendChild(box);
+      };
+
       const hash = window.location.hash || '';
       if (!hash || hash === '#' || hash === '#/') {
+        clearNotFound();
+        document.title = this._baseDocTitle;
         if (typeof this.config.onOpenDashboard === 'function') {
           this.config.onOpenDashboard();
         }
@@ -168,12 +188,19 @@
                  (t.slug && t.slug.toLowerCase() === slug);
         });
         if (foundIdx !== -1) {
+          clearNotFound();
+          const tTitle = this.topics[foundIdx].title || slug;
+          document.title = `${tTitle} — ${this._baseDocTitle}`;
           if (typeof this.config.onSelectTopic === 'function') {
             this.config.onSelectTopic(foundIdx);
           }
+        } else {
+          showNotFound(slug);
         }
         return;
       }
+
+      clearNotFound();
 
       if (hash === '#/simulator' && typeof this.config.onOpenSimulator === 'function') {
         this.config.onOpenSimulator();
@@ -822,7 +849,7 @@
       topbarEl.innerHTML = `
         <div class="topbar-left">
           <!-- Drawer toggle (<1024px) / Rail toggle (≥1024px) -->
-          <button class="topbar-btn drawer-toggle-btn" id="btnDrawerOpen" aria-label="Open navigation drawer" onclick="CoreEngine.toggleSidebar(true)">
+          <button class="topbar-btn drawer-toggle-btn" id="btnDrawerOpen" data-testid="sidebar-toggle" aria-label="Open navigation drawer" onclick="CoreEngine.toggleSidebar(true)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
           <button class="topbar-btn rail-toggle-btn" id="btnRailToggle" data-testid="rail-toggle" aria-label="Toggle sidebar width" onclick="CoreEngine.toggleSidebarRail()">
