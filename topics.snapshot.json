@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1796175491.062029",
+  "generatedAt": "1797775403.8419175",
   "portals": {
     "surgery": [
       {
@@ -1228,6 +1228,84 @@
         ],
         "url": "https://krrish41.github.io/Oral-Pathology/#/topic/rapid-revision-master-cheat-sheet-pathognomonic-histopathology-buzzwords-cyst-tumor-matrices-syndromic-associations",
         "order": 21
+      }
+    ],
+    "prosthodontics": [
+      {
+        "id": "diagnosis-patient-evaluation-case-history-in-complete-dentures",
+        "title": "Diagnosis, Patient Evaluation & Case History in Complete Dentures",
+        "category": "Complete Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 1,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/diagnosis-patient-evaluation-case-history-in-complete-dentures",
+        "order": 1,
+        "tags": [
+          "Complete Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "diagnosis-patient-evaluation-case-history-in-complete-dentures"
+        ]
+      },
+      {
+        "id": "clinical-examination-extraoral-intraoral-evaluation-for-complete-dentures",
+        "title": "Clinical Examination: Extraoral & Intraoral Evaluation for Complete Dentures",
+        "category": "Complete Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 2,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/clinical-examination-extraoral-intraoral-evaluation-for-complete-dentures",
+        "order": 2,
+        "tags": [
+          "Complete Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "clinical-examination-extraoral-intraoral-evaluation-for-complete-dentures"
+        ]
+      },
+      {
+        "id": "radiographic-examination-treatment-planning-prosthodontic-diagnostic-index-pdi",
+        "title": "Radiographic Examination, Treatment Planning & Prosthodontic Diagnostic Index (PDI)",
+        "category": "Complete Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 3,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/radiographic-examination-treatment-planning-prosthodontic-diagnostic-index-pdi",
+        "order": 3,
+        "tags": [
+          "Complete Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "radiographic-examination-treatment-planning-prosthodontic-diagnostic-index-pdi"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 4,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "order": 4,
+        "tags": [
+          "Rapid Revision & Cheat Sheet",
+          "prosthodontics",
+          "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers"
+        ]
       }
     ]
   }

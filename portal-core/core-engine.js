@@ -1118,9 +1118,10 @@
         surgery: 'General Surgery Pro (Paper I)',
         medicine: 'General Medicine Pro (Paper II)',
         pathology: 'Oral Pathology Pro (Paper III)',
+        prosthodontics: 'Prosthodontics Pro (Year IV)',
         vault: 'BDS Clinical Vault (Hub)'
       };
-      const portalName = portalNames[this.portalKey] || 'BDS Clinical Vault';
+      const portalName = (this.config && this.config.portalName) || portalNames[this.portalKey] || 'BDS Clinical Vault';
 
       let locationStr = 'Dashboard / Overview';
       if (this.currentTopicIndex >= 0 && this.topics && this.topics[this.currentTopicIndex]) {

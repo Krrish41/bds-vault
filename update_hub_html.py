@@ -22,19 +22,30 @@ INDEX_PATH = os.path.join(HUB_DIR, "index.html")
 SNAPSHOT_PATH = os.path.join(HUB_DIR, "topics.snapshot.json")
 TOKENS_PATH = os.path.join(HUB_DIR, "portal-core", "design-tokens.json")
 
-# 1. Load Registry Snapshot
+# 1. Load Registry Snapshot & Design Tokens
 with open(SNAPSHOT_PATH, "r", encoding="utf-8") as f:
     snapshot = json.load(f)
+with open(TOKENS_PATH, "r", encoding="utf-8") as f:
+    tokens_data = json.load(f)
 
 portals = snapshot["portals"]
+portal_tokens = tokens_data.get("portals", {})
 
 # Include all curriculum topics (university essays and rapid revision master cheat sheets)
 surgery_topics = portals.get("surgery", [])
 medicine_topics = portals.get("medicine", [])
 pathology_topics = portals.get("pathology", [])
 
-total_essays = len(surgery_topics) + len(medicine_topics) + len(pathology_topics)
-print(f"Loaded verified curriculum topics: {total_essays} (Surgery: {len(surgery_topics)}, Medicine: {len(medicine_topics)}, Pathology: {len(pathology_topics)})")
+year4_portals = []
+for _k, _tok in portal_tokens.items():
+    if _k != "vault" and _tok.get("year") == 4:
+        _topics = portals.get(_k, [])
+        year4_portals.append((_k, _tok, _topics))
+
+year3_essays = len(surgery_topics) + len(medicine_topics) + len(pathology_topics)
+year4_essays = sum(len(_t) for _, _, _t in year4_portals)
+total_essays = year3_essays + year4_essays
+print(f"Loaded verified curriculum topics: {total_essays} (Year III: {year3_essays}, Year IV: {year4_essays})")
 
 # Helper for display titles
 def get_short_title(title):
@@ -79,12 +90,23 @@ for t in pathology_topics:
     all_search_topics.append({
         "title": t["title"],
         "sub": "Oral Pathology Pro",
-        "tag": "Paper III",
+        "tag": "Year III · Paper III",
         "category": t.get("category", "Oral Pathology"),
         "type": "essay",
         "url": t["url"],
         "paper": "pathology"
     })
+for _k, _tok, _topics in year4_portals:
+    for t in _topics:
+        all_search_topics.append({
+            "title": t["title"],
+            "sub": _tok["name"],
+            "tag": _tok.get("paper", f"Year IV · {_tok['shortName']}"),
+            "category": t.get("category", _tok["name"]),
+            "type": "essay",
+            "url": t["url"],
+            "paper": _k
+        })
 
 # Spotters
 all_search_topics.extend([
@@ -184,6 +206,130 @@ all_topics_json = json.dumps(all_search_topics)
 surgery_topics_json = json.dumps(surgery_topics)
 medicine_topics_json = json.dumps(medicine_topics)
 pathology_topics_json = json.dumps(pathology_topics)
+
+# Dynamic Year IV HTML/JS fragments (generated purely from design-tokens.json + topics.snapshot.json)
+year4_segments_html = ""
+year4_breakdown_html = ""
+year4_cards_html = ""
+year4_portal_data_obj = {}
+year4_subject_stats_obj = {}
+year4_search_groups_list = []
+
+for _k, _tok, _topics in year4_portals:
+    _name = _tok["name"]
+    _short = _tok.get("shortName", _name)
+    _paper = _tok.get("paper", f"Year IV · {_short}")
+    _accent = _tok["accentPrimary"]
+    _btn_bg = _tok.get("accentBtnBg", _accent)
+    _btn_hover = _tok.get("accentBtnHover", _accent)
+    _tag_bg = _tok.get("accentLight", "rgba(56, 189, 248, 0.12)")
+    _tag_text = _tok.get("accentText", _accent)
+    _url = _tok["liveUrl"]
+    _pdf = _url.rstrip("/") + "/" + _tok.get("pdfName", "")
+    _previews = _topics[:4]
+    _bubbles = "".join(
+        f'<a href="{p["url"]}" target="_blank" class="preview-bubble" title="{p["title"]}" data-testid="hub-topic-bubble">{get_short_title(p["title"])}</a>'
+        for p in _previews
+    )
+    year4_segments_html += (
+        f'<a href="{_url}" target="_blank" rel="noopener noreferrer" '
+        f'class="progress-strip-segment segment-year4" data-portal="{_k}" '
+        f'data-testid="progress-strip-segment-{_k}" '
+        f'style="width: calc({len(_topics)} / {total_essays} * 100%);" '
+        f'aria-label="{_paper}: {_short}. {len(_topics)} topics. Click to launch portal." '
+        f'title="{_paper}: {_short} — Click to launch portal">'
+        f'<div class="segment-fill" id="stripFill_{_k}" style="width: 0%; background: {_accent};"></div></a>'
+    )
+    year4_breakdown_html += (
+        f'<div class="breakdown-row" style="--row-dot: {_accent};">'
+        f'<span class="breakdown-dot" style="background: {_accent};"></span>'
+        f'<span>{_short}: <strong id="breakdownVal_{_k}">0/{len(_topics)}</strong></span></div>'
+    )
+    year4_cards_html += f"""
+            <div class="portal-card card-year4" id="{_k}" data-testid="hub-card-{_k}" style="--y4-accent: {_accent}; --y4-tag-bg: {_tag_bg}; --y4-tag-text: {_tag_text}; --y4-btn: {_btn_bg}; --y4-btn-hover: {_btn_hover};">
+                <svg class="corner-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                    <path d="M22 68 C22 30 38 18 50 18 C62 18 78 30 78 68" stroke-width="2"/>
+                    <line x1="18" y1="50" x2="82" y2="50" stroke-width="1.5" stroke-dasharray="3 3"/>
+                </svg>
+                <div class="card-header-row">
+                    <span class="card-paper-tag" style="background: {_tag_bg}; color: {_tag_text}; border: 1px solid {_accent}55;">{_paper}</span>
+                    <div class="card-essay-count">
+                        <span class="essay-count-num">{len(_topics)}</span>
+                        <span class="essay-count-label">topics</span>
+                    </div>
+                </div>
+                <div class="card-identity-row">
+                    <div class="card-logo-box" title="{_name}">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="64" height="64" rx="14" fill="#082f49" stroke="{_accent}" stroke-opacity="0.45" stroke-width="2"/>
+                            <path d="M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44" fill="none" stroke="{_accent}" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="12" y1="34" x2="52" y2="34" stroke="#f8fafc" stroke-width="2" stroke-dasharray="3 3"/>
+                            <circle cx="32" cy="16" r="3.5" fill="#f8fafc"/>
+                        </svg>
+                    </div>
+                    <div class="card-title-stack">
+                        <h2 class="card-portal-title editorial-heading">{_short}</h2>
+                        <span class="card-specialty-sub">Final-Year BDS Clinical Specialty</span>
+                    </div>
+                </div>
+                <p class="card-desc">
+                    Source-cited exam essays, verbatim definitions, clinical and laboratory steps, viva pearls, flashcards, and original vector schematics.
+                </p>
+                <div class="card-features-row">
+                    <span class="feature-chip">Voice Walk</span>
+                    <span class="feature-chip">Exam Simulator</span>
+                    <span class="feature-chip">Spotters</span>
+                    <span class="feature-chip">Flashcards</span>
+                    <span class="feature-chip">Monograph</span>
+                </div>
+                <div class="card-topic-preview-box">
+                    <div class="preview-bubbles-grid">
+                        {_bubbles}
+                    </div>
+                    <button class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('{_k}', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">
+                        View all {len(_topics)} topics ▸
+                    </button>
+                </div>
+                <div class="card-progress-row">
+                    <div class="card-track">
+                        <div class="card-fill" id="cardProgressFill_{_k}" style="width: 0%; background: {_accent};"></div>
+                    </div>
+                    <span id="cardProgressText_{_k}">0 of {len(_topics)} done</span>
+                </div>
+                <div class="card-actions-dock">
+                    <a href="{_url}" target="_blank" class="btn-launch" data-testid="launch-portal" style="background: {_btn_bg};">
+                        Launch Portal →
+                    </a>
+                    <a href="{_pdf}" target="_blank" class="btn-pdf" data-testid="portal-pdf" title="Download Master PDF">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PDF
+                    </a>
+                </div>
+            </div>"""
+    year4_portal_data_obj[_k] = {
+        "name": _short,
+        "badge": _paper,
+        "tagColor": _accent,
+        "url": _url,
+        "topics": _topics,
+    }
+    year4_subject_stats_obj[_k] = {
+        "name": f"{_short} · {_paper}",
+        "badge": f"{len(_topics)} topics",
+        "color": _accent,
+        "url": _url,
+        "total": len(_topics),
+        "done": 0,
+        "pct": 0,
+    }
+    year4_search_groups_list.append({"key": _k, "label": f"{_name} (Year IV)"})
+
+year4_portal_data_json = json.dumps(year4_portal_data_obj)
+year4_subject_stats_json = json.dumps(year4_subject_stats_obj)
+year4_search_groups_json = json.dumps(year4_search_groups_list)
+year4_meta_json = json.dumps([
+    {"key": _k, "total": len(_topics)} for _k, _tok, _topics in year4_portals
+])
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -2674,6 +2820,54 @@ html_content = f"""<!DOCTYPE html>
             background: #4338ca;
             box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
         }}
+        .year-tabs-wrap {{
+            display: flex;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }}
+        .year-tabs {{
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+        }}
+        .year-tab {{
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
+        }}
+        .year-tab:hover {{
+            color: var(--text-primary);
+        }}
+        .year-tab:focus-visible {{
+            outline: 2px solid #38bdf8;
+            outline-offset: 2px;
+        }}
+        .year-tab[aria-selected="true"] {{
+            background: rgba(56, 189, 248, 0.16);
+            color: #f8fafc;
+            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+        }}
+        .portal-cards-grid.hidden-panel {{
+            display: none !important;
+        }}
+        .portal-card.card-year4:hover {{
+            border-color: var(--y4-accent);
+        }}
+        .portal-card.card-year4 .preview-bubble:hover,
+        .portal-card.card-year4 .btn-view-all-topics:hover {{
+            border-color: var(--y4-accent);
+            color: var(--y4-tag-text);
+        }}
         .bds-template-section {{
             display: flex;
             flex-direction: column;
@@ -2887,6 +3081,14 @@ html_content = f"""<!DOCTYPE html>
             <p class="hero-sub">Consolidated high-yield examination portals: 15-mark university essay blueprints, bedside emergency protocols, microscopic spotters, and continuous audio walk islands.</p>
         </section>
 
+        <!-- 2b. MULTI-YEAR SEGMENTED TABS (Year III | Year IV) -->
+        <div class="year-tabs-wrap">
+            <div class="year-tabs" role="tablist" aria-label="Curriculum year" data-testid="year-tabs">
+                <button type="button" class="year-tab" role="tab" id="tabYear3" data-year="3" data-testid="year-tab-3" aria-selected="true" aria-controls="year3Grid" tabindex="0">Year III ({year3_essays})</button>
+                <button type="button" class="year-tab" role="tab" id="tabYear4" data-year="4" data-testid="year-tab-4" aria-selected="false" aria-controls="year4Grid" tabindex="-1">Year IV ({year4_essays})</button>
+            </div>
+        </div>
+
         <!-- 3. SLIM OVERALL PROGRESS STRIP (<=56px) -->
         <section class="progress-strip-container" data-testid="progress-strip">
             <div class="progress-strip-inner">
@@ -2909,6 +3111,7 @@ html_content = f"""<!DOCTYPE html>
                     <a href="https://krrish41.github.io/Oral-Pathology/" target="_blank" rel="noopener noreferrer" class="progress-strip-segment segment-pathology" data-portal="pathology" data-testid="progress-strip-segment-pathology" style="width: calc({len(pathology_topics)} / {total_essays} * 100%);" aria-label="Paper III: Pathology Pro. {len(pathology_topics)} topics. Click to launch portal." title="Paper III: Pathology Pro — Click to launch portal">
                         <div class="segment-fill" id="stripFillPathology" style="width: 0%;"></div>
                     </a>
+                    {year4_segments_html}
                 </div>
             </div>
 
@@ -2945,11 +3148,12 @@ html_content = f"""<!DOCTYPE html>
                     <span class="breakdown-dot"></span>
                     <span>Pathology: <strong id="breakdownValPathology">0/{len(pathology_topics)}</strong></span>
                 </div>
+                {year4_breakdown_html}
             </div>
         </section>
 
         <!-- 4. FIXED-HEIGHT PORTAL CARDS (3 COLUMNS AT DESKTOP) -->
-        <div class="portal-cards-grid">
+        <div class="portal-cards-grid" id="year3Grid" role="tabpanel" aria-labelledby="tabYear3" data-testid="year-panel-3">
             
             <!-- CARD 1: GENERAL SURGERY PRO -->
             <div class="portal-card card-surgery" id="surgery" data-testid="hub-card-surgery">
@@ -3201,6 +3405,10 @@ html_content = f"""<!DOCTYPE html>
             </div>
 
         </div>
+
+        <div class="portal-cards-grid hidden-panel" id="year4Grid" role="tabpanel" aria-labelledby="tabYear4" data-testid="year-panel-4">
+            {year4_cards_html}
+        </div>
     </main>
 
     <!-- 5. TOPIC PANEL OVERLAY (DESKTOP POPOVER & MOBILE BOTTOM SHEET) -->
@@ -3409,7 +3617,12 @@ html_content = f"""<!DOCTYPE html>
         const MEDICINE_TOPICS = {medicine_topics_json};
         const PATHOLOGY_TOPICS = {pathology_topics_json};
 
-        const PORTAL_DATA = {{
+        const YEAR4_PORTAL_DATA = {year4_portal_data_json};
+        const YEAR4_SUBJECT_STATS = {year4_subject_stats_json};
+        const YEAR4_SEARCH_GROUPS = {year4_search_groups_json};
+        const YEAR4_META = {year4_meta_json};
+
+        const PORTAL_DATA = Object.assign({{
             surgery: {{
                 name: "Surgery Pro",
                 badge: "Paper I",
@@ -3431,10 +3644,10 @@ html_content = f"""<!DOCTYPE html>
                 url: "https://krrish41.github.io/Oral-Pathology/",
                 topics: PATHOLOGY_TOPICS
             }}
-        }};
+        }}, YEAR4_PORTAL_DATA);
 
-        // --- 2. Live Progress Calculation from localStorage across All 3 Portals ---
-        const SUBJECT_STATS = {{
+        // --- 2. Live Progress Calculation from localStorage across All Portals ---
+        const SUBJECT_STATS = Object.assign({{
             surgery: {{
                 name: "Surgery Pro · Paper I",
                 badge: "{len(surgery_topics)} topics",
@@ -3462,7 +3675,7 @@ html_content = f"""<!DOCTYPE html>
                 done: 0,
                 pct: 0
             }}
-        }};
+        }}, YEAR4_SUBJECT_STATS);
 
         function calculateOverallProgress() {{
             try {{
@@ -3475,7 +3688,26 @@ html_content = f"""<!DOCTYPE html>
                 const medDone = getCount('bds.medicine.progress', 'medicine_completed_topics');
                 const pathDone = getCount('bds.pathology.progress', 'oral_pathology_completed_topics');
 
-                const totalCompleted = surgDone + medDone + pathDone;
+                let year4DoneTotal = 0;
+                YEAR4_META.forEach(m => {{
+                    const d = getCount(`bds.${{m.key}}.progress`, `${{m.key}}_completed_topics`);
+                    const p = m.total > 0 ? Math.min(100, Math.round((d / m.total) * 100)) : 0;
+                    year4DoneTotal += d;
+                    if (SUBJECT_STATS[m.key]) {{
+                        SUBJECT_STATS[m.key].done = d;
+                        SUBJECT_STATS[m.key].pct = p;
+                    }}
+                    const sf = document.getElementById(`stripFill_${{m.key}}`);
+                    if (sf) sf.style.width = `${{p}}%`;
+                    const bv = document.getElementById(`breakdownVal_${{m.key}}`);
+                    if (bv) bv.textContent = `${{d}} / ${{m.total}}`;
+                    const cf = document.getElementById(`cardProgressFill_${{m.key}}`);
+                    if (cf) cf.style.width = `${{p}}%`;
+                    const ct = document.getElementById(`cardProgressText_${{m.key}}`);
+                    if (ct) ct.textContent = `${{d}} of ${{m.total}} done`;
+                }});
+
+                const totalCompleted = surgDone + medDone + pathDone + year4DoneTotal;
                 const totalTopics = {total_essays};
                 const pct = Math.min(100, Math.round((totalCompleted / totalTopics) * 100));
 
@@ -4229,25 +4461,29 @@ html_content = f"""<!DOCTYPE html>
 
             // Group by category / type
             const groups = {{
-                'surgery': {{ label: 'General Surgery Curriculum', items: [] }},
-                'medicine': {{ label: 'General Medicine Curriculum', items: [] }},
-                'pathology': {{ label: 'Oral Pathology Curriculum', items: [] }},
+                'surgery': {{ label: 'General Surgery Curriculum (Year III)', items: [] }},
+                'medicine': {{ label: 'General Medicine Curriculum (Year III)', items: [] }},
+                'pathology': {{ label: 'Oral Pathology Curriculum (Year III)', items: [] }},
                 'spotters': {{ label: 'Microscopic & Surgical Spotters', items: [] }},
                 'flashcards': {{ label: 'Active Recall Flashcards', items: [] }},
                 'schematics': {{ label: 'Schematics & Algorithms', items: [] }}
             }};
+            const groupOrder = ['surgery', 'medicine', 'pathology'];
+            YEAR4_SEARCH_GROUPS.forEach(g => {{
+                groups[g.key] = {{ label: g.label, items: [] }};
+                groupOrder.push(g.key);
+            }});
+            groupOrder.push('spotters', 'flashcards', 'schematics');
 
             list.forEach(item => {{
                 if (item.type === 'spotters') groups['spotters'].items.push(item);
                 else if (item.type === 'flashcards') groups['flashcards'].items.push(item);
                 else if (item.type === 'schematics') groups['schematics'].items.push(item);
-                else if (item.paper === 'surgery') groups['surgery'].items.push(item);
-                else if (item.paper === 'medicine') groups['medicine'].items.push(item);
-                else if (item.paper === 'pathology') groups['pathology'].items.push(item);
+                else if (groups[item.paper]) groups[item.paper].items.push(item);
             }});
 
             let html = '';
-            for (const key of ['surgery', 'medicine', 'pathology', 'spotters', 'flashcards', 'schematics']) {{
+            for (const key of groupOrder) {{
                 const g = groups[key];
                 if (g.items.length > 0) {{
                     html += `
@@ -4289,6 +4525,50 @@ html_content = f"""<!DOCTYPE html>
                 closeTimerPopover();
             }}
         }});
+        // --- Year III / Year IV Segmented Tabs ---
+        (function initYearTabs() {{
+            const tab3 = document.getElementById('tabYear3');
+            const tab4 = document.getElementById('tabYear4');
+            const p3 = document.getElementById('year3Grid');
+            const p4 = document.getElementById('year4Grid');
+            if (!tab3 || !tab4 || !p3 || !p4) return;
+            const applyYear = (yr, writeHash) => {{
+                const is4 = String(yr) === '4';
+                tab3.setAttribute('aria-selected', String(!is4));
+                tab4.setAttribute('aria-selected', String(is4));
+                tab3.tabIndex = is4 ? -1 : 0;
+                tab4.tabIndex = is4 ? 0 : -1;
+                p3.classList.toggle('hidden-panel', is4);
+                p4.classList.toggle('hidden-panel', !is4);
+                try {{ localStorage.setItem('bds.hub.year', is4 ? '4' : '3'); }} catch(e) {{}}
+                if (writeHash) {{
+                    try {{ history.replaceState(null, '', is4 ? '#/year/4' : '#/year/3'); }} catch(e) {{}}
+                }}
+            }};
+            const resolveYear = () => {{
+                const h = (location.hash || '').trim();
+                if (h === '#/year/4') return '4';
+                if (h === '#/year/3') return '3';
+                try {{
+                    const saved = localStorage.getItem('bds.hub.year');
+                    if (saved === '4' || saved === '3') return saved;
+                }} catch(e) {{}}
+                return '3';
+            }};
+            [tab3, tab4].forEach((btn, idx, arr) => {{
+                btn.addEventListener('click', () => applyYear(btn.dataset.year, true));
+                btn.addEventListener('keydown', (e) => {{
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {{
+                        e.preventDefault();
+                        const next = arr[(idx + 1) % arr.length];
+                        next.focus();
+                        applyYear(next.dataset.year, true);
+                    }}
+                }});
+            }});
+            window.addEventListener('hashchange', () => applyYear(resolveYear(), false));
+            applyYear(resolveYear(), false);
+        }})();
     </script>
     <script src="portal-core/core-engine.js"></script>
 </body>
