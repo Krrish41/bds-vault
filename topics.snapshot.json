@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797895787.718212",
+  "generatedAt": "1797896735.3217604",
   "portals": {
     "surgery": [
       {
@@ -2718,18 +2718,208 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 21,
-        "readingTime": "21 min read",
+        "id": "periodontal-pocket-definition-classification-clinical-features",
+        "title": "Periodontal Pocket: Definition, Classification & Clinical Features",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 25,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-pocket-definition-classification-clinical-features",
+        "order": 25,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "periodontal-pocket-definition-classification-clinical-features"
+        ]
+      },
+      {
+        "id": "pathogenesis-and-histopathology-of-the-periodontal-pocket-soft-tissue-wall-bacterial-invasion-microtopography",
+        "title": "Pathogenesis and Histopathology of the Periodontal Pocket (Soft Tissue Wall, Bacterial Invasion, Microtopography)",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 26,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pathogenesis-and-histopathology-of-the-periodontal-pocket-soft-tissue-wall-bacterial-invasion-microtopography",
+        "order": 26,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "pathogenesis-and-histopathology-of-the-periodontal-pocket-soft-tissue-wall-bacterial-invasion-microtopography"
+        ]
+      },
+      {
+        "id": "pocket-as-a-healing-lesion-pocket-contents-pus-and-root-surface-wall-changes-cementum-root-caries-zones",
+        "title": "Pocket as a Healing Lesion, Pocket Contents, Pus and Root Surface Wall Changes (Cementum, Root Caries, Zones)",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 27,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pocket-as-a-healing-lesion-pocket-contents-pus-and-root-surface-wall-changes-cementum-root-caries-zones",
+        "order": 27,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "pocket-as-a-healing-lesion-pocket-contents-pus-and-root-surface-wall-changes-cementum-root-caries-zones"
+        ]
+      },
+      {
+        "id": "disease-activity-site-specificity-attachment-and-bone-loss-suprabony-versus-intrabony-pockets-and-treatment-of-the-pocket",
+        "title": "Disease Activity, Site Specificity, Attachment and Bone Loss, Suprabony versus Intrabony Pockets and Treatment of the Pocket",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 28,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/disease-activity-site-specificity-attachment-and-bone-loss-suprabony-versus-intrabony-pockets-and-treatment-of-the-pocket",
+        "order": 28,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "disease-activity-site-specificity-attachment-and-bone-loss-suprabony-versus-intrabony-pockets-and-treatment-of-the-pocket"
+        ]
+      },
+      {
+        "id": "periodontal-abscess-and-periodontal-cyst-formation-classification-microscopy-treatment",
+        "title": "Periodontal Abscess and Periodontal Cyst: Formation, Classification, Microscopy, Treatment",
+        "category": "Periodontal Diseases",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 29,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-abscess-and-periodontal-cyst-formation-classification-microscopy-treatment",
+        "order": 29,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "periodontal-abscess-and-periodontal-cyst-formation-classification-microscopy-treatment"
+        ]
+      },
+      {
+        "id": "bone-destruction-by-extension-of-gingival-inflammation-pathways-radius-of-action-rate-periods-of-destruction",
+        "title": "Bone Destruction by Extension of Gingival Inflammation: Pathways, Radius of Action, Rate & Periods of Destruction",
+        "category": "Periodontal Diseases",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 30,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/bone-destruction-by-extension-of-gingival-inflammation-pathways-radius-of-action-rate-periods-of-destruction",
+        "order": 30,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "bone-destruction-by-extension-of-gingival-inflammation-pathways-radius-of-action-rate-periods-of-destruction"
+        ]
+      },
+      {
+        "id": "mechanisms-of-bone-resorption-and-bone-formation-in-periodontal-disease-cytokines-rank-rankl-opg-osteoclast-steps",
+        "title": "Mechanisms of Bone Resorption and Bone Formation in Periodontal Disease (Cytokines, RANK/RANKL/OPG, Osteoclast Steps)",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 31,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/mechanisms-of-bone-resorption-and-bone-formation-in-periodontal-disease-cytokines-rank-rankl-opg-osteoclast-steps",
+        "order": 31,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "mechanisms-of-bone-resorption-and-bone-formation-in-periodontal-disease-cytokines-rank-rankl-opg-osteoclast-steps"
+        ]
+      },
+      {
+        "id": "other-causes-of-bone-loss-trauma-from-occlusion-systemic-disorders-and-factors-determining-bone-morphology",
+        "title": "Other Causes of Bone Loss (Trauma from Occlusion, Systemic Disorders) and Factors Determining Bone Morphology",
+        "category": "Periodontal Diseases",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 32,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/other-causes-of-bone-loss-trauma-from-occlusion-systemic-disorders-and-factors-determining-bone-morphology",
+        "order": 32,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "other-causes-of-bone-loss-trauma-from-occlusion-systemic-disorders-and-factors-determining-bone-morphology"
+        ]
+      },
+      {
+        "id": "patterns-of-bone-destruction-horizontal-loss-vertical-angular-defects-craters-bulbous-contours-reversed-architecture-ledges-their-classifications",
+        "title": "Patterns of Bone Destruction: Horizontal Loss, Vertical (Angular) Defects, Craters, Bulbous Contours, Reversed Architecture, Ledges & Their Classifications",
+        "category": "Periodontal Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 33,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/patterns-of-bone-destruction-horizontal-loss-vertical-angular-defects-craters-bulbous-contours-reversed-architecture-ledges-their-classifications",
+        "order": 33,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "patterns-of-bone-destruction-horizontal-loss-vertical-angular-defects-craters-bulbous-contours-reversed-architecture-ledges-their-classifications"
+        ]
+      },
+      {
+        "id": "furcation-involvement-grades-etiology-pathology-and-diagnosis",
+        "title": "Furcation Involvement: Grades, Etiology, Pathology and Diagnosis",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 34,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/furcation-involvement-grades-etiology-pathology-and-diagnosis",
+        "order": 34,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "furcation-involvement-grades-etiology-pathology-and-diagnosis"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 26,
+        "readingTime": "26 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 35,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 25,
+        "order": 35,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
