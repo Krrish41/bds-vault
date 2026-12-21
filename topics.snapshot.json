@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797870502.4221501",
+  "generatedAt": "1797871916.0077105",
   "portals": {
     "surgery": [
       {
@@ -1403,8 +1403,295 @@
         ]
       }
     ],
-    "omfs": [],
-    "perio": [],
+    "omfs": [
+      {
+        "id": "local-anesthesia-definitions-classification-of-agents-nerve-physiology-mechanism-of-action",
+        "title": "Local Anesthesia: Definitions, Classification of Agents, Nerve Physiology & Mechanism of Action",
+        "category": "Local Anesthesia",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 1,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/local-anesthesia-definitions-classification-of-agents-nerve-physiology-mechanism-of-action",
+        "order": 1,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "local-anesthesia-definitions-classification-of-agents-nerve-physiology-mechanism-of-action"
+        ]
+      },
+      {
+        "id": "pharmacology-of-local-anesthetics-lignocaine-cartridge-composition-epinephrine-felypressin-maximum-doses",
+        "title": "Pharmacology of Local Anesthetics: Lignocaine, Cartridge Composition, Epinephrine, Felypressin & Maximum Doses",
+        "category": "Local Anesthesia",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 2,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/pharmacology-of-local-anesthetics-lignocaine-cartridge-composition-epinephrine-felypressin-maximum-doses",
+        "order": 2,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "pharmacology-of-local-anesthetics-lignocaine-cartridge-composition-epinephrine-felypressin-maximum-doses"
+        ]
+      },
+      {
+        "id": "armamentarium-topical-anesthesia-infiltration-techniques-in-local-anesthesia",
+        "title": "Armamentarium, Topical Anesthesia & Infiltration Techniques in Local Anesthesia",
+        "category": "Local Anesthesia",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 3,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/armamentarium-topical-anesthesia-infiltration-techniques-in-local-anesthesia",
+        "order": 3,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "armamentarium-topical-anesthesia-infiltration-techniques-in-local-anesthesia"
+        ]
+      },
+      {
+        "id": "maxillary-nerve-blocks-psa-infraorbital-palatine-nasopalatine-extraoral-maxillary-block",
+        "title": "Maxillary Nerve Blocks: PSA, Infraorbital, Palatine, Nasopalatine & Extraoral Maxillary Block",
+        "category": "Local Anesthesia",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 4,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/maxillary-nerve-blocks-psa-infraorbital-palatine-nasopalatine-extraoral-maxillary-block",
+        "order": 4,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "maxillary-nerve-blocks-psa-infraorbital-palatine-nasopalatine-extraoral-maxillary-block"
+        ]
+      },
+      {
+        "id": "mandibular-nerve-blocks-inferior-alveolar-pterygomandibular-mental-gow-gates-vazirani-akinosi",
+        "title": "Mandibular Nerve Blocks: Inferior Alveolar (Pterygomandibular), Mental, Gow-Gates & Vazirani-Akinosi",
+        "category": "Local Anesthesia",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 5,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/mandibular-nerve-blocks-inferior-alveolar-pterygomandibular-mental-gow-gates-vazirani-akinosi",
+        "order": 5,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "mandibular-nerve-blocks-inferior-alveolar-pterygomandibular-mental-gow-gates-vazirani-akinosi"
+        ]
+      },
+      {
+        "id": "complications-of-local-anesthesia-local-systemic-causes-prevention-management",
+        "title": "Complications of Local Anesthesia: Local & Systemic, Causes, Prevention & Management",
+        "category": "Local Anesthesia",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 6,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/complications-of-local-anesthesia-local-systemic-causes-prevention-management",
+        "order": 6,
+        "tags": [
+          "Local Anesthesia",
+          "omfs",
+          "complications-of-local-anesthesia-local-systemic-causes-prevention-management"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 7,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "order": 7,
+        "tags": [
+          "Rapid Revision & Cheat Sheet",
+          "omfs",
+          "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications"
+        ]
+      }
+    ],
+    "perio": [
+      {
+        "id": "the-gingiva-definitions-classification-macroscopic-features-clinical-landmarks",
+        "title": "The Gingiva: Definitions, Classification, Macroscopic Features & Clinical Landmarks",
+        "category": "Normal Periodontium",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 1,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/the-gingiva-definitions-classification-macroscopic-features-clinical-landmarks",
+        "order": 1,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "the-gingiva-definitions-classification-macroscopic-features-clinical-landmarks"
+        ]
+      },
+      {
+        "id": "gingival-epithelium-junctional-epithelium-gcf-gingival-connective-tissue-dentogingival-unit",
+        "title": "Gingival Epithelium, Junctional Epithelium, GCF & Gingival Connective Tissue (Dentogingival Unit)",
+        "category": "Normal Periodontium",
+        "readMinutes": 18,
+        "readingTime": "18 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 2,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-epithelium-junctional-epithelium-gcf-gingival-connective-tissue-dentogingival-unit",
+        "order": 2,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "gingival-epithelium-junctional-epithelium-gcf-gingival-connective-tissue-dentogingival-unit"
+        ]
+      },
+      {
+        "id": "periodontal-ligament-structure-principal-fibers-cells-functions-theories-of-tooth-support",
+        "title": "Periodontal Ligament: Structure, Principal Fibers, Cells, Functions & Theories of Tooth Support",
+        "category": "Normal Periodontium",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 3,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-ligament-structure-principal-fibers-cells-functions-theories-of-tooth-support",
+        "order": 3,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "periodontal-ligament-structure-principal-fibers-cells-functions-theories-of-tooth-support"
+        ]
+      },
+      {
+        "id": "cementum-types-classification-schroeder-schroeder-page-cej-resorption-hypercementosis",
+        "title": "Cementum: Types, Classification (Schroeder; Schroeder & Page), CEJ, Resorption & Hypercementosis",
+        "category": "Normal Periodontium",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 4,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/cementum-types-classification-schroeder-schroeder-page-cej-resorption-hypercementosis",
+        "order": 4,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "cementum-types-classification-schroeder-schroeder-page-cej-resorption-hypercementosis"
+        ]
+      },
+      {
+        "id": "the-alveolar-process-anatomy-histology-remodeling-osseous-defects-mesial-migration",
+        "title": "The Alveolar Process: Anatomy, Histology, Remodeling, Osseous Defects & Mesial Migration",
+        "category": "Normal Periodontium",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 5,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/the-alveolar-process-anatomy-histology-remodeling-osseous-defects-mesial-migration",
+        "order": 5,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "the-alveolar-process-anatomy-histology-remodeling-osseous-defects-mesial-migration"
+        ]
+      },
+      {
+        "id": "development-of-the-attachment-apparatus-hers-cementum-pdl-alveolar-bone-junctional-epithelium",
+        "title": "Development of the Attachment Apparatus: HERS, Cementum, PDL, Alveolar Bone & Junctional Epithelium",
+        "category": "Normal Periodontium",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 6,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/development-of-the-attachment-apparatus-hers-cementum-pdl-alveolar-bone-junctional-epithelium",
+        "order": 6,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "development-of-the-attachment-apparatus-hers-cementum-pdl-alveolar-bone-junctional-epithelium"
+        ]
+      },
+      {
+        "id": "blood-supply-lymphatic-drainage-nerve-supply-of-the-gingiva-pdl-alveolar-bone",
+        "title": "Blood Supply, Lymphatic Drainage & Nerve Supply of the Gingiva, PDL & Alveolar Bone",
+        "category": "Normal Periodontium",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/blood-supply-lymphatic-drainage-nerve-supply-of-the-gingiva-pdl-alveolar-bone",
+        "order": 7,
+        "tags": [
+          "Normal Periodontium",
+          "perio",
+          "blood-supply-lymphatic-drainage-nerve-supply-of-the-gingiva-pdl-alveolar-bone"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 8,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications",
+        "order": 8,
+        "tags": [
+          "Rapid Revision & Cheat Sheet",
+          "perio",
+          "rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications"
+        ]
+      }
+    ],
     "ortho": [],
     "omr": [],
     "pedo": []
