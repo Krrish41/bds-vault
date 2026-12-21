@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797893189.4200568",
+  "generatedAt": "1797895787.718212",
   "portals": {
     "surgery": [
       {
@@ -1842,18 +1842,417 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 15,
-        "readingTime": "15 min read",
+        "id": "general-care-of-the-injured-patient-and-basic-principles-priorities-bleeding-control-and-circulation",
+        "title": "General Care of the Injured Patient and Basic Principles: Priorities, Bleeding Control and Circulation",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
         "chapter": 24,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/general-care-of-the-injured-patient-and-basic-principles-priorities-bleeding-control-and-circulation",
+        "order": 24,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "general-care-of-the-injured-patient-and-basic-principles-priorities-bleeding-control-and-circulation"
+        ]
+      },
+      {
+        "id": "airway-maintenance-in-maxillofacial-trauma-causes-of-obstruction-nonsurgical-measures-and-tracheostomy",
+        "title": "Airway Maintenance in Maxillofacial Trauma: Causes of Obstruction, Nonsurgical Measures and Tracheostomy",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 25,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/airway-maintenance-in-maxillofacial-trauma-causes-of-obstruction-nonsurgical-measures-and-tracheostomy",
+        "order": 25,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "airway-maintenance-in-maxillofacial-trauma-causes-of-obstruction-nonsurgical-measures-and-tracheostomy"
+        ]
+      },
+      {
+        "id": "soft-tissue-injuries-of-the-face-wound-management-types-of-wounds-gunshot-injuries-and-supportive-therapy",
+        "title": "Soft Tissue Injuries of the Face: Wound Management, Types of Wounds, Gunshot Injuries and Supportive Therapy",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 26,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/soft-tissue-injuries-of-the-face-wound-management-types-of-wounds-gunshot-injuries-and-supportive-therapy",
+        "order": 26,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "soft-tissue-injuries-of-the-face-wound-management-types-of-wounds-gunshot-injuries-and-supportive-therapy"
+        ]
+      },
+      {
+        "id": "maxillofacial-skeletal-injuries-etiology-preliminary-examination-and-history-taking",
+        "title": "Maxillofacial Skeletal Injuries: Etiology, Preliminary Examination and History Taking",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 27,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/maxillofacial-skeletal-injuries-etiology-preliminary-examination-and-history-taking",
+        "order": 27,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "maxillofacial-skeletal-injuries-etiology-preliminary-examination-and-history-taking"
+        ]
+      },
+      {
+        "id": "local-clinical-examination-of-maxillofacial-injuries-extraoral-intraoral-csf-leak-and-radiological-examination",
+        "title": "Local Clinical Examination of Maxillofacial Injuries: Extraoral, Intraoral, CSF Leak and Radiological Examination",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 28,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/local-clinical-examination-of-maxillofacial-injuries-extraoral-intraoral-csf-leak-and-radiological-examination",
+        "order": 28,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "local-clinical-examination-of-maxillofacial-injuries-extraoral-intraoral-csf-leak-and-radiological-examination"
+        ]
+      },
+      {
+        "id": "fractures-of-the-jaw-bones-signs-and-symptoms-principles-of-treatment-reduction-closed-and-open-and-immobilization",
+        "title": "Fractures of the Jaw Bones: Signs and Symptoms, Principles of Treatment, Reduction (Closed and Open) and Immobilization",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 29,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/fractures-of-the-jaw-bones-signs-and-symptoms-principles-of-treatment-reduction-closed-and-open-and-immobilization",
+        "order": 29,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "fractures-of-the-jaw-bones-signs-and-symptoms-principles-of-treatment-reduction-closed-and-open-and-immobilization"
+        ]
+      },
+      {
+        "id": "intermaxillary-fixation-dental-wiring-techniques-essig-gilmer-risdon-ivy-stout-and-erich-arch-bars",
+        "title": "Intermaxillary Fixation: Dental Wiring Techniques (Essig, Gilmer, Risdon, Ivy, Stout) and Erich Arch Bars",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 30,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/intermaxillary-fixation-dental-wiring-techniques-essig-gilmer-risdon-ivy-stout-and-erich-arch-bars",
+        "order": 30,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "intermaxillary-fixation-dental-wiring-techniques-essig-gilmer-risdon-ivy-stout-and-erich-arch-bars"
+        ]
+      },
+      {
+        "id": "splints-for-jaw-fractures-lateral-compression-splint-gunning-splint-peralveolar-and-circumferential-wiring-cast-metal-splint",
+        "title": "Splints for Jaw Fractures: Lateral Compression Splint, Gunning Splint, Peralveolar and Circumferential Wiring, Cast Metal Splint",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 31,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/splints-for-jaw-fractures-lateral-compression-splint-gunning-splint-peralveolar-and-circumferential-wiring-cast-metal-splint",
+        "order": 31,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "splints-for-jaw-fractures-lateral-compression-splint-gunning-splint-peralveolar-and-circumferential-wiring-cast-metal-splint"
+        ]
+      },
+      {
+        "id": "methods-of-fixation-external-fixation-head-cap-halo-internal-suspension-transosseous-wiring-antral-pack-and-balloon",
+        "title": "Methods of Fixation: External Fixation (Head Cap, Halo), Internal Suspension, Transosseous Wiring, Antral Pack and Balloon",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 32,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/methods-of-fixation-external-fixation-head-cap-halo-internal-suspension-transosseous-wiring-antral-pack-and-balloon",
+        "order": 32,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "methods-of-fixation-external-fixation-head-cap-halo-internal-suspension-transosseous-wiring-antral-pack-and-balloon"
+        ]
+      },
+      {
+        "id": "bone-plate-osteosynthesis-compression-ao-plates-champy-miniplates-ideal-osteosynthesis-lines-and-complications",
+        "title": "Bone Plate Osteosynthesis: Compression (AO) Plates, Champy Miniplates, Ideal Osteosynthesis Lines and Complications",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 33,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/bone-plate-osteosynthesis-compression-ao-plates-champy-miniplates-ideal-osteosynthesis-lines-and-complications",
+        "order": 33,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "bone-plate-osteosynthesis-compression-ao-plates-champy-miniplates-ideal-osteosynthesis-lines-and-complications"
+        ]
+      },
+      {
+        "id": "applied-and-surgical-anatomy-of-the-middle-third-of-the-face-boundaries-pillars-nerves-vessels-and-orbit",
+        "title": "Applied and Surgical Anatomy of the Middle Third of the Face: Boundaries, Pillars, Nerves, Vessels and Orbit",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 34,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/applied-and-surgical-anatomy-of-the-middle-third-of-the-face-boundaries-pillars-nerves-vessels-and-orbit",
+        "order": 34,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "applied-and-surgical-anatomy-of-the-middle-third-of-the-face-boundaries-pillars-nerves-vessels-and-orbit"
+        ]
+      },
+      {
+        "id": "classification-of-midfacial-fractures-lefort-erich-rowe-and-williams-marciani-modification-and-dentoalveolar-fractures",
+        "title": "Classification of Midfacial Fractures: LeFort, Erich, Rowe and Williams, Marciani Modification and Dentoalveolar Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 35,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/classification-of-midfacial-fractures-lefort-erich-rowe-and-williams-marciani-modification-and-dentoalveolar-fractures",
+        "order": 35,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "classification-of-midfacial-fractures-lefort-erich-rowe-and-williams-marciani-modification-and-dentoalveolar-fractures"
+        ]
+      },
+      {
+        "id": "lefort-i-ii-and-iii-fractures-and-midline-separation-of-the-maxilla-fracture-lines-and-clinical-signs",
+        "title": "LeFort I, II and III Fractures and Midline Separation of the Maxilla: Fracture Lines and Clinical Signs",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 36,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/lefort-i-ii-and-iii-fractures-and-midline-separation-of-the-maxilla-fracture-lines-and-clinical-signs",
+        "order": 36,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "lefort-i-ii-and-iii-fractures-and-midline-separation-of-the-maxilla-fracture-lines-and-clinical-signs"
+        ]
+      },
+      {
+        "id": "fractures-of-the-zygomatic-complex-applied-anatomy-displacement-classifications-rowe-manson-zing-ogata-and-signs",
+        "title": "Fractures of the Zygomatic Complex: Applied Anatomy, Displacement, Classifications (Rowe, Manson, Zing, Ogata) and Signs",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 37,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/fractures-of-the-zygomatic-complex-applied-anatomy-displacement-classifications-rowe-manson-zing-ogata-and-signs",
+        "order": 37,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "fractures-of-the-zygomatic-complex-applied-anatomy-displacement-classifications-rowe-manson-zing-ogata-and-signs"
+        ]
+      },
+      {
+        "id": "diplopia-in-midface-and-zygomatic-fractures-types-causes-ocular-level-forced-duction-test-and-hess-chart",
+        "title": "Diplopia in Midface and Zygomatic Fractures: Types, Causes, Ocular Level, Forced Duction Test and Hess Chart",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 38,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/diplopia-in-midface-and-zygomatic-fractures-types-causes-ocular-level-forced-duction-test-and-hess-chart",
+        "order": 38,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "diplopia-in-midface-and-zygomatic-fractures-types-causes-ocular-level-forced-duction-test-and-hess-chart"
+        ]
+      },
+      {
+        "id": "enophthalmos-blindness-and-retrobulbar-hemorrhage-in-midface-fractures",
+        "title": "Enophthalmos, Blindness and Retrobulbar Hemorrhage in Midface Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 39,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/enophthalmos-blindness-and-retrobulbar-hemorrhage-in-midface-fractures",
+        "order": 39,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "enophthalmos-blindness-and-retrobulbar-hemorrhage-in-midface-fractures"
+        ]
+      },
+      {
+        "id": "principles-of-treatment-of-midfacial-fractures-and-methods-of-reduction-manual-disimpaction-forceps-and-elastic-traction",
+        "title": "Principles of Treatment of Midfacial Fractures and Methods of Reduction: Manual, Disimpaction Forceps and Elastic Traction",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 40,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/principles-of-treatment-of-midfacial-fractures-and-methods-of-reduction-manual-disimpaction-forceps-and-elastic-traction",
+        "order": 40,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "principles-of-treatment-of-midfacial-fractures-and-methods-of-reduction-manual-disimpaction-forceps-and-elastic-traction"
+        ]
+      },
+      {
+        "id": "conservative-and-open-treatment-of-midface-fractures-fixation-by-lefort-type-incisions-and-manson-s-energy-table",
+        "title": "Conservative and Open Treatment of Midface Fractures: Fixation by LeFort Type, Incisions and Manson's Energy Table",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 41,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/conservative-and-open-treatment-of-midface-fractures-fixation-by-lefort-type-incisions-and-manson-s-energy-table",
+        "order": 41,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "conservative-and-open-treatment-of-midface-fractures-fixation-by-lefort-type-incisions-and-manson-s-energy-table"
+        ]
+      },
+      {
+        "id": "fracture-of-the-floor-of-the-orbit-blow-out-fracture-mechanism-diagnosis-and-treatment",
+        "title": "Fracture of the Floor of the Orbit (Blow-out Fracture): Mechanism, Diagnosis and Treatment",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 42,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/fracture-of-the-floor-of-the-orbit-blow-out-fracture-mechanism-diagnosis-and-treatment",
+        "order": 42,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "fracture-of-the-floor-of-the-orbit-blow-out-fracture-mechanism-diagnosis-and-treatment"
+        ]
+      },
+      {
+        "id": "treatment-of-zygomatic-complex-fractures-approaches-gillies-keen-fixation-sites-orbital-floor-and-rim-coronoid-and-malunion",
+        "title": "Treatment of Zygomatic Complex Fractures: Approaches (Gillies, Keen), Fixation Sites, Orbital Floor and Rim, Coronoid and Malunion",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 43,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/treatment-of-zygomatic-complex-fractures-approaches-gillies-keen-fixation-sites-orbital-floor-and-rim-coronoid-and-malunion",
+        "order": 43,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "treatment-of-zygomatic-complex-fractures-approaches-gillies-keen-fixation-sites-orbital-floor-and-rim-coronoid-and-malunion"
+        ]
+      },
+      {
+        "id": "fractures-of-the-nasal-bones-types-diagnosis-closed-reduction-walsham-s-and-asche-s-forceps-packing-and-splints",
+        "title": "Fractures of the Nasal Bones: Types, Diagnosis, Closed Reduction (Walsham's and Asche's Forceps), Packing and Splints",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 44,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/fractures-of-the-nasal-bones-types-diagnosis-closed-reduction-walsham-s-and-asche-s-forceps-packing-and-splints",
+        "order": 44,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "fractures-of-the-nasal-bones-types-diagnosis-closed-reduction-walsham-s-and-asche-s-forceps-packing-and-splints"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 19,
+        "readingTime": "19 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 45,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 24,
+        "order": 45,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
@@ -2435,22 +2834,193 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-and-malocclusion",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion and Malocclusion",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 5,
-        "readingTime": "5 min read",
+        "id": "orthodontic-diagnosis-diagnostic-aids-case-history-and-general-examination",
+        "title": "Orthodontic Diagnosis: Diagnostic Aids, Case History and General Examination",
+        "category": "Diagnosis",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 6,
-        "type": "cheat-sheet",
-        "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-and-malocclusion",
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/orthodontic-diagnosis-diagnostic-aids-case-history-and-general-examination",
         "order": 6,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "orthodontic-diagnosis-diagnostic-aids-case-history-and-general-examination"
+        ]
+      },
+      {
+        "id": "extra-oral-and-intra-oral-examination-in-orthodontic-diagnosis",
+        "title": "Extra-oral and Intra-oral Examination in Orthodontic Diagnosis",
+        "category": "Diagnosis",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/extra-oral-and-intra-oral-examination-in-orthodontic-diagnosis",
+        "order": 7,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "extra-oral-and-intra-oral-examination-in-orthodontic-diagnosis"
+        ]
+      },
+      {
+        "id": "functional-examination-rest-position-freeway-space-path-of-closure-respiration-tmj-swallowing-and-speech",
+        "title": "Functional Examination: Rest Position, Freeway Space, Path of Closure, Respiration, TMJ, Swallowing and Speech",
+        "category": "Diagnosis",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/functional-examination-rest-position-freeway-space-path-of-closure-respiration-tmj-swallowing-and-speech",
+        "order": 8,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "functional-examination-rest-position-freeway-space-path-of-closure-respiration-tmj-swallowing-and-speech"
+        ]
+      },
+      {
+        "id": "diagnostic-records-study-models-diagnostic-set-up-photographs-electromyography-and-radiographs",
+        "title": "Diagnostic Records: Study Models, Diagnostic Set-up, Photographs, Electromyography and Radiographs",
+        "category": "Diagnosis",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 9,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/diagnostic-records-study-models-diagnostic-set-up-photographs-electromyography-and-radiographs",
+        "order": 9,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "diagnostic-records-study-models-diagnostic-set-up-photographs-electromyography-and-radiographs"
+        ]
+      },
+      {
+        "id": "recent-advances-in-orthodontic-diagnostic-aids",
+        "title": "Recent Advances in Orthodontic Diagnostic Aids",
+        "category": "Diagnosis",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 10,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/recent-advances-in-orthodontic-diagnostic-aids",
+        "order": 10,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "recent-advances-in-orthodontic-diagnostic-aids"
+        ]
+      },
+      {
+        "id": "cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry",
+        "title": "Cephalometrics: History, Types of Cephalograms, Uses, Cephalostat and Errors in Cephalometry",
+        "category": "Diagnosis",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 11,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry",
+        "order": 11,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry"
+        ]
+      },
+      {
+        "id": "cephalometric-landmarks-lines-and-planes",
+        "title": "Cephalometric Landmarks, Lines and Planes",
+        "category": "Diagnosis",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 12,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cephalometric-landmarks-lines-and-planes",
+        "order": 12,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "cephalometric-landmarks-lines-and-planes"
+        ]
+      },
+      {
+        "id": "downs-analysis",
+        "title": "Downs Analysis",
+        "category": "Diagnosis",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 13,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/downs-analysis",
+        "order": 13,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "downs-analysis"
+        ]
+      },
+      {
+        "id": "steiner-analysis-tweed-analysis-and-the-wits-appraisal",
+        "title": "Steiner Analysis, Tweed Analysis and the Wits Appraisal",
+        "category": "Diagnosis",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 14,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/steiner-analysis-tweed-analysis-and-the-wits-appraisal",
+        "order": 14,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "steiner-analysis-tweed-analysis-and-the-wits-appraisal"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 15,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "order": 15,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
-          "rapid-revision-master-cheat-sheet-occlusion-and-malocclusion"
+          "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis"
         ]
       }
     ],
