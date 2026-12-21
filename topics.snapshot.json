@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797875294.4735508",
+  "generatedAt": "1797876670.7061806",
   "portals": {
     "surgery": [
       {
@@ -2190,6 +2190,178 @@
         ]
       }
     ],
-    "pedo": []
+    "pedo": [
+      {
+        "id": "indirect-pulp-capping-indirect-pulp-therapy",
+        "title": "Indirect Pulp Capping (Indirect Pulp Therapy)",
+        "category": "Pulp Therapy",
+        "readMinutes": 18,
+        "readingTime": "18 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 1,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/indirect-pulp-capping-indirect-pulp-therapy",
+        "order": 1,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "indirect-pulp-capping-indirect-pulp-therapy"
+        ]
+      },
+      {
+        "id": "direct-pulp-capping-and-pulp-capping-agents",
+        "title": "Direct Pulp Capping and Pulp Capping Agents",
+        "category": "Pulp Therapy",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 2,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/direct-pulp-capping-and-pulp-capping-agents",
+        "order": 2,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "direct-pulp-capping-and-pulp-capping-agents"
+        ]
+      },
+      {
+        "id": "pulpotomy-definition-indications-classification-and-formocresol-pulpotomy",
+        "title": "Pulpotomy: Definition, Indications, Classification and Formocresol Pulpotomy",
+        "category": "Pulp Therapy",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 3,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/pulpotomy-definition-indications-classification-and-formocresol-pulpotomy",
+        "order": 3,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "pulpotomy-definition-indications-classification-and-formocresol-pulpotomy"
+        ]
+      },
+      {
+        "id": "other-pulpotomy-techniques-two-visit-devitalization-mortal-glutaraldehyde-ferric-sulfate-laser-and-electrosurgical",
+        "title": "Other Pulpotomy Techniques: Two-visit Devitalization, Mortal, Glutaraldehyde, Ferric Sulfate, Laser and Electrosurgical",
+        "category": "Pulp Therapy",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 4,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/other-pulpotomy-techniques-two-visit-devitalization-mortal-glutaraldehyde-ferric-sulfate-laser-and-electrosurgical",
+        "order": 4,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "other-pulpotomy-techniques-two-visit-devitalization-mortal-glutaraldehyde-ferric-sulfate-laser-and-electrosurgical"
+        ]
+      },
+      {
+        "id": "current-concepts-in-pulpotomy-mta-lyophilized-platelet-enamel-matrix-derivative-cvek-s-pulpotomy-and-apexogenesis",
+        "title": "Current Concepts in Pulpotomy (MTA, Lyophilized Platelet, Enamel Matrix Derivative), Cvek's Pulpotomy and Apexogenesis",
+        "category": "Pulp Therapy",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 5,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/current-concepts-in-pulpotomy-mta-lyophilized-platelet-enamel-matrix-derivative-cvek-s-pulpotomy-and-apexogenesis",
+        "order": 5,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "current-concepts-in-pulpotomy-mta-lyophilized-platelet-enamel-matrix-derivative-cvek-s-pulpotomy-and-apexogenesis"
+        ]
+      },
+      {
+        "id": "pulpectomy-in-primary-teeth-definitions-indications-root-canal-anatomy-and-procedure",
+        "title": "Pulpectomy in Primary Teeth: Definitions, Indications, Root Canal Anatomy and Procedure",
+        "category": "Pulp Therapy",
+        "readMinutes": 18,
+        "readingTime": "18 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 6,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/pulpectomy-in-primary-teeth-definitions-indications-root-canal-anatomy-and-procedure",
+        "order": 6,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "pulpectomy-in-primary-teeth-definitions-indications-root-canal-anatomy-and-procedure"
+        ]
+      },
+      {
+        "id": "obturation-of-primary-teeth-ideal-requirements-techniques-and-materials",
+        "title": "Obturation of Primary Teeth: Ideal Requirements, Techniques and Materials",
+        "category": "Pulp Therapy",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/obturation-of-primary-teeth-ideal-requirements-techniques-and-materials",
+        "order": 7,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "obturation-of-primary-teeth-ideal-requirements-techniques-and-materials"
+        ]
+      },
+      {
+        "id": "apexification-of-nonvital-immature-permanent-teeth",
+        "title": "Apexification of Nonvital Immature Permanent Teeth",
+        "category": "Pulp Therapy",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/apexification-of-nonvital-immature-permanent-teeth",
+        "order": 8,
+        "tags": [
+          "Pulp Therapy",
+          "pedo",
+          "apexification-of-nonvital-immature-permanent-teeth"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-pulp-therapy",
+        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 9,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy",
+        "order": 9,
+        "tags": [
+          "Rapid Revision & Cheat Sheet",
+          "pedo",
+          "rapid-revision-master-cheat-sheet-pulp-therapy"
+        ]
+      }
+    ]
   }
 }
