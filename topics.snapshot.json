@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797891596.131926",
+  "generatedAt": "1797893189.4200568",
   "portals": {
     "surgery": [
       {
@@ -2817,18 +2817,284 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "principles-of-shadow-casting-and-the-paralleling-long-cone-technique",
+        "title": "Principles of Shadow Casting and the Paralleling (Long Cone) Technique",
+        "category": "Radiology: Techniques",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 20,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/principles-of-shadow-casting-and-the-paralleling-long-cone-technique",
+        "order": 20,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "principles-of-shadow-casting-and-the-paralleling-long-cone-technique"
+        ]
+      },
+      {
+        "id": "bisecting-angle-short-cone-technique-and-comparison-with-the-paralleling-technique",
+        "title": "Bisecting Angle (Short Cone) Technique and Comparison With the Paralleling Technique",
+        "category": "Radiology: Techniques",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 21,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/bisecting-angle-short-cone-technique-and-comparison-with-the-paralleling-technique",
+        "order": 21,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "bisecting-angle-short-cone-technique-and-comparison-with-the-paralleling-technique"
+        ]
+      },
+      {
+        "id": "modifications-of-the-periapical-technique-for-special-situations",
+        "title": "Modifications of the Periapical Technique for Special Situations",
+        "category": "Radiology: Techniques",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 22,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/modifications-of-the-periapical-technique-for-special-situations",
+        "order": 22,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "modifications-of-the-periapical-technique-for-special-situations"
+        ]
+      },
+      {
+        "id": "bite-wing-interproximal-radiography",
+        "title": "Bite Wing (Interproximal) Radiography",
+        "category": "Radiology: Techniques",
         "readMinutes": 7,
         "readingTime": "7 min read",
         "portal": "omr",
         "portalName": "Oral Medicine and Radiology Pro",
         "paper": "Year IV \u00b7 OMR",
-        "chapter": 20,
+        "chapter": 23,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/bite-wing-interproximal-radiography",
+        "order": 23,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "bite-wing-interproximal-radiography"
+        ]
+      },
+      {
+        "id": "occlusal-sandwich-radiography",
+        "title": "Occlusal (Sandwich) Radiography",
+        "category": "Radiology: Techniques",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 24,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/occlusal-sandwich-radiography",
+        "order": 24,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "occlusal-sandwich-radiography"
+        ]
+      },
+      {
+        "id": "intraoral-localization-techniques-buccal-object-rule-right-angle-technique-and-stereoscopy",
+        "title": "Intraoral Localization Techniques: Buccal Object Rule, Right Angle Technique and Stereoscopy",
+        "category": "Radiology: Techniques",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 25,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/intraoral-localization-techniques-buccal-object-rule-right-angle-technique-and-stereoscopy",
+        "order": 25,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "intraoral-localization-techniques-buccal-object-rule-right-angle-technique-and-stereoscopy"
+        ]
+      },
+      {
+        "id": "extraoral-radiography-indications-drawbacks-landmarks-parameters-equipment-and-classification-of-views",
+        "title": "Extraoral Radiography: Indications, Drawbacks, Landmarks, Parameters, Equipment and Classification of Views",
+        "category": "Radiology: Techniques",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 26,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/extraoral-radiography-indications-drawbacks-landmarks-parameters-equipment-and-classification-of-views",
+        "order": 26,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "extraoral-radiography-indications-drawbacks-landmarks-parameters-equipment-and-classification-of-views"
+        ]
+      },
+      {
+        "id": "projections-for-the-paranasal-and-maxillary-sinuses-granger-caldwell-occipitomental-bregma-menton-water-s",
+        "title": "Projections for the Paranasal and Maxillary Sinuses (Granger, Caldwell, Occipitomental, Bregma Menton, Water's)",
+        "category": "Radiology: Techniques",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 27,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/projections-for-the-paranasal-and-maxillary-sinuses-granger-caldwell-occipitomental-bregma-menton-water-s",
+        "order": 27,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "projections-for-the-paranasal-and-maxillary-sinuses-granger-caldwell-occipitomental-bregma-menton-water-s"
+        ]
+      },
+      {
+        "id": "projections-for-the-mandible-pa-rotated-pa-lateral-oblique",
+        "title": "Projections for the Mandible (PA, Rotated PA, Lateral Oblique)",
+        "category": "Radiology: Techniques",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 28,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/projections-for-the-mandible-pa-rotated-pa-lateral-oblique",
+        "order": 28,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "projections-for-the-mandible-pa-rotated-pa-lateral-oblique"
+        ]
+      },
+      {
+        "id": "base-of-skull-zygomatic-arch-and-tmj-projections-submentovertex-jug-handle-transcranial-transpharyngeal-transorbital-reverse-towne-s",
+        "title": "Base of Skull, Zygomatic Arch and TMJ Projections (Submentovertex, Jug Handle, Transcranial, Transpharyngeal, Transorbital, Reverse Towne's)",
+        "category": "Radiology: Techniques",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 29,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/base-of-skull-zygomatic-arch-and-tmj-projections-submentovertex-jug-handle-transcranial-transpharyngeal-transorbital-reverse-towne-s",
+        "order": 29,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "base-of-skull-zygomatic-arch-and-tmj-projections-submentovertex-jug-handle-transcranial-transpharyngeal-transorbital-reverse-towne-s"
+        ]
+      },
+      {
+        "id": "skull-projections-lateral-cephalogram-true-lateral-pa-cephalogram-pa-skull-and-towne-s",
+        "title": "Skull Projections: Lateral Cephalogram, True Lateral, PA Cephalogram, PA Skull and Towne's",
+        "category": "Radiology: Techniques",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 30,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/skull-projections-lateral-cephalogram-true-lateral-pa-cephalogram-pa-skull-and-towne-s",
+        "order": 30,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "skull-projections-lateral-cephalogram-true-lateral-pa-cephalogram-pa-skull-and-towne-s"
+        ]
+      },
+      {
+        "id": "panoramic-radiography-principle-focal-trough-rotation-centers-equipment-procedure-indications-advantages-and-limitations",
+        "title": "Panoramic Radiography: Principle, Focal Trough, Rotation Centers, Equipment, Procedure, Indications, Advantages and Limitations",
+        "category": "Radiology: Techniques",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 31,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/panoramic-radiography-principle-focal-trough-rotation-centers-equipment-procedure-indications-advantages-and-limitations",
+        "order": 31,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "panoramic-radiography-principle-focal-trough-rotation-centers-equipment-procedure-indications-advantages-and-limitations"
+        ]
+      },
+      {
+        "id": "errors-in-panoramic-radiography-ghost-images-positioning-and-cassette-errors",
+        "title": "Errors in Panoramic Radiography: Ghost Images, Positioning and Cassette Errors",
+        "category": "Radiology: Techniques",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 32,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/errors-in-panoramic-radiography-ghost-images-positioning-and-cassette-errors",
+        "order": 32,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "errors-in-panoramic-radiography-ghost-images-positioning-and-cassette-errors"
+        ]
+      },
+      {
+        "id": "interpreting-the-panoramic-image-normal-landmarks-air-spaces-and-soft-tissue-shadows",
+        "title": "Interpreting the Panoramic Image: Normal Landmarks, Air Spaces and Soft Tissue Shadows",
+        "category": "Radiology: Techniques",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 33,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/interpreting-the-panoramic-image-normal-landmarks-air-spaces-and-soft-tissue-shadows",
+        "order": 33,
+        "tags": [
+          "Radiology: Techniques",
+          "omr",
+          "interpreting-the-panoramic-image-normal-landmarks-air-spaces-and-soft-tissue-shadows"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
+        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 34,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "order": 20,
+        "order": 34,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omr",
