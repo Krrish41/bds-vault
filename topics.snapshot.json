@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797878260.2894068",
+  "generatedAt": "1797880610.3075712",
   "portals": {
     "surgery": [
       {
@@ -1996,22 +1996,345 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "gingival-crevicular-fluid-sulcular-fluid-nature-collection-permeability-amount-composition-clinical-significance",
+        "title": "Gingival Crevicular Fluid (Sulcular Fluid): Nature, Collection, Permeability, Amount, Composition & Clinical Significance",
+        "category": "Gingival Diseases",
+        "readMinutes": 19,
+        "readingTime": "19 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-crevicular-fluid-sulcular-fluid-nature-collection-permeability-amount-composition-clinical-significance",
+        "order": 8,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "gingival-crevicular-fluid-sulcular-fluid-nature-collection-permeability-amount-composition-clinical-significance"
+        ]
+      },
+      {
+        "id": "defense-mechanisms-of-the-gingiva-nonspecific-and-specific-mechanisms-leukocytes-in-the-dentogingival-area-saliva",
+        "title": "Defense Mechanisms of the Gingiva: Nonspecific and Specific Mechanisms, Leukocytes in the Dentogingival Area & Saliva",
+        "category": "Gingival Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 9,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/defense-mechanisms-of-the-gingiva-nonspecific-and-specific-mechanisms-leukocytes-in-the-dentogingival-area-saliva",
+        "order": 9,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "defense-mechanisms-of-the-gingiva-nonspecific-and-specific-mechanisms-leukocytes-in-the-dentogingival-area-saliva"
+        ]
+      },
+      {
+        "id": "gingival-inflammation-pathogenesis-and-the-four-stages-of-gingivitis-initial-early-established-advanced-lesion",
+        "title": "Gingival Inflammation: Pathogenesis and the Four Stages of Gingivitis (Initial, Early, Established & Advanced Lesion)",
+        "category": "Gingival Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 10,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-inflammation-pathogenesis-and-the-four-stages-of-gingivitis-initial-early-established-advanced-lesion",
+        "order": 10,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "gingival-inflammation-pathogenesis-and-the-four-stages-of-gingivitis-initial-early-established-advanced-lesion"
+        ]
+      },
+      {
+        "id": "clinical-features-of-gingivitis-course-distribution-bleeding-on-probing-color-consistency-surface-texture-contour",
+        "title": "Clinical Features of Gingivitis: Course, Distribution, Bleeding on Probing, Color, Consistency, Surface Texture & Contour",
+        "category": "Gingival Diseases",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 11,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/clinical-features-of-gingivitis-course-distribution-bleeding-on-probing-color-consistency-surface-texture-contour",
+        "order": 11,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "clinical-features-of-gingivitis-course-distribution-bleeding-on-probing-color-consistency-surface-texture-contour"
+        ]
+      },
+      {
+        "id": "gingival-recession-positions-of-the-gingiva-classification-sullivan-atkins-miller-etiology-clinical-significance-stillman-s-clefts-mccall-festoons",
+        "title": "Gingival Recession: Positions of the Gingiva, Classification (Sullivan & Atkins; Miller), Etiology, Clinical Significance, Stillman's Clefts & McCall Festoons",
+        "category": "Gingival Diseases",
         "readMinutes": 8,
         "readingTime": "8 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
-        "chapter": 8,
+        "chapter": 12,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-recession-positions-of-the-gingiva-classification-sullivan-atkins-miller-etiology-clinical-significance-stillman-s-clefts-mccall-festoons",
+        "order": 12,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "gingival-recession-positions-of-the-gingiva-classification-sullivan-atkins-miller-etiology-clinical-significance-stillman-s-clefts-mccall-festoons"
+        ]
+      },
+      {
+        "id": "gingival-enlargement-terminology-classification-grading-inflammatory-chronic-and-acute-enlargement",
+        "title": "Gingival Enlargement: Terminology, Classification, Grading & Inflammatory (Chronic and Acute) Enlargement",
+        "category": "Gingival Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 13,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-enlargement-terminology-classification-grading-inflammatory-chronic-and-acute-enlargement",
+        "order": 13,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "gingival-enlargement-terminology-classification-grading-inflammatory-chronic-and-acute-enlargement"
+        ]
+      },
+      {
+        "id": "drug-induced-gingival-enlargement-phenytoin-cyclosporine-calcium-channel-blockers-idiopathic-gingival-fibromatosis-combined-enlargement",
+        "title": "Drug-Induced Gingival Enlargement (Phenytoin, Cyclosporine, Calcium Channel Blockers), Idiopathic Gingival Fibromatosis & Combined Enlargement",
+        "category": "Gingival Diseases",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 14,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/drug-induced-gingival-enlargement-phenytoin-cyclosporine-calcium-channel-blockers-idiopathic-gingival-fibromatosis-combined-enlargement",
+        "order": 14,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "drug-induced-gingival-enlargement-phenytoin-cyclosporine-calcium-channel-blockers-idiopathic-gingival-fibromatosis-combined-enlargement"
+        ]
+      },
+      {
+        "id": "conditioned-enlargement-pregnancy-puberty-vitamin-c-deficiency-plasma-cell-gingivitis-pyogenic-granuloma-systemic-diseases-leukemia-wegener-s-granulomatosis-sarcoidosis",
+        "title": "Conditioned Enlargement (Pregnancy, Puberty, Vitamin C Deficiency, Plasma Cell Gingivitis, Pyogenic Granuloma) & Systemic Diseases (Leukemia, Wegener's Granulomatosis, Sarcoidosis)",
+        "category": "Gingival Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 15,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/conditioned-enlargement-pregnancy-puberty-vitamin-c-deficiency-plasma-cell-gingivitis-pyogenic-granuloma-systemic-diseases-leukemia-wegener-s-granulomatosis-sarcoidosis",
+        "order": 15,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "conditioned-enlargement-pregnancy-puberty-vitamin-c-deficiency-plasma-cell-gingivitis-pyogenic-granuloma-systemic-diseases-leukemia-wegener-s-granulomatosis-sarcoidosis"
+        ]
+      },
+      {
+        "id": "neoplastic-enlargement-benign-and-malignant-gingival-tumors-false-enlargement",
+        "title": "Neoplastic Enlargement (Benign and Malignant Gingival Tumors) & False Enlargement",
+        "category": "Gingival Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 16,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/neoplastic-enlargement-benign-and-malignant-gingival-tumors-false-enlargement",
+        "order": 16,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "neoplastic-enlargement-benign-and-malignant-gingival-tumors-false-enlargement"
+        ]
+      },
+      {
+        "id": "necrotizing-ulcerative-gingivitis-nug-clinical-features-staging-histopathology-etiology-epidemiology-diagnosis-treatment",
+        "title": "Necrotizing Ulcerative Gingivitis (NUG): Clinical Features, Staging, Histopathology, Etiology, Epidemiology, Diagnosis & Treatment",
+        "category": "Gingival Diseases",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 17,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/necrotizing-ulcerative-gingivitis-nug-clinical-features-staging-histopathology-etiology-epidemiology-diagnosis-treatment",
+        "order": 17,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "necrotizing-ulcerative-gingivitis-nug-clinical-features-staging-histopathology-etiology-epidemiology-diagnosis-treatment"
+        ]
+      },
+      {
+        "id": "primary-herpetic-gingivostomatitis-recurrent-aphthous-stomatitis-clinical-features-histopathology-diagnosis-differential-diagnosis-treatment",
+        "title": "Primary Herpetic Gingivostomatitis & Recurrent Aphthous Stomatitis: Clinical Features, Histopathology, Diagnosis, Differential Diagnosis & Treatment",
+        "category": "Gingival Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 18,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/primary-herpetic-gingivostomatitis-recurrent-aphthous-stomatitis-clinical-features-histopathology-diagnosis-differential-diagnosis-treatment",
+        "order": 18,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "primary-herpetic-gingivostomatitis-recurrent-aphthous-stomatitis-clinical-features-histopathology-diagnosis-differential-diagnosis-treatment"
+        ]
+      },
+      {
+        "id": "pericoronitis-definition-types-clinical-features-complications-treatment",
+        "title": "Pericoronitis: Definition, Types, Clinical Features, Complications & Treatment",
+        "category": "Gingival Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 19,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pericoronitis-definition-types-clinical-features-complications-treatment",
+        "order": 19,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "pericoronitis-definition-types-clinical-features-complications-treatment"
+        ]
+      },
+      {
+        "id": "periodontium-of-the-child-gingival-diseases-in-childhood-eruption-changes-chronic-marginal-and-puberty-gingivitis-acute-infections-recession-trauma",
+        "title": "Periodontium of the Child & Gingival Diseases in Childhood: Eruption Changes, Chronic Marginal and Puberty Gingivitis, Acute Infections, Recession & Trauma",
+        "category": "Gingival Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 20,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontium-of-the-child-gingival-diseases-in-childhood-eruption-changes-chronic-marginal-and-puberty-gingivitis-acute-infections-recession-trauma",
+        "order": 20,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "periodontium-of-the-child-gingival-diseases-in-childhood-eruption-changes-chronic-marginal-and-puberty-gingivitis-acute-infections-recession-trauma"
+        ]
+      },
+      {
+        "id": "periodontitis-in-children-and-adolescents-classification-prepubertal-and-aggressive-periodontitis-associated-syndromes-papillon-lefevre-down-lad-and-others",
+        "title": "Periodontitis in Children and Adolescents: Classification, Prepubertal and Aggressive Periodontitis & Associated Syndromes (Papillon-Lefevre, Down, LAD and Others)",
+        "category": "Gingival Diseases",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 21,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontitis-in-children-and-adolescents-classification-prepubertal-and-aggressive-periodontitis-associated-syndromes-papillon-lefevre-down-lad-and-others",
+        "order": 21,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "periodontitis-in-children-and-adolescents-classification-prepubertal-and-aggressive-periodontitis-associated-syndromes-papillon-lefevre-down-lad-and-others"
+        ]
+      },
+      {
+        "id": "chronic-desquamative-gingivitis-definition-classification-systematic-diagnosis-management-drug-eruptions-mimics",
+        "title": "Chronic Desquamative Gingivitis: Definition, Classification, Systematic Diagnosis, Management, Drug Eruptions & Mimics",
+        "category": "Gingival Diseases",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 22,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chronic-desquamative-gingivitis-definition-classification-systematic-diagnosis-management-drug-eruptions-mimics",
+        "order": 22,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "chronic-desquamative-gingivitis-definition-classification-systematic-diagnosis-management-drug-eruptions-mimics"
+        ]
+      },
+      {
+        "id": "lichen-planus-pemphigoid-bullous-and-mucous-membrane-pemphigus-vulgaris-presenting-as-desquamative-gingivitis",
+        "title": "Lichen Planus, Pemphigoid (Bullous and Mucous Membrane) & Pemphigus Vulgaris Presenting as Desquamative Gingivitis",
+        "category": "Gingival Diseases",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 23,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/lichen-planus-pemphigoid-bullous-and-mucous-membrane-pemphigus-vulgaris-presenting-as-desquamative-gingivitis",
+        "order": 23,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "lichen-planus-pemphigoid-bullous-and-mucous-membrane-pemphigus-vulgaris-presenting-as-desquamative-gingivitis"
+        ]
+      },
+      {
+        "id": "chronic-ulcerative-stomatitis-linear-iga-disease-dermatitis-herpetiformis-lupus-erythematosus-erythema-multiforme",
+        "title": "Chronic Ulcerative Stomatitis, Linear IgA Disease, Dermatitis Herpetiformis, Lupus Erythematosus & Erythema Multiforme",
+        "category": "Gingival Diseases",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 24,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chronic-ulcerative-stomatitis-linear-iga-disease-dermatitis-herpetiformis-lupus-erythematosus-erythema-multiforme",
+        "order": 24,
+        "tags": [
+          "Gingival Diseases",
+          "perio",
+          "chronic-ulcerative-stomatitis-linear-iga-disease-dermatitis-herpetiformis-lupus-erythematosus-erythema-multiforme"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 21,
+        "readingTime": "21 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 25,
         "type": "cheat-sheet",
-        "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 8,
+        "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "order": 25,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
-          "rapid-revision-master-cheat-sheet-normal-periodontium-numbers-ccp-vs-ecp-conflicts-classifications"
+          "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications"
         ]
       }
     ],
