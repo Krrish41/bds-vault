@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797876670.7061806",
+  "generatedAt": "1797878260.2894068",
   "portals": {
     "surgery": [
       {
@@ -1519,18 +1519,341 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "exodontia-definitions-techniques-of-extraction-indications-contraindications",
+        "title": "Exodontia: Definitions, Techniques of Extraction, Indications & Contraindications",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/exodontia-definitions-techniques-of-extraction-indications-contraindications",
+        "order": 7,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "exodontia-definitions-techniques-of-extraction-indications-contraindications"
+        ]
+      },
+      {
+        "id": "extraction-forceps-elevators-mechanical-principles-lever-wedge-wheel-and-axle",
+        "title": "Extraction Forceps, Elevators & Mechanical Principles (Lever, Wedge, Wheel and Axle)",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/extraction-forceps-elevators-mechanical-principles-lever-wedge-wheel-and-axle",
+        "order": 8,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "extraction-forceps-elevators-mechanical-principles-lever-wedge-wheel-and-axle"
+        ]
+      },
+      {
+        "id": "intra-alveolar-simple-extraction-preparation-positions-step-by-step-procedure",
+        "title": "Intra-alveolar (Simple) Extraction: Preparation, Positions & Step-by-Step Procedure",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 9,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/intra-alveolar-simple-extraction-preparation-positions-step-by-step-procedure",
+        "order": 9,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "intra-alveolar-simple-extraction-preparation-positions-step-by-step-procedure"
+        ]
+      },
+      {
+        "id": "complications-of-tooth-extraction-post-extraction-care-with-appendix-1-management",
+        "title": "Complications of Tooth Extraction & Post-Extraction Care (with Appendix 1 Management)",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 20,
+        "readingTime": "20 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 10,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/complications-of-tooth-extraction-post-extraction-care-with-appendix-1-management",
+        "order": 10,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "complications-of-tooth-extraction-post-extraction-care-with-appendix-1-management"
+        ]
+      },
+      {
+        "id": "minor-oral-surgery-purpose-principles-surgical-diagnosis-basic-necessities",
+        "title": "Minor Oral Surgery: Purpose, Principles, Surgical Diagnosis & Basic Necessities",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 11,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/minor-oral-surgery-purpose-principles-surgical-diagnosis-basic-necessities",
+        "order": 11,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "minor-oral-surgery-purpose-principles-surgical-diagnosis-basic-necessities"
+        ]
+      },
+      {
+        "id": "transalveolar-open-extraction-indications-pre-extraction-assessment-multiple-extractions-postage-stamp-technique",
+        "title": "Transalveolar (Open) Extraction: Indications, Pre-extraction Assessment, Multiple Extractions & Postage Stamp Technique",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 12,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/transalveolar-open-extraction-indications-pre-extraction-assessment-multiple-extractions-postage-stamp-technique",
+        "order": 12,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "transalveolar-open-extraction-indications-pre-extraction-assessment-multiple-extractions-postage-stamp-technique"
+        ]
+      },
+      {
+        "id": "incisions-and-flap-design-in-oral-surgery",
+        "title": "Incisions and Flap Design in Oral Surgery",
+        "category": "Exodontia and Minor Oral Surgery",
         "readMinutes": 9,
         "readingTime": "9 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
-        "chapter": 7,
+        "chapter": 13,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/incisions-and-flap-design-in-oral-surgery",
+        "order": 13,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "incisions-and-flap-design-in-oral-surgery"
+        ]
+      },
+      {
+        "id": "tissue-handling-hemostasis-dead-space-decontamination-debridement",
+        "title": "Tissue Handling, Hemostasis, Dead Space, Decontamination & Debridement",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 14,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/tissue-handling-hemostasis-dead-space-decontamination-debridement",
+        "order": 14,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "tissue-handling-hemostasis-dead-space-decontamination-debridement"
+        ]
+      },
+      {
+        "id": "impacted-teeth-definitions-terminology-etiology-theories-of-impaction",
+        "title": "Impacted Teeth: Definitions, Terminology, Etiology & Theories of Impaction",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 15,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/impacted-teeth-definitions-terminology-etiology-theories-of-impaction",
+        "order": 15,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "impacted-teeth-definitions-terminology-etiology-theories-of-impaction"
+        ]
+      },
+      {
+        "id": "supernumerary-teeth-frequency-of-impacted-teeth",
+        "title": "Supernumerary Teeth & Frequency of Impacted Teeth",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 16,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/supernumerary-teeth-frequency-of-impacted-teeth",
+        "order": 16,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "supernumerary-teeth-frequency-of-impacted-teeth"
+        ]
+      },
+      {
+        "id": "indications-for-removal-of-impacted-third-molars-pericoronitis-risk-benefit",
+        "title": "Indications for Removal of Impacted Third Molars, Pericoronitis & Risk-Benefit",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 17,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/indications-for-removal-of-impacted-third-molars-pericoronitis-risk-benefit",
+        "order": 17,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "indications-for-removal-of-impacted-third-molars-pericoronitis-risk-benefit"
+        ]
+      },
+      {
+        "id": "classification-of-impacted-teeth-aaoms-winter-pell-and-gregory-quek-maxillary-third-molar-canine-classes",
+        "title": "Classification of Impacted Teeth: AAOMS, Winter, Pell and Gregory, Quek, Maxillary Third Molar & Canine Classes",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 18,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/classification-of-impacted-teeth-aaoms-winter-pell-and-gregory-quek-maxillary-third-molar-canine-classes",
+        "order": 18,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "classification-of-impacted-teeth-aaoms-winter-pell-and-gregory-quek-maxillary-third-molar-canine-classes"
+        ]
+      },
+      {
+        "id": "radiological-examination-factors-of-surgical-difficulty-difficulty-indices",
+        "title": "Radiological Examination, Factors of Surgical Difficulty & Difficulty Indices",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 19,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/radiological-examination-factors-of-surgical-difficulty-difficulty-indices",
+        "order": 19,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "radiological-examination-factors-of-surgical-difficulty-difficulty-indices"
+        ]
+      },
+      {
+        "id": "surgical-removal-of-impacted-teeth-isolation-anesthesia-flaps-bone-removal-sectioning-closure",
+        "title": "Surgical Removal of Impacted Teeth: Isolation, Anesthesia, Flaps, Bone Removal, Sectioning & Closure",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 20,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-removal-of-impacted-teeth-isolation-anesthesia-flaps-bone-removal-sectioning-closure",
+        "order": 20,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "surgical-removal-of-impacted-teeth-isolation-anesthesia-flaps-bone-removal-sectioning-closure"
+        ]
+      },
+      {
+        "id": "germectomy-coronectomy-complications-of-impacted-tooth-surgery",
+        "title": "Germectomy, Coronectomy & Complications of Impacted Tooth Surgery",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 21,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/germectomy-coronectomy-complications-of-impacted-tooth-surgery",
+        "order": 21,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "germectomy-coronectomy-complications-of-impacted-tooth-surgery"
+        ]
+      },
+      {
+        "id": "surgical-endodontics-definition-objectives-indications-contraindications",
+        "title": "Surgical Endodontics: Definition, Objectives, Indications & Contraindications",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 22,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-endodontics-definition-objectives-indications-contraindications",
+        "order": 22,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "surgical-endodontics-definition-objectives-indications-contraindications"
+        ]
+      },
+      {
+        "id": "apicoectomy-procedures-flaps-steps-retropreparation-retrograde-filling-complications",
+        "title": "Apicoectomy: Procedures, Flaps, Steps, Retropreparation, Retrograde Filling & Complications",
+        "category": "Exodontia and Minor Oral Surgery",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 23,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/apicoectomy-procedures-flaps-steps-retropreparation-retrograde-filling-complications",
+        "order": 23,
+        "tags": [
+          "Exodontia and Minor Oral Surgery",
+          "omfs",
+          "apicoectomy-procedures-flaps-steps-retropreparation-retrograde-filling-complications"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 24,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 7,
+        "order": 24,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
