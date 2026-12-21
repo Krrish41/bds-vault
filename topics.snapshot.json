@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797775403.8419175",
+  "generatedAt": "1797870502.4221501",
   "portals": {
     "surgery": [
       {
@@ -1289,6 +1289,101 @@
         ]
       },
       {
+        "id": "complete-denture-impressions-principles-objectives-classifications-materials",
+        "title": "Complete Denture Impressions: Principles, Objectives, Classifications & Materials",
+        "category": "Complete Dentures: Impressions and Casts (Part 1)",
+        "readMinutes": 21,
+        "readingTime": "21 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 4,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/complete-denture-impressions-principles-objectives-classifications-materials",
+        "order": 4,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 1)",
+          "prosthodontics",
+          "complete-denture-impressions-principles-objectives-classifications-materials"
+        ]
+      },
+      {
+        "id": "maxillary-anatomic-landmarks-posterior-palatal-seal-pps",
+        "title": "Maxillary Anatomic Landmarks & Posterior Palatal Seal (PPS)",
+        "category": "Complete Dentures: Impressions and Casts (Part 1)",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 5,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillary-anatomic-landmarks-posterior-palatal-seal-pps",
+        "order": 5,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 1)",
+          "prosthodontics",
+          "maxillary-anatomic-landmarks-posterior-palatal-seal-pps"
+        ]
+      },
+      {
+        "id": "mandibular-anatomic-denture-landmarks",
+        "title": "Mandibular Anatomic & Denture Landmarks",
+        "category": "Complete Dentures: Impressions and Casts (Part 1)",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 6,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mandibular-anatomic-denture-landmarks",
+        "order": 6,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 1)",
+          "prosthodontics",
+          "mandibular-anatomic-denture-landmarks"
+        ]
+      },
+      {
+        "id": "preliminary-impressions-preliminary-primary-cast",
+        "title": "Preliminary Impressions & Preliminary (Primary) Cast",
+        "category": "Complete Dentures: Impressions and Casts (Part 1)",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/preliminary-impressions-preliminary-primary-cast",
+        "order": 7,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 1)",
+          "prosthodontics",
+          "preliminary-impressions-preliminary-primary-cast"
+        ]
+      },
+      {
+        "id": "special-tray-fabrication-lab-preparation-materials-tp2-ch-6",
+        "title": "Special Tray Fabrication: Lab Preparation & Materials (TP2 Ch 6)",
+        "category": "Complete Dentures: Impressions and Casts (Part 1)",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/special-tray-fabrication-lab-preparation-materials-tp2-ch-6",
+        "order": 8,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 1)",
+          "prosthodontics",
+          "special-tray-fabrication-lab-preparation-materials-tp2-ch-6"
+        ]
+      },
+      {
         "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
         "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
         "category": "Rapid Revision & Cheat Sheet",
@@ -1297,16 +1392,21 @@
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 4,
+        "chapter": 9,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 4,
+        "order": 9,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
           "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers"
         ]
       }
-    ]
+    ],
+    "omfs": [],
+    "perio": [],
+    "ortho": [],
+    "omr": [],
+    "pedo": []
   }
 }
