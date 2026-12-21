@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797873094.9556074",
+  "generatedAt": "1797875294.4735508",
   "portals": {
     "surgery": [
       {
@@ -1808,7 +1808,388 @@
         ]
       }
     ],
-    "omr": [],
+    "omr": [
+      {
+        "id": "discovery-of-x-rays-and-the-pioneers-of-dental-radiology",
+        "title": "Discovery of X-rays and the Pioneers of Dental Radiology",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 18,
+        "readingTime": "18 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 1,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/discovery-of-x-rays-and-the-pioneers-of-dental-radiology",
+        "order": 1,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "discovery-of-x-rays-and-the-pioneers-of-dental-radiology"
+        ]
+      },
+      {
+        "id": "evolution-of-x-ray-equipment-films-darkroom-panoramic-radiography-ct-and-mri",
+        "title": "Evolution of X-ray Equipment, Films, Darkroom, Panoramic Radiography, CT and MRI",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 2,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/evolution-of-x-ray-equipment-films-darkroom-panoramic-radiography-ct-and-mri",
+        "order": 2,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "evolution-of-x-ray-equipment-films-darkroom-panoramic-radiography-ct-and-mri"
+        ]
+      },
+      {
+        "id": "atomic-structure-binding-energy-ionization-and-excitation",
+        "title": "Atomic Structure, Binding Energy, Ionization and Excitation",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 3,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/atomic-structure-binding-energy-ionization-and-excitation",
+        "order": 3,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "atomic-structure-binding-energy-ionization-and-excitation"
+        ]
+      },
+      {
+        "id": "ionizing-and-electromagnetic-radiation-wave-and-quantum-theory-properties-and-the-electromagnetic-spectrum",
+        "title": "Ionizing and Electromagnetic Radiation: Wave and Quantum Theory, Properties and the Electromagnetic Spectrum",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 4,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ionizing-and-electromagnetic-radiation-wave-and-quantum-theory-properties-and-the-electromagnetic-spectrum",
+        "order": 4,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "ionizing-and-electromagnetic-radiation-wave-and-quantum-theory-properties-and-the-electromagnetic-spectrum"
+        ]
+      },
+      {
+        "id": "lasers-in-dentistry",
+        "title": "Lasers in Dentistry",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 5,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/lasers-in-dentistry",
+        "order": 5,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "lasers-in-dentistry"
+        ]
+      },
+      {
+        "id": "properties-of-x-rays-definition-classification-physical-properties-spectra-penetration-and-attenuation",
+        "title": "Properties of X-rays: Definition, Classification, Physical Properties, Spectra, Penetration and Attenuation",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 6,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/properties-of-x-rays-definition-classification-physical-properties-spectra-penetration-and-attenuation",
+        "order": 6,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "properties-of-x-rays-definition-classification-physical-properties-spectra-penetration-and-attenuation"
+        ]
+      },
+      {
+        "id": "interaction-of-x-rays-with-matter-coherent-scattering-photoelectric-effect-compton-scattering-and-pair-production",
+        "title": "Interaction of X-rays with Matter: Coherent Scattering, Photoelectric Effect, Compton Scattering and Pair Production",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 7,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/interaction-of-x-rays-with-matter-coherent-scattering-photoelectric-effect-compton-scattering-and-pair-production",
+        "order": 7,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "interaction-of-x-rays-with-matter-coherent-scattering-photoelectric-effect-compton-scattering-and-pair-production"
+        ]
+      },
+      {
+        "id": "luminescence-ionization-chemical-biological-and-physiochemical-properties-and-uses-of-x-rays",
+        "title": "Luminescence, Ionization, Chemical, Biological and Physiochemical Properties and Uses of X-rays",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 8,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/luminescence-ionization-chemical-biological-and-physiochemical-properties-and-uses-of-x-rays",
+        "order": 8,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "luminescence-ionization-chemical-biological-and-physiochemical-properties-and-uses-of-x-rays"
+        ]
+      },
+      {
+        "id": "the-dental-x-ray-machine-and-tube-head-components-filtration-collimation-and-pid",
+        "title": "The Dental X-ray Machine and Tube Head: Components, Filtration, Collimation and PID",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 9,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/the-dental-x-ray-machine-and-tube-head-components-filtration-collimation-and-pid",
+        "order": 9,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "the-dental-x-ray-machine-and-tube-head-components-filtration-collimation-and-pid"
+        ]
+      },
+      {
+        "id": "the-x-ray-tube-cathode-anode-target-heat-dissipation-line-focus-principle-and-heel-effect",
+        "title": "The X-ray Tube: Cathode, Anode, Target, Heat Dissipation, Line Focus Principle and Heel Effect",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 10,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/the-x-ray-tube-cathode-anode-target-heat-dissipation-line-focus-principle-and-heel-effect",
+        "order": 10,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "the-x-ray-tube-cathode-anode-target-heat-dissipation-line-focus-principle-and-heel-effect"
+        ]
+      },
+      {
+        "id": "electricity-circuits-transformers-timer-tube-rating-and-the-steps-of-x-ray-production",
+        "title": "Electricity, Circuits, Transformers, Timer, Tube Rating and the Steps of X-ray Production",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 11,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/electricity-circuits-transformers-timer-tube-rating-and-the-steps-of-x-ray-production",
+        "order": 11,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "electricity-circuits-transformers-timer-tube-rating-and-the-steps-of-x-ray-production"
+        ]
+      },
+      {
+        "id": "radiation-biology-deterministic-and-stochastic-effects-direct-and-indirect-action-molecular-and-cellular-effects",
+        "title": "Radiation Biology: Deterministic and Stochastic Effects, Direct and Indirect Action, Molecular and Cellular Effects",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 12,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/radiation-biology-deterministic-and-stochastic-effects-direct-and-indirect-action-molecular-and-cellular-effects",
+        "order": 12,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "radiation-biology-deterministic-and-stochastic-effects-direct-and-indirect-action-molecular-and-cellular-effects"
+        ]
+      },
+      {
+        "id": "somatic-and-genetic-effects-radiosensitivity-casarett-factors-affecting-tissue-response-and-critical-organs",
+        "title": "Somatic and Genetic Effects, Radiosensitivity (Casarett), Factors Affecting Tissue Response and Critical Organs",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 13,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/somatic-and-genetic-effects-radiosensitivity-casarett-factors-affecting-tissue-response-and-critical-organs",
+        "order": 13,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "somatic-and-genetic-effects-radiosensitivity-casarett-factors-affecting-tissue-response-and-critical-organs"
+        ]
+      },
+      {
+        "id": "effects-of-radiation-on-tissues-and-organs-oral-complications-acute-radiation-syndrome-and-effects-on-the-embryo",
+        "title": "Effects of Radiation on Tissues and Organs: Oral Complications, Acute Radiation Syndrome and Effects on the Embryo",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 14,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/effects-of-radiation-on-tissues-and-organs-oral-complications-acute-radiation-syndrome-and-effects-on-the-embryo",
+        "order": 14,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "effects-of-radiation-on-tissues-and-organs-oral-complications-acute-radiation-syndrome-and-effects-on-the-embryo"
+        ]
+      },
+      {
+        "id": "radiotherapy-classification-of-tumours-modalities-preparation-fractionation-advantages-and-recent-developments",
+        "title": "Radiotherapy: Classification of Tumours, Modalities, Preparation, Fractionation, Advantages and Recent Developments",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 15,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/radiotherapy-classification-of-tumours-modalities-preparation-fractionation-advantages-and-recent-developments",
+        "order": 15,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "radiotherapy-classification-of-tumours-modalities-preparation-fractionation-advantages-and-recent-developments"
+        ]
+      },
+      {
+        "id": "alara-sources-of-exposure-dosimetry-radiation-quantities-and-units-and-dose-limits",
+        "title": "ALARA, Sources of Exposure, Dosimetry, Radiation Quantities and Units, and Dose Limits",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 16,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/alara-sources-of-exposure-dosimetry-radiation-quantities-and-units-and-dose-limits",
+        "order": 16,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "alara-sources-of-exposure-dosimetry-radiation-quantities-and-units-and-dose-limits"
+        ]
+      },
+      {
+        "id": "protection-of-the-operator-and-the-patient",
+        "title": "Protection of the Operator and the Patient",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 17,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/protection-of-the-operator-and-the-patient",
+        "order": 17,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "protection-of-the-operator-and-the-patient"
+        ]
+      },
+      {
+        "id": "protection-of-the-environment-and-x-ray-room-layout",
+        "title": "Protection of the Environment and X-ray Room Layout",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 18,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/protection-of-the-environment-and-x-ray-room-layout",
+        "order": 18,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "protection-of-the-environment-and-x-ray-room-layout"
+        ]
+      },
+      {
+        "id": "radiation-monitoring-survey-instruments-and-personal-dosimeters-film-badge-and-tld",
+        "title": "Radiation Monitoring: Survey Instruments and Personal Dosimeters (Film Badge and TLD)",
+        "category": "Radiology: Physics and Biology",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 19,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/radiation-monitoring-survey-instruments-and-personal-dosimeters-film-badge-and-tld",
+        "order": 19,
+        "tags": [
+          "Radiology: Physics and Biology",
+          "omr",
+          "radiation-monitoring-survey-instruments-and-personal-dosimeters-film-badge-and-tld"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
+        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 20,
+        "type": "cheat-sheet",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
+        "order": 20,
+        "tags": [
+          "Rapid Revision & Cheat Sheet",
+          "omr",
+          "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology"
+        ]
+      }
+    ],
     "pedo": []
   }
 }
