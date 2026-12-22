@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797938259.4454966",
+  "generatedAt": "1797940089.6543574",
   "portals": {
     "surgery": [
       {
@@ -9368,18 +9368,360 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 52,
-        "readingTime": "52 min read",
+        "id": "chemotherapeutic-agents-definitions-classification-rationale-guidelines-for-systemic-antibiotics",
+        "title": "Chemotherapeutic Agents: Definitions, Classification, Rationale & Guidelines for Systemic Antibiotics",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 95,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chemotherapeutic-agents-definitions-classification-rationale-guidelines-for-systemic-antibiotics",
+        "order": 95,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "chemotherapeutic-agents-definitions-classification-rationale-guidelines-for-systemic-antibiotics"
+        ]
+      },
+      {
+        "id": "systemic-antibiotics-in-periodontal-therapy-individual-drugs-regimens-serial-combination-therapy",
+        "title": "Systemic Antibiotics in Periodontal Therapy: Individual Drugs, Regimens, Serial & Combination Therapy",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 96,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/systemic-antibiotics-in-periodontal-therapy-individual-drugs-regimens-serial-combination-therapy",
+        "order": 96,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "systemic-antibiotics-in-periodontal-therapy-individual-drugs-regimens-serial-combination-therapy"
+        ]
+      },
+      {
+        "id": "local-drug-delivery-in-periodontics-indications-classification-products-clinical-evidence",
+        "title": "Local Drug Delivery in Periodontics: Indications, Classification, Products & Clinical Evidence",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 97,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/local-drug-delivery-in-periodontics-indications-classification-products-clinical-evidence",
+        "order": 97,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "local-drug-delivery-in-periodontics-indications-classification-products-clinical-evidence"
+        ]
+      },
+      {
+        "id": "doxycycline-hyclate-subantimicrobial-dose-nonsteroidal-antiinflammatory-drugs-as-adjuncts",
+        "title": "Doxycycline Hyclate (Subantimicrobial Dose) & Nonsteroidal Antiinflammatory Drugs as Adjuncts",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 98,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/doxycycline-hyclate-subantimicrobial-dose-nonsteroidal-antiinflammatory-drugs-as-adjuncts",
+        "order": 98,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "doxycycline-hyclate-subantimicrobial-dose-nonsteroidal-antiinflammatory-drugs-as-adjuncts"
+        ]
+      },
+      {
+        "id": "host-modulation-therapy-definition-rationale-classification-systemic-local-emerging-agents",
+        "title": "Host Modulation Therapy: Definition, Rationale, Classification, Systemic, Local & Emerging Agents",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 99,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/host-modulation-therapy-definition-rationale-classification-systemic-local-emerging-agents",
+        "order": 99,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "host-modulation-therapy-definition-rationale-classification-systemic-local-emerging-agents"
+        ]
+      },
+      {
+        "id": "subantimicrobial-dose-doxycycline-matrix-metalloproteinases-mechanisms-of-action-clinical-evidence",
+        "title": "Subantimicrobial-Dose Doxycycline: Matrix Metalloproteinases, Mechanisms of Action & Clinical Evidence",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 100,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/subantimicrobial-dose-doxycycline-matrix-metalloproteinases-mechanisms-of-action-clinical-evidence",
+        "order": 100,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "subantimicrobial-dose-doxycycline-matrix-metalloproteinases-mechanisms-of-action-clinical-evidence"
+        ]
+      },
+      {
+        "id": "host-modulation-in-comprehensive-periodontal-management-prescribing-sdd-sequencing-treatment-algorithm",
+        "title": "Host Modulation in Comprehensive Periodontal Management: Prescribing SDD, Sequencing & Treatment Algorithm",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 101,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/host-modulation-in-comprehensive-periodontal-management-prescribing-sdd-sequencing-treatment-algorithm",
+        "order": 101,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "host-modulation-in-comprehensive-periodontal-management-prescribing-sdd-sequencing-treatment-algorithm"
+        ]
+      },
+      {
+        "id": "sonic-ultrasonic-instrumentation-mechanism-of-action-types-of-power-scaler-tip-designs-technique",
+        "title": "Sonic & Ultrasonic Instrumentation: Mechanism of Action, Types of Power Scaler, Tip Designs & Technique",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 102,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/sonic-ultrasonic-instrumentation-mechanism-of-action-types-of-power-scaler-tip-designs-technique",
+        "order": 102,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "sonic-ultrasonic-instrumentation-mechanism-of-action-types-of-power-scaler-tip-designs-technique"
+        ]
+      },
+      {
+        "id": "power-driven-scalers-efficacy-clinical-outcomes-furcation-access-hazards-comparison-with-hand-instruments",
+        "title": "Power-Driven Scalers: Efficacy, Clinical Outcomes, Furcation Access, Hazards & Comparison With Hand Instruments",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 103,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/power-driven-scalers-efficacy-clinical-outcomes-furcation-access-hazards-comparison-with-hand-instruments",
+        "order": 103,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "power-driven-scalers-efficacy-clinical-outcomes-furcation-access-hazards-comparison-with-hand-instruments"
+        ]
+      },
+      {
+        "id": "supragingival-subgingival-irrigation-professional-and-home-delivery-devices-mechanism-safety",
+        "title": "Supragingival & Subgingival Irrigation: Professional and Home Delivery, Devices, Mechanism & Safety",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 104,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/supragingival-subgingival-irrigation-professional-and-home-delivery-devices-mechanism-safety",
+        "order": 104,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "supragingival-subgingival-irrigation-professional-and-home-delivery-devices-mechanism-safety"
+        ]
+      },
+      {
+        "id": "home-irrigation-clinical-outcomes-host-modulation-irrigants-patients-with-special-considerations",
+        "title": "Home Irrigation: Clinical Outcomes, Host Modulation, Irrigants & Patients With Special Considerations",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 105,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/home-irrigation-clinical-outcomes-host-modulation-irrigants-patients-with-special-considerations",
+        "order": 105,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "home-irrigation-clinical-outcomes-host-modulation-irrigants-patients-with-special-considerations"
+        ]
+      },
+      {
+        "id": "occlusal-evaluation-terminology-physiologic-traumatic-occlusion-tmd-screening-and-intraoral-examination",
+        "title": "Occlusal Evaluation: Terminology, Physiologic & Traumatic Occlusion, TMD Screening and Intraoral Examination",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 106,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/occlusal-evaluation-terminology-physiologic-traumatic-occlusion-tmd-screening-and-intraoral-examination",
+        "order": 106,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "occlusal-evaluation-terminology-physiologic-traumatic-occlusion-tmd-screening-and-intraoral-examination"
+        ]
+      },
+      {
+        "id": "occlusal-therapy-interocclusal-appliances-occlusal-adjustment-coronoplasty-management-of-trauma-from-occlusion",
+        "title": "Occlusal Therapy: Interocclusal Appliances, Occlusal Adjustment (Coronoplasty) & Management of Trauma From Occlusion",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 107,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/occlusal-therapy-interocclusal-appliances-occlusal-adjustment-coronoplasty-management-of-trauma-from-occlusion",
+        "order": 107,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "occlusal-therapy-interocclusal-appliances-occlusal-adjustment-coronoplasty-management-of-trauma-from-occlusion"
+        ]
+      },
+      {
+        "id": "orthodontics-as-an-adjunct-to-periodontal-therapy-benefits-indications-timing-effects-on-the-periodontium",
+        "title": "Orthodontics as an Adjunct to Periodontal Therapy: Benefits, Indications, Timing & Effects on the Periodontium",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 108,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/orthodontics-as-an-adjunct-to-periodontal-therapy-benefits-indications-timing-effects-on-the-periodontium",
+        "order": 108,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "orthodontics-as-an-adjunct-to-periodontal-therapy-benefits-indications-timing-effects-on-the-periodontium"
+        ]
+      },
+      {
+        "id": "orthodontic-management-of-osseous-defects-craters-three-wall-hemiseptal-defects-furcations-and-root-proximity",
+        "title": "Orthodontic Management of Osseous Defects: Craters, Three-Wall & Hemiseptal Defects, Furcations and Root Proximity",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 109,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/orthodontic-management-of-osseous-defects-craters-three-wall-hemiseptal-defects-furcations-and-root-proximity",
+        "order": 109,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "orthodontic-management-of-osseous-defects-craters-three-wall-hemiseptal-defects-furcations-and-root-proximity"
+        ]
+      },
+      {
+        "id": "forced-eruption-orthodontic-correction-of-gingival-discrepancies-uneven-margins-abrasion-and-open-embrasures",
+        "title": "Forced Eruption & Orthodontic Correction of Gingival Discrepancies: Uneven Margins, Abrasion and Open Embrasures",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 110,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/forced-eruption-orthodontic-correction-of-gingival-discrepancies-uneven-margins-abrasion-and-open-embrasures",
+        "order": 110,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "forced-eruption-orthodontic-correction-of-gingival-discrepancies-uneven-margins-abrasion-and-open-embrasures"
+        ]
+      },
+      {
+        "id": "pulpoperiodontal-problems-pulpal-disease-pathways-of-communication-effects-of-pulp-and-periodontium-on-each-other",
+        "title": "Pulpoperiodontal Problems: Pulpal Disease, Pathways of Communication & Effects of Pulp and Periodontium on Each Other",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 111,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pulpoperiodontal-problems-pulpal-disease-pathways-of-communication-effects-of-pulp-and-periodontium-on-each-other",
+        "order": 111,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "pulpoperiodontal-problems-pulpal-disease-pathways-of-communication-effects-of-pulp-and-periodontium-on-each-other"
+        ]
+      },
+      {
+        "id": "endo-perio-lesions-classification-differential-diagnosis-treatment-sequence-prognosis",
+        "title": "Endo-Perio Lesions: Classification, Differential Diagnosis, Treatment Sequence & Prognosis",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 112,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/endo-perio-lesions-classification-differential-diagnosis-treatment-sequence-prognosis",
+        "order": 112,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "endo-perio-lesions-classification-differential-diagnosis-treatment-sequence-prognosis"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 62,
+        "readingTime": "62 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 113,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 95,
+        "order": 113,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
