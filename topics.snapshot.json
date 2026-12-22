@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797901431.4122071",
+  "generatedAt": "1797902653.0010042",
   "portals": {
     "surgery": [
       {
@@ -2317,18 +2317,398 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 19,
-        "readingTime": "19 min read",
+        "id": "applied-surgical-anatomy-of-the-mandible-structure-trajectories-areas-of-weakness-blood-supply-and-nerve-supply",
+        "title": "Applied Surgical Anatomy of the Mandible: Structure, Trajectories, Areas of Weakness, Blood Supply and Nerve Supply",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
         "chapter": 45,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/applied-surgical-anatomy-of-the-mandible-structure-trajectories-areas-of-weakness-blood-supply-and-nerve-supply",
+        "order": 45,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "applied-surgical-anatomy-of-the-mandible-structure-trajectories-areas-of-weakness-blood-supply-and-nerve-supply"
+        ]
+      },
+      {
+        "id": "muscle-action-and-displacement-of-mandibular-fractures-symphysis-canine-body-and-edentulous-mandible",
+        "title": "Muscle Action and Displacement of Mandibular Fractures: Symphysis, Canine, Body and Edentulous Mandible",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 46,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/muscle-action-and-displacement-of-mandibular-fractures-symphysis-canine-body-and-edentulous-mandible",
+        "order": 46,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "muscle-action-and-displacement-of-mandibular-fractures-symphysis-canine-body-and-edentulous-mandible"
+        ]
+      },
+      {
+        "id": "mandibular-fractures-incidence-etiology-kruger-s-general-classification-and-anatomical-classifications",
+        "title": "Mandibular Fractures: Incidence, Etiology, Kruger's General Classification and Anatomical Classifications",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 47,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/mandibular-fractures-incidence-etiology-kruger-s-general-classification-and-anatomical-classifications",
+        "order": 47,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "mandibular-fractures-incidence-etiology-kruger-s-general-classification-and-anatomical-classifications"
+        ]
+      },
+      {
+        "id": "favorable-and-unfavorable-fractures-kazanjian-and-converse-classification-ao-flosa-classification-and-grades-of-severity",
+        "title": "Favorable and Unfavorable Fractures, Kazanjian and Converse Classification, AO (FLOSA) Classification and Grades of Severity",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 48,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/favorable-and-unfavorable-fractures-kazanjian-and-converse-classification-ao-flosa-classification-and-grades-of-severity",
+        "order": 48,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "favorable-and-unfavorable-fractures-kazanjian-and-converse-classification-ao-flosa-classification-and-grades-of-severity"
+        ]
+      },
+      {
+        "id": "mandibular-fractures-in-children-incidence-conservative-therapy-splints-and-open-reduction",
+        "title": "Mandibular Fractures in Children: Incidence, Conservative Therapy, Splints and Open Reduction",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 49,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/mandibular-fractures-in-children-incidence-conservative-therapy-splints-and-open-reduction",
+        "order": 49,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "mandibular-fractures-in-children-incidence-conservative-therapy-splints-and-open-reduction"
+        ]
+      },
+      {
+        "id": "closed-reduction-of-adult-mandibular-fractures-and-indications-for-open-reduction",
+        "title": "Closed Reduction of Adult Mandibular Fractures and Indications for Open Reduction",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 50,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/closed-reduction-of-adult-mandibular-fractures-and-indications-for-open-reduction",
+        "order": 50,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "closed-reduction-of-adult-mandibular-fractures-and-indications-for-open-reduction"
+        ]
+      },
+      {
+        "id": "surgical-approaches-to-the-mandible-intraoral-symphysis-and-body-approaches-and-risdon-s-extraoral-incision",
+        "title": "Surgical Approaches to the Mandible: Intraoral Symphysis and Body Approaches and Risdon's Extraoral Incision",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 51,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-approaches-to-the-mandible-intraoral-symphysis-and-body-approaches-and-risdon-s-extraoral-incision",
+        "order": 51,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "surgical-approaches-to-the-mandible-intraoral-symphysis-and-body-approaches-and-risdon-s-extraoral-incision"
+        ]
+      },
+      {
+        "id": "transosseous-wiring-upper-border-and-lower-border-techniques-and-detached-bone-fragments",
+        "title": "Transosseous Wiring: Upper Border and Lower Border Techniques and Detached Bone Fragments",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 52,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/transosseous-wiring-upper-border-and-lower-border-techniques-and-detached-bone-fragments",
+        "order": 52,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "transosseous-wiring-upper-border-and-lower-border-techniques-and-detached-bone-fragments"
+        ]
+      },
+      {
+        "id": "teeth-in-the-line-of-fracture-old-and-present-concepts-management-and-absolute-indications-for-removal",
+        "title": "Teeth in the Line of Fracture: Old and Present Concepts, Management and Absolute Indications for Removal",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 53,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/teeth-in-the-line-of-fracture-old-and-present-concepts-management-and-absolute-indications-for-removal",
+        "order": 53,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "teeth-in-the-line-of-fracture-old-and-present-concepts-management-and-absolute-indications-for-removal"
+        ]
+      },
+      {
+        "id": "bone-plating-in-mandibular-fractures-noncompression-miniplate-osteosynthesis-specifications-technique-and-complications",
+        "title": "Bone Plating in Mandibular Fractures: Noncompression Miniplate Osteosynthesis, Specifications, Technique and Complications",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 54,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/bone-plating-in-mandibular-fractures-noncompression-miniplate-osteosynthesis-specifications-technique-and-complications",
+        "order": 54,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "bone-plating-in-mandibular-fractures-noncompression-miniplate-osteosynthesis-specifications-technique-and-complications"
+        ]
+      },
+      {
+        "id": "compression-plates-dcp-and-eccentric-dcp-and-reconstruction-plates-in-mandibular-fractures",
+        "title": "Compression Plates (DCP and Eccentric DCP) and Reconstruction Plates in Mandibular Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 55,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/compression-plates-dcp-and-eccentric-dcp-and-reconstruction-plates-in-mandibular-fractures",
+        "order": 55,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "compression-plates-dcp-and-eccentric-dcp-and-reconstruction-plates-in-mandibular-fractures"
+        ]
+      },
+      {
+        "id": "mandibular-fractures-with-multiple-facial-fractures-and-fractures-of-the-edentulous-mandible",
+        "title": "Mandibular Fractures with Multiple Facial Fractures and Fractures of the Edentulous Mandible",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 56,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/mandibular-fractures-with-multiple-facial-fractures-and-fractures-of-the-edentulous-mandible",
+        "order": 56,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "mandibular-fractures-with-multiple-facial-fractures-and-fractures-of-the-edentulous-mandible"
+        ]
+      },
+      {
+        "id": "complications-of-mandibular-fracture-management-early-complications-malunion-delayed-union-and-nonunion",
+        "title": "Complications of Mandibular Fracture Management: Early Complications, Malunion, Delayed Union and Nonunion",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 57,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/complications-of-mandibular-fracture-management-early-complications-malunion-delayed-union-and-nonunion",
+        "order": 57,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "complications-of-mandibular-fracture-management-early-complications-malunion-delayed-union-and-nonunion"
+        ]
+      },
+      {
+        "id": "incidence-and-classification-of-condylar-fractures-unilateral-or-bilateral-rowe-and-killey-maclennan-and-wassmund",
+        "title": "Incidence and Classification of Condylar Fractures: Unilateral or Bilateral, Rowe and Killey, MacLennan and Wassmund",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 58,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/incidence-and-classification-of-condylar-fractures-unilateral-or-bilateral-rowe-and-killey-maclennan-and-wassmund",
+        "order": 58,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "incidence-and-classification-of-condylar-fractures-unilateral-or-bilateral-rowe-and-killey-maclennan-and-wassmund"
+        ]
+      },
+      {
+        "id": "comprehensive-and-other-classifications-of-condylar-fractures-lindhal-thoma-and-spiessel-and-schroll",
+        "title": "Comprehensive and Other Classifications of Condylar Fractures: Lindhal, Thoma, and Spiessel and Schroll",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 59,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/comprehensive-and-other-classifications-of-condylar-fractures-lindhal-thoma-and-spiessel-and-schroll",
+        "order": 59,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "comprehensive-and-other-classifications-of-condylar-fractures-lindhal-thoma-and-spiessel-and-schroll"
+        ]
+      },
+      {
+        "id": "etiology-and-mechanism-of-condylar-fractures",
+        "title": "Etiology and Mechanism of Condylar Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 60,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/etiology-and-mechanism-of-condylar-fractures",
+        "order": 60,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "etiology-and-mechanism-of-condylar-fractures"
+        ]
+      },
+      {
+        "id": "diagnostic-findings-and-clinical-features-of-condylar-fractures",
+        "title": "Diagnostic Findings and Clinical Features of Condylar Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 61,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/diagnostic-findings-and-clinical-features-of-condylar-fractures",
+        "order": 61,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "diagnostic-findings-and-clinical-features-of-condylar-fractures"
+        ]
+      },
+      {
+        "id": "nonsurgical-management-of-condylar-fractures",
+        "title": "Nonsurgical Management of Condylar Fractures",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 62,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/nonsurgical-management-of-condylar-fractures",
+        "order": 62,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "nonsurgical-management-of-condylar-fractures"
+        ]
+      },
+      {
+        "id": "surgical-correction-of-condylar-fractures-indications-approaches-and-fixation-by-wiring-or-miniplates",
+        "title": "Surgical Correction of Condylar Fractures: Indications, Approaches and Fixation by Wiring or Miniplates",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 63,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-correction-of-condylar-fractures-indications-approaches-and-fixation-by-wiring-or-miniplates",
+        "order": 63,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "surgical-correction-of-condylar-fractures-indications-approaches-and-fixation-by-wiring-or-miniplates"
+        ]
+      },
+      {
+        "id": "malunion-dysarthrosis-meta-arthrosis-and-pseudoarthrosis-of-the-mandibular-condyle",
+        "title": "Malunion (Dysarthrosis, Meta-arthrosis) and Pseudoarthrosis of the Mandibular Condyle",
+        "category": "Maxillofacial Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 64,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/malunion-dysarthrosis-meta-arthrosis-and-pseudoarthrosis-of-the-mandibular-condyle",
+        "order": 64,
+        "tags": [
+          "Maxillofacial Trauma",
+          "omfs",
+          "malunion-dysarthrosis-meta-arthrosis-and-pseudoarthrosis-of-the-mandibular-condyle"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 22,
+        "readingTime": "22 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 65,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 45,
+        "order": 65,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
