@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797918251.933172",
+  "generatedAt": "1797919521.1668022",
   "portals": {
     "surgery": [
       {
@@ -1612,18 +1612,208 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "articulators-definitions-functions-requirements-limitations-classification",
+        "title": "Articulators: Definitions, Functions, Requirements, Limitations & Classification",
+        "category": "Complete Dentures: Articulation",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 21,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/articulators-definitions-functions-requirements-limitations-classification",
+        "order": 21,
+        "tags": [
+          "Complete Dentures: Articulation",
+          "prosthodontics",
+          "articulators-definitions-functions-requirements-limitations-classification"
+        ]
+      },
+      {
+        "id": "articulation-mean-value-semi-adjustable-articulators-mounting-of-casts-programming",
+        "title": "Articulation: Mean Value & Semi-adjustable Articulators, Mounting of Casts & Programming",
+        "category": "Complete Dentures: Articulation",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 22,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/articulation-mean-value-semi-adjustable-articulators-mounting-of-casts-programming",
+        "order": 22,
+        "tags": [
+          "Complete Dentures: Articulation",
+          "prosthodontics",
+          "articulation-mean-value-semi-adjustable-articulators-mounting-of-casts-programming"
+        ]
+      },
+      {
+        "id": "complete-denture-occlusion-natural-vs-artificial-requirements-sears-axioms-occlusal-units",
+        "title": "Complete Denture Occlusion: Natural vs Artificial, Requirements, Sears' Axioms & Occlusal Units",
+        "category": "Complete Dentures: Occlusion",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 23,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/complete-denture-occlusion-natural-vs-artificial-requirements-sears-axioms-occlusal-units",
+        "order": 23,
+        "tags": [
+          "Complete Dentures: Occlusion",
+          "prosthodontics",
+          "complete-denture-occlusion-natural-vs-artificial-requirements-sears-axioms-occlusal-units"
+        ]
+      },
+      {
+        "id": "balanced-occlusion-importance-types-concepts-proposed-to-attain-it",
+        "title": "Balanced Occlusion: Importance, Types & Concepts Proposed to Attain It",
+        "category": "Complete Dentures: Occlusion",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 24,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/balanced-occlusion-importance-types-concepts-proposed-to-attain-it",
+        "order": 24,
+        "tags": [
+          "Complete Dentures: Occlusion",
+          "prosthodontics",
+          "balanced-occlusion-importance-types-concepts-proposed-to-attain-it"
+        ]
+      },
+      {
+        "id": "factors-affecting-balanced-occlusion-hanau-s-quint-thielman-s-formula-compensating-curves",
+        "title": "Factors Affecting Balanced Occlusion: Hanau's Quint, Thielman's Formula & Compensating Curves",
+        "category": "Complete Dentures: Occlusion",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 25,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/factors-affecting-balanced-occlusion-hanau-s-quint-thielman-s-formula-compensating-curves",
+        "order": 25,
+        "tags": [
+          "Complete Dentures: Occlusion",
+          "prosthodontics",
+          "factors-affecting-balanced-occlusion-hanau-s-quint-thielman-s-formula-compensating-curves"
+        ]
+      },
+      {
+        "id": "monoplane-nonbalanced-lingualized-occlusion-concepts-advantages-limitations",
+        "title": "Monoplane (Nonbalanced) & Lingualized Occlusion: Concepts, Advantages & Limitations",
+        "category": "Complete Dentures: Occlusion",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 26,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/monoplane-nonbalanced-lingualized-occlusion-concepts-advantages-limitations",
+        "order": 26,
+        "tags": [
+          "Complete Dentures: Occlusion",
+          "prosthodontics",
+          "monoplane-nonbalanced-lingualized-occlusion-concepts-advantages-limitations"
+        ]
+      },
+      {
+        "id": "selection-of-anterior-teeth-i-objectives-principles-size",
+        "title": "Selection of Anterior Teeth I: Objectives, Principles & Size",
+        "category": "Complete Dentures: Selection of Artificial Teeth",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 27,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/selection-of-anterior-teeth-i-objectives-principles-size",
+        "order": 27,
+        "tags": [
+          "Complete Dentures: Selection of Artificial Teeth",
+          "prosthodontics",
+          "selection-of-anterior-teeth-i-objectives-principles-size"
+        ]
+      },
+      {
+        "id": "selection-of-anterior-teeth-ii-form-dentogenic-concept-colour",
+        "title": "Selection of Anterior Teeth II: Form, Dentogenic Concept & Colour",
+        "category": "Complete Dentures: Selection of Artificial Teeth",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 28,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/selection-of-anterior-teeth-ii-form-dentogenic-concept-colour",
+        "order": 28,
+        "tags": [
+          "Complete Dentures: Selection of Artificial Teeth",
+          "prosthodontics",
+          "selection-of-anterior-teeth-ii-form-dentogenic-concept-colour"
+        ]
+      },
+      {
+        "id": "selection-of-posterior-teeth-size-form-anatomic-semi-anatomic-nonanatomic",
+        "title": "Selection of Posterior Teeth: Size & Form (Anatomic, Semi-anatomic & Nonanatomic)",
+        "category": "Complete Dentures: Selection of Artificial Teeth",
         "readMinutes": 9,
         "readingTime": "9 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 21,
+        "chapter": 29,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/selection-of-posterior-teeth-size-form-anatomic-semi-anatomic-nonanatomic",
+        "order": 29,
+        "tags": [
+          "Complete Dentures: Selection of Artificial Teeth",
+          "prosthodontics",
+          "selection-of-posterior-teeth-size-form-anatomic-semi-anatomic-nonanatomic"
+        ]
+      },
+      {
+        "id": "denture-tooth-materials-resin-vs-porcelain-historical-posterior-tooth-forms",
+        "title": "Denture Tooth Materials (Resin vs Porcelain) & Historical Posterior Tooth Forms",
+        "category": "Complete Dentures: Selection of Artificial Teeth",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 30,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/denture-tooth-materials-resin-vs-porcelain-historical-posterior-tooth-forms",
+        "order": 30,
+        "tags": [
+          "Complete Dentures: Selection of Artificial Teeth",
+          "prosthodontics",
+          "denture-tooth-materials-resin-vs-porcelain-historical-posterior-tooth-forms"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 31,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 21,
+        "order": 31,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
