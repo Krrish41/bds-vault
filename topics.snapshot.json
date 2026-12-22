@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797936352.983222",
+  "generatedAt": "1797937182.6904042",
   "portals": {
     "surgery": [
       {
@@ -1935,18 +1935,170 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 14,
-        "readingTime": "14 min read",
+        "id": "processing-i-waxing-dearticulation-flasking-separating-media",
+        "title": "Processing I: Waxing, Dearticulation, Flasking & Separating Media",
+        "category": "Complete Dentures: Processing and Remounting",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 38,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/processing-i-waxing-dearticulation-flasking-separating-media",
+        "order": 38,
+        "tags": [
+          "Complete Dentures: Processing and Remounting",
+          "prosthodontics",
+          "processing-i-waxing-dearticulation-flasking-separating-media"
+        ]
+      },
+      {
+        "id": "processing-ii-dewaxing-mixing-packing-curing-of-acrylic-resin",
+        "title": "Processing II: Dewaxing, Mixing, Packing & Curing of Acrylic Resin",
+        "category": "Complete Dentures: Processing and Remounting",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 39,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/processing-ii-dewaxing-mixing-packing-curing-of-acrylic-resin",
+        "order": 39,
+        "tags": [
+          "Complete Dentures: Processing and Remounting",
+          "prosthodontics",
+          "processing-ii-dewaxing-mixing-packing-curing-of-acrylic-resin"
+        ]
+      },
+      {
+        "id": "deflasking-laboratory-remounting-selective-grinding",
+        "title": "Deflasking, Laboratory Remounting & Selective Grinding",
+        "category": "Complete Dentures: Processing and Remounting",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 40,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/deflasking-laboratory-remounting-selective-grinding",
+        "order": 40,
+        "tags": [
+          "Complete Dentures: Processing and Remounting",
+          "prosthodontics",
+          "deflasking-laboratory-remounting-selective-grinding"
+        ]
+      },
+      {
+        "id": "recovering-finishing-polishing-the-denture",
+        "title": "Recovering, Finishing & Polishing the Denture",
+        "category": "Complete Dentures: Processing and Remounting",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 41,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/recovering-finishing-polishing-the-denture",
+        "order": 41,
+        "tags": [
+          "Complete Dentures: Processing and Remounting",
+          "prosthodontics",
+          "recovering-finishing-polishing-the-denture"
+        ]
+      },
+      {
+        "id": "denture-insertion-i-inspection-adaptation-borders-retention-aesthetics-speech",
+        "title": "Denture Insertion I: Inspection, Adaptation, Borders, Retention, Aesthetics & Speech",
+        "category": "Complete Dentures: Denture Insertion",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 42,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/denture-insertion-i-inspection-adaptation-borders-retention-aesthetics-speech",
+        "order": 42,
+        "tags": [
+          "Complete Dentures: Denture Insertion",
+          "prosthodontics",
+          "denture-insertion-i-inspection-adaptation-borders-retention-aesthetics-speech"
+        ]
+      },
+      {
+        "id": "denture-insertion-ii-occlusal-correction-clinical-remounting",
+        "title": "Denture Insertion II: Occlusal Correction & Clinical Remounting",
+        "category": "Complete Dentures: Denture Insertion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 43,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/denture-insertion-ii-occlusal-correction-clinical-remounting",
+        "order": 43,
+        "tags": [
+          "Complete Dentures: Denture Insertion",
+          "prosthodontics",
+          "denture-insertion-ii-occlusal-correction-clinical-remounting"
+        ]
+      },
+      {
+        "id": "patient-instructions-denture-care-recall",
+        "title": "Patient Instructions, Denture Care & Recall",
+        "category": "Complete Dentures: Denture Insertion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 44,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/patient-instructions-denture-care-recall",
+        "order": 44,
+        "tags": [
+          "Complete Dentures: Denture Insertion",
+          "prosthodontics",
+          "patient-instructions-denture-care-recall"
+        ]
+      },
+      {
+        "id": "denture-adhesives",
+        "title": "Denture Adhesives",
+        "category": "Complete Dentures: Denture Insertion",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 45,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/denture-adhesives",
+        "order": 45,
+        "tags": [
+          "Complete Dentures: Denture Insertion",
+          "prosthodontics",
+          "denture-adhesives"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 46,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 38,
+        "order": 46,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
