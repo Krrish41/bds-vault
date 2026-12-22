@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797980365.6904862",
+  "generatedAt": "1797981241.8157177",
   "portals": {
     "surgery": [
       {
@@ -2410,18 +2410,151 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 19,
-        "readingTime": "19 min read",
+        "id": "single-complete-denture-i-indications-problems-occlusal-plane-correction",
+        "title": "Single Complete Denture I: Indications, Problems & Occlusal Plane Correction",
+        "category": "Complete Dentures: Single Complete Denture",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 63,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/single-complete-denture-i-indications-problems-occlusal-plane-correction",
+        "order": 63,
+        "tags": [
+          "Complete Dentures: Single Complete Denture",
+          "prosthodontics",
+          "single-complete-denture-i-indications-problems-occlusal-plane-correction"
+        ]
+      },
+      {
+        "id": "single-complete-denture-ii-teeth-balanced-setting-mandibular-denture-complications",
+        "title": "Single Complete Denture II: Teeth, Balanced Setting, Mandibular Denture & Complications",
+        "category": "Complete Dentures: Single Complete Denture",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 64,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/single-complete-denture-ii-teeth-balanced-setting-mandibular-denture-complications",
+        "order": 64,
+        "tags": [
+          "Complete Dentures: Single Complete Denture",
+          "prosthodontics",
+          "single-complete-denture-ii-teeth-balanced-setting-mandibular-denture-complications"
+        ]
+      },
+      {
+        "id": "combination-syndrome",
+        "title": "Combination Syndrome",
+        "category": "Complete Dentures: Single Complete Denture",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 65,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/combination-syndrome",
+        "order": 65,
+        "tags": [
+          "Complete Dentures: Single Complete Denture",
+          "prosthodontics",
+          "combination-syndrome"
+        ]
+      },
+      {
+        "id": "immediate-dentures-i-definitions-types-advantages-indications-contraindications",
+        "title": "Immediate Dentures I: Definitions, Types, Advantages, Indications & Contraindications",
+        "category": "Complete Dentures: Immediate Dentures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 66,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/immediate-dentures-i-definitions-types-advantages-indications-contraindications",
+        "order": 66,
+        "tags": [
+          "Complete Dentures: Immediate Dentures",
+          "prosthodontics",
+          "immediate-dentures-i-definitions-types-advantages-indications-contraindications"
+        ]
+      },
+      {
+        "id": "immediate-dentures-ii-conventional-type-records-to-processing",
+        "title": "Immediate Dentures II: Conventional Type, Records to Processing",
+        "category": "Complete Dentures: Immediate Dentures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 67,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/immediate-dentures-ii-conventional-type-records-to-processing",
+        "order": 67,
+        "tags": [
+          "Complete Dentures: Immediate Dentures",
+          "prosthodontics",
+          "immediate-dentures-ii-conventional-type-records-to-processing"
+        ]
+      },
+      {
+        "id": "immediate-dentures-iii-insertion-postinsertion-care",
+        "title": "Immediate Dentures III: Insertion & Postinsertion Care",
+        "category": "Complete Dentures: Immediate Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 68,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/immediate-dentures-iii-insertion-postinsertion-care",
+        "order": 68,
+        "tags": [
+          "Complete Dentures: Immediate Dentures",
+          "prosthodontics",
+          "immediate-dentures-iii-insertion-postinsertion-care"
+        ]
+      },
+      {
+        "id": "immediate-dentures-iv-interim-immediate-denture",
+        "title": "Immediate Dentures IV: Interim Immediate Denture",
+        "category": "Complete Dentures: Immediate Dentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 69,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/immediate-dentures-iv-interim-immediate-denture",
+        "order": 69,
+        "tags": [
+          "Complete Dentures: Immediate Dentures",
+          "prosthodontics",
+          "immediate-dentures-iv-interim-immediate-denture"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 20,
+        "readingTime": "20 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 70,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 63,
+        "order": 70,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
