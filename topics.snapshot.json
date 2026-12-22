@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797952054.3675594",
+  "generatedAt": "1797953477.788267",
   "portals": {
     "surgery": [
       {
@@ -12809,18 +12809,265 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 32,
-        "readingTime": "32 min read",
+        "id": "minor-surgical-orthodontic-procedures-and-the-impacted-canine",
+        "title": "Minor Surgical Orthodontic Procedures and the Impacted Canine",
+        "category": "Surgical Orthodontics and Retention",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 77,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/minor-surgical-orthodontic-procedures-and-the-impacted-canine",
+        "order": 77,
+        "tags": [
+          "Surgical Orthodontics and Retention",
+          "ortho",
+          "minor-surgical-orthodontic-procedures-and-the-impacted-canine"
+        ]
+      },
+      {
+        "id": "orthognathic-surgery-etiology-planning-pre-surgical-orthodontics-and-procedures",
+        "title": "Orthognathic Surgery: Etiology, Planning, Pre-Surgical Orthodontics and Procedures",
+        "category": "Surgical Orthodontics and Retention",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 78,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/orthognathic-surgery-etiology-planning-pre-surgical-orthodontics-and-procedures",
+        "order": 78,
+        "tags": [
+          "Surgical Orthodontics and Retention",
+          "ortho",
+          "orthognathic-surgery-etiology-planning-pre-surgical-orthodontics-and-procedures"
+        ]
+      },
+      {
+        "id": "retention-and-relapse-schools-causes-theorems-and-types-of-retention",
+        "title": "Retention and Relapse: Schools, Causes, Theorems and Types of Retention",
+        "category": "Surgical Orthodontics and Retention",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 79,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/retention-and-relapse-schools-causes-theorems-and-types-of-retention",
+        "order": 79,
+        "tags": [
+          "Surgical Orthodontics and Retention",
+          "ortho",
+          "retention-and-relapse-schools-causes-theorems-and-types-of-retention"
+        ]
+      },
+      {
+        "id": "retainers-and-retention-of-specific-malocclusions",
+        "title": "Retainers and Retention of Specific Malocclusions",
+        "category": "Surgical Orthodontics and Retention",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 80,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/retainers-and-retention-of-specific-malocclusions",
+        "order": 80,
+        "tags": [
+          "Surgical Orthodontics and Retention",
+          "ortho",
+          "retainers-and-retention-of-specific-malocclusions"
+        ]
+      },
+      {
+        "id": "soldering-and-welding-in-orthodontics",
+        "title": "Soldering and Welding in Orthodontics",
+        "category": "Miscellaneous",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 81,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/soldering-and-welding-in-orthodontics",
+        "order": 81,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "soldering-and-welding-in-orthodontics"
+        ]
+      },
+      {
+        "id": "orthodontic-study-models-fabrication-and-trimming",
+        "title": "Orthodontic Study Models: Fabrication and Trimming",
+        "category": "Miscellaneous",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 82,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/orthodontic-study-models-fabrication-and-trimming",
+        "order": 82,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "orthodontic-study-models-fabrication-and-trimming"
+        ]
+      },
+      {
+        "id": "acrylization-of-orthodontic-appliances",
+        "title": "Acrylization of Orthodontic Appliances",
+        "category": "Miscellaneous",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 83,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/acrylization-of-orthodontic-appliances",
+        "order": 83,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "acrylization-of-orthodontic-appliances"
+        ]
+      },
+      {
+        "id": "basis-of-genetics-genes-mutations-and-chromosomal-disorders",
+        "title": "Basis of Genetics: Genes, Mutations and Chromosomal Disorders",
+        "category": "Miscellaneous",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 84,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/basis-of-genetics-genes-mutations-and-chromosomal-disorders",
+        "order": 84,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "basis-of-genetics-genes-mutations-and-chromosomal-disorders"
+        ]
+      },
+      {
+        "id": "genetics-in-orthodontics-transmission-butler-s-field-theory-and-methods-of-study",
+        "title": "Genetics in Orthodontics: Transmission, Butler's Field Theory and Methods of Study",
+        "category": "Miscellaneous",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 85,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/genetics-in-orthodontics-transmission-butler-s-field-theory-and-methods-of-study",
+        "order": 85,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "genetics-in-orthodontics-transmission-butler-s-field-theory-and-methods-of-study"
+        ]
+      },
+      {
+        "id": "computers-in-orthodontics-components-and-applications",
+        "title": "Computers in Orthodontics: Components and Applications",
+        "category": "Miscellaneous",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 86,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/computers-in-orthodontics-components-and-applications",
+        "order": 86,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "computers-in-orthodontics-components-and-applications"
+        ]
+      },
+      {
+        "id": "computerized-cephalometrics-computer-aided-diagnosis-and-imaging",
+        "title": "Computerized Cephalometrics, Computer-Aided Diagnosis and Imaging",
+        "category": "Miscellaneous",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 87,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/computerized-cephalometrics-computer-aided-diagnosis-and-imaging",
+        "order": 87,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "computerized-cephalometrics-computer-aided-diagnosis-and-imaging"
+        ]
+      },
+      {
+        "id": "adult-orthodontics-scope-indications-and-diagnosis",
+        "title": "Adult Orthodontics: Scope, Indications and Diagnosis",
+        "category": "Miscellaneous",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 88,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/adult-orthodontics-scope-indications-and-diagnosis",
+        "order": 88,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "adult-orthodontics-scope-indications-and-diagnosis"
+        ]
+      },
+      {
+        "id": "adult-orthodontics-biomechanics-treatment-and-retention",
+        "title": "Adult Orthodontics: Biomechanics, Treatment and Retention",
+        "category": "Miscellaneous",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 89,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/adult-orthodontics-biomechanics-treatment-and-retention",
+        "order": 89,
+        "tags": [
+          "Miscellaneous",
+          "ortho",
+          "adult-orthodontics-biomechanics-treatment-and-retention"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 38,
+        "readingTime": "38 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 90,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 77,
+        "order": 90,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
