@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797943739.1595557",
+  "generatedAt": "1797945160.5120668",
   "portals": {
     "surgery": [
       {
@@ -10928,18 +10928,265 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 25,
-        "readingTime": "25 min read",
+        "id": "treatment-planning-goals-objectives-growth-etiology-and-the-final-interincisal-relationship",
+        "title": "Treatment Planning: Goals, Objectives, Growth, Etiology and the Final Interincisal Relationship",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 64,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/treatment-planning-goals-objectives-growth-etiology-and-the-final-interincisal-relationship",
+        "order": 64,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "treatment-planning-goals-objectives-growth-etiology-and-the-final-interincisal-relationship"
+        ]
+      },
+      {
+        "id": "planning-space-extractions-anchorage-appliance-selection-and-retention",
+        "title": "Planning Space, Extractions, Anchorage, Appliance Selection and Retention",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 65,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/planning-space-extractions-anchorage-appliance-selection-and-retention",
+        "order": 65,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "planning-space-extractions-anchorage-appliance-selection-and-retention"
+        ]
+      },
+      {
+        "id": "midline-diastema-causes-diagnosis-and-management",
+        "title": "Midline Diastema: Causes, Diagnosis and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 66,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/midline-diastema-causes-diagnosis-and-management",
+        "order": 66,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "midline-diastema-causes-diagnosis-and-management"
+        ]
+      },
+      {
+        "id": "spacing-crowding-and-rotations-etiology-diagnosis-and-management",
+        "title": "Spacing, Crowding and Rotations: Etiology, Diagnosis and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 67,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/spacing-crowding-and-rotations-etiology-diagnosis-and-management",
+        "order": 67,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "spacing-crowding-and-rotations-etiology-diagnosis-and-management"
+        ]
+      },
+      {
+        "id": "class-ii-division-1-malocclusion-features-etiology-and-management",
+        "title": "Class II Division 1 Malocclusion: Features, Etiology and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 68,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/class-ii-division-1-malocclusion-features-etiology-and-management",
+        "order": 68,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "class-ii-division-1-malocclusion-features-etiology-and-management"
+        ]
+      },
+      {
+        "id": "class-ii-division-2-malocclusion-features-and-management",
+        "title": "Class II Division 2 Malocclusion: Features and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 69,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/class-ii-division-2-malocclusion-features-and-management",
+        "order": 69,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "class-ii-division-2-malocclusion-features-and-management"
+        ]
+      },
+      {
+        "id": "class-iii-malocclusion-features-etiology-diagnosis-and-management",
+        "title": "Class III Malocclusion: Features, Etiology, Diagnosis and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 70,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/class-iii-malocclusion-features-etiology-diagnosis-and-management",
+        "order": 70,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "class-iii-malocclusion-features-etiology-diagnosis-and-management"
+        ]
+      },
+      {
+        "id": "open-bite-anterior-and-posterior-classification-etiology-features-and-management",
+        "title": "Open Bite: Anterior and Posterior - Classification, Etiology, Features and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 71,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/open-bite-anterior-and-posterior-classification-etiology-features-and-management",
+        "order": 71,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "open-bite-anterior-and-posterior-classification-etiology-features-and-management"
+        ]
+      },
+      {
+        "id": "crossbite-definition-classification-and-etiology",
+        "title": "Crossbite: Definition, Classification and Etiology",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 72,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/crossbite-definition-classification-and-etiology",
+        "order": 72,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "crossbite-definition-classification-and-etiology"
+        ]
+      },
+      {
+        "id": "management-of-anterior-and-posterior-crossbite",
+        "title": "Management of Anterior and Posterior Crossbite",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 73,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/management-of-anterior-and-posterior-crossbite",
+        "order": 73,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "management-of-anterior-and-posterior-crossbite"
+        ]
+      },
+      {
+        "id": "deep-bite-classification-diagnosis-and-management",
+        "title": "Deep Bite: Classification, Diagnosis and Management",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 74,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/deep-bite-classification-diagnosis-and-management",
+        "order": 74,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "deep-bite-classification-diagnosis-and-management"
+        ]
+      },
+      {
+        "id": "cleft-lip-and-palate-incidence-embryology-etiology-and-classification",
+        "title": "Cleft Lip and Palate: Incidence, Embryology, Etiology and Classification",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 75,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cleft-lip-and-palate-incidence-embryology-etiology-and-classification",
+        "order": 75,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "cleft-lip-and-palate-incidence-embryology-etiology-and-classification"
+        ]
+      },
+      {
+        "id": "cleft-lip-and-palate-problems-cleft-team-and-orthodontic-management-in-four-stages",
+        "title": "Cleft Lip and Palate: Problems, Cleft Team and Orthodontic Management in Four Stages",
+        "category": "Corrective Orthodontics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 76,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cleft-lip-and-palate-problems-cleft-team-and-orthodontic-management-in-four-stages",
+        "order": 76,
+        "tags": [
+          "Corrective Orthodontics",
+          "ortho",
+          "cleft-lip-and-palate-problems-cleft-team-and-orthodontic-management-in-four-stages"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 32,
+        "readingTime": "32 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 77,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 64,
+        "order": 77,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
