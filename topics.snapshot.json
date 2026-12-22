@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797927009.459967",
+  "generatedAt": "1797927815.7072098",
   "portals": {
     "surgery": [
       {
@@ -1802,18 +1802,151 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 12,
-        "readingTime": "12 min read",
+        "id": "teeth-arrangement-i-anatomical-landmarks-dentogenic-concept",
+        "title": "Teeth Arrangement I: Anatomical Landmarks & Dentogenic Concept",
+        "category": "Complete Dentures: Teeth Arrangement",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 31,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/teeth-arrangement-i-anatomical-landmarks-dentogenic-concept",
+        "order": 31,
+        "tags": [
+          "Complete Dentures: Teeth Arrangement",
+          "prosthodontics",
+          "teeth-arrangement-i-anatomical-landmarks-dentogenic-concept"
+        ]
+      },
+      {
+        "id": "teeth-arrangement-ii-setting-principles-of-individual-teeth-keys-of-occlusion",
+        "title": "Teeth Arrangement II: Setting Principles of Individual Teeth & Keys of Occlusion",
+        "category": "Complete Dentures: Teeth Arrangement",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 32,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/teeth-arrangement-ii-setting-principles-of-individual-teeth-keys-of-occlusion",
+        "order": 32,
+        "tags": [
+          "Complete Dentures: Teeth Arrangement",
+          "prosthodontics",
+          "teeth-arrangement-ii-setting-principles-of-individual-teeth-keys-of-occlusion"
+        ]
+      },
+      {
+        "id": "teeth-arrangement-iii-class-ii-class-iii-ridge-relations-developing-balanced-occlusion",
+        "title": "Teeth Arrangement III: Class II & Class III Ridge Relations & Developing Balanced Occlusion",
+        "category": "Complete Dentures: Teeth Arrangement",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 33,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/teeth-arrangement-iii-class-ii-class-iii-ridge-relations-developing-balanced-occlusion",
+        "order": 33,
+        "tags": [
+          "Complete Dentures: Teeth Arrangement",
+          "prosthodontics",
+          "teeth-arrangement-iii-class-ii-class-iii-ridge-relations-developing-balanced-occlusion"
+        ]
+      },
+      {
+        "id": "neutral-zone-technique-in-complete-dentures",
+        "title": "Neutral Zone Technique in Complete Dentures",
+        "category": "Complete Dentures: Teeth Arrangement",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 34,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/neutral-zone-technique-in-complete-dentures",
+        "order": 34,
+        "tags": [
+          "Complete Dentures: Teeth Arrangement",
+          "prosthodontics",
+          "neutral-zone-technique-in-complete-dentures"
+        ]
+      },
+      {
+        "id": "characterization-wax-up-of-the-trial-denture",
+        "title": "Characterization & Wax-up of the Trial Denture",
+        "category": "Complete Dentures: Teeth Arrangement",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 35,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/characterization-wax-up-of-the-trial-denture",
+        "order": 35,
+        "tags": [
+          "Complete Dentures: Teeth Arrangement",
+          "prosthodontics",
+          "characterization-wax-up-of-the-trial-denture"
+        ]
+      },
+      {
+        "id": "try-in-i-definitions-articulator-check-evaluation-of-each-trial-denture",
+        "title": "Try-in I: Definitions, Articulator Check & Evaluation of Each Trial Denture",
+        "category": "Complete Dentures: Try-in",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 36,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/try-in-i-definitions-articulator-check-evaluation-of-each-trial-denture",
+        "order": 36,
+        "tags": [
+          "Complete Dentures: Try-in",
+          "prosthodontics",
+          "try-in-i-definitions-articulator-check-evaluation-of-each-trial-denture"
+        ]
+      },
+      {
+        "id": "try-in-ii-jaw-relation-occlusion-aesthetics-phonetics-patient-approval",
+        "title": "Try-in II: Jaw Relation, Occlusion, Aesthetics, Phonetics & Patient Approval",
+        "category": "Complete Dentures: Try-in",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 37,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/try-in-ii-jaw-relation-occlusion-aesthetics-phonetics-patient-approval",
+        "order": 37,
+        "tags": [
+          "Complete Dentures: Try-in",
+          "prosthodontics",
+          "try-in-ii-jaw-relation-occlusion-aesthetics-phonetics-patient-approval"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 38,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 31,
+        "order": 38,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
