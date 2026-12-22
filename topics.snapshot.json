@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797929846.7092974",
+  "generatedAt": "1797931788.2335231",
   "portals": {
     "surgery": [
       {
@@ -8114,18 +8114,303 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 46,
-        "readingTime": "46 min read",
+        "id": "phase-i-periodontal-therapy-objectives-rationale-treatment-sessions-sequence-of-procedures",
+        "title": "Phase I Periodontal Therapy: Objectives, Rationale, Treatment Sessions & Sequence of Procedures",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 80,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/phase-i-periodontal-therapy-objectives-rationale-treatment-sessions-sequence-of-procedures",
+        "order": 80,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "phase-i-periodontal-therapy-objectives-rationale-treatment-sessions-sequence-of-procedures"
+        ]
+      },
+      {
+        "id": "phase-i-periodontal-therapy-results-healing-reevaluation-decision-to-refer-for-specialist-treatment",
+        "title": "Phase I Periodontal Therapy: Results, Healing, Reevaluation & Decision to Refer for Specialist Treatment",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 81,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/phase-i-periodontal-therapy-results-healing-reevaluation-decision-to-refer-for-specialist-treatment",
+        "order": 81,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "phase-i-periodontal-therapy-results-healing-reevaluation-decision-to-refer-for-specialist-treatment"
+        ]
+      },
+      {
+        "id": "plaque-control-definition-rationale-manual-toothbrush-design-powered-toothbrushes",
+        "title": "Plaque Control: Definition, Rationale, Manual Toothbrush Design & Powered Toothbrushes",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 82,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/plaque-control-definition-rationale-manual-toothbrush-design-powered-toothbrushes",
+        "order": 82,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "plaque-control-definition-rationale-manual-toothbrush-design-powered-toothbrushes"
+        ]
+      },
+      {
+        "id": "toothbrushing-methods-classification-bass-modified-bass-stillman-modified-stillman-charters-roll-fones-scrub",
+        "title": "Toothbrushing Methods: Classification, Bass, Modified Bass, Stillman, Modified Stillman, Charters, Roll, Fones & Scrub",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 83,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/toothbrushing-methods-classification-bass-modified-bass-stillman-modified-stillman-charters-roll-fones-scrub",
+        "order": 83,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "toothbrushing-methods-classification-bass-modified-bass-stillman-modified-stillman-charters-roll-fones-scrub"
+        ]
+      },
+      {
+        "id": "dentifrices-calculus-control-toothpastes-caries-control-disclosing-agents",
+        "title": "Dentifrices, Calculus Control Toothpastes, Caries Control & Disclosing Agents",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 84,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/dentifrices-calculus-control-toothpastes-caries-control-disclosing-agents",
+        "order": 84,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "dentifrices-calculus-control-toothpastes-caries-control-disclosing-agents"
+        ]
+      },
+      {
+        "id": "interdental-cleaning-aids-embrasure-types-dental-floss-interdental-brushes-wooden-rubber-tips-gingival-massage",
+        "title": "Interdental Cleaning Aids: Embrasure Types, Dental Floss, Interdental Brushes, Wooden & Rubber Tips, Gingival Massage",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 85,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/interdental-cleaning-aids-embrasure-types-dental-floss-interdental-brushes-wooden-rubber-tips-gingival-massage",
+        "order": 85,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "interdental-cleaning-aids-embrasure-types-dental-floss-interdental-brushes-wooden-rubber-tips-gingival-massage"
+        ]
+      },
+      {
+        "id": "chemical-plaque-control-antimicrobial-agents-chlorhexidine-essential-oils-oral-irrigation-anticalculus-agents",
+        "title": "Chemical Plaque Control: Antimicrobial Agents, Chlorhexidine, Essential Oils, Oral Irrigation & Anticalculus Agents",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 86,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chemical-plaque-control-antimicrobial-agents-chlorhexidine-essential-oils-oral-irrigation-anticalculus-agents",
+        "order": 86,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "chemical-plaque-control-antimicrobial-agents-chlorhexidine-essential-oils-oral-irrigation-anticalculus-agents"
+        ]
+      },
+      {
+        "id": "frequency-of-plaque-removal-patient-motivation-education-plaque-control-record-bleeding-points-index",
+        "title": "Frequency of Plaque Removal, Patient Motivation & Education, Plaque Control Record & Bleeding Points Index",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 87,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/frequency-of-plaque-removal-patient-motivation-education-plaque-control-record-bleeding-points-index",
+        "order": 87,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "frequency-of-plaque-removal-patient-motivation-education-plaque-control-record-bleeding-points-index"
+        ]
+      },
+      {
+        "id": "periodontal-instruments-parts-classification-probes-explorers",
+        "title": "Periodontal Instruments: Parts, Classification, Probes & Explorers",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 88,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-instruments-parts-classification-probes-explorers",
+        "order": 88,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "periodontal-instruments-parts-classification-probes-explorers"
+        ]
+      },
+      {
+        "id": "scaling-curettage-instruments-sickles-universal-gracey-curettes-hoes-files-chisels",
+        "title": "Scaling & Curettage Instruments: Sickles, Universal & Gracey Curettes, Hoes, Files, Chisels",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 89,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/scaling-curettage-instruments-sickles-universal-gracey-curettes-hoes-files-chisels",
+        "order": 89,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "scaling-curettage-instruments-sickles-universal-gracey-curettes-hoes-files-chisels"
+        ]
+      },
+      {
+        "id": "ultrasonic-sonic-units-dental-endoscope-polishing-surgical-instruments",
+        "title": "Ultrasonic & Sonic Units, Dental Endoscope, Polishing & Surgical Instruments",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 90,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/ultrasonic-sonic-units-dental-endoscope-polishing-surgical-instruments",
+        "order": 90,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "ultrasonic-sonic-units-dental-endoscope-polishing-surgical-instruments"
+        ]
+      },
+      {
+        "id": "general-principles-of-periodontal-instrumentation-position-grasp-finger-rest-adaptation-angulation-strokes",
+        "title": "General Principles of Periodontal Instrumentation: Position, Grasp, Finger Rest, Adaptation, Angulation & Strokes",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 91,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/general-principles-of-periodontal-instrumentation-position-grasp-finger-rest-adaptation-angulation-strokes",
+        "order": 91,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "general-principles-of-periodontal-instrumentation-position-grasp-finger-rest-adaptation-angulation-strokes"
+        ]
+      },
+      {
+        "id": "scaling-root-planing-definition-rationale-detection-technique-sextant-positions-evaluation",
+        "title": "Scaling & Root Planing: Definition, Rationale, Detection, Technique, Sextant Positions & Evaluation",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 92,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/scaling-root-planing-definition-rationale-detection-technique-sextant-positions-evaluation",
+        "order": 92,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "scaling-root-planing-definition-rationale-detection-technique-sextant-positions-evaluation"
+        ]
+      },
+      {
+        "id": "ultrasonic-scaling-mechanism-indications-contraindications-aerosol-control-technique",
+        "title": "Ultrasonic Scaling: Mechanism, Indications, Contraindications, Aerosol Control & Technique",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 93,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/ultrasonic-scaling-mechanism-indications-contraindications-aerosol-control-technique",
+        "order": 93,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "ultrasonic-scaling-mechanism-indications-contraindications-aerosol-control-technique"
+        ]
+      },
+      {
+        "id": "instrument-sharpening-tests-of-sharpness-stones-principles-technique-for-each-instrument",
+        "title": "Instrument Sharpening: Tests of Sharpness, Stones, Principles & Technique for Each Instrument",
+        "category": "Nonsurgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 94,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/instrument-sharpening-tests-of-sharpness-stones-principles-technique-for-each-instrument",
+        "order": 94,
+        "tags": [
+          "Nonsurgical Therapy",
+          "perio",
+          "instrument-sharpening-tests-of-sharpness-stones-principles-technique-for-each-instrument"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 52,
+        "readingTime": "52 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 95,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 80,
+        "order": 95,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
