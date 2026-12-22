@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797902653.0010042",
+  "generatedAt": "1797903273.9061458",
   "portals": {
     "surgery": [
       {
@@ -3364,18 +3364,94 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 26,
-        "readingTime": "26 min read",
+        "id": "trauma-from-occlusion-adaptive-capacity-definition-terminology-types-acute-vs-chronic-primary-vs-secondary-clinical-signs",
+        "title": "Trauma from Occlusion: Adaptive Capacity, Definition, Terminology, Types (Acute vs Chronic, Primary vs Secondary) & Clinical Signs",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 35,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/trauma-from-occlusion-adaptive-capacity-definition-terminology-types-acute-vs-chronic-primary-vs-secondary-clinical-signs",
+        "order": 35,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "trauma-from-occlusion-adaptive-capacity-definition-terminology-types-acute-vs-chronic-primary-vs-secondary-clinical-signs"
+        ]
+      },
+      {
+        "id": "stages-of-tissue-response-to-increased-occlusal-forces-injury-repair-adaptive-remodeling-insufficient-force-reversibility-the-pulp",
+        "title": "Stages of Tissue Response to Increased Occlusal Forces (Injury, Repair, Adaptive Remodeling), Insufficient Force, Reversibility & the Pulp",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 36,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/stages-of-tissue-response-to-increased-occlusal-forces-injury-repair-adaptive-remodeling-insufficient-force-reversibility-the-pulp",
+        "order": 36,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "stages-of-tissue-response-to-increased-occlusal-forces-injury-repair-adaptive-remodeling-insufficient-force-reversibility-the-pulp"
+        ]
+      },
+      {
+        "id": "role-of-trauma-from-occlusion-in-the-progression-of-periodontitis-glickman-vs-waerhaug-experimental-studies-zone-of-co-destruction-management-goals",
+        "title": "Role of Trauma from Occlusion in the Progression of Periodontitis: Glickman vs Waerhaug, Experimental Studies, Zone of Co-destruction & Management Goals",
+        "category": "Periodontal Diseases",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 37,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/role-of-trauma-from-occlusion-in-the-progression-of-periodontitis-glickman-vs-waerhaug-experimental-studies-zone-of-co-destruction-management-goals",
+        "order": 37,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "role-of-trauma-from-occlusion-in-the-progression-of-periodontitis-glickman-vs-waerhaug-experimental-studies-zone-of-co-destruction-management-goals"
+        ]
+      },
+      {
+        "id": "pathologic-tooth-migration-pathogenesis-weakened-support-unreplaced-missing-teeth-failure-to-replace-first-molars-other-causes",
+        "title": "Pathologic Tooth Migration: Pathogenesis, Weakened Support, Unreplaced Missing Teeth, Failure to Replace First Molars & Other Causes",
+        "category": "Periodontal Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 38,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pathologic-tooth-migration-pathogenesis-weakened-support-unreplaced-missing-teeth-failure-to-replace-first-molars-other-causes",
+        "order": 38,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "pathologic-tooth-migration-pathogenesis-weakened-support-unreplaced-missing-teeth-failure-to-replace-first-molars-other-causes"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 28,
+        "readingTime": "28 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 39,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 35,
+        "order": 39,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
