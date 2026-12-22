@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797907003.5179334",
+  "generatedAt": "1797908632.2767835",
   "portals": {
     "surgery": [
       {
@@ -2849,18 +2849,512 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 22,
-        "readingTime": "22 min read",
+        "id": "etiology-classification-and-pathways-of-odontogenic-infection-abscess-versus-cellulitis-acute-and-chronic-forms",
+        "title": "Etiology, Classification and Pathways of Odontogenic Infection: Abscess versus Cellulitis, Acute and Chronic Forms",
+        "category": "Orofacial Infections",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
         "chapter": 65,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/etiology-classification-and-pathways-of-odontogenic-infection-abscess-versus-cellulitis-acute-and-chronic-forms",
+        "order": 65,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "etiology-classification-and-pathways-of-odontogenic-infection-abscess-versus-cellulitis-acute-and-chronic-forms"
+        ]
+      },
+      {
+        "id": "microbiology-of-odontogenic-infections-and-antibiotic-therapy-indications-selection-and-choice-of-drug",
+        "title": "Microbiology of Odontogenic Infections and Antibiotic Therapy: Indications, Selection and Choice of Drug",
+        "category": "Orofacial Infections",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 66,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/microbiology-of-odontogenic-infections-and-antibiotic-therapy-indications-selection-and-choice-of-drug",
+        "order": 66,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "microbiology-of-odontogenic-infections-and-antibiotic-therapy-indications-selection-and-choice-of-drug"
+        ]
+      },
+      {
+        "id": "spread-of-orofacial-infection-routes-lymph-nodes-factors-barriers-and-anatomical-considerations",
+        "title": "Spread of Orofacial Infection: Routes, Lymph Nodes, Factors, Barriers and Anatomical Considerations",
+        "category": "Orofacial Infections",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 67,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/spread-of-orofacial-infection-routes-lymph-nodes-factors-barriers-and-anatomical-considerations",
+        "order": 67,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "spread-of-orofacial-infection-routes-lymph-nodes-factors-barriers-and-anatomical-considerations"
+        ]
+      },
+      {
+        "id": "evaluation-of-the-patient-with-orofacial-infection-history-examination-clinical-features-and-imaging",
+        "title": "Evaluation of the Patient with Orofacial Infection: History, Examination, Clinical Features and Imaging",
+        "category": "Orofacial Infections",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 68,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/evaluation-of-the-patient-with-orofacial-infection-history-examination-clinical-features-and-imaging",
+        "order": 68,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "evaluation-of-the-patient-with-orofacial-infection-history-examination-clinical-features-and-imaging"
+        ]
+      },
+      {
+        "id": "principles-of-management-of-acute-extensive-orofacial-infection-airway-admission-drainage-hilton-s-method-and-supportive-care",
+        "title": "Principles of Management of Acute Extensive Orofacial Infection: Airway, Admission, Drainage, Hilton's Method and Supportive Care",
+        "category": "Orofacial Infections",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 69,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/principles-of-management-of-acute-extensive-orofacial-infection-airway-admission-drainage-hilton-s-method-and-supportive-care",
+        "order": 69,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "principles-of-management-of-acute-extensive-orofacial-infection-airway-admission-drainage-hilton-s-method-and-supportive-care"
+        ]
+      },
+      {
+        "id": "fascial-spaces-of-the-head-and-neck-organization-of-cervical-fascia-grodinsky-and-holyoke-spaces-and-classification-of-spaces",
+        "title": "Fascial Spaces of the Head and Neck: Organization of Cervical Fascia, Grodinsky and Holyoke Spaces and Classification of Spaces",
+        "category": "Orofacial Infections",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 70,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/fascial-spaces-of-the-head-and-neck-organization-of-cervical-fascia-grodinsky-and-holyoke-spaces-and-classification-of-spaces",
+        "order": 70,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "fascial-spaces-of-the-head-and-neck-organization-of-cervical-fascia-grodinsky-and-holyoke-spaces-and-classification-of-spaces"
+        ]
+      },
+      {
+        "id": "primary-maxillary-spaces-upper-lip-canine-fossa-palatal-buccal-and-infratemporal-space-infections",
+        "title": "Primary Maxillary Spaces: Upper Lip, Canine Fossa, Palatal, Buccal and Infratemporal Space Infections",
+        "category": "Orofacial Infections",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 71,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/primary-maxillary-spaces-upper-lip-canine-fossa-palatal-buccal-and-infratemporal-space-infections",
+        "order": 71,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "primary-maxillary-spaces-upper-lip-canine-fossa-palatal-buccal-and-infratemporal-space-infections"
+        ]
+      },
+      {
+        "id": "primary-mandibular-spaces-submental-submandibular-and-sublingual-space-infections",
+        "title": "Primary Mandibular Spaces: Submental, Submandibular and Sublingual Space Infections",
+        "category": "Orofacial Infections",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 72,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/primary-mandibular-spaces-submental-submandibular-and-sublingual-space-infections",
+        "order": 72,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "primary-mandibular-spaces-submental-submandibular-and-sublingual-space-infections"
+        ]
+      },
+      {
+        "id": "secondary-fascial-spaces-temporal-parotid-masticatory-and-submasseteric-space-infections",
+        "title": "Secondary Fascial Spaces: Temporal, Parotid, Masticatory and Submasseteric Space Infections",
+        "category": "Orofacial Infections",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 73,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/secondary-fascial-spaces-temporal-parotid-masticatory-and-submasseteric-space-infections",
+        "order": 73,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "secondary-fascial-spaces-temporal-parotid-masticatory-and-submasseteric-space-infections"
+        ]
+      },
+      {
+        "id": "pterygomandibular-lateral-pharyngeal-retropharyngeal-and-peritonsillar-spaces-anatomy-features-and-drainage",
+        "title": "Pterygomandibular, Lateral Pharyngeal, Retropharyngeal and Peritonsillar Spaces: Anatomy, Features and Drainage",
+        "category": "Orofacial Infections",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 74,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/pterygomandibular-lateral-pharyngeal-retropharyngeal-and-peritonsillar-spaces-anatomy-features-and-drainage",
+        "order": 74,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "pterygomandibular-lateral-pharyngeal-retropharyngeal-and-peritonsillar-spaces-anatomy-features-and-drainage"
+        ]
+      },
+      {
+        "id": "pericoronitis-and-pericoronal-abscess-definition-etiology-clinical-features-and-spread",
+        "title": "Pericoronitis and Pericoronal Abscess: Definition, Etiology, Clinical Features and Spread",
+        "category": "Orofacial Infections",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 75,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/pericoronitis-and-pericoronal-abscess-definition-etiology-clinical-features-and-spread",
+        "order": 75,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "pericoronitis-and-pericoronal-abscess-definition-etiology-clinical-features-and-spread"
+        ]
+      },
+      {
+        "id": "ludwig-s-angina-definition-etiology-pathology-microbiology-clinical-features-spread-and-fate",
+        "title": "Ludwig's Angina: Definition, Etiology, Pathology, Microbiology, Clinical Features, Spread and Fate",
+        "category": "Orofacial Infections",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 76,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/ludwig-s-angina-definition-etiology-pathology-microbiology-clinical-features-spread-and-fate",
+        "order": 76,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "ludwig-s-angina-definition-etiology-pathology-microbiology-clinical-features-spread-and-fate"
+        ]
+      },
+      {
+        "id": "ludwig-s-angina-principles-of-treatment-airway-maintenance-surgical-decompression-antibiotics-and-protocol",
+        "title": "Ludwig's Angina: Principles of Treatment, Airway Maintenance, Surgical Decompression, Antibiotics and Protocol",
+        "category": "Orofacial Infections",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 77,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/ludwig-s-angina-principles-of-treatment-airway-maintenance-surgical-decompression-antibiotics-and-protocol",
+        "order": 77,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "ludwig-s-angina-principles-of-treatment-airway-maintenance-surgical-decompression-antibiotics-and-protocol"
+        ]
+      },
+      {
+        "id": "life-threatening-complications-carotid-sheath-brain-abscess-meningitis-mediastinitis-and-cavernous-sinus-thrombophlebitis",
+        "title": "Life-Threatening Complications: Carotid Sheath, Brain Abscess, Meningitis, Mediastinitis and Cavernous Sinus Thrombophlebitis",
+        "category": "Orofacial Infections",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 78,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/life-threatening-complications-carotid-sheath-brain-abscess-meningitis-mediastinitis-and-cavernous-sinus-thrombophlebitis",
+        "order": 78,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "life-threatening-complications-carotid-sheath-brain-abscess-meningitis-mediastinitis-and-cavernous-sinus-thrombophlebitis"
+        ]
+      },
+      {
+        "id": "osteomyelitis-of-the-jaws-definition-predisposing-factors-etiology-pathogenesis-blood-supply-and-microbiology",
+        "title": "Osteomyelitis of the Jaws: Definition, Predisposing Factors, Etiology, Pathogenesis, Blood Supply and Microbiology",
+        "category": "Orofacial Infections",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 79,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/osteomyelitis-of-the-jaws-definition-predisposing-factors-etiology-pathogenesis-blood-supply-and-microbiology",
+        "order": 79,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "osteomyelitis-of-the-jaws-definition-predisposing-factors-etiology-pathogenesis-blood-supply-and-microbiology"
+        ]
+      },
+      {
+        "id": "classification-and-staging-of-osteomyelitis-hudson-vibhagool-and-cierny-systems",
+        "title": "Classification and Staging of Osteomyelitis: Hudson, Vibhagool and Cierny Systems",
+        "category": "Orofacial Infections",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 80,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/classification-and-staging-of-osteomyelitis-hudson-vibhagool-and-cierny-systems",
+        "order": 80,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "classification-and-staging-of-osteomyelitis-hudson-vibhagool-and-cierny-systems"
+        ]
+      },
+      {
+        "id": "acute-pyogenic-osteomyelitis-microbiology-etiology-and-clinical-features",
+        "title": "Acute Pyogenic Osteomyelitis: Microbiology, Etiology and Clinical Features",
+        "category": "Orofacial Infections",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 81,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/acute-pyogenic-osteomyelitis-microbiology-etiology-and-clinical-features",
+        "order": 81,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "acute-pyogenic-osteomyelitis-microbiology-etiology-and-clinical-features"
+        ]
+      },
+      {
+        "id": "chronic-osteomyelitis-clinical-features-radiographic-findings-and-imaging-ct-radioisotope-pet",
+        "title": "Chronic Osteomyelitis: Clinical Features, Radiographic Findings and Imaging (CT, Radioisotope, PET)",
+        "category": "Orofacial Infections",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 82,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/chronic-osteomyelitis-clinical-features-radiographic-findings-and-imaging-ct-radioisotope-pet",
+        "order": 82,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "chronic-osteomyelitis-clinical-features-radiographic-findings-and-imaging-ct-radioisotope-pet"
+        ]
+      },
+      {
+        "id": "management-of-osteomyelitis-principles-conservative-treatment-antibiotic-regimens-and-complications",
+        "title": "Management of Osteomyelitis: Principles, Conservative Treatment, Antibiotic Regimens and Complications",
+        "category": "Orofacial Infections",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 83,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-osteomyelitis-principles-conservative-treatment-antibiotic-regimens-and-complications",
+        "order": 83,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "management-of-osteomyelitis-principles-conservative-treatment-antibiotic-regimens-and-complications"
+        ]
+      },
+      {
+        "id": "hyperbaric-oxygen-therapy-in-osteomyelitis-and-osteoradionecrosis-principle-protocols-contraindications-and-complications",
+        "title": "Hyperbaric Oxygen Therapy in Osteomyelitis and Osteoradionecrosis: Principle, Protocols, Contraindications and Complications",
+        "category": "Orofacial Infections",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 84,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/hyperbaric-oxygen-therapy-in-osteomyelitis-and-osteoradionecrosis-principle-protocols-contraindications-and-complications",
+        "order": 84,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "hyperbaric-oxygen-therapy-in-osteomyelitis-and-osteoradionecrosis-principle-protocols-contraindications-and-complications"
+        ]
+      },
+      {
+        "id": "surgical-management-of-osteomyelitis-drainage-debridement-decortication-sequestrectomy-saucerization-resection-and-reconstruction",
+        "title": "Surgical Management of Osteomyelitis: Drainage, Debridement, Decortication, Sequestrectomy, Saucerization, Resection and Reconstruction",
+        "category": "Orofacial Infections",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 85,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-management-of-osteomyelitis-drainage-debridement-decortication-sequestrectomy-saucerization-resection-and-reconstruction",
+        "order": 85,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "surgical-management-of-osteomyelitis-drainage-debridement-decortication-sequestrectomy-saucerization-resection-and-reconstruction"
+        ]
+      },
+      {
+        "id": "infantile-osteomyelitis-garre-s-sclerosing-osteomyelitis-and-chronic-sclerosing-osteomyelitis",
+        "title": "Infantile Osteomyelitis, Garre's Sclerosing Osteomyelitis and Chronic Sclerosing Osteomyelitis",
+        "category": "Orofacial Infections",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 86,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/infantile-osteomyelitis-garre-s-sclerosing-osteomyelitis-and-chronic-sclerosing-osteomyelitis",
+        "order": 86,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "infantile-osteomyelitis-garre-s-sclerosing-osteomyelitis-and-chronic-sclerosing-osteomyelitis"
+        ]
+      },
+      {
+        "id": "actinomycotic-osteomyelitis-of-the-jaws-definition-types-pathogenesis-clinical-features-diagnosis-and-management",
+        "title": "Actinomycotic Osteomyelitis of the Jaws: Definition, Types, Pathogenesis, Clinical Features, Diagnosis and Management",
+        "category": "Orofacial Infections",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 87,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/actinomycotic-osteomyelitis-of-the-jaws-definition-types-pathogenesis-clinical-features-diagnosis-and-management",
+        "order": 87,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "actinomycotic-osteomyelitis-of-the-jaws-definition-types-pathogenesis-clinical-features-diagnosis-and-management"
+        ]
+      },
+      {
+        "id": "tuberculous-osteomyelitis-of-the-jaw-bones-etiopathogenesis-clinical-presentation-and-the-ten-point-protocol",
+        "title": "Tuberculous Osteomyelitis of the Jaw Bones: Etiopathogenesis, Clinical Presentation and the Ten-Point Protocol",
+        "category": "Orofacial Infections",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 88,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/tuberculous-osteomyelitis-of-the-jaw-bones-etiopathogenesis-clinical-presentation-and-the-ten-point-protocol",
+        "order": 88,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "tuberculous-osteomyelitis-of-the-jaw-bones-etiopathogenesis-clinical-presentation-and-the-ten-point-protocol"
+        ]
+      },
+      {
+        "id": "osteoradionecrosis-of-the-facial-bones-radiation-effects-definition-incidence-etiopathology-clinical-and-radiological-features",
+        "title": "Osteoradionecrosis of the Facial Bones: Radiation Effects, Definition, Incidence, Etiopathology, Clinical and Radiological Features",
+        "category": "Orofacial Infections",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 89,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/osteoradionecrosis-of-the-facial-bones-radiation-effects-definition-incidence-etiopathology-clinical-and-radiological-features",
+        "order": 89,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "osteoradionecrosis-of-the-facial-bones-radiation-effects-definition-incidence-etiopathology-clinical-and-radiological-features"
+        ]
+      },
+      {
+        "id": "osteoradionecrosis-treatment-marx-staging-protocol-flowchart-43-1-and-prevention-pre-and-postirradiation-dental-care",
+        "title": "Osteoradionecrosis: Treatment, Marx Staging Protocol (Flowchart 43.1) and Prevention (Pre- and Postirradiation Dental Care)",
+        "category": "Orofacial Infections",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 90,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/osteoradionecrosis-treatment-marx-staging-protocol-flowchart-43-1-and-prevention-pre-and-postirradiation-dental-care",
+        "order": 90,
+        "tags": [
+          "Orofacial Infections",
+          "omfs",
+          "osteoradionecrosis-treatment-marx-staging-protocol-flowchart-43-1-and-prevention-pre-and-postirradiation-dental-care"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 25,
+        "readingTime": "25 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 91,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 65,
+        "order": 91,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
