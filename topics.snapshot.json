@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797900599.9508226",
+  "generatedAt": "1797901431.4122071",
   "portals": {
     "surgery": [
       {
@@ -1384,18 +1384,94 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 5,
-        "readingTime": "5 min read",
+        "id": "custom-trays-for-complete-denture-final-impressions-types-outline-materials-handles",
+        "title": "Custom Trays for Complete Denture Final Impressions: Types, Outline, Materials & Handles",
+        "category": "Complete Dentures: Impressions and Casts (Part 2)",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 9,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/custom-trays-for-complete-denture-final-impressions-types-outline-materials-handles",
+        "order": 9,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 2)",
+          "prosthodontics",
+          "custom-trays-for-complete-denture-final-impressions-types-outline-materials-handles"
+        ]
+      },
+      {
+        "id": "border-moulding-peripheral-tracing-methods-maxillary-mandibular-sequences-and-materials",
+        "title": "Border Moulding (Peripheral Tracing): Methods, Maxillary & Mandibular Sequences and Materials",
+        "category": "Complete Dentures: Impressions and Casts (Part 2)",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 10,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/border-moulding-peripheral-tracing-methods-maxillary-mandibular-sequences-and-materials",
+        "order": 10,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 2)",
+          "prosthodontics",
+          "border-moulding-peripheral-tracing-methods-maxillary-mandibular-sequences-and-materials"
+        ]
+      },
+      {
+        "id": "final-secondary-master-impressions-tray-preparation-techniques-postdamming-inspection-remake",
+        "title": "Final (Secondary / Master) Impressions: Tray Preparation, Techniques, Postdamming, Inspection & Remake",
+        "category": "Complete Dentures: Impressions and Casts (Part 2)",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 11,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/final-secondary-master-impressions-tray-preparation-techniques-postdamming-inspection-remake",
+        "order": 11,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 2)",
+          "prosthodontics",
+          "final-secondary-master-impressions-tray-preparation-techniques-postdamming-inspection-remake"
+        ]
+      },
+      {
+        "id": "definitive-master-cast-beading-boxing-pouring-indexing",
+        "title": "Definitive (Master) Cast: Beading, Boxing, Pouring & Indexing",
+        "category": "Complete Dentures: Impressions and Casts (Part 2)",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 12,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/definitive-master-cast-beading-boxing-pouring-indexing",
+        "order": 12,
+        "tags": [
+          "Complete Dentures: Impressions and Casts (Part 2)",
+          "prosthodontics",
+          "definitive-master-cast-beading-boxing-pouring-indexing"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 13,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 9,
+        "order": 13,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
