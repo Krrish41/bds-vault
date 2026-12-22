@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797945160.5120668",
+  "generatedAt": "1797946049.482555",
   "portals": {
     "surgery": [
       {
@@ -2071,8 +2071,8 @@
         "id": "denture-adhesives",
         "title": "Denture Adhesives",
         "category": "Complete Dentures: Denture Insertion",
-        "readMinutes": 5,
-        "readingTime": "5 min read",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
@@ -2087,18 +2087,170 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 16,
-        "readingTime": "16 min read",
+        "id": "postinsertion-problems-i-causes-the-loose-denture",
+        "title": "Postinsertion Problems I: Causes & the Loose Denture",
+        "category": "Complete Dentures: Postinsertion Problems",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 46,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/postinsertion-problems-i-causes-the-loose-denture",
+        "order": 46,
+        "tags": [
+          "Complete Dentures: Postinsertion Problems",
+          "prosthodontics",
+          "postinsertion-problems-i-causes-the-loose-denture"
+        ]
+      },
+      {
+        "id": "postinsertion-problems-ii-discomfort-appearance-speech-eating-gagging",
+        "title": "Postinsertion Problems II: Discomfort, Appearance, Speech, Eating & Gagging",
+        "category": "Complete Dentures: Postinsertion Problems",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 47,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/postinsertion-problems-ii-discomfort-appearance-speech-eating-gagging",
+        "order": 47,
+        "tags": [
+          "Complete Dentures: Postinsertion Problems",
+          "prosthodontics",
+          "postinsertion-problems-ii-discomfort-appearance-speech-eating-gagging"
+        ]
+      },
+      {
+        "id": "tissue-conditioners",
+        "title": "Tissue Conditioners",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 48,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tissue-conditioners",
+        "order": 48,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "tissue-conditioners"
+        ]
+      },
+      {
+        "id": "resilient-liners-permanent-soft-liners",
+        "title": "Resilient Liners (Permanent Soft Liners)",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 49,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/resilient-liners-permanent-soft-liners",
+        "order": 49,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "resilient-liners-permanent-soft-liners"
+        ]
+      },
+      {
+        "id": "relining-rebasing-i-definitions-tissue-changes-indications-preparation",
+        "title": "Relining & Rebasing I: Definitions, Tissue Changes, Indications & Preparation",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 50,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/relining-rebasing-i-definitions-tissue-changes-indications-preparation",
+        "order": 50,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "relining-rebasing-i-definitions-tissue-changes-indications-preparation"
+        ]
+      },
+      {
+        "id": "relining-rebasing-ii-impression-techniques",
+        "title": "Relining & Rebasing II: Impression Techniques",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 51,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/relining-rebasing-ii-impression-techniques",
+        "order": 51,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "relining-rebasing-ii-impression-techniques"
+        ]
+      },
+      {
+        "id": "relining-rebasing-iii-laboratory-procedures",
+        "title": "Relining & Rebasing III: Laboratory Procedures",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 52,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/relining-rebasing-iii-laboratory-procedures",
+        "order": 52,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "relining-rebasing-iii-laboratory-procedures"
+        ]
+      },
+      {
+        "id": "repair-of-complete-dentures",
+        "title": "Repair of Complete Dentures",
+        "category": "Complete Dentures: Refitting and Repair",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 53,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/repair-of-complete-dentures",
+        "order": 53,
+        "tags": [
+          "Complete Dentures: Refitting and Repair",
+          "prosthodontics",
+          "repair-of-complete-dentures"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 54,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 46,
+        "order": 54,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
