@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797912850.9290626",
+  "generatedAt": "1797913997.4419563",
   "portals": {
     "surgery": [
       {
@@ -5511,18 +5511,284 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 32,
-        "readingTime": "32 min read",
+        "id": "necrotizing-ulcerative-periodontitis-nup-relation-to-nug-classification-clinical-microscopic-features-hiv-aids-patients-treatment",
+        "title": "Necrotizing Ulcerative Periodontitis (NUP): Relation to NUG, Classification, Clinical & Microscopic Features, HIV/AIDS Patients & Treatment",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 46,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/necrotizing-ulcerative-periodontitis-nup-relation-to-nug-classification-clinical-microscopic-features-hiv-aids-patients-treatment",
+        "order": 46,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "necrotizing-ulcerative-periodontitis-nup-relation-to-nug-classification-clinical-microscopic-features-hiv-aids-patients-treatment"
+        ]
+      },
+      {
+        "id": "etiology-of-necrotizing-ulcerative-periodontitis-microbial-flora-immunocompromised-status-psychologic-stress-malnutrition",
+        "title": "Etiology of Necrotizing Ulcerative Periodontitis: Microbial Flora, Immunocompromised Status, Psychologic Stress & Malnutrition",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 47,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/etiology-of-necrotizing-ulcerative-periodontitis-microbial-flora-immunocompromised-status-psychologic-stress-malnutrition",
+        "order": 47,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "etiology-of-necrotizing-ulcerative-periodontitis-microbial-flora-immunocompromised-status-psychologic-stress-malnutrition"
+        ]
+      },
+      {
+        "id": "refractory-periodontitis-definition-recurrent-vs-refractory-etiology-microbial-complexes-clinical-features-treatment",
+        "title": "Refractory Periodontitis: Definition, Recurrent vs Refractory, Etiology, Microbial Complexes, Clinical Features & Treatment",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 48,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/refractory-periodontitis-definition-recurrent-vs-refractory-etiology-microbial-complexes-clinical-features-treatment",
+        "order": 48,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "refractory-periodontitis-definition-recurrent-vs-refractory-etiology-microbial-complexes-clinical-features-treatment"
+        ]
+      },
+      {
+        "id": "periodontitis-as-a-manifestation-of-systemic-disease-papillon-lefevre-chediak-higashi-down-syndromes-hypophosphatasia-neutropenia-lad",
+        "title": "Periodontitis as a Manifestation of Systemic Disease: Papillon-Lefevre, Chediak-Higashi & Down Syndromes, Hypophosphatasia, Neutropenia & LAD",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 49,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontitis-as-a-manifestation-of-systemic-disease-papillon-lefevre-chediak-higashi-down-syndromes-hypophosphatasia-neutropenia-lad",
+        "order": 49,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "periodontitis-as-a-manifestation-of-systemic-disease-papillon-lefevre-chediak-higashi-down-syndromes-hypophosphatasia-neutropenia-lad"
+        ]
+      },
+      {
+        "id": "localized-aggressive-periodontitis-localized-juvenile-periodontitis-history-definition-clinical-radiographic-microscopic-features-prevalence",
+        "title": "Localized Aggressive Periodontitis (Localized Juvenile Periodontitis): History, Definition, Clinical, Radiographic & Microscopic Features, Prevalence",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 50,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/localized-aggressive-periodontitis-localized-juvenile-periodontitis-history-definition-clinical-radiographic-microscopic-features-prevalence",
+        "order": 50,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "localized-aggressive-periodontitis-localized-juvenile-periodontitis-history-definition-clinical-radiographic-microscopic-features-prevalence"
+        ]
+      },
+      {
+        "id": "generalized-aggressive-periodontitis-definition-two-gingival-responses-radiographic-findings-prevalence-comparison-with-lap",
+        "title": "Generalized Aggressive Periodontitis: Definition, Two Gingival Responses, Radiographic Findings, Prevalence & Comparison with LAP",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 51,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/generalized-aggressive-periodontitis-definition-two-gingival-responses-radiographic-findings-prevalence-comparison-with-lap",
+        "order": 51,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "generalized-aggressive-periodontitis-definition-two-gingival-responses-radiographic-findings-prevalence-comparison-with-lap"
+        ]
+      },
+      {
+        "id": "risk-factors-pathogenesis-of-aggressive-periodontitis-a-actinomycetemcomitans-immunologic-defects-genetics-smoking",
+        "title": "Risk Factors & Pathogenesis of Aggressive Periodontitis: A. actinomycetemcomitans, Immunologic Defects, Genetics & Smoking",
+        "category": "Periodontal Diseases",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 52,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/risk-factors-pathogenesis-of-aggressive-periodontitis-a-actinomycetemcomitans-immunologic-defects-genetics-smoking",
+        "order": 52,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "risk-factors-pathogenesis-of-aggressive-periodontitis-a-actinomycetemcomitans-immunologic-defects-genetics-smoking"
+        ]
+      },
+      {
+        "id": "treatment-of-aggressive-periodontitis-ecp-extraction-standard-therapy-antibiotics-current-approach-full-mouth-disinfection",
+        "title": "Treatment of Aggressive Periodontitis (ECP): Extraction, Standard Therapy, Antibiotics, Current Approach & Full Mouth Disinfection",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 53,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/treatment-of-aggressive-periodontitis-ecp-extraction-standard-therapy-antibiotics-current-approach-full-mouth-disinfection",
+        "order": 53,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "treatment-of-aggressive-periodontitis-ecp-extraction-standard-therapy-antibiotics-current-approach-full-mouth-disinfection"
+        ]
+      },
+      {
+        "id": "hiv-infection-aids-for-the-periodontist-pathogenesis-transmission-epidemiology-cdc-classification-diagnostic-tests-haart",
+        "title": "HIV Infection & AIDS for the Periodontist: Pathogenesis, Transmission, Epidemiology, CDC Classification, Diagnostic Tests & HAART",
+        "category": "Periodontal Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 54,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/hiv-infection-aids-for-the-periodontist-pathogenesis-transmission-epidemiology-cdc-classification-diagnostic-tests-haart",
+        "order": 54,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "hiv-infection-aids-for-the-periodontist-pathogenesis-transmission-epidemiology-cdc-classification-diagnostic-tests-haart"
+        ]
+      },
+      {
+        "id": "oral-manifestations-of-hiv-lesion-groups-oral-candidiasis-types-diagnosis-antifungal-regimens-oral-hairy-leukoplakia",
+        "title": "Oral Manifestations of HIV: Lesion Groups, Oral Candidiasis (Types, Diagnosis, Antifungal Regimens) & Oral Hairy Leukoplakia",
+        "category": "Periodontal Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 55,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/oral-manifestations-of-hiv-lesion-groups-oral-candidiasis-types-diagnosis-antifungal-regimens-oral-hairy-leukoplakia",
+        "order": 55,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "oral-manifestations-of-hiv-lesion-groups-oral-candidiasis-types-diagnosis-antifungal-regimens-oral-hairy-leukoplakia"
+        ]
+      },
+      {
+        "id": "kaposi-s-sarcoma-non-hodgkin-s-lymphoma-bacillary-epithelioid-angiomatosis-oral-hyperpigmentation-in-hiv",
+        "title": "Kaposi's Sarcoma, Non-Hodgkin's Lymphoma, Bacillary (Epithelioid) Angiomatosis & Oral Hyperpigmentation in HIV",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 56,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/kaposi-s-sarcoma-non-hodgkin-s-lymphoma-bacillary-epithelioid-angiomatosis-oral-hyperpigmentation-in-hiv",
+        "order": 56,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "kaposi-s-sarcoma-non-hodgkin-s-lymphoma-bacillary-epithelioid-angiomatosis-oral-hyperpigmentation-in-hiv"
+        ]
+      },
+      {
+        "id": "atypical-oral-ulcers-in-hiv-herpetic-aphthous-cmv-neutropenic-dental-treatment-complications-adverse-drug-effects",
+        "title": "Atypical Oral Ulcers in HIV (Herpetic, Aphthous, CMV, Neutropenic), Dental Treatment Complications & Adverse Drug Effects",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 57,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/atypical-oral-ulcers-in-hiv-herpetic-aphthous-cmv-neutropenic-dental-treatment-complications-adverse-drug-effects",
+        "order": 57,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "atypical-oral-ulcers-in-hiv-herpetic-aphthous-cmv-neutropenic-dental-treatment-complications-adverse-drug-effects"
+        ]
+      },
+      {
+        "id": "gingival-periodontal-diseases-in-hiv-linear-gingival-erythema-nug-nup-necrotizing-ulcerative-stomatitis-chronic-periodontitis",
+        "title": "Gingival & Periodontal Diseases in HIV: Linear Gingival Erythema, NUG, NUP, Necrotizing Ulcerative Stomatitis & Chronic Periodontitis",
+        "category": "Periodontal Diseases",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 58,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-periodontal-diseases-in-hiv-linear-gingival-erythema-nug-nup-necrotizing-ulcerative-stomatitis-chronic-periodontitis",
+        "order": 58,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "gingival-periodontal-diseases-in-hiv-linear-gingival-erythema-nug-nup-necrotizing-ulcerative-stomatitis-chronic-periodontitis"
+        ]
+      },
+      {
+        "id": "periodontal-treatment-protocol-for-the-hiv-positive-patient-health-status-infection-control-goals-maintenance-psychologic-factors",
+        "title": "Periodontal Treatment Protocol for the HIV-Positive Patient: Health Status, Infection Control, Goals, Maintenance & Psychologic Factors",
+        "category": "Periodontal Diseases",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 59,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-treatment-protocol-for-the-hiv-positive-patient-health-status-infection-control-goals-maintenance-psychologic-factors",
+        "order": 59,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "periodontal-treatment-protocol-for-the-hiv-positive-patient-health-status-infection-control-goals-maintenance-psychologic-factors"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 38,
+        "readingTime": "38 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 60,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 46,
+        "order": 60,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
