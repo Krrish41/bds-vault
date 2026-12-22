@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797899320.096421",
+  "generatedAt": "1797900599.9508226",
   "portals": {
     "surgery": [
       {
@@ -3119,22 +3119,22 @@
         ]
       },
       {
-        "id": "cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry",
-        "title": "Cephalometrics: History, Types of Cephalograms, Uses, Cephalostat and Errors in Cephalometry",
+        "id": "cephalometrics-history-types-of-cephalograms-applications-cephalostat-and-errors",
+        "title": "Cephalometrics: History, Types of Cephalograms, Applications, Cephalostat and Errors",
         "category": "Diagnosis",
-        "readMinutes": 6,
-        "readingTime": "6 min read",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 11,
         "type": "essay",
-        "url": "https://krrish41.github.io/orthodontics/#/topic/cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cephalometrics-history-types-of-cephalograms-applications-cephalostat-and-errors",
         "order": 11,
         "tags": [
           "Diagnosis",
           "ortho",
-          "cephalometrics-history-types-of-cephalograms-uses-cephalostat-and-errors-in-cephalometry"
+          "cephalometrics-history-types-of-cephalograms-applications-cephalostat-and-errors"
         ]
       },
       {
@@ -3160,8 +3160,8 @@
         "id": "downs-analysis",
         "title": "Downs Analysis",
         "category": "Diagnosis",
-        "readMinutes": 7,
-        "readingTime": "7 min read",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
@@ -3179,8 +3179,8 @@
         "id": "steiner-analysis-tweed-analysis-and-the-wits-appraisal",
         "title": "Steiner Analysis, Tweed Analysis and the Wits Appraisal",
         "category": "Diagnosis",
-        "readMinutes": 8,
-        "readingTime": "8 min read",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
@@ -3195,18 +3195,132 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "skeletal-maturity-indicators-importance-methods-hand-wrist-radiographs-and-anatomy",
+        "title": "Skeletal Maturity Indicators: Importance, Methods, Hand-Wrist Radiographs and Anatomy",
+        "category": "Diagnosis",
         "readMinutes": 6,
         "readingTime": "6 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 15,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/skeletal-maturity-indicators-importance-methods-hand-wrist-radiographs-and-anatomy",
+        "order": 15,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "skeletal-maturity-indicators-importance-methods-hand-wrist-radiographs-and-anatomy"
+        ]
+      },
+      {
+        "id": "hand-wrist-methods-greulich-and-pyle-bjork-grave-and-brown-singer-fishman-hagg-and-taranger",
+        "title": "Hand-Wrist Methods: Greulich and Pyle, Bjork Grave and Brown, Singer, Fishman, Hagg and Taranger",
+        "category": "Diagnosis",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 16,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/hand-wrist-methods-greulich-and-pyle-bjork-grave-and-brown-singer-fishman-hagg-and-taranger",
+        "order": 16,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "hand-wrist-methods-greulich-and-pyle-bjork-grave-and-brown-singer-fishman-hagg-and-taranger"
+        ]
+      },
+      {
+        "id": "cervical-vertebrae-maturation-hassel-and-farman-and-tooth-mineralization-as-maturity-indicators",
+        "title": "Cervical Vertebrae Maturation (Hassel and Farman) and Tooth Mineralization as Maturity Indicators",
+        "category": "Diagnosis",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 17,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/cervical-vertebrae-maturation-hassel-and-farman-and-tooth-mineralization-as-maturity-indicators",
+        "order": 17,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "cervical-vertebrae-maturation-hassel-and-farman-and-tooth-mineralization-as-maturity-indicators"
+        ]
+      },
+      {
+        "id": "model-analysis-carey-s-analysis-and-ashley-howe-s-analysis",
+        "title": "Model Analysis: Carey's Analysis and Ashley Howe's Analysis",
+        "category": "Diagnosis",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 18,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/model-analysis-carey-s-analysis-and-ashley-howe-s-analysis",
+        "order": 18,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "model-analysis-carey-s-analysis-and-ashley-howe-s-analysis"
+        ]
+      },
+      {
+        "id": "arch-width-analyses-pont-s-analysis-linder-harth-index-and-korkhaus-analysis",
+        "title": "Arch Width Analyses: Pont's Analysis, Linder Harth Index and Korkhaus Analysis",
+        "category": "Diagnosis",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 19,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/arch-width-analyses-pont-s-analysis-linder-harth-index-and-korkhaus-analysis",
+        "order": 19,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "arch-width-analyses-pont-s-analysis-linder-harth-index-and-korkhaus-analysis"
+        ]
+      },
+      {
+        "id": "bolton-s-tooth-size-analysis-and-mixed-dentition-analysis-moyers-and-radiographic-method",
+        "title": "Bolton's Tooth Size Analysis and Mixed Dentition Analysis (Moyers and Radiographic Method)",
+        "category": "Diagnosis",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 20,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/bolton-s-tooth-size-analysis-and-mixed-dentition-analysis-moyers-and-radiographic-method",
+        "order": 20,
+        "tags": [
+          "Diagnosis",
+          "ortho",
+          "bolton-s-tooth-size-analysis-and-mixed-dentition-analysis-moyers-and-radiographic-method"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 21,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 15,
+        "order": 21,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
