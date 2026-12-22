@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797927815.7072098",
+  "generatedAt": "1797929846.7092974",
   "portals": {
     "surgery": [
       {
@@ -5699,18 +5699,911 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 33,
-        "readingTime": "33 min read",
+        "id": "trigeminal-neuralgia-definition-history-etiology-and-pathogenesis",
+        "title": "Trigeminal Neuralgia: Definition, History, Etiology and Pathogenesis",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
         "chapter": 198,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/trigeminal-neuralgia-definition-history-etiology-and-pathogenesis",
+        "order": 198,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "trigeminal-neuralgia-definition-history-etiology-and-pathogenesis"
+        ]
+      },
+      {
+        "id": "trigeminal-neuralgia-general-and-clinical-characteristics",
+        "title": "Trigeminal Neuralgia: General and Clinical Characteristics",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 199,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/trigeminal-neuralgia-general-and-clinical-characteristics",
+        "order": 199,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "trigeminal-neuralgia-general-and-clinical-characteristics"
+        ]
+      },
+      {
+        "id": "diagnosis-of-trigeminal-neuralgia-criteria-algorithm-and-diagnostic-blocks",
+        "title": "Diagnosis of Trigeminal Neuralgia: Criteria, Algorithm and Diagnostic Blocks",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 200,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/diagnosis-of-trigeminal-neuralgia-criteria-algorithm-and-diagnostic-blocks",
+        "order": 200,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "diagnosis-of-trigeminal-neuralgia-criteria-algorithm-and-diagnostic-blocks"
+        ]
+      },
+      {
+        "id": "medical-management-of-trigeminal-neuralgia",
+        "title": "Medical Management of Trigeminal Neuralgia",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 201,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/medical-management-of-trigeminal-neuralgia",
+        "order": 201,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "medical-management-of-trigeminal-neuralgia"
+        ]
+      },
+      {
+        "id": "surgical-treatment-of-trigeminal-neuralgia-peripheral-injections-neurectomy-cryotherapy-and-radiofrequency",
+        "title": "Surgical Treatment of Trigeminal Neuralgia: Peripheral Injections, Neurectomy, Cryotherapy and Radiofrequency",
+        "category": "Facial Neuropathology",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 202,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-treatment-of-trigeminal-neuralgia-peripheral-injections-neurectomy-cryotherapy-and-radiofrequency",
+        "order": 202,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "surgical-treatment-of-trigeminal-neuralgia-peripheral-injections-neurectomy-cryotherapy-and-radiofrequency"
+        ]
+      },
+      {
+        "id": "gasserian-ganglion-procedures-hartel-s-points-glycerol-radiofrequency-and-balloon-compression",
+        "title": "Gasserian Ganglion Procedures: Hartel's Points, Glycerol, Radiofrequency and Balloon Compression",
+        "category": "Facial Neuropathology",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 203,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/gasserian-ganglion-procedures-hartel-s-points-glycerol-radiofrequency-and-balloon-compression",
+        "order": 203,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "gasserian-ganglion-procedures-hartel-s-points-glycerol-radiofrequency-and-balloon-compression"
+        ]
+      },
+      {
+        "id": "intracranial-procedures-microvascular-decompression-root-section-tractotomy-and-gamma-knife",
+        "title": "Intracranial Procedures: Microvascular Decompression, Root Section, Tractotomy and Gamma Knife",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 204,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/intracranial-procedures-microvascular-decompression-root-section-tractotomy-and-gamma-knife",
+        "order": 204,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "intracranial-procedures-microvascular-decompression-root-section-tractotomy-and-gamma-knife"
+        ]
+      },
+      {
+        "id": "sensory-disturbances-terminology-etiology-and-incidence-of-trigeminal-nerve-injury",
+        "title": "Sensory Disturbances: Terminology, Etiology and Incidence of Trigeminal Nerve Injury",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 205,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/sensory-disturbances-terminology-etiology-and-incidence-of-trigeminal-nerve-injury",
+        "order": 205,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "sensory-disturbances-terminology-etiology-and-incidence-of-trigeminal-nerve-injury"
+        ]
+      },
+      {
+        "id": "classification-of-nerve-injuries-seddon-and-sunderland",
+        "title": "Classification of Nerve Injuries: Seddon and Sunderland",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 206,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/classification-of-nerve-injuries-seddon-and-sunderland",
+        "order": 206,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "classification-of-nerve-injuries-seddon-and-sunderland"
+        ]
+      },
+      {
+        "id": "neuritis-neuropathic-events-and-traumatic-neuromas",
+        "title": "Neuritis, Neuropathic Events and Traumatic Neuromas",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 207,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/neuritis-neuropathic-events-and-traumatic-neuromas",
+        "order": 207,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "neuritis-neuropathic-events-and-traumatic-neuromas"
+        ]
+      },
+      {
+        "id": "evaluation-of-trigeminal-nerve-injury-and-clinical-neurosensory-testing",
+        "title": "Evaluation of Trigeminal Nerve Injury and Clinical Neurosensory Testing",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 208,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/evaluation-of-trigeminal-nerve-injury-and-clinical-neurosensory-testing",
+        "order": 208,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "evaluation-of-trigeminal-nerve-injury-and-clinical-neurosensory-testing"
+        ]
+      },
+      {
+        "id": "management-of-nerve-injuries-microneurosurgery-grafts-and-nerve-guidance",
+        "title": "Management of Nerve Injuries: Microneurosurgery, Grafts and Nerve Guidance",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 209,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-nerve-injuries-microneurosurgery-grafts-and-nerve-guidance",
+        "order": 209,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "management-of-nerve-injuries-microneurosurgery-grafts-and-nerve-guidance"
+        ]
+      },
+      {
+        "id": "facial-nerve-roots-course-branches-and-ganglia",
+        "title": "Facial Nerve: Roots, Course, Branches and Ganglia",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 210,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/facial-nerve-roots-course-branches-and-ganglia",
+        "order": 210,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "facial-nerve-roots-course-branches-and-ganglia"
+        ]
+      },
+      {
+        "id": "facial-paralysis-upper-and-lower-motor-neuron-types-signs-and-associated-syndromes",
+        "title": "Facial Paralysis: Upper and Lower Motor Neuron Types, Signs and Associated Syndromes",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 211,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/facial-paralysis-upper-and-lower-motor-neuron-types-signs-and-associated-syndromes",
+        "order": 211,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "facial-paralysis-upper-and-lower-motor-neuron-types-signs-and-associated-syndromes"
+        ]
+      },
+      {
+        "id": "etiology-of-facial-paralysis-iatrogenic-injury-and-local-anesthetic-palsy",
+        "title": "Etiology of Facial Paralysis, Iatrogenic Injury and Local Anesthetic Palsy",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 212,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/etiology-of-facial-paralysis-iatrogenic-injury-and-local-anesthetic-palsy",
+        "order": 212,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "etiology-of-facial-paralysis-iatrogenic-injury-and-local-anesthetic-palsy"
+        ]
+      },
+      {
+        "id": "evaluation-of-facial-nerve-function-house-brackmann-grading-and-prognosis",
+        "title": "Evaluation of Facial Nerve Function, House-Brackmann Grading and Prognosis",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 213,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/evaluation-of-facial-nerve-function-house-brackmann-grading-and-prognosis",
+        "order": 213,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "evaluation-of-facial-nerve-function-house-brackmann-grading-and-prognosis"
+        ]
+      },
+      {
+        "id": "surgical-treatment-of-facial-nerve-injury-repair-grafting-reanimation-and-masking",
+        "title": "Surgical Treatment of Facial Nerve Injury: Repair, Grafting, Reanimation and Masking",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 214,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-treatment-of-facial-nerve-injury-repair-grafting-reanimation-and-masking",
+        "order": 214,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "surgical-treatment-of-facial-nerve-injury-repair-grafting-reanimation-and-masking"
+        ]
+      },
+      {
+        "id": "bell-s-palsy-and-ramsay-hunt-syndrome",
+        "title": "Bell's Palsy and Ramsay-Hunt Syndrome",
+        "category": "Facial Neuropathology",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 215,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/bell-s-palsy-and-ramsay-hunt-syndrome",
+        "order": 215,
+        "tags": [
+          "Facial Neuropathology",
+          "omfs",
+          "bell-s-palsy-and-ramsay-hunt-syndrome"
+        ]
+      },
+      {
+        "id": "premalignant-lesions-and-conditions-definitions-who-classification-and-risk",
+        "title": "Premalignant Lesions and Conditions: Definitions, WHO Classification and Risk",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 216,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/premalignant-lesions-and-conditions-definitions-who-classification-and-risk",
+        "order": 216,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "premalignant-lesions-and-conditions-definitions-who-classification-and-risk"
+        ]
+      },
+      {
+        "id": "leukoplakia-definition-etiology-clinical-types-and-histopathology",
+        "title": "Leukoplakia: Definition, Etiology, Clinical Types and Histopathology",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 217,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/leukoplakia-definition-etiology-clinical-types-and-histopathology",
+        "order": 217,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "leukoplakia-definition-etiology-clinical-types-and-histopathology"
+        ]
+      },
+      {
+        "id": "management-of-leukoplakia-medical-therapy-and-surgical-removal",
+        "title": "Management of Leukoplakia: Medical Therapy and Surgical Removal",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 218,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-leukoplakia-medical-therapy-and-surgical-removal",
+        "order": 218,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "management-of-leukoplakia-medical-therapy-and-surgical-removal"
+        ]
+      },
+      {
+        "id": "erythroplakia",
+        "title": "Erythroplakia",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 219,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/erythroplakia",
+        "order": 219,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "erythroplakia"
+        ]
+      },
+      {
+        "id": "oral-submucous-fibrosis-etiopathogenesis-and-clinical-features",
+        "title": "Oral Submucous Fibrosis: Etiopathogenesis and Clinical Features",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 220,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/oral-submucous-fibrosis-etiopathogenesis-and-clinical-features",
+        "order": 220,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "oral-submucous-fibrosis-etiopathogenesis-and-clinical-features"
+        ]
+      },
+      {
+        "id": "oral-submucous-fibrosis-clinical-and-histological-classifications",
+        "title": "Oral Submucous Fibrosis: Clinical and Histological Classifications",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 221,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/oral-submucous-fibrosis-clinical-and-histological-classifications",
+        "order": 221,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "oral-submucous-fibrosis-clinical-and-histological-classifications"
+        ]
+      },
+      {
+        "id": "management-of-oral-submucous-fibrosis",
+        "title": "Management of Oral Submucous Fibrosis",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 222,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-oral-submucous-fibrosis",
+        "order": 222,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "management-of-oral-submucous-fibrosis"
+        ]
+      },
+      {
+        "id": "oral-lichen-planus-grinspan-s-syndrome-and-lichenoid-reaction",
+        "title": "Oral Lichen Planus, Grinspan's Syndrome and Lichenoid Reaction",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 223,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/oral-lichen-planus-grinspan-s-syndrome-and-lichenoid-reaction",
+        "order": 223,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "oral-lichen-planus-grinspan-s-syndrome-and-lichenoid-reaction"
+        ]
+      },
+      {
+        "id": "oral-cancer-incidence-anatomical-subsites-and-etiology",
+        "title": "Oral Cancer: Incidence, Anatomical Subsites and Etiology",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 224,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/oral-cancer-incidence-anatomical-subsites-and-etiology",
+        "order": 224,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "oral-cancer-incidence-anatomical-subsites-and-etiology"
+        ]
+      },
+      {
+        "id": "oral-cancer-routes-of-spread-clinical-features-and-biopsy",
+        "title": "Oral Cancer: Routes of Spread, Clinical Features and Biopsy",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 225,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/oral-cancer-routes-of-spread-clinical-features-and-biopsy",
+        "order": 225,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "oral-cancer-routes-of-spread-clinical-features-and-biopsy"
+        ]
+      },
+      {
+        "id": "imaging-fnac-and-tnm-staging-of-oral-cancer",
+        "title": "Imaging, FNAC and TNM Staging of Oral Cancer",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 226,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/imaging-fnac-and-tnm-staging-of-oral-cancer",
+        "order": 226,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "imaging-fnac-and-tnm-staging-of-oral-cancer"
+        ]
+      },
+      {
+        "id": "management-of-oral-cancer-principles-early-stage-radiotherapy-and-brachytherapy",
+        "title": "Management of Oral Cancer: Principles, Early Stage, Radiotherapy and Brachytherapy",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 227,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-oral-cancer-principles-early-stage-radiotherapy-and-brachytherapy",
+        "order": 227,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "management-of-oral-cancer-principles-early-stage-radiotherapy-and-brachytherapy"
+        ]
+      },
+      {
+        "id": "surgical-resection-margins-approaches-mandibulectomy-and-composite-resection",
+        "title": "Surgical Resection: Margins, Approaches, Mandibulectomy and Composite Resection",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 228,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-resection-margins-approaches-mandibulectomy-and-composite-resection",
+        "order": 228,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "surgical-resection-margins-approaches-mandibulectomy-and-composite-resection"
+        ]
+      },
+      {
+        "id": "reconstruction-after-oral-cancer-surgery",
+        "title": "Reconstruction After Oral Cancer Surgery",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 229,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/reconstruction-after-oral-cancer-surgery",
+        "order": 229,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "reconstruction-after-oral-cancer-surgery"
+        ]
+      },
+      {
+        "id": "neck-lymph-nodes-examination-levels-and-management",
+        "title": "Neck Lymph Nodes: Examination, Levels and Management",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 230,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/neck-lymph-nodes-examination-levels-and-management",
+        "order": 230,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "neck-lymph-nodes-examination-levels-and-management"
+        ]
+      },
+      {
+        "id": "neck-dissection-classification-and-skin-incisions",
+        "title": "Neck Dissection: Classification and Skin Incisions",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 231,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/neck-dissection-classification-and-skin-incisions",
+        "order": 231,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "neck-dissection-classification-and-skin-incisions"
+        ]
+      },
+      {
+        "id": "adjuvant-therapy-survival-and-the-role-of-the-dental-practitioner",
+        "title": "Adjuvant Therapy, Survival and the Role of the Dental Practitioner",
+        "category": "Premalignancy and Oral Cancer",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 232,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/adjuvant-therapy-survival-and-the-role-of-the-dental-practitioner",
+        "order": 232,
+        "tags": [
+          "Premalignancy and Oral Cancer",
+          "omfs",
+          "adjuvant-therapy-survival-and-the-role-of-the-dental-practitioner"
+        ]
+      },
+      {
+        "id": "dental-implants-history-definitions-and-osseointegration",
+        "title": "Dental Implants: History, Definitions and Osseointegration",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 233,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/dental-implants-history-definitions-and-osseointegration",
+        "order": 233,
+        "tags": [
+          "Implants",
+          "omfs",
+          "dental-implants-history-definitions-and-osseointegration"
+        ]
+      },
+      {
+        "id": "implant-rationale-and-classification-by-placement-and-bone-volume",
+        "title": "Implant Rationale and Classification by Placement and Bone Volume",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 234,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/implant-rationale-and-classification-by-placement-and-bone-volume",
+        "order": 234,
+        "tags": [
+          "Implants",
+          "omfs",
+          "implant-rationale-and-classification-by-placement-and-bone-volume"
+        ]
+      },
+      {
+        "id": "bone-density-prosthetic-options-and-loading-protocols",
+        "title": "Bone Density, Prosthetic Options and Loading Protocols",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 235,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/bone-density-prosthetic-options-and-loading-protocols",
+        "order": 235,
+        "tags": [
+          "Implants",
+          "omfs",
+          "bone-density-prosthetic-options-and-loading-protocols"
+        ]
+      },
+      {
+        "id": "implant-materials-and-titanium-surfaces",
+        "title": "Implant Materials and Titanium Surfaces",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 236,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/implant-materials-and-titanium-surfaces",
+        "order": 236,
+        "tags": [
+          "Implants",
+          "omfs",
+          "implant-materials-and-titanium-surfaces"
+        ]
+      },
+      {
+        "id": "advantages-of-implants-and-parts-of-an-implant-system",
+        "title": "Advantages of Implants and Parts of an Implant System",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 237,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advantages-of-implants-and-parts-of-an-implant-system",
+        "order": 237,
+        "tags": [
+          "Implants",
+          "omfs",
+          "advantages-of-implants-and-parts-of-an-implant-system"
+        ]
+      },
+      {
+        "id": "patient-selection-contraindications-and-clinical-examination",
+        "title": "Patient Selection, Contraindications and Clinical Examination",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 238,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/patient-selection-contraindications-and-clinical-examination",
+        "order": 238,
+        "tags": [
+          "Implants",
+          "omfs",
+          "patient-selection-contraindications-and-clinical-examination"
+        ]
+      },
+      {
+        "id": "radiographic-assessment-and-treatment-sequence-in-implant-dentistry",
+        "title": "Radiographic Assessment and Treatment Sequence in Implant Dentistry",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 239,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/radiographic-assessment-and-treatment-sequence-in-implant-dentistry",
+        "order": 239,
+        "tags": [
+          "Implants",
+          "omfs",
+          "radiographic-assessment-and-treatment-sequence-in-implant-dentistry"
+        ]
+      },
+      {
+        "id": "armamentarium-surgical-principles-thermal-injury-and-primary-stability",
+        "title": "Armamentarium, Surgical Principles, Thermal Injury and Primary Stability",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 240,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/armamentarium-surgical-principles-thermal-injury-and-primary-stability",
+        "order": 240,
+        "tags": [
+          "Implants",
+          "omfs",
+          "armamentarium-surgical-principles-thermal-injury-and-primary-stability"
+        ]
+      },
+      {
+        "id": "surgical-guides-preoperative-care-anesthesia-incisions-and-flap-designs",
+        "title": "Surgical Guides, Preoperative Care, Anesthesia, Incisions and Flap Designs",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 241,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-guides-preoperative-care-anesthesia-incisions-and-flap-designs",
+        "order": 241,
+        "tags": [
+          "Implants",
+          "omfs",
+          "surgical-guides-preoperative-care-anesthesia-incisions-and-flap-designs"
+        ]
+      },
+      {
+        "id": "drilling-insertion-postoperative-care-second-stage-and-impressions",
+        "title": "Drilling, Insertion, Postoperative Care, Second Stage and Impressions",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 242,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/drilling-insertion-postoperative-care-second-stage-and-impressions",
+        "order": 242,
+        "tags": [
+          "Implants",
+          "omfs",
+          "drilling-insertion-postoperative-care-second-stage-and-impressions"
+        ]
+      },
+      {
+        "id": "surgical-complications-of-implant-therapy",
+        "title": "Surgical Complications of Implant Therapy",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 243,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/surgical-complications-of-implant-therapy",
+        "order": 243,
+        "tags": [
+          "Implants",
+          "omfs",
+          "surgical-complications-of-implant-therapy"
+        ]
+      },
+      {
+        "id": "peri-implantitis-explantation-prosthetic-complications-and-maintenance",
+        "title": "Peri-implantitis, Explantation, Prosthetic Complications and Maintenance",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 244,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/peri-implantitis-explantation-prosthetic-complications-and-maintenance",
+        "order": 244,
+        "tags": [
+          "Implants",
+          "omfs",
+          "peri-implantitis-explantation-prosthetic-complications-and-maintenance"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 36,
+        "readingTime": "36 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 245,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 198,
+        "order": 245,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
