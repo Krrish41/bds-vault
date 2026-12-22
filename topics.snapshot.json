@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797925925.455321",
+  "generatedAt": "1797927009.459967",
   "portals": {
     "surgery": [
       {
@@ -7926,18 +7926,189 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 19,
-        "readingTime": "19 min read",
+        "id": "orthodontic-appliances-classification-removable-versus-fixed-and-ideal-requirements",
+        "title": "Orthodontic Appliances: Classification, Removable versus Fixed and Ideal Requirements",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 44,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/orthodontic-appliances-classification-removable-versus-fixed-and-ideal-requirements",
+        "order": 44,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "orthodontic-appliances-classification-removable-versus-fixed-and-ideal-requirements"
+        ]
+      },
+      {
+        "id": "removable-appliances-action-components-and-clasps",
+        "title": "Removable Appliances: Action, Components and Clasps",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 45,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/removable-appliances-action-components-and-clasps",
+        "order": 45,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "removable-appliances-action-components-and-clasps"
+        ]
+      },
+      {
+        "id": "active-components-labial-bows",
+        "title": "Active Components: Labial Bows",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 46,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/active-components-labial-bows",
+        "order": 46,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "active-components-labial-bows"
+        ]
+      },
+      {
+        "id": "active-components-springs-and-canine-retractors",
+        "title": "Active Components: Springs and Canine Retractors",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 47,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/active-components-springs-and-canine-retractors",
+        "order": 47,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "active-components-springs-and-canine-retractors"
+        ]
+      },
+      {
+        "id": "screws-elastics-base-plate-and-clinical-management-of-removable-appliances",
+        "title": "Screws, Elastics, Base Plate and Clinical Management of Removable Appliances",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 48,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/screws-elastics-base-plate-and-clinical-management-of-removable-appliances",
+        "order": 48,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "screws-elastics-base-plate-and-clinical-management-of-removable-appliances"
+        ]
+      },
+      {
+        "id": "fixed-appliances-tooth-movements-banding-and-bonding",
+        "title": "Fixed Appliances: Tooth Movements, Banding and Bonding",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 49,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/fixed-appliances-tooth-movements-banding-and-bonding",
+        "order": 49,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "fixed-appliances-tooth-movements-banding-and-bonding"
+        ]
+      },
+      {
+        "id": "passive-components-of-fixed-appliances-bands-brackets-and-attachments",
+        "title": "Passive Components of Fixed Appliances: Bands, Brackets and Attachments",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 50,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/passive-components-of-fixed-appliances-bands-brackets-and-attachments",
+        "order": 50,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "passive-components-of-fixed-appliances-bands-brackets-and-attachments"
+        ]
+      },
+      {
+        "id": "active-components-of-fixed-appliances-arch-wires-elastics-springs-and-separators",
+        "title": "Active Components of Fixed Appliances: Arch Wires, Elastics, Springs and Separators",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 51,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/active-components-of-fixed-appliances-arch-wires-elastics-springs-and-separators",
+        "order": 51,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "active-components-of-fixed-appliances-arch-wires-elastics-springs-and-separators"
+        ]
+      },
+      {
+        "id": "fixed-appliance-techniques-and-stages-of-treatment",
+        "title": "Fixed Appliance Techniques and Stages of Treatment",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 52,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/fixed-appliance-techniques-and-stages-of-treatment",
+        "order": 52,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "fixed-appliance-techniques-and-stages-of-treatment"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 22,
+        "readingTime": "22 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 53,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 44,
+        "order": 53,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
