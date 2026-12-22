@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797947517.9416564",
+  "generatedAt": "1797949330.5236726",
   "portals": {
     "surgery": [
       {
@@ -10926,18 +10926,436 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 62,
-        "readingTime": "62 min read",
+        "id": "phase-ii-periodontal-therapy-objectives-classification-results-of-pocket-therapy-pocket-elimination-versus-maintenance",
+        "title": "Phase II Periodontal Therapy: Objectives, Classification, Results of Pocket Therapy & Pocket Elimination Versus Maintenance",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 113,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/phase-ii-periodontal-therapy-objectives-classification-results-of-pocket-therapy-pocket-elimination-versus-maintenance",
+        "order": 113,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "phase-ii-periodontal-therapy-objectives-classification-results-of-pocket-therapy-pocket-elimination-versus-maintenance"
+        ]
+      },
+      {
+        "id": "selecting-the-surgical-method-reevaluation-critical-zones-indications-contraindications-approaches-to-specific-pocket-problems",
+        "title": "Selecting the Surgical Method: Reevaluation, Critical Zones, Indications, Contraindications & Approaches to Specific Pocket Problems",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 114,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/selecting-the-surgical-method-reevaluation-critical-zones-indications-contraindications-approaches-to-specific-pocket-problems",
+        "order": 114,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "selecting-the-surgical-method-reevaluation-critical-zones-indications-contraindications-approaches-to-specific-pocket-problems"
+        ]
+      },
+      {
+        "id": "general-principles-of-periodontal-surgery-patient-preparation-sedation-tissue-management-hemostasis-hospital-surgery",
+        "title": "General Principles of Periodontal Surgery: Patient Preparation, Sedation, Tissue Management, Hemostasis & Hospital Surgery",
+        "category": "Surgical Therapy",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 115,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/general-principles-of-periodontal-surgery-patient-preparation-sedation-tissue-management-hemostasis-hospital-surgery",
+        "order": 115,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "general-principles-of-periodontal-surgery-patient-preparation-sedation-tissue-management-hemostasis-hospital-surgery"
+        ]
+      },
+      {
+        "id": "periodontal-dressings-packs-functions-types-composition-application-removal-postoperative-instructions",
+        "title": "Periodontal Dressings (Packs): Functions, Types, Composition, Application, Removal & Postoperative Instructions",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 116,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-dressings-packs-functions-types-composition-application-removal-postoperative-instructions",
+        "order": 116,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "periodontal-dressings-packs-functions-types-composition-application-removal-postoperative-instructions"
+        ]
+      },
+      {
+        "id": "complications-after-periodontal-surgery-management-of-postoperative-pain-root-hypersensitivity",
+        "title": "Complications After Periodontal Surgery, Management of Postoperative Pain & Root Hypersensitivity",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 117,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/complications-after-periodontal-surgery-management-of-postoperative-pain-root-hypersensitivity",
+        "order": 117,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "complications-after-periodontal-surgery-management-of-postoperative-pain-root-hypersensitivity"
+        ]
+      },
+      {
+        "id": "periodontal-surgical-instruments-knives-blades-electrosurgery-elevators-chisels-forceps-needleholders",
+        "title": "Periodontal Surgical Instruments: Knives, Blades, Electrosurgery, Elevators, Chisels, Forceps & Needleholders",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 118,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-surgical-instruments-knives-blades-electrosurgery-elevators-chisels-forceps-needleholders",
+        "order": 118,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "periodontal-surgical-instruments-knives-blades-electrosurgery-elevators-chisels-forceps-needleholders"
+        ]
+      },
+      {
+        "id": "surgical-anatomy-of-the-periodontium-landmarks-of-the-mandible-and-maxilla-tori-muscle-attachments",
+        "title": "Surgical Anatomy of the Periodontium: Landmarks of the Mandible and Maxilla, Tori & Muscle Attachments",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 119,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/surgical-anatomy-of-the-periodontium-landmarks-of-the-mandible-and-maxilla-tori-muscle-attachments",
+        "order": 119,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "surgical-anatomy-of-the-periodontium-landmarks-of-the-mandible-and-maxilla-tori-muscle-attachments"
+        ]
+      },
+      {
+        "id": "anatomic-spaces-near-the-periodontal-surgical-field-boundaries-contents-signs-of-infection-ludwig-s-angina",
+        "title": "Anatomic Spaces Near the Periodontal Surgical Field: Boundaries, Contents, Signs of Infection & Ludwig's Angina",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 120,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/anatomic-spaces-near-the-periodontal-surgical-field-boundaries-contents-signs-of-infection-ludwig-s-angina",
+        "order": 120,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "anatomic-spaces-near-the-periodontal-surgical-field-boundaries-contents-signs-of-infection-ludwig-s-angina"
+        ]
+      },
+      {
+        "id": "gingival-curettage-types-rationale-indications-technique-enap-healing-current-status",
+        "title": "Gingival Curettage: Types, Rationale, Indications, Technique, ENAP, Healing & Current Status",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 121,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-curettage-types-rationale-indications-technique-enap-healing-current-status",
+        "order": 121,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "gingival-curettage-types-rationale-indications-technique-enap-healing-current-status"
+        ]
+      },
+      {
+        "id": "gingivectomy-gingivoplasty-definitions-prerequisites-indications-surgical-technique-healing",
+        "title": "Gingivectomy & Gingivoplasty: Definitions, Prerequisites, Indications, Surgical Technique & Healing",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 122,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingivectomy-gingivoplasty-definitions-prerequisites-indications-surgical-technique-healing",
+        "order": 122,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "gingivectomy-gingivoplasty-definitions-prerequisites-indications-surgical-technique-healing"
+        ]
+      },
+      {
+        "id": "gingivectomy-by-electrosurgery-laser-chemosurgery",
+        "title": "Gingivectomy by Electrosurgery, Laser & Chemosurgery",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 123,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingivectomy-by-electrosurgery-laser-chemosurgery",
+        "order": 123,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "gingivectomy-by-electrosurgery-laser-chemosurgery"
+        ]
+      },
+      {
+        "id": "treatment-of-drug-associated-gingival-enlargement-drug-substitution-plaque-control-gingivectomy-flap",
+        "title": "Treatment of Drug-Associated Gingival Enlargement: Drug Substitution, Plaque Control, Gingivectomy & Flap",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 124,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/treatment-of-drug-associated-gingival-enlargement-drug-substitution-plaque-control-gingivectomy-flap",
+        "order": 124,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "treatment-of-drug-associated-gingival-enlargement-drug-substitution-plaque-control-gingivectomy-flap"
+        ]
+      },
+      {
+        "id": "treatment-of-inflammatory-leukemic-pregnancy-pubertal-gingival-enlargement-and-recurrence",
+        "title": "Treatment of Inflammatory, Leukemic, Pregnancy & Pubertal Gingival Enlargement, and Recurrence",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 125,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/treatment-of-inflammatory-leukemic-pregnancy-pubertal-gingival-enlargement-and-recurrence",
+        "order": 125,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "treatment-of-inflammatory-leukemic-pregnancy-pubertal-gingival-enlargement-and-recurrence"
+        ]
+      },
+      {
+        "id": "the-periodontal-flap-definition-indications-classification-flap-design",
+        "title": "The Periodontal Flap: Definition, Indications, Classification & Flap Design",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 126,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/the-periodontal-flap-definition-indications-classification-flap-design",
+        "order": 126,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "the-periodontal-flap-definition-indications-classification-flap-design"
+        ]
+      },
+      {
+        "id": "incisions-in-periodontal-flap-surgery-elevation-of-the-flap",
+        "title": "Incisions in Periodontal Flap Surgery & Elevation of the Flap",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 127,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/incisions-in-periodontal-flap-surgery-elevation-of-the-flap",
+        "order": 127,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "incisions-in-periodontal-flap-surgery-elevation-of-the-flap"
+        ]
+      },
+      {
+        "id": "suturing-in-periodontal-surgery-principles-materials-needles-knots-techniques",
+        "title": "Suturing in Periodontal Surgery: Principles, Materials, Needles, Knots & Techniques",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 128,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/suturing-in-periodontal-surgery-principles-materials-needles-knots-techniques",
+        "order": 128,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "suturing-in-periodontal-surgery-principles-materials-needles-knots-techniques"
+        ]
+      },
+      {
+        "id": "healing-after-periodontal-flap-surgery",
+        "title": "Healing After Periodontal Flap Surgery",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 129,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/healing-after-periodontal-flap-surgery",
+        "order": 129,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "healing-after-periodontal-flap-surgery"
+        ]
+      },
+      {
+        "id": "modified-widman-flap-choosing-a-flap-technique-for-pocket-therapy",
+        "title": "Modified Widman Flap & Choosing a Flap Technique for Pocket Therapy",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 130,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/modified-widman-flap-choosing-a-flap-technique-for-pocket-therapy",
+        "order": 130,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "modified-widman-flap-choosing-a-flap-technique-for-pocket-therapy"
+        ]
+      },
+      {
+        "id": "undisplaced-flap-palatal-flap-technique-step-by-step",
+        "title": "Undisplaced Flap & Palatal Flap: Technique Step by Step",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 131,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/undisplaced-flap-palatal-flap-technique-step-by-step",
+        "order": 131,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "undisplaced-flap-palatal-flap-technique-step-by-step"
+        ]
+      },
+      {
+        "id": "apically-displaced-flap-purpose-technique-aftercare",
+        "title": "Apically Displaced Flap: Purpose, Technique & Aftercare",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 132,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/apically-displaced-flap-purpose-technique-aftercare",
+        "order": 132,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "apically-displaced-flap-purpose-technique-aftercare"
+        ]
+      },
+      {
+        "id": "flaps-for-reconstructive-surgery-papilla-preservation-flap-conventional-crevicular-flap",
+        "title": "Flaps for Reconstructive Surgery: Papilla Preservation Flap & Conventional Crevicular Flap",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 133,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/flaps-for-reconstructive-surgery-papilla-preservation-flap-conventional-crevicular-flap",
+        "order": 133,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "flaps-for-reconstructive-surgery-papilla-preservation-flap-conventional-crevicular-flap"
+        ]
+      },
+      {
+        "id": "distal-molar-surgery-maxillary-tuberosity-mandibular-retromolar-pad",
+        "title": "Distal Molar Surgery: Maxillary Tuberosity & Mandibular Retromolar Pad",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 134,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/distal-molar-surgery-maxillary-tuberosity-mandibular-retromolar-pad",
+        "order": 134,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "distal-molar-surgery-maxillary-tuberosity-mandibular-retromolar-pad"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 70,
+        "readingTime": "70 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 135,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 113,
+        "order": 135,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
