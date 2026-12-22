@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797937182.6904042",
+  "generatedAt": "1797938259.4454966",
   "portals": {
     "surgery": [
       {
@@ -6744,18 +6744,835 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 36,
-        "readingTime": "36 min read",
+        "id": "hemorrhage-definition-types-and-steps-of-hemostasis",
+        "title": "Hemorrhage: Definition, Types and Steps of Hemostasis",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
         "chapter": 245,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/hemorrhage-definition-types-and-steps-of-hemostasis",
+        "order": 245,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "hemorrhage-definition-types-and-steps-of-hemostasis"
+        ]
+      },
+      {
+        "id": "coagulation-factors-and-the-coagulation-cascade",
+        "title": "Coagulation Factors and the Coagulation Cascade",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 246,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/coagulation-factors-and-the-coagulation-cascade",
+        "order": 246,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "coagulation-factors-and-the-coagulation-cascade"
+        ]
+      },
+      {
+        "id": "evaluation-of-the-bleeding-patient-and-screening-tests-bt-platelets-pt-ptt",
+        "title": "Evaluation of the Bleeding Patient and Screening Tests (BT, Platelets, PT, PTT)",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 247,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/evaluation-of-the-bleeding-patient-and-screening-tests-bt-platelets-pt-ptt",
+        "order": 247,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "evaluation-of-the-bleeding-patient-and-screening-tests-bt-platelets-pt-ptt"
+        ]
+      },
+      {
+        "id": "local-hemostasis-mechanical-and-thermal-methods",
+        "title": "Local Hemostasis: Mechanical and Thermal Methods",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 248,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/local-hemostasis-mechanical-and-thermal-methods",
+        "order": 248,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "local-hemostasis-mechanical-and-thermal-methods"
+        ]
+      },
+      {
+        "id": "chemical-local-hemostatics-and-systemic-agents-blood-products",
+        "title": "Chemical Local Hemostatics and Systemic Agents (Blood Products)",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 249,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/chemical-local-hemostatics-and-systemic-agents-blood-products",
+        "order": 249,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "chemical-local-hemostatics-and-systemic-agents-blood-products"
+        ]
+      },
+      {
+        "id": "control-of-hemorrhage-from-major-arteries-and-arterial-ligation",
+        "title": "Control of Hemorrhage from Major Arteries and Arterial Ligation",
+        "category": "Medical Emergencies",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 250,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/control-of-hemorrhage-from-major-arteries-and-arterial-ligation",
+        "order": 250,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "control-of-hemorrhage-from-major-arteries-and-arterial-ligation"
+        ]
+      },
+      {
+        "id": "hemophilia-a-and-b-severity-factor-replacement-and-dental-management",
+        "title": "Hemophilia A and B: Severity, Factor Replacement and Dental Management",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 251,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/hemophilia-a-and-b-severity-factor-replacement-and-dental-management",
+        "order": 251,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "hemophilia-a-and-b-severity-factor-replacement-and-dental-management"
+        ]
+      },
+      {
+        "id": "von-willebrand-disease-and-acquired-coagulation-disorders-vitamin-k-liver",
+        "title": "Von Willebrand Disease and Acquired Coagulation Disorders (Vitamin K, Liver)",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 252,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/von-willebrand-disease-and-acquired-coagulation-disorders-vitamin-k-liver",
+        "order": 252,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "von-willebrand-disease-and-acquired-coagulation-disorders-vitamin-k-liver"
+        ]
+      },
+      {
+        "id": "management-of-the-patient-on-oral-anticoagulants-and-antiplatelet-drugs-inr",
+        "title": "Management of the Patient on Oral Anticoagulants and Antiplatelet Drugs; INR",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 253,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/management-of-the-patient-on-oral-anticoagulants-and-antiplatelet-drugs-inr",
+        "order": 253,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "management-of-the-patient-on-oral-anticoagulants-and-antiplatelet-drugs-inr"
+        ]
+      },
+      {
+        "id": "shock-definition-classification-hypovolemic-shock-and-its-management",
+        "title": "Shock: Definition, Classification, Hypovolemic Shock and Its Management",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 254,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/shock-definition-classification-hypovolemic-shock-and-its-management",
+        "order": 254,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "shock-definition-classification-hypovolemic-shock-and-its-management"
+        ]
+      },
+      {
+        "id": "cardiogenic-septic-and-neurogenic-shock-vasovagal-syncope",
+        "title": "Cardiogenic, Septic and Neurogenic Shock (Vasovagal Syncope)",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 255,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/cardiogenic-septic-and-neurogenic-shock-vasovagal-syncope",
+        "order": 255,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "cardiogenic-septic-and-neurogenic-shock-vasovagal-syncope"
+        ]
+      },
+      {
+        "id": "medical-emergencies-in-the-dental-clinic-definition-patient-at-risk-and-preparedness",
+        "title": "Medical Emergencies in the Dental Clinic: Definition, Patient at Risk and Preparedness",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 256,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/medical-emergencies-in-the-dental-clinic-definition-patient-at-risk-and-preparedness",
+        "order": 256,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "medical-emergencies-in-the-dental-clinic-definition-patient-at-risk-and-preparedness"
+        ]
+      },
+      {
+        "id": "emergency-drug-kit-essential-and-optional-drugs-with-doses",
+        "title": "Emergency Drug Kit: Essential and Optional Drugs with Doses",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 257,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/emergency-drug-kit-essential-and-optional-drugs-with-doses",
+        "order": 257,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "emergency-drug-kit-essential-and-optional-drugs-with-doses"
+        ]
+      },
+      {
+        "id": "emergency-instruments-and-equipment-aed-oxygen-airway-devices-and-monitors",
+        "title": "Emergency Instruments and Equipment: AED, Oxygen, Airway Devices and Monitors",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 258,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/emergency-instruments-and-equipment-aed-oxygen-airway-devices-and-monitors",
+        "order": 258,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "emergency-instruments-and-equipment-aed-oxygen-airway-devices-and-monitors"
+        ]
+      },
+      {
+        "id": "emergency-drugs-i-adrenaline-oxygen-diazepam-salbutamol-saline-atropine-antihistamine-nitroglycerin-hydrocortisone",
+        "title": "Emergency Drugs I: Adrenaline, Oxygen, Diazepam, Salbutamol, Saline, Atropine, Antihistamine, Nitroglycerin, Hydrocortisone",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 259,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/emergency-drugs-i-adrenaline-oxygen-diazepam-salbutamol-saline-atropine-antihistamine-nitroglycerin-hydrocortisone",
+        "order": 259,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "emergency-drugs-i-adrenaline-oxygen-diazepam-salbutamol-saline-atropine-antihistamine-nitroglycerin-hydrocortisone"
+        ]
+      },
+      {
+        "id": "emergency-drugs-ii-dextrose-esmolol-ephedrine-glucagon-naloxone-flumazenil-aspirin-ammonia",
+        "title": "Emergency Drugs II: Dextrose, Esmolol, Ephedrine, Glucagon, Naloxone, Flumazenil, Aspirin, Ammonia",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 260,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/emergency-drugs-ii-dextrose-esmolol-ephedrine-glucagon-naloxone-flumazenil-aspirin-ammonia",
+        "order": 260,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "emergency-drugs-ii-dextrose-esmolol-ephedrine-glucagon-naloxone-flumazenil-aspirin-ammonia"
+        ]
+      },
+      {
+        "id": "basic-life-support-and-the-automatic-external-defibrillator-in-the-dental-clinic",
+        "title": "Basic Life Support and the Automatic External Defibrillator in the Dental Clinic",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 261,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/basic-life-support-and-the-automatic-external-defibrillator-in-the-dental-clinic",
+        "order": 261,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "basic-life-support-and-the-automatic-external-defibrillator-in-the-dental-clinic"
+        ]
+      },
+      {
+        "id": "vasovagal-syncope-and-hyperventilation",
+        "title": "Vasovagal Syncope and Hyperventilation",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 262,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/vasovagal-syncope-and-hyperventilation",
+        "order": 262,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "vasovagal-syncope-and-hyperventilation"
+        ]
+      },
+      {
+        "id": "asthma-and-bronchospasm-allergic-reaction-and-anaphylaxis",
+        "title": "Asthma and Bronchospasm; Allergic Reaction and Anaphylaxis",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 263,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/asthma-and-bronchospasm-allergic-reaction-and-anaphylaxis",
+        "order": 263,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "asthma-and-bronchospasm-allergic-reaction-and-anaphylaxis"
+        ]
+      },
+      {
+        "id": "hypoglycemia-and-hyperglycemia-in-the-dental-clinic",
+        "title": "Hypoglycemia and Hyperglycemia in the Dental Clinic",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 264,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/hypoglycemia-and-hyperglycemia-in-the-dental-clinic",
+        "order": 264,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "hypoglycemia-and-hyperglycemia-in-the-dental-clinic"
+        ]
+      },
+      {
+        "id": "angina-pectoris-and-acute-myocardial-infarction",
+        "title": "Angina Pectoris and Acute Myocardial Infarction",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 265,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/angina-pectoris-and-acute-myocardial-infarction",
+        "order": 265,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "angina-pectoris-and-acute-myocardial-infarction"
+        ]
+      },
+      {
+        "id": "seizures-and-drug-overdose-reactions-lidocaine-opioid-benzodiazepine",
+        "title": "Seizures and Drug Overdose Reactions (Lidocaine, Opioid, Benzodiazepine)",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 266,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/seizures-and-drug-overdose-reactions-lidocaine-opioid-benzodiazepine",
+        "order": 266,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "seizures-and-drug-overdose-reactions-lidocaine-opioid-benzodiazepine"
+        ]
+      },
+      {
+        "id": "choking-foreign-body-aspiration-and-cricothyrotomy",
+        "title": "Choking, Foreign Body Aspiration and Cricothyrotomy",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 267,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/choking-foreign-body-aspiration-and-cricothyrotomy",
+        "order": 267,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "choking-foreign-body-aspiration-and-cricothyrotomy"
+        ]
+      },
+      {
+        "id": "hypotension-and-hypertension-in-the-dental-chair",
+        "title": "Hypotension and Hypertension in the Dental Chair",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 268,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/hypotension-and-hypertension-in-the-dental-chair",
+        "order": 268,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "hypotension-and-hypertension-in-the-dental-chair"
+        ]
+      },
+      {
+        "id": "cerebrovascular-accident-and-transient-ischemic-attack",
+        "title": "Cerebrovascular Accident and Transient Ischemic Attack",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 269,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/cerebrovascular-accident-and-transient-ischemic-attack",
+        "order": 269,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "cerebrovascular-accident-and-transient-ischemic-attack"
+        ]
+      },
+      {
+        "id": "cardiac-arrest-and-cpr-definition-pathophysiology-causes-and-diagnosis",
+        "title": "Cardiac Arrest and CPR: Definition, Pathophysiology, Causes and Diagnosis",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 270,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/cardiac-arrest-and-cpr-definition-pathophysiology-causes-and-diagnosis",
+        "order": 270,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "cardiac-arrest-and-cpr-definition-pathophysiology-causes-and-diagnosis"
+        ]
+      },
+      {
+        "id": "basic-life-support-airway-management-and-foreign-body-obstruction",
+        "title": "Basic Life Support: Airway Management and Foreign Body Obstruction",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 271,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/basic-life-support-airway-management-and-foreign-body-obstruction",
+        "order": 271,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "basic-life-support-airway-management-and-foreign-body-obstruction"
+        ]
+      },
+      {
+        "id": "basic-life-support-breathing-and-expired-air-resuscitation",
+        "title": "Basic Life Support: Breathing and Expired Air Resuscitation",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 272,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/basic-life-support-breathing-and-expired-air-resuscitation",
+        "order": 272,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "basic-life-support-breathing-and-expired-air-resuscitation"
+        ]
+      },
+      {
+        "id": "basic-life-support-circulation-check-and-external-cardiac-compression",
+        "title": "Basic Life Support: Circulation Check and External Cardiac Compression",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 273,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/basic-life-support-circulation-check-and-external-cardiac-compression",
+        "order": 273,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "basic-life-support-circulation-check-and-external-cardiac-compression"
+        ]
+      },
+      {
+        "id": "advanced-cardiac-life-support-surveys-and-drug-therapy",
+        "title": "Advanced Cardiac Life Support: Surveys and Drug Therapy",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 274,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advanced-cardiac-life-support-surveys-and-drug-therapy",
+        "order": 274,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "advanced-cardiac-life-support-surveys-and-drug-therapy"
+        ]
+      },
+      {
+        "id": "other-cpr-drugs-post-arrest-complications-and-outcome-of-resuscitation",
+        "title": "Other CPR Drugs, Post-Arrest Complications and Outcome of Resuscitation",
+        "category": "Medical Emergencies",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 275,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/other-cpr-drugs-post-arrest-complications-and-outcome-of-resuscitation",
+        "order": 275,
+        "tags": [
+          "Medical Emergencies",
+          "omfs",
+          "other-cpr-drugs-post-arrest-complications-and-outcome-of-resuscitation"
+        ]
+      },
+      {
+        "id": "advances-in-imaging-digital-radiography-ct-mri-pet-and-pet-ct",
+        "title": "Advances in Imaging: Digital Radiography, CT, MRI, PET and PET/CT",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 276,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advances-in-imaging-digital-radiography-ct-mri-pet-and-pet-ct",
+        "order": 276,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "advances-in-imaging-digital-radiography-ct-mri-pet-and-pet-ct"
+        ]
+      },
+      {
+        "id": "3d-surface-imaging-rapid-prototyping-stereolithography-surgical-guides-and-custom-implants",
+        "title": "3D Surface Imaging, Rapid Prototyping, Stereolithography, Surgical Guides and Custom Implants",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 277,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/3d-surface-imaging-rapid-prototyping-stereolithography-surgical-guides-and-custom-implants",
+        "order": 277,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "3d-surface-imaging-rapid-prototyping-stereolithography-surgical-guides-and-custom-implants"
+        ]
+      },
+      {
+        "id": "intraoperative-navigation-and-robotic-surgery",
+        "title": "Intraoperative Navigation and Robotic Surgery",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 278,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/intraoperative-navigation-and-robotic-surgery",
+        "order": 278,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "intraoperative-navigation-and-robotic-surgery"
+        ]
+      },
+      {
+        "id": "minimally-invasive-surgery-and-endoscopy-in-the-maxillofacial-region",
+        "title": "Minimally Invasive Surgery and Endoscopy in the Maxillofacial Region",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 279,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/minimally-invasive-surgery-and-endoscopy-in-the-maxillofacial-region",
+        "order": 279,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "minimally-invasive-surgery-and-endoscopy-in-the-maxillofacial-region"
+        ]
+      },
+      {
+        "id": "tissue-engineering-and-regeneration-bmp-stem-cells-and-scaffolds",
+        "title": "Tissue Engineering and Regeneration: BMP, Stem Cells and Scaffolds",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 280,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/tissue-engineering-and-regeneration-bmp-stem-cells-and-scaffolds",
+        "order": 280,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "tissue-engineering-and-regeneration-bmp-stem-cells-and-scaffolds"
+        ]
+      },
+      {
+        "id": "advances-in-local-anesthesia-articaine-phentolamine-reversal-and-delivery-devices",
+        "title": "Advances in Local Anesthesia: Articaine, Phentolamine Reversal and Delivery Devices",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 281,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advances-in-local-anesthesia-articaine-phentolamine-reversal-and-delivery-devices",
+        "order": 281,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "advances-in-local-anesthesia-articaine-phentolamine-reversal-and-delivery-devices"
+        ]
+      },
+      {
+        "id": "advances-in-tmj-surgery-arthroscopy-one-point-arthroscopy-and-buccal-pad-of-fat",
+        "title": "Advances in TMJ Surgery: Arthroscopy, One Point Arthroscopy and Buccal Pad of Fat",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 282,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advances-in-tmj-surgery-arthroscopy-one-point-arthroscopy-and-buccal-pad-of-fat",
+        "order": 282,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "advances-in-tmj-surgery-arthroscopy-one-point-arthroscopy-and-buccal-pad-of-fat"
+        ]
+      },
+      {
+        "id": "trauma-advances-i-imf-screws-rapid-imf-resorbable-plates-and-sonicweld",
+        "title": "Trauma Advances I: IMF Screws, Rapid IMF, Resorbable Plates and SonicWeld",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 283,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/trauma-advances-i-imf-screws-rapid-imf-resorbable-plates-and-sonicweld",
+        "order": 283,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "trauma-advances-i-imf-screws-rapid-imf-resorbable-plates-and-sonicweld"
+        ]
+      },
+      {
+        "id": "trauma-advances-ii-self-drilling-screws-locking-3d-and-condylar-plates-porous-polyethylene",
+        "title": "Trauma Advances II: Self-drilling Screws, Locking, 3D and Condylar Plates, Porous Polyethylene",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 284,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/trauma-advances-ii-self-drilling-screws-locking-3d-and-condylar-plates-porous-polyethylene",
+        "order": 284,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "trauma-advances-ii-self-drilling-screws-locking-3d-and-condylar-plates-porous-polyethylene"
+        ]
+      },
+      {
+        "id": "advances-in-topical-hemostatic-agents-and-tissue-sealants",
+        "title": "Advances in Topical Hemostatic Agents and Tissue Sealants",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 285,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/advances-in-topical-hemostatic-agents-and-tissue-sealants",
+        "order": 285,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "advances-in-topical-hemostatic-agents-and-tissue-sealants"
+        ]
+      },
+      {
+        "id": "atraumatic-extraction-luxators-periotomes-piezotome-easy-x-trac-and-physics-forceps",
+        "title": "Atraumatic Extraction: Luxators, Periotomes, Piezotome, Easy X-TRAC and Physics Forceps",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 286,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/atraumatic-extraction-luxators-periotomes-piezotome-easy-x-trac-and-physics-forceps",
+        "order": 286,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "atraumatic-extraction-luxators-periotomes-piezotome-easy-x-trac-and-physics-forceps"
+        ]
+      },
+      {
+        "id": "ultrasonic-and-plasma-tissue-dissection-hydrogen-peroxide-gas-plasma-sterilization",
+        "title": "Ultrasonic and Plasma Tissue Dissection; Hydrogen Peroxide Gas Plasma Sterilization",
+        "category": "Recent Advances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 287,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-surgery/#/topic/ultrasonic-and-plasma-tissue-dissection-hydrogen-peroxide-gas-plasma-sterilization",
+        "order": 287,
+        "tags": [
+          "Recent Advances",
+          "omfs",
+          "ultrasonic-and-plasma-tissue-dissection-hydrogen-peroxide-gas-plasma-sterilization"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
+        "title": "Rapid Revision Master Cheat Sheet: Local Anesthesia Numbers, Doses, Techniques & Complications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 39,
+        "readingTime": "39 min read",
+        "portal": "omfs",
+        "portalName": "Oral and Maxillofacial Surgery Pro",
+        "paper": "Year IV \u00b7 OMFS",
+        "chapter": 288,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-surgery/#/topic/rapid-revision-master-cheat-sheet-local-anesthesia-numbers-doses-techniques-complications",
-        "order": 245,
+        "order": 288,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omfs",
