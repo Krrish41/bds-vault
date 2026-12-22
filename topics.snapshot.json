@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797908632.2767835",
+  "generatedAt": "1797909399.102943",
   "portals": {
     "surgery": [
       {
@@ -4086,18 +4086,151 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 28,
-        "readingTime": "28 min read",
+        "id": "masticatory-system-tmj-anatomy-muscles-and-nerves-of-mastication-centric-relation-orthopedic-stability",
+        "title": "Masticatory System: TMJ Anatomy, Muscles and Nerves of Mastication, Centric Relation & Orthopedic Stability",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 39,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/masticatory-system-tmj-anatomy-muscles-and-nerves-of-mastication-centric-relation-orthopedic-stability",
+        "order": 39,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "masticatory-system-tmj-anatomy-muscles-and-nerves-of-mastication-centric-relation-orthopedic-stability"
+        ]
+      },
+      {
+        "id": "biomechanics-of-mandibular-movement-dysfunction-and-deterioration-trauma-parafunction-internal-derangement-degeneration-hypermobility",
+        "title": "Biomechanics of Mandibular Movement; Dysfunction and Deterioration: Trauma, Parafunction, Internal Derangement, Degeneration & Hypermobility",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 40,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/biomechanics-of-mandibular-movement-dysfunction-and-deterioration-trauma-parafunction-internal-derangement-degeneration-hypermobility",
+        "order": 40,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "biomechanics-of-mandibular-movement-dysfunction-and-deterioration-trauma-parafunction-internal-derangement-degeneration-hypermobility"
+        ]
+      },
+      {
+        "id": "orofacial-pain-sources-differential-diagnosis-box-30-1-muscle-disorders-referral-central-modulation",
+        "title": "Orofacial Pain: Sources, Differential Diagnosis (Box 30-1), Muscle Disorders, Referral & Central Modulation",
+        "category": "Periodontal Diseases",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 41,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/orofacial-pain-sources-differential-diagnosis-box-30-1-muscle-disorders-referral-central-modulation",
+        "order": 41,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "orofacial-pain-sources-differential-diagnosis-box-30-1-muscle-disorders-referral-central-modulation"
+        ]
+      },
+      {
+        "id": "comprehensive-evaluation-of-the-masticatory-system-history-clinical-examination-deprogramming-imaging-diagnostic-decision-making",
+        "title": "Comprehensive Evaluation of the Masticatory System: History, Clinical Examination, Deprogramming, Imaging & Diagnostic Decision Making",
+        "category": "Periodontal Diseases",
+        "readMinutes": 14,
+        "readingTime": "14 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 42,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/comprehensive-evaluation-of-the-masticatory-system-history-clinical-examination-deprogramming-imaging-diagnostic-decision-making",
+        "order": 42,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "comprehensive-evaluation-of-the-masticatory-system-history-clinical-examination-deprogramming-imaging-diagnostic-decision-making"
+        ]
+      },
+      {
+        "id": "chronic-periodontitis-definition-clinical-features-diagnosis-distribution-localized-vs-generalized-severity-slight-moderate-severe",
+        "title": "Chronic Periodontitis: Definition, Clinical Features, Diagnosis, Distribution (Localized vs Generalized) & Severity (Slight, Moderate, Severe)",
+        "category": "Periodontal Diseases",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 43,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chronic-periodontitis-definition-clinical-features-diagnosis-distribution-localized-vs-generalized-severity-slight-moderate-severe",
+        "order": 43,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "chronic-periodontitis-definition-clinical-features-diagnosis-distribution-localized-vs-generalized-severity-slight-moderate-severe"
+        ]
+      },
+      {
+        "id": "chronic-periodontitis-symptoms-disease-progression-models-continuous-random-burst-asynchronous-multiple-burst-prevalence-prior-history",
+        "title": "Chronic Periodontitis: Symptoms, Disease Progression Models (Continuous, Random Burst, Asynchronous Multiple Burst), Prevalence & Prior History",
+        "category": "Periodontal Diseases",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 44,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chronic-periodontitis-symptoms-disease-progression-models-continuous-random-burst-asynchronous-multiple-burst-prevalence-prior-history",
+        "order": 44,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "chronic-periodontitis-symptoms-disease-progression-models-continuous-random-burst-asynchronous-multiple-burst-prevalence-prior-history"
+        ]
+      },
+      {
+        "id": "risk-factors-for-chronic-periodontitis-local-systemic-diabetes-environmental-smoking-stress-genetic-il-1-treatment-considerations",
+        "title": "Risk Factors for Chronic Periodontitis: Local, Systemic (Diabetes), Environmental (Smoking, Stress), Genetic (IL-1) & Treatment Considerations",
+        "category": "Periodontal Diseases",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 45,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/risk-factors-for-chronic-periodontitis-local-systemic-diabetes-environmental-smoking-stress-genetic-il-1-treatment-considerations",
+        "order": 45,
+        "tags": [
+          "Periodontal Diseases",
+          "perio",
+          "risk-factors-for-chronic-periodontitis-local-systemic-diabetes-environmental-smoking-stress-genetic-il-1-treatment-considerations"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 32,
+        "readingTime": "32 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 46,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 39,
+        "order": 46,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
