@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797963385.9654386",
+  "generatedAt": "1797966659.9639957",
   "portals": {
     "surgery": [
       {
@@ -13206,18 +13206,436 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 70,
-        "readingTime": "70 min read",
+        "id": "osseous-surgery-definition-rationale-normal-bone-form-terminology",
+        "title": "Osseous Surgery: Definition, Rationale, Normal Bone Form & Terminology",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 135,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/osseous-surgery-definition-rationale-normal-bone-form-terminology",
+        "order": 135,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "osseous-surgery-definition-rationale-normal-bone-form-terminology"
+        ]
+      },
+      {
+        "id": "resective-osseous-surgery-case-selection-examination-treatment-planning",
+        "title": "Resective Osseous Surgery: Case Selection, Examination & Treatment Planning",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 136,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/resective-osseous-surgery-case-selection-examination-treatment-planning",
+        "order": 136,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "resective-osseous-surgery-case-selection-examination-treatment-planning"
+        ]
+      },
+      {
+        "id": "osseous-resection-technique-four-steps-cohen-s-rules-healing-postoperative-care",
+        "title": "Osseous Resection Technique: Four Steps, Cohen's Rules, Healing & Postoperative Care",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 137,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/osseous-resection-technique-four-steps-cohen-s-rules-healing-postoperative-care",
+        "order": 137,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "osseous-resection-technique-four-steps-cohen-s-rules-healing-postoperative-care"
+        ]
+      },
+      {
+        "id": "new-attachment-periodontal-regeneration-definitions-outcomes-and-evaluation",
+        "title": "New Attachment & Periodontal Regeneration: Definitions, Outcomes and Evaluation",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 138,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/new-attachment-periodontal-regeneration-definitions-outcomes-and-evaluation",
+        "order": 138,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "new-attachment-periodontal-regeneration-definitions-outcomes-and-evaluation"
+        ]
+      },
+      {
+        "id": "nongraft-new-attachment-epithelial-removal-guided-tissue-regeneration-clot-stabilization",
+        "title": "Nongraft New Attachment: Epithelial Removal, Guided Tissue Regeneration & Clot Stabilization",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 139,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/nongraft-new-attachment-epithelial-removal-guided-tissue-regeneration-clot-stabilization",
+        "order": 139,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "nongraft-new-attachment-epithelial-removal-guided-tissue-regeneration-clot-stabilization"
+        ]
+      },
+      {
+        "id": "root-biomodification-growth-factors-enamel-matrix-proteins",
+        "title": "Root Biomodification, Growth Factors & Enamel Matrix Proteins",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 140,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/root-biomodification-growth-factors-enamel-matrix-proteins",
+        "order": 140,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "root-biomodification-growth-factors-enamel-matrix-proteins"
+        ]
+      },
+      {
+        "id": "bone-grafts-in-periodontics-terminology-classification-autografts",
+        "title": "Bone Grafts in Periodontics: Terminology, Classification & Autografts",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 141,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/bone-grafts-in-periodontics-terminology-classification-autografts",
+        "order": 141,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "bone-grafts-in-periodontics-terminology-classification-autografts"
+        ]
+      },
+      {
+        "id": "allografts-xenografts-nonbone-materials-combined-techniques",
+        "title": "Allografts, Xenografts, Nonbone Materials & Combined Techniques",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 142,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/allografts-xenografts-nonbone-materials-combined-techniques",
+        "order": 142,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "allografts-xenografts-nonbone-materials-combined-techniques"
+        ]
+      },
+      {
+        "id": "furcation-involvement-definition-anatomy-etiology-local-factors",
+        "title": "Furcation Involvement: Definition, Anatomy, Etiology & Local Factors",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 143,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/furcation-involvement-definition-anatomy-etiology-local-factors",
+        "order": 143,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "furcation-involvement-definition-anatomy-etiology-local-factors"
+        ]
+      },
+      {
+        "id": "furcation-involvement-classification-clinical-features-diagnosis-prognosis",
+        "title": "Furcation Involvement: Classification, Clinical Features, Diagnosis & Prognosis",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 144,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/furcation-involvement-classification-clinical-features-diagnosis-prognosis",
+        "order": 144,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "furcation-involvement-classification-clinical-features-diagnosis-prognosis"
+        ]
+      },
+      {
+        "id": "management-of-furcation-involvement-by-grade",
+        "title": "Management of Furcation Involvement by Grade",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 145,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/management-of-furcation-involvement-by-grade",
+        "order": 145,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "management-of-furcation-involvement-by-grade"
+        ]
+      },
+      {
+        "id": "root-resection-hemisection-root-separation-bicuspidization",
+        "title": "Root Resection, Hemisection & Root Separation (Bicuspidization)",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 146,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/root-resection-hemisection-root-separation-bicuspidization",
+        "order": 146,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "root-resection-hemisection-root-separation-bicuspidization"
+        ]
+      },
+      {
+        "id": "mucogingival-periodontal-plastic-surgery-definitions-problems-objectives-selection",
+        "title": "Mucogingival (Periodontal Plastic) Surgery: Definitions, Problems, Objectives & Selection",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 147,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/mucogingival-periodontal-plastic-surgery-definitions-problems-objectives-selection",
+        "order": 147,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "mucogingival-periodontal-plastic-surgery-definitions-problems-objectives-selection"
+        ]
+      },
+      {
+        "id": "techniques-to-increase-attached-gingiva-free-gingival-graft-healing-apical-displacement",
+        "title": "Techniques to Increase Attached Gingiva: Free Gingival Graft, Healing & Apical Displacement",
+        "category": "Surgical Therapy",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 148,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/techniques-to-increase-attached-gingiva-free-gingival-graft-healing-apical-displacement",
+        "order": 148,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "techniques-to-increase-attached-gingiva-free-gingival-graft-healing-apical-displacement"
+        ]
+      },
+      {
+        "id": "gingival-recession-classification-pedicle-flaps-for-root-coverage",
+        "title": "Gingival Recession: Classification & Pedicle Flaps for Root Coverage",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 149,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/gingival-recession-classification-pedicle-flaps-for-root-coverage",
+        "order": 149,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "gingival-recession-classification-pedicle-flaps-for-root-coverage"
+        ]
+      },
+      {
+        "id": "root-coverage-with-free-grafts-subepithelial-connective-tissue-graft-tunnel-gtr",
+        "title": "Root Coverage with Free Grafts, Subepithelial Connective Tissue Graft, Tunnel & GTR",
+        "category": "Surgical Therapy",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 150,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/root-coverage-with-free-grafts-subepithelial-connective-tissue-graft-tunnel-gtr",
+        "order": 150,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "root-coverage-with-free-grafts-subepithelial-connective-tissue-graft-tunnel-gtr"
+        ]
+      },
+      {
+        "id": "frenectomy-vestibular-deepening-other-periodontal-plastic-procedures",
+        "title": "Frenectomy, Vestibular Deepening & Other Periodontal Plastic Procedures",
+        "category": "Surgical Therapy",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 151,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/frenectomy-vestibular-deepening-other-periodontal-plastic-procedures",
+        "order": 151,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "frenectomy-vestibular-deepening-other-periodontal-plastic-procedures"
+        ]
+      },
+      {
+        "id": "magnification-systems-periodontal-microsurgery",
+        "title": "Magnification Systems & Periodontal Microsurgery",
+        "category": "Surgical Therapy",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 152,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/magnification-systems-periodontal-microsurgery",
+        "order": 152,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "magnification-systems-periodontal-microsurgery"
+        ]
+      },
+      {
+        "id": "lasers-in-periodontics-principles-types-uses-safety",
+        "title": "Lasers in Periodontics: Principles, Types, Uses & Safety",
+        "category": "Surgical Therapy",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 153,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/lasers-in-periodontics-principles-types-uses-safety",
+        "order": 153,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "lasers-in-periodontics-principles-types-uses-safety"
+        ]
+      },
+      {
+        "id": "periodontal-tissue-engineering-cells-scaffolds-gene-therapy",
+        "title": "Periodontal Tissue Engineering: Cells, Scaffolds & Gene Therapy",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 154,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/periodontal-tissue-engineering-cells-scaffolds-gene-therapy",
+        "order": 154,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "periodontal-tissue-engineering-cells-scaffolds-gene-therapy"
+        ]
+      },
+      {
+        "id": "platelet-concentrates-platelet-rich-plasma-platelet-rich-fibrin",
+        "title": "Platelet Concentrates: Platelet-Rich Plasma & Platelet-Rich Fibrin",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 155,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/platelet-concentrates-platelet-rich-plasma-platelet-rich-fibrin",
+        "order": 155,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "platelet-concentrates-platelet-rich-plasma-platelet-rich-fibrin"
+        ]
+      },
+      {
+        "id": "photodynamic-therapy-nanotechnology-in-periodontics",
+        "title": "Photodynamic Therapy & Nanotechnology in Periodontics",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 156,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/photodynamic-therapy-nanotechnology-in-periodontics",
+        "order": 156,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "photodynamic-therapy-nanotechnology-in-periodontics"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 77,
+        "readingTime": "77 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 157,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 135,
+        "order": 157,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
