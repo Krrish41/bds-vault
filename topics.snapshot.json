@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797905696.8276913",
+  "generatedAt": "1797907003.5179334",
   "portals": {
     "surgery": [
       {
@@ -1460,18 +1460,170 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
+        "id": "record-bases-temporary-denture-bases-requirements-materials-fabrication-techniques-stabilization",
+        "title": "Record Bases (Temporary Denture Bases): Requirements, Materials, Fabrication Techniques & Stabilization",
+        "category": "Complete Dentures: Record Bases and Occlusal Rims",
+        "readMinutes": 18,
+        "readingTime": "18 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 13,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/record-bases-temporary-denture-bases-requirements-materials-fabrication-techniques-stabilization",
+        "order": 13,
+        "tags": [
+          "Complete Dentures: Record Bases and Occlusal Rims",
+          "prosthodontics",
+          "record-bases-temporary-denture-bases-requirements-materials-fabrication-techniques-stabilization"
+        ]
+      },
+      {
+        "id": "occlusal-rims-purpose-standard-dimensions-fabrication-clinical-contouring-orientation-lines",
+        "title": "Occlusal Rims: Purpose, Standard Dimensions, Fabrication, Clinical Contouring & Orientation Lines",
+        "category": "Complete Dentures: Record Bases and Occlusal Rims",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 14,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/occlusal-rims-purpose-standard-dimensions-fabrication-clinical-contouring-orientation-lines",
+        "order": 14,
+        "tags": [
+          "Complete Dentures: Record Bases and Occlusal Rims",
+          "prosthodontics",
+          "occlusal-rims-purpose-standard-dimensions-fabrication-clinical-contouring-orientation-lines"
+        ]
+      },
+      {
+        "id": "temporomandibular-joint-determinants-of-mandibular-movement-basic-and-excursive-movements",
+        "title": "Temporomandibular Joint, Determinants of Mandibular Movement & Basic and Excursive Movements",
+        "category": "Complete Dentures: Maxillomandibular Relations",
+        "readMinutes": 16,
+        "readingTime": "16 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 15,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/temporomandibular-joint-determinants-of-mandibular-movement-basic-and-excursive-movements",
+        "order": 15,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "temporomandibular-joint-determinants-of-mandibular-movement-basic-and-excursive-movements"
+        ]
+      },
+      {
+        "id": "border-movements-envelope-of-motion-functional-parafunctional-mandibular-movements-and-the-chewing-cycle",
+        "title": "Border Movements, Envelope of Motion, Functional & Parafunctional Mandibular Movements and the Chewing Cycle",
+        "category": "Complete Dentures: Maxillomandibular Relations",
         "readMinutes": 7,
         "readingTime": "7 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 13,
+        "chapter": 16,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/border-movements-envelope-of-motion-functional-parafunctional-mandibular-movements-and-the-chewing-cycle",
+        "order": 16,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "border-movements-envelope-of-motion-functional-parafunctional-mandibular-movements-and-the-chewing-cycle"
+        ]
+      },
+      {
+        "id": "orientation-jaw-relation-and-the-facebow-types-parts-facebow-transfer-and-mounting",
+        "title": "Orientation Jaw Relation and the Facebow: Types, Parts, Facebow Transfer and Mounting",
+        "category": "Complete Dentures: Maxillomandibular Relations",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 17,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/orientation-jaw-relation-and-the-facebow-types-parts-facebow-transfer-and-mounting",
+        "order": 17,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "orientation-jaw-relation-and-the-facebow-types-parts-facebow-transfer-and-mounting"
+        ]
+      },
+      {
+        "id": "vertical-jaw-relation-rest-position-freeway-space-methods-of-recording-effects-of-altered-vertical-dimension",
+        "title": "Vertical Jaw Relation: Rest Position, Freeway Space, Methods of Recording & Effects of Altered Vertical Dimension",
+        "category": "Complete Dentures: Maxillomandibular Relations",
+        "readMinutes": 15,
+        "readingTime": "15 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 18,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/vertical-jaw-relation-rest-position-freeway-space-methods-of-recording-effects-of-altered-vertical-dimension",
+        "order": 18,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "vertical-jaw-relation-rest-position-freeway-space-methods-of-recording-effects-of-altered-vertical-dimension"
+        ]
+      },
+      {
+        "id": "centric-relation-definitions-significance-retruding-the-mandible-and-static-and-functional-recording-methods",
+        "title": "Centric Relation: Definitions, Significance, Retruding the Mandible and Static and Functional Recording Methods",
+        "category": "Complete Dentures: Maxillomandibular Relations",
+        "readMinutes": 17,
+        "readingTime": "17 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 19,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/centric-relation-definitions-significance-retruding-the-mandible-and-static-and-functional-recording-methods",
+        "order": 19,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "centric-relation-definitions-significance-retruding-the-mandible-and-static-and-functional-recording-methods"
+        ]
+      },
+      {
+        "id": "graphic-recording-of-centric-relation-gothic-arch-and-pantograph-and-eccentric-protrusive-and-lateral-records",
+        "title": "Graphic Recording of Centric Relation (Gothic Arch and Pantograph) and Eccentric (Protrusive and Lateral) Records",
+        "category": "Complete Dentures: Maxillomandibular Relations",
+        "readMinutes": 13,
+        "readingTime": "13 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 20,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/graphic-recording-of-centric-relation-gothic-arch-and-pantograph-and-eccentric-protrusive-and-lateral-records",
+        "order": 20,
+        "tags": [
+          "Complete Dentures: Maxillomandibular Relations",
+          "prosthodontics",
+          "graphic-recording-of-centric-relation-gothic-arch-and-pantograph-and-eccentric-protrusive-and-lateral-records"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 21,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 13,
+        "order": 21,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
