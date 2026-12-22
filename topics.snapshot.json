@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797935350.9927914",
+  "generatedAt": "1797936352.983222",
   "portals": {
     "surgery": [
       {
@@ -9408,18 +9408,227 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 22,
-        "readingTime": "22 min read",
+        "id": "myofunctional-appliances-classification-principles-action-and-case-selection",
+        "title": "Myofunctional Appliances: Classification, Principles, Action and Case Selection",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 53,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/myofunctional-appliances-classification-principles-action-and-case-selection",
+        "order": 53,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "myofunctional-appliances-classification-principles-action-and-case-selection"
+        ]
+      },
+      {
+        "id": "vestibular-screen-and-lip-bumper",
+        "title": "Vestibular Screen and Lip Bumper",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 54,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/vestibular-screen-and-lip-bumper",
+        "order": 54,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "vestibular-screen-and-lip-bumper"
+        ]
+      },
+      {
+        "id": "activator-construction-bite-fabrication-and-trimming",
+        "title": "Activator: Construction Bite, Fabrication and Trimming",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 55,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/activator-construction-bite-fabrication-and-trimming",
+        "order": 55,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "activator-construction-bite-fabrication-and-trimming"
+        ]
+      },
+      {
+        "id": "modifications-of-the-activator",
+        "title": "Modifications of the Activator",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 56,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/modifications-of-the-activator",
+        "order": 56,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "modifications-of-the-activator"
+        ]
+      },
+      {
+        "id": "function-regulator-of-frankel",
+        "title": "Function Regulator of Frankel",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 57,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/function-regulator-of-frankel",
+        "order": 57,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "function-regulator-of-frankel"
+        ]
+      },
+      {
+        "id": "bionator-and-twin-block-appliance",
+        "title": "Bionator and Twin Block Appliance",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 58,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/bionator-and-twin-block-appliance",
+        "order": 58,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "bionator-and-twin-block-appliance"
+        ]
+      },
+      {
+        "id": "fixed-functional-appliances-herbst-appliance-and-jasper-jumper",
+        "title": "Fixed Functional Appliances: Herbst Appliance and Jasper Jumper",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 59,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/fixed-functional-appliances-herbst-appliance-and-jasper-jumper",
+        "order": 59,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "fixed-functional-appliances-herbst-appliance-and-jasper-jumper"
+        ]
+      },
+      {
+        "id": "orthopaedic-forces-and-head-gear-components-and-biomechanics",
+        "title": "Orthopaedic Forces and Head Gear: Components and Biomechanics",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 60,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/orthopaedic-forces-and-head-gear-components-and-biomechanics",
+        "order": 60,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "orthopaedic-forces-and-head-gear-components-and-biomechanics"
+        ]
+      },
+      {
+        "id": "head-gears-types-and-uses",
+        "title": "Head Gears: Types and Uses",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 61,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/head-gears-types-and-uses",
+        "order": 61,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "head-gears-types-and-uses"
+        ]
+      },
+      {
+        "id": "face-mask-reverse-pull-head-gear",
+        "title": "Face Mask (Reverse Pull Head Gear)",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 62,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/face-mask-reverse-pull-head-gear",
+        "order": 62,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "face-mask-reverse-pull-head-gear"
+        ]
+      },
+      {
+        "id": "chin-cup",
+        "title": "Chin Cup",
+        "category": "Orthodontic Appliances",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 63,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/chin-cup",
+        "order": 63,
+        "tags": [
+          "Orthodontic Appliances",
+          "ortho",
+          "chin-cup"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 25,
+        "readingTime": "25 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 64,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 53,
+        "order": 64,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
