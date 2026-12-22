@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797916841.73893",
+  "generatedAt": "1797918251.933172",
   "portals": {
     "surgery": [
       {
@@ -6349,18 +6349,284 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 13,
-        "readingTime": "13 min read",
+        "id": "preventive-orthodontics-definition-scope-and-procedures",
+        "title": "Preventive Orthodontics: Definition, Scope and Procedures",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "ortho",
         "portalName": "Orthodontics Pro",
         "paper": "Year IV \u00b7 Orthodontics",
         "chapter": 30,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/preventive-orthodontics-definition-scope-and-procedures",
+        "order": 30,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "preventive-orthodontics-definition-scope-and-procedures"
+        ]
+      },
+      {
+        "id": "space-maintenance-classification-requirements-and-removable-space-maintainers",
+        "title": "Space Maintenance: Classification, Requirements and Removable Space Maintainers",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 31,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/space-maintenance-classification-requirements-and-removable-space-maintainers",
+        "order": 31,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "space-maintenance-classification-requirements-and-removable-space-maintainers"
+        ]
+      },
+      {
+        "id": "fixed-space-maintainers-and-planning-for-space-maintenance",
+        "title": "Fixed Space Maintainers and Planning for Space Maintenance",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 32,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/fixed-space-maintainers-and-planning-for-space-maintenance",
+        "order": 32,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "fixed-space-maintainers-and-planning-for-space-maintenance"
+        ]
+      },
+      {
+        "id": "interceptive-orthodontics-and-serial-extraction",
+        "title": "Interceptive Orthodontics and Serial Extraction",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 33,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/interceptive-orthodontics-and-serial-extraction",
+        "order": 33,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "interceptive-orthodontics-and-serial-extraction"
+        ]
+      },
+      {
+        "id": "interception-of-developing-crossbite-and-habits-and-space-regaining",
+        "title": "Interception of Developing Crossbite and Habits, and Space Regaining",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 34,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/interception-of-developing-crossbite-and-habits-and-space-regaining",
+        "order": 34,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "interception-of-developing-crossbite-and-habits-and-space-regaining"
+        ]
+      },
+      {
+        "id": "muscle-exercises-interception-of-skeletal-malrelations-and-removal-of-barriers",
+        "title": "Muscle Exercises, Interception of Skeletal Malrelations and Removal of Barriers",
+        "category": "Preventive and Interceptive Orthodontics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 35,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/muscle-exercises-interception-of-skeletal-malrelations-and-removal-of-barriers",
+        "order": 35,
+        "tags": [
+          "Preventive and Interceptive Orthodontics",
+          "ortho",
+          "muscle-exercises-interception-of-skeletal-malrelations-and-removal-of-barriers"
+        ]
+      },
+      {
+        "id": "methods-of-gaining-space-and-proximal-stripping",
+        "title": "Methods of Gaining Space and Proximal Stripping",
+        "category": "Space Gaining",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 36,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/methods-of-gaining-space-and-proximal-stripping",
+        "order": 36,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "methods-of-gaining-space-and-proximal-stripping"
+        ]
+      },
+      {
+        "id": "distalization-of-molars",
+        "title": "Distalization of Molars",
+        "category": "Space Gaining",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 37,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/distalization-of-molars",
+        "order": 37,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "distalization-of-molars"
+        ]
+      },
+      {
+        "id": "rapid-maxillary-expansion-anatomy-indications-and-effects",
+        "title": "Rapid Maxillary Expansion: Anatomy, Indications and Effects",
+        "category": "Space Gaining",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 38,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-maxillary-expansion-anatomy-indications-and-effects",
+        "order": 38,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "rapid-maxillary-expansion-anatomy-indications-and-effects"
+        ]
+      },
+      {
+        "id": "rapid-maxillary-expansion-appliances-activation-and-retention",
+        "title": "Rapid Maxillary Expansion: Appliances, Activation and Retention",
+        "category": "Space Gaining",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 39,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-maxillary-expansion-appliances-activation-and-retention",
+        "order": 39,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "rapid-maxillary-expansion-appliances-activation-and-retention"
+        ]
+      },
+      {
+        "id": "slow-expansion-jack-screws-coffin-spring-and-quad-helix",
+        "title": "Slow Expansion: Jack Screws, Coffin Spring and Quad Helix",
+        "category": "Space Gaining",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 40,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/slow-expansion-jack-screws-coffin-spring-and-quad-helix",
+        "order": 40,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "slow-expansion-jack-screws-coffin-spring-and-quad-helix"
+        ]
+      },
+      {
+        "id": "extraction-in-orthodontics-the-controversy-and-the-need-for-extraction",
+        "title": "Extraction in Orthodontics: The Controversy and the Need for Extraction",
+        "category": "Space Gaining",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 41,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/extraction-in-orthodontics-the-controversy-and-the-need-for-extraction",
+        "order": 41,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "extraction-in-orthodontics-the-controversy-and-the-need-for-extraction"
+        ]
+      },
+      {
+        "id": "choice-of-teeth-for-extraction-incisors-canines-and-premolars",
+        "title": "Choice of Teeth for Extraction: Incisors, Canines and Premolars",
+        "category": "Space Gaining",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 42,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/choice-of-teeth-for-extraction-incisors-canines-and-premolars",
+        "order": 42,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "choice-of-teeth-for-extraction-incisors-canines-and-premolars"
+        ]
+      },
+      {
+        "id": "extraction-of-molars-balancing-and-compensating-extractions",
+        "title": "Extraction of Molars, Balancing and Compensating Extractions",
+        "category": "Space Gaining",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 43,
+        "type": "essay",
+        "url": "https://krrish41.github.io/orthodontics/#/topic/extraction-of-molars-balancing-and-compensating-extractions",
+        "order": 43,
+        "tags": [
+          "Space Gaining",
+          "ortho",
+          "extraction-of-molars-balancing-and-compensating-extractions"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
+        "title": "Rapid Revision Master Cheat Sheet: Occlusion, Malocclusion and Diagnosis",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 19,
+        "readingTime": "19 min read",
+        "portal": "ortho",
+        "portalName": "Orthodontics Pro",
+        "paper": "Year IV \u00b7 Orthodontics",
+        "chapter": 44,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/orthodontics/#/topic/rapid-revision-master-cheat-sheet-occlusion-malocclusion-and-diagnosis",
-        "order": 30,
+        "order": 44,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "ortho",
