@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798068658.004164",
+  "generatedAt": "1798069932.560919",
   "portals": {
     "surgery": [
       {
@@ -4386,18 +4386,246 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 38,
-        "readingTime": "38 min read",
+        "id": "tooth-preparation-i-principles-biologic-considerations-conservation-of-tooth-structure",
+        "title": "Tooth Preparation I: Principles, Biologic Considerations & Conservation of Tooth Structure",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 167,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-i-principles-biologic-considerations-conservation-of-tooth-structure",
+        "order": 167,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-i-principles-biologic-considerations-conservation-of-tooth-structure"
+        ]
+      },
+      {
+        "id": "tooth-preparation-ii-finish-lines-margin-placement-marginal-integrity",
+        "title": "Tooth Preparation II: Finish Lines, Margin Placement & Marginal Integrity",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 168,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-ii-finish-lines-margin-placement-marginal-integrity",
+        "order": 168,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-ii-finish-lines-margin-placement-marginal-integrity"
+        ]
+      },
+      {
+        "id": "tooth-preparation-iii-biomechanical-principles-retention-resistance-taper-path-of-insertion",
+        "title": "Tooth Preparation III: Biomechanical Principles - Retention, Resistance, Taper & Path of Insertion",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 169,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-iii-biomechanical-principles-retention-resistance-taper-path-of-insertion",
+        "order": 169,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-iii-biomechanical-principles-retention-resistance-taper-path-of-insertion"
+        ]
+      },
+      {
+        "id": "tooth-preparation-iv-structural-durability-functional-cusp-bevel-aesthetics-instruments",
+        "title": "Tooth Preparation IV: Structural Durability, Functional Cusp Bevel, Aesthetics & Instruments",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 170,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-iv-structural-durability-functional-cusp-bevel-aesthetics-instruments",
+        "order": 170,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-iv-structural-durability-functional-cusp-bevel-aesthetics-instruments"
+        ]
+      },
+      {
+        "id": "tooth-preparation-v-complete-crowns-all-metal-preparation-of-a-mandibular-molar",
+        "title": "Tooth Preparation V: Complete Crowns & All-Metal Preparation of a Mandibular Molar",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 171,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-v-complete-crowns-all-metal-preparation-of-a-mandibular-molar",
+        "order": 171,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-v-complete-crowns-all-metal-preparation-of-a-mandibular-molar"
+        ]
+      },
+      {
+        "id": "tooth-preparation-vi-anterior-metal-ceramic-crown-maxillary-central-incisor",
+        "title": "Tooth Preparation VI: Anterior Metal-Ceramic Crown (Maxillary Central Incisor)",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 172,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-vi-anterior-metal-ceramic-crown-maxillary-central-incisor",
+        "order": 172,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-vi-anterior-metal-ceramic-crown-maxillary-central-incisor"
+        ]
+      },
+      {
+        "id": "tooth-preparation-vii-posterior-metal-ceramic-crown-premolar-molar",
+        "title": "Tooth Preparation VII: Posterior Metal-Ceramic Crown (Premolar & Molar)",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 173,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-vii-posterior-metal-ceramic-crown-premolar-molar",
+        "order": 173,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-vii-posterior-metal-ceramic-crown-premolar-molar"
+        ]
+      },
+      {
+        "id": "tooth-preparation-viii-all-ceramic-jacket-crown-on-a-maxillary-central-incisor",
+        "title": "Tooth Preparation VIII: All-Ceramic (Jacket) Crown on a Maxillary Central Incisor",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 174,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-viii-all-ceramic-jacket-crown-on-a-maxillary-central-incisor",
+        "order": 174,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-viii-all-ceramic-jacket-crown-on-a-maxillary-central-incisor"
+        ]
+      },
+      {
+        "id": "tooth-preparation-ix-partial-veneer-crown-three-quarter-preparation-of-a-maxillary-premolar",
+        "title": "Tooth Preparation IX: Partial Veneer Crown & Three-Quarter Preparation of a Maxillary Premolar",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 175,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-ix-partial-veneer-crown-three-quarter-preparation-of-a-maxillary-premolar",
+        "order": 175,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-ix-partial-veneer-crown-three-quarter-preparation-of-a-maxillary-premolar"
+        ]
+      },
+      {
+        "id": "tooth-preparation-x-modified-partial-veneer-crowns-comparison-with-full-veneer",
+        "title": "Tooth Preparation X: Modified Partial Veneer Crowns & Comparison With Full Veneer",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 176,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-x-modified-partial-veneer-crowns-comparison-with-full-veneer",
+        "order": 176,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-x-modified-partial-veneer-crowns-comparison-with-full-veneer"
+        ]
+      },
+      {
+        "id": "tooth-preparation-xi-anterior-three-quarter-crown-maxillary-canine",
+        "title": "Tooth Preparation XI: Anterior Three-Quarter Crown (Maxillary Canine)",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 177,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-xi-anterior-three-quarter-crown-maxillary-canine",
+        "order": 177,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-xi-anterior-three-quarter-crown-maxillary-canine"
+        ]
+      },
+      {
+        "id": "tooth-preparation-xii-pin-modified-three-quarter-crown-pinledge-preparations",
+        "title": "Tooth Preparation XII: Pin-Modified Three-Quarter Crown & Pinledge Preparations",
+        "category": "Fixed Partial Dentures: Tooth Preparation",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 178,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/tooth-preparation-xii-pin-modified-three-quarter-crown-pinledge-preparations",
+        "order": 178,
+        "tags": [
+          "Fixed Partial Dentures: Tooth Preparation",
+          "prosthodontics",
+          "tooth-preparation-xii-pin-modified-three-quarter-crown-pinledge-preparations"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 39,
+        "readingTime": "39 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 179,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 167,
+        "order": 179,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
