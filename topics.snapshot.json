@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798008857.0689664",
+  "generatedAt": "1798011065.383891",
   "portals": {
     "surgery": [
       {
@@ -33884,6 +33884,253 @@
         ]
       },
       {
+        "id": "infection-control-definitions-personal-protective-equipment-hand-hygiene-and-surface-barriers",
+        "title": "Infection Control: Definitions, Personal Protective Equipment, Hand Hygiene and Surface Barriers",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 249,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/infection-control-definitions-personal-protective-equipment-hand-hygiene-and-surface-barriers",
+        "order": 249,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "infection-control-definitions-personal-protective-equipment-hand-hygiene-and-surface-barriers"
+        ]
+      },
+      {
+        "id": "disinfection-and-sterilization-of-dental-instruments",
+        "title": "Disinfection and Sterilization of Dental Instruments",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 250,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/disinfection-and-sterilization-of-dental-instruments",
+        "order": 250,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "disinfection-and-sterilization-of-dental-instruments"
+        ]
+      },
+      {
+        "id": "dental-biowaste-management-safe-handling-of-sharps-water-lines-and-osha-regulations",
+        "title": "Dental Biowaste Management, Safe Handling of Sharps, Water Lines and OSHA Regulations",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 251,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/dental-biowaste-management-safe-handling-of-sharps-water-lines-and-osha-regulations",
+        "order": 251,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "dental-biowaste-management-safe-handling-of-sharps-water-lines-and-osha-regulations"
+        ]
+      },
+      {
+        "id": "local-anesthesia-definition-classification-composition-and-mechanism-of-action",
+        "title": "Local Anesthesia: Definition, Classification, Composition and Mechanism of Action",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 252,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/local-anesthesia-definition-classification-composition-and-mechanism-of-action",
+        "order": 252,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "local-anesthesia-definition-classification-composition-and-mechanism-of-action"
+        ]
+      },
+      {
+        "id": "local-anesthetic-agents-and-maximum-doses-in-children",
+        "title": "Local Anesthetic Agents and Maximum Doses in Children",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 253,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/local-anesthetic-agents-and-maximum-doses-in-children",
+        "order": 253,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "local-anesthetic-agents-and-maximum-doses-in-children"
+        ]
+      },
+      {
+        "id": "injection-techniques-in-children-infiltration-and-maxillary-nerve-blocks",
+        "title": "Injection Techniques in Children: Infiltration and Maxillary Nerve Blocks",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 254,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/injection-techniques-in-children-infiltration-and-maxillary-nerve-blocks",
+        "order": 254,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "injection-techniques-in-children-infiltration-and-maxillary-nerve-blocks"
+        ]
+      },
+      {
+        "id": "mandibular-nerve-blocks-in-children-inferior-alveolar-long-buccal-and-mental",
+        "title": "Mandibular Nerve Blocks in Children: Inferior Alveolar, Long Buccal and Mental",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 255,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/mandibular-nerve-blocks-in-children-inferior-alveolar-long-buccal-and-mental",
+        "order": 255,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "mandibular-nerve-blocks-in-children-inferior-alveolar-long-buccal-and-mental"
+        ]
+      },
+      {
+        "id": "topical-anesthesia-and-recent-trends-in-pain-control",
+        "title": "Topical Anesthesia and Recent Trends in Pain Control",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 256,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/topical-anesthesia-and-recent-trends-in-pain-control",
+        "order": 256,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "topical-anesthesia-and-recent-trends-in-pain-control"
+        ]
+      },
+      {
+        "id": "complications-of-local-anesthesia-in-children",
+        "title": "Complications of Local Anesthesia in Children",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 257,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/complications-of-local-anesthesia-in-children",
+        "order": 257,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "complications-of-local-anesthesia-in-children"
+        ]
+      },
+      {
+        "id": "extraction-in-children-definition-indications-contraindications-and-preparation",
+        "title": "Extraction in Children: Definition, Indications, Contraindications and Preparation",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 258,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/extraction-in-children-definition-indications-contraindications-and-preparation",
+        "order": 258,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "extraction-in-children-definition-indications-contraindications-and-preparation"
+        ]
+      },
+      {
+        "id": "principles-and-techniques-of-extraction-permanent-teeth-and-roots",
+        "title": "Principles and Techniques of Extraction: Permanent Teeth and Roots",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 259,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/principles-and-techniques-of-extraction-permanent-teeth-and-roots",
+        "order": 259,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "principles-and-techniques-of-extraction-permanent-teeth-and-roots"
+        ]
+      },
+      {
+        "id": "extraction-of-primary-teeth-and-preparing-the-child-and-parent",
+        "title": "Extraction of Primary Teeth and Preparing the Child and Parent",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 260,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/extraction-of-primary-teeth-and-preparing-the-child-and-parent",
+        "order": 260,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "extraction-of-primary-teeth-and-preparing-the-child-and-parent"
+        ]
+      },
+      {
+        "id": "extraction-in-children-complications-control-of-hemorrhage-and-postoperative-care",
+        "title": "Extraction in Children: Complications, Control of Hemorrhage and Postoperative Care",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 261,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/extraction-in-children-complications-control-of-hemorrhage-and-postoperative-care",
+        "order": 261,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "extraction-in-children-complications-control-of-hemorrhage-and-postoperative-care"
+        ]
+      },
+      {
         "id": "traumatic-dental-injuries-tissue-response-etiology-epidemiology-mechanism-and-classification",
         "title": "Traumatic Dental Injuries: Tissue Response, Etiology, Epidemiology, Mechanism and Classification",
         "category": "Oral Surgery and Trauma",
@@ -33892,10 +34139,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 249,
+        "chapter": 262,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/traumatic-dental-injuries-tissue-response-etiology-epidemiology-mechanism-and-classification",
-        "order": 249,
+        "order": 262,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -33911,10 +34158,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 250,
+        "chapter": 263,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/examination-and-diagnosis-of-the-traumatized-child",
-        "order": 250,
+        "order": 263,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -33930,10 +34177,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 251,
+        "chapter": 264,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/crown-crown-root-and-root-fractures-of-permanent-anterior-teeth",
-        "order": 251,
+        "order": 264,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -33949,10 +34196,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 252,
+        "chapter": 265,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/luxation-injuries-concussion-subluxation-intrusive-extrusive-and-lateral-luxation",
-        "order": 252,
+        "order": 265,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -33968,10 +34215,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 253,
+        "chapter": 266,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/avulsion-reimplantation-storage-media-and-periodontal-healing-reactions",
-        "order": 253,
+        "order": 266,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -33987,10 +34234,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 254,
+        "chapter": 267,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/splinting-of-traumatized-teeth",
-        "order": 254,
+        "order": 267,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -34006,14 +34253,128 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 255,
+        "chapter": 268,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/trauma-to-the-primary-dentition-effects-on-the-developing-dentition-sequelae-and-prevention",
-        "order": 255,
+        "order": 268,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
           "trauma-to-the-primary-dentition-effects-on-the-developing-dentition-sequelae-and-prevention"
+        ]
+      },
+      {
+        "id": "minor-oral-surgery-in-children-considerations-flaps-drainage-biopsy-and-sutures",
+        "title": "Minor Oral Surgery in Children: Considerations, Flaps, Drainage, Biopsy and Sutures",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 269,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/minor-oral-surgery-in-children-considerations-flaps-drainage-biopsy-and-sutures",
+        "order": 269,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "minor-oral-surgery-in-children-considerations-flaps-drainage-biopsy-and-sutures"
+        ]
+      },
+      {
+        "id": "lesions-of-the-newborn-eruption-cyst-mucocele-and-ranula",
+        "title": "Lesions of the Newborn, Eruption Cyst, Mucocele and Ranula",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 270,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/lesions-of-the-newborn-eruption-cyst-mucocele-and-ranula",
+        "order": 270,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "lesions-of-the-newborn-eruption-cyst-mucocele-and-ranula"
+        ]
+      },
+      {
+        "id": "maxillary-frenectomy-and-ankyloglossia-tongue-tie",
+        "title": "Maxillary Frenectomy and Ankyloglossia (Tongue-Tie)",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 271,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/maxillary-frenectomy-and-ankyloglossia-tongue-tie",
+        "order": 271,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "maxillary-frenectomy-and-ankyloglossia-tongue-tie"
+        ]
+      },
+      {
+        "id": "jaw-cysts-supernumerary-teeth-and-odontoma-in-children",
+        "title": "Jaw Cysts, Supernumerary Teeth and Odontoma in Children",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 272,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/jaw-cysts-supernumerary-teeth-and-odontoma-in-children",
+        "order": 272,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "jaw-cysts-supernumerary-teeth-and-odontoma-in-children"
+        ]
+      },
+      {
+        "id": "osteomyelitis-of-the-jaws-in-infants-and-children",
+        "title": "Osteomyelitis of the Jaws in Infants and Children",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 273,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/osteomyelitis-of-the-jaws-in-infants-and-children",
+        "order": 273,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "osteomyelitis-of-the-jaws-in-infants-and-children"
+        ]
+      },
+      {
+        "id": "apicoectomy",
+        "title": "Apicoectomy",
+        "category": "Oral Surgery and Trauma",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 274,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/apicoectomy",
+        "order": 274,
+        "tags": [
+          "Oral Surgery and Trauma",
+          "pedo",
+          "apicoectomy"
         ]
       },
       {
@@ -34025,10 +34386,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 256,
+        "chapter": 275,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/maxillofacial-trauma-in-children-incidence-pediatric-anatomy-evaluation-and-emergency-care",
-        "order": 256,
+        "order": 275,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -34044,10 +34405,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 257,
+        "chapter": 276,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/soft-tissue-injuries-and-burns-of-the-face-in-children",
-        "order": 257,
+        "order": 276,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -34063,10 +34424,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 258,
+        "chapter": 277,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/mandibular-fractures-in-children-dentoalveolar-fractures-and-mandibular-dislocation",
-        "order": 258,
+        "order": 277,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -34082,10 +34443,10 @@
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 259,
+        "chapter": 278,
         "type": "essay",
         "url": "https://krrish41.github.io/pedodontics/#/topic/midface-zygomatic-orbital-nasal-and-upper-facial-fractures-in-children",
-        "order": 259,
+        "order": 278,
         "tags": [
           "Oral Surgery and Trauma",
           "pedo",
@@ -34096,15 +34457,15 @@
         "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
         "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
         "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 66,
-        "readingTime": "66 min read",
+        "readMinutes": 71,
+        "readingTime": "71 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
-        "chapter": 260,
+        "chapter": 279,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "order": 260,
+        "order": 279,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "pedo",
