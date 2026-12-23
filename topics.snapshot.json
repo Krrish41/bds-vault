@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798054247.4537356",
+  "generatedAt": "1798055393.2186573",
   "portals": {
     "surgery": [
       {
@@ -36561,18 +36561,379 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 108,
-        "readingTime": "108 min read",
+        "id": "implant-radiology-objectives-three-phases-of-imaging-and-classification-of-modalities",
+        "title": "Implant Radiology: Objectives, Three Phases of Imaging and Classification of Modalities",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "omr",
         "portalName": "Oral Medicine and Radiology Pro",
         "paper": "Year IV \u00b7 OMR",
         "chapter": 842,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/implant-radiology-objectives-three-phases-of-imaging-and-classification-of-modalities",
+        "order": 842,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "implant-radiology-objectives-three-phases-of-imaging-and-classification-of-modalities"
+        ]
+      },
+      {
+        "id": "preprosthetic-implant-imaging-and-selection-of-the-technique-tables-36-1-and-36-2",
+        "title": "Preprosthetic Implant Imaging and Selection of the Technique (Tables 36.1 and 36.2)",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 843,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/preprosthetic-implant-imaging-and-selection-of-the-technique-tables-36-1-and-36-2",
+        "order": 843,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "preprosthetic-implant-imaging-and-selection-of-the-technique-tables-36-1-and-36-2"
+        ]
+      },
+      {
+        "id": "periapical-and-digital-intraoral-radiography-in-implant-planning",
+        "title": "Periapical and Digital Intraoral Radiography in Implant Planning",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 844,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/periapical-and-digital-intraoral-radiography-in-implant-planning",
+        "order": 844,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "periapical-and-digital-intraoral-radiography-in-implant-planning"
+        ]
+      },
+      {
+        "id": "occlusal-and-cephalometric-radiography-in-implant-planning",
+        "title": "Occlusal and Cephalometric Radiography in Implant Planning",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 845,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/occlusal-and-cephalometric-radiography-in-implant-planning",
+        "order": 845,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "occlusal-and-cephalometric-radiography-in-implant-planning"
+        ]
+      },
+      {
+        "id": "panoramic-radiography-in-implant-planning",
+        "title": "Panoramic Radiography in Implant Planning",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 846,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/panoramic-radiography-in-implant-planning",
+        "order": 846,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "panoramic-radiography-in-implant-planning"
+        ]
+      },
+      {
+        "id": "conventional-tomography-and-tuned-aperture-computed-tomography-tact-for-implant-sites",
+        "title": "Conventional Tomography and Tuned Aperture Computed Tomography (TACT) for Implant Sites",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 847,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/conventional-tomography-and-tuned-aperture-computed-tomography-tact-for-implant-sites",
+        "order": 847,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "conventional-tomography-and-tuned-aperture-computed-tomography-tact-for-implant-sites"
+        ]
+      },
+      {
+        "id": "computed-tomography-for-dental-implants-merits-limits-and-the-reformatted-examination",
+        "title": "Computed Tomography for Dental Implants: Merits, Limits and the Reformatted Examination",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 848,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/computed-tomography-for-dental-implants-merits-limits-and-the-reformatted-examination",
+        "order": 848,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "computed-tomography-for-dental-implants-merits-limits-and-the-reformatted-examination"
+        ]
+      },
+      {
+        "id": "dentascan-imaging-interpretation-dictated-report-and-image-master-101",
+        "title": "Dentascan Imaging, Interpretation, Dictated Report and Image Master 101",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 849,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/dentascan-imaging-interpretation-dictated-report-and-image-master-101",
+        "order": 849,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "dentascan-imaging-interpretation-dictated-report-and-image-master-101"
+        ]
+      },
+      {
+        "id": "ct-assessment-of-the-mandible-for-implants-five-parameters-and-the-inferior-alveolar-canal",
+        "title": "CT Assessment of the Mandible for Implants: Five Parameters and the Inferior Alveolar Canal",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 850,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ct-assessment-of-the-mandible-for-implants-five-parameters-and-the-inferior-alveolar-canal",
+        "order": 850,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "ct-assessment-of-the-mandible-for-implants-five-parameters-and-the-inferior-alveolar-canal"
+        ]
+      },
+      {
+        "id": "ct-assessment-of-the-maxilla-for-implants-five-parameters-sinus-disease-and-the-enhanced-ridge",
+        "title": "CT Assessment of the Maxilla for Implants: Five Parameters, Sinus Disease and the Enhanced Ridge",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 851,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ct-assessment-of-the-maxilla-for-implants-five-parameters-sinus-disease-and-the-enhanced-ridge",
+        "order": 851,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "ct-assessment-of-the-maxilla-for-implants-five-parameters-sinus-disease-and-the-enhanced-ridge"
+        ]
+      },
+      {
+        "id": "cone-beam-ct-and-interactive-ct-sim-plant-in-implantology",
+        "title": "Cone Beam CT and Interactive CT (SIM/Plant) in Implantology",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 852,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/cone-beam-ct-and-interactive-ct-sim-plant-in-implantology",
+        "order": 852,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "cone-beam-ct-and-interactive-ct-sim-plant-in-implantology"
+        ]
+      },
+      {
+        "id": "magnetic-resonance-imaging-in-implantology-planning-and-safety-with-existing-implants",
+        "title": "Magnetic Resonance Imaging in Implantology: Planning and Safety with Existing Implants",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 853,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/magnetic-resonance-imaging-in-implantology-planning-and-safety-with-existing-implants",
+        "order": 853,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "magnetic-resonance-imaging-in-implantology-planning-and-safety-with-existing-implants"
+        ]
+      },
+      {
+        "id": "imaging-stents-cad-cam-stereotactic-templates-and-surgical-guides",
+        "title": "Imaging Stents, CAD/CAM Stereotactic Templates and Surgical Guides",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 854,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/imaging-stents-cad-cam-stereotactic-templates-and-surgical-guides",
+        "order": 854,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "imaging-stents-cad-cam-stereotactic-templates-and-surgical-guides"
+        ]
+      },
+      {
+        "id": "computer-assisted-implant-surgery-cas-and-navigation",
+        "title": "Computer Assisted Implant Surgery (CAS) and Navigation",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 855,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/computer-assisted-implant-surgery-cas-and-navigation",
+        "order": 855,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "computer-assisted-implant-surgery-cas-and-navigation"
+        ]
+      },
+      {
+        "id": "radiographic-analysis-for-implant-placement-computer-profile-image-cpi-silhouette",
+        "title": "Radiographic Analysis for Implant Placement: Computer Profile Image (CPI) Silhouette",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 856,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/radiographic-analysis-for-implant-placement-computer-profile-image-cpi-silhouette",
+        "order": 856,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "radiographic-analysis-for-implant-placement-computer-profile-image-cpi-silhouette"
+        ]
+      },
+      {
+        "id": "bone-density-and-quality-at-implant-sites-bqi-mci-qct-and-dxa",
+        "title": "Bone Density and Quality at Implant Sites: BQI, MCI, QCT and DXA",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 857,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/bone-density-and-quality-at-implant-sites-bqi-mci-qct-and-dxa",
+        "order": 857,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "bone-density-and-quality-at-implant-sites-bqi-mci-qct-and-dxa"
+        ]
+      },
+      {
+        "id": "surgical-interventional-and-postprosthetic-implant-imaging",
+        "title": "Surgical, Interventional and Postprosthetic Implant Imaging",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 858,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/surgical-interventional-and-postprosthetic-implant-imaging",
+        "order": 858,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "surgical-interventional-and-postprosthetic-implant-imaging"
+        ]
+      },
+      {
+        "id": "evaluation-of-osseointegrated-failed-symptomatic-blade-and-subperiosteal-implants-table-36-3",
+        "title": "Evaluation of Osseointegrated, Failed, Symptomatic, Blade and Subperiosteal Implants (Table 36.3)",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 859,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/evaluation-of-osseointegrated-failed-symptomatic-blade-and-subperiosteal-implants-table-36-3",
+        "order": 859,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "evaluation-of-osseointegrated-failed-symptomatic-blade-and-subperiosteal-implants-table-36-3"
+        ]
+      },
+      {
+        "id": "dosimetry-of-implant-imaging-and-the-aaomr-steps-for-tomography",
+        "title": "Dosimetry of Implant Imaging and the AAOMR Steps for Tomography",
+        "category": "Radiology: Normal Anatomy and Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 860,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/dosimetry-of-implant-imaging-and-the-aaomr-steps-for-tomography",
+        "order": 860,
+        "tags": [
+          "Radiology: Normal Anatomy and Implants",
+          "omr",
+          "dosimetry-of-implant-imaging-and-the-aaomr-steps-for-tomography"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
+        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 111,
+        "readingTime": "111 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 861,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "order": 842,
+        "order": 861,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omr",
