@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798052368.2819448",
+  "generatedAt": "1798054247.4537356",
   "portals": {
     "surgery": [
       {
@@ -44239,18 +44239,493 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 101,
-        "readingTime": "101 min read",
+        "id": "laser-definition-history-principle-components-and-delivery-systems",
+        "title": "Laser: Definition, History, Principle, Components and Delivery Systems",
+        "category": "Advances and Research",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
         "chapter": 404,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/laser-definition-history-principle-components-and-delivery-systems",
+        "order": 404,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "laser-definition-history-principle-components-and-delivery-systems"
+        ]
+      },
+      {
+        "id": "laser-tissue-interaction",
+        "title": "Laser Tissue Interaction",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 405,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/laser-tissue-interaction",
+        "order": 405,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "laser-tissue-interaction"
+        ]
+      },
+      {
+        "id": "types-of-lasers-classification-wavelengths-and-properties",
+        "title": "Types of Lasers: Classification, Wavelengths and Properties",
+        "category": "Advances and Research",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 406,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/types-of-lasers-classification-wavelengths-and-properties",
+        "order": 406,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "types-of-lasers-classification-wavelengths-and-properties"
+        ]
+      },
+      {
+        "id": "lasers-in-dental-caries-detection-prevention-removal-and-curing",
+        "title": "Lasers in Dental Caries: Detection, Prevention, Removal and Curing",
+        "category": "Advances and Research",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 407,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/lasers-in-dental-caries-detection-prevention-removal-and-curing",
+        "order": 407,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "lasers-in-dental-caries-detection-prevention-removal-and-curing"
+        ]
+      },
+      {
+        "id": "lasers-in-soft-tissue-surgery-and-analgesia",
+        "title": "Lasers in Soft Tissue Surgery and Analgesia",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 408,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/lasers-in-soft-tissue-surgery-and-analgesia",
+        "order": 408,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "lasers-in-soft-tissue-surgery-and-analgesia"
+        ]
+      },
+      {
+        "id": "lasers-in-pulp-therapy-and-endodontics",
+        "title": "Lasers in Pulp Therapy and Endodontics",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 409,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/lasers-in-pulp-therapy-and-endodontics",
+        "order": 409,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "lasers-in-pulp-therapy-and-endodontics"
+        ]
+      },
+      {
+        "id": "advantages-limitations-and-hazards-of-lasers",
+        "title": "Advantages, Limitations and Hazards of Lasers",
+        "category": "Advances and Research",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 410,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/advantages-limitations-and-hazards-of-lasers",
+        "order": 410,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "advantages-limitations-and-hazards-of-lasers"
+        ]
+      },
+      {
+        "id": "nanotechnology-definition-history-size-dependent-properties-and-synthesis",
+        "title": "Nanotechnology: Definition, History, Size-Dependent Properties and Synthesis",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 411,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/nanotechnology-definition-history-size-dependent-properties-and-synthesis",
+        "order": 411,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "nanotechnology-definition-history-size-dependent-properties-and-synthesis"
+        ]
+      },
+      {
+        "id": "nanocomposites-nano-adhesives-and-nano-glass-ionomer",
+        "title": "Nanocomposites, Nano-adhesives and Nano-Glass Ionomer",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 412,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/nanocomposites-nano-adhesives-and-nano-glass-ionomer",
+        "order": 412,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "nanocomposites-nano-adhesives-and-nano-glass-ionomer"
+        ]
+      },
+      {
+        "id": "nano-implants-and-future-nanosystems",
+        "title": "Nano-implants and Future Nanosystems",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 413,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/nano-implants-and-future-nanosystems",
+        "order": 413,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "nano-implants-and-future-nanosystems"
+        ]
+      },
+      {
+        "id": "dental-implants-in-children-rationale-and-effect-of-growth",
+        "title": "Dental Implants in Children: Rationale and Effect of Growth",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 414,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/dental-implants-in-children-rationale-and-effect-of-growth",
+        "order": 414,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "dental-implants-in-children-rationale-and-effect-of-growth"
+        ]
+      },
+      {
+        "id": "timing-factors-and-quadrant-wise-recommendations-for-implants-in-children",
+        "title": "Timing, Factors and Quadrant-wise Recommendations for Implants in Children",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 415,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/timing-factors-and-quadrant-wise-recommendations-for-implants-in-children",
+        "order": 415,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "timing-factors-and-quadrant-wise-recommendations-for-implants-in-children"
+        ]
+      },
+      {
+        "id": "biostatistics-definition-uses-data-and-its-presentation",
+        "title": "Biostatistics: Definition, Uses, Data and its Presentation",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 416,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/biostatistics-definition-uses-data-and-its-presentation",
+        "order": 416,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "biostatistics-definition-uses-data-and-its-presentation"
+        ]
+      },
+      {
+        "id": "sampling-methods-sample-size-and-errors",
+        "title": "Sampling: Methods, Sample Size and Errors",
+        "category": "Advances and Research",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 417,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/sampling-methods-sample-size-and-errors",
+        "order": 417,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "sampling-methods-sample-size-and-errors"
+        ]
+      },
+      {
+        "id": "measures-of-central-tendency-variability-and-normal-distribution",
+        "title": "Measures of Central Tendency, Variability and Normal Distribution",
+        "category": "Advances and Research",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 418,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/measures-of-central-tendency-variability-and-normal-distribution",
+        "order": 418,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "measures-of-central-tendency-variability-and-normal-distribution"
+        ]
+      },
+      {
+        "id": "tests-of-significance",
+        "title": "Tests of Significance",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 419,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/tests-of-significance",
+        "order": 419,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "tests-of-significance"
+        ]
+      },
+      {
+        "id": "research-definition-categories-and-scientific-foundations",
+        "title": "Research: Definition, Categories and Scientific Foundations",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 420,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/research-definition-categories-and-scientific-foundations",
+        "order": 420,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "research-definition-categories-and-scientific-foundations"
+        ]
+      },
+      {
+        "id": "research-project-components-protocol-and-report",
+        "title": "Research Project: Components, Protocol and Report",
+        "category": "Advances and Research",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 421,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/research-project-components-protocol-and-report",
+        "order": 421,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "research-project-components-protocol-and-report"
+        ]
+      },
+      {
+        "id": "descriptive-and-analytical-studies",
+        "title": "Descriptive and Analytical Studies",
+        "category": "Advances and Research",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 422,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/descriptive-and-analytical-studies",
+        "order": 422,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "descriptive-and-analytical-studies"
+        ]
+      },
+      {
+        "id": "experimental-studies-clinical-trials-and-ethics",
+        "title": "Experimental Studies, Clinical Trials and Ethics",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 423,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/experimental-studies-clinical-trials-and-ethics",
+        "order": 423,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "experimental-studies-clinical-trials-and-ethics"
+        ]
+      },
+      {
+        "id": "dental-indices-definition-uses-classification-and-requisites",
+        "title": "Dental Indices: Definition, Uses, Classification and Requisites",
+        "category": "Advances and Research",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 424,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/dental-indices-definition-uses-classification-and-requisites",
+        "order": 424,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "dental-indices-definition-uses-classification-and-requisites"
+        ]
+      },
+      {
+        "id": "oral-hygiene-plaque-gingival-and-periodontal-indices",
+        "title": "Oral Hygiene, Plaque, Gingival and Periodontal Indices",
+        "category": "Advances and Research",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 425,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/oral-hygiene-plaque-gingival-and-periodontal-indices",
+        "order": 425,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "oral-hygiene-plaque-gingival-and-periodontal-indices"
+        ]
+      },
+      {
+        "id": "caries-indices",
+        "title": "Caries Indices",
+        "category": "Advances and Research",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 426,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/caries-indices",
+        "order": 426,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "caries-indices"
+        ]
+      },
+      {
+        "id": "reference-tables-diagnosis-opacities-stains-bleeding-normal-values-exanthemas",
+        "title": "Reference Tables: Diagnosis (Opacities, Stains, Bleeding, Normal Values, Exanthemas)",
+        "category": "Advances and Research",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 427,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/reference-tables-diagnosis-opacities-stains-bleeding-normal-values-exanthemas",
+        "order": 427,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "reference-tables-diagnosis-opacities-stains-bleeding-normal-values-exanthemas"
+        ]
+      },
+      {
+        "id": "reference-tables-prevention-and-treatment-protocols-vaccines-materials-bite-problems",
+        "title": "Reference Tables: Prevention and Treatment (Protocols, Vaccines, Materials, Bite Problems)",
+        "category": "Advances and Research",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 428,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/reference-tables-prevention-and-treatment-protocols-vaccines-materials-bite-problems",
+        "order": 428,
+        "tags": [
+          "Advances and Research",
+          "pedo",
+          "reference-tables-prevention-and-treatment-protocols-vaccines-materials-bite-problems"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
+        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 107,
+        "readingTime": "107 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 429,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "order": 404,
+        "order": 429,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "pedo",
