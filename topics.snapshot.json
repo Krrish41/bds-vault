@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798066695.06974",
+  "generatedAt": "1798068069.1279511",
   "portals": {
     "surgery": [
       {
@@ -4139,18 +4139,265 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 35,
-        "readingTime": "35 min read",
+        "id": "fpd-diagnosis-planning-i-history-examination-radiographs-diagnostic-casts",
+        "title": "FPD Diagnosis & Planning I: History, Examination, Radiographs & Diagnostic Casts",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 154,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-i-history-examination-radiographs-diagnostic-casts",
+        "order": 154,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-i-history-examination-radiographs-diagnostic-casts"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-ii-facebow-transfer-interocclusal-records-mounting",
+        "title": "FPD Diagnosis & Planning II: Facebow Transfer, Interocclusal Records & Mounting",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 155,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-ii-facebow-transfer-interocclusal-records-mounting",
+        "order": 155,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-ii-facebow-transfer-interocclusal-records-mounting"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-iii-choice-of-prosthesis-material-ridge-mouth-preparation",
+        "title": "FPD Diagnosis & Planning III: Choice of Prosthesis, Material, Ridge & Mouth Preparation",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 156,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-iii-choice-of-prosthesis-material-ridge-mouth-preparation",
+        "order": 156,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-iii-choice-of-prosthesis-material-ridge-mouth-preparation"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-iv-abutment-evaluation-selection-ante-s-law",
+        "title": "FPD Diagnosis & Planning IV: Abutment Evaluation & Selection, Ante's Law",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 157,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-iv-abutment-evaluation-selection-ante-s-law",
+        "order": 157,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-iv-abutment-evaluation-selection-ante-s-law"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-v-biomechanical-design-double-abutments-canine-replacement",
+        "title": "FPD Diagnosis & Planning V: Biomechanical Design, Double Abutments & Canine Replacement",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 158,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-v-biomechanical-design-double-abutments-canine-replacement",
+        "order": 158,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-v-biomechanical-design-double-abutments-canine-replacement"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-vi-pier-abutments-cantilever-fpds",
+        "title": "FPD Diagnosis & Planning VI: Pier Abutments & Cantilever FPDs",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 159,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-vi-pier-abutments-cantilever-fpds",
+        "order": 159,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-vi-pier-abutments-cantilever-fpds"
+        ]
+      },
+      {
+        "id": "fpd-diagnosis-planning-vii-tilted-molars-telescopic-crowns-extensively-damaged-abutments",
+        "title": "FPD Diagnosis & Planning VII: Tilted Molars, Telescopic Crowns & Extensively Damaged Abutments",
+        "category": "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 160,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-diagnosis-planning-vii-tilted-molars-telescopic-crowns-extensively-damaged-abutments",
+        "order": 160,
+        "tags": [
+          "Fixed Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "fpd-diagnosis-planning-vii-tilted-molars-telescopic-crowns-extensively-damaged-abutments"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-i-mandibular-movements-occlusal-contacts-in-natural-dentition",
+        "title": "FPD Occlusion I: Mandibular Movements & Occlusal Contacts in Natural Dentition",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 161,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-i-mandibular-movements-occlusal-contacts-in-natural-dentition",
+        "order": 161,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-i-mandibular-movements-occlusal-contacts-in-natural-dentition"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-ii-tmj-determinants-of-movement-occlusal-morphology",
+        "title": "FPD Occlusion II: TMJ, Determinants of Movement & Occlusal Morphology",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 162,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-ii-tmj-determinants-of-movement-occlusal-morphology",
+        "order": 162,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-ii-tmj-determinants-of-movement-occlusal-morphology"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-iii-concepts-group-function-mutual-protection-canine-guidance-ideal-occlusion",
+        "title": "FPD Occlusion III: Concepts, Group Function, Mutual Protection, Canine Guidance & Ideal Occlusion",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 163,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-iii-concepts-group-function-mutual-protection-canine-guidance-ideal-occlusion",
+        "order": 163,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-iii-concepts-group-function-mutual-protection-canine-guidance-ideal-occlusion"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-iv-occlusal-interferences-pathogenic-occlusion",
+        "title": "FPD Occlusion IV: Occlusal Interferences & Pathogenic Occlusion",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 164,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-iv-occlusal-interferences-pathogenic-occlusion",
+        "order": 164,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-iv-occlusal-interferences-pathogenic-occlusion"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-v-kinematic-facebow-pantograph-full-mouth-rehabilitation",
+        "title": "FPD Occlusion V: Kinematic Facebow, Pantograph & Full Mouth Rehabilitation",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 165,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-v-kinematic-facebow-pantograph-full-mouth-rehabilitation",
+        "order": 165,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-v-kinematic-facebow-pantograph-full-mouth-rehabilitation"
+        ]
+      },
+      {
+        "id": "fpd-occlusion-vi-remounting-selective-grinding-of-a-denture-opposing-an-fpd",
+        "title": "FPD Occlusion VI: Remounting & Selective Grinding of a Denture Opposing an FPD",
+        "category": "Fixed Partial Dentures: Occlusion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 166,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-occlusion-vi-remounting-selective-grinding-of-a-denture-opposing-an-fpd",
+        "order": 166,
+        "tags": [
+          "Fixed Partial Dentures: Occlusion",
+          "prosthodontics",
+          "fpd-occlusion-vi-remounting-selective-grinding-of-a-denture-opposing-an-fpd"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 38,
+        "readingTime": "38 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 167,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 154,
+        "order": 167,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
