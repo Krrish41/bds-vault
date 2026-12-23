@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798006196.811546",
+  "generatedAt": "1798008857.0689664",
   "portals": {
     "surgery": [
       {
@@ -17101,18 +17101,436 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 123,
-        "readingTime": "123 min read",
+        "id": "guided-bone-regeneration-principles-barrier-membranes-bone-graft-materials",
+        "title": "Guided Bone Regeneration: Principles, Barrier Membranes & Bone Graft Materials",
+        "category": "Implants",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 286,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/guided-bone-regeneration-principles-barrier-membranes-bone-graft-materials",
+        "order": 286,
+        "tags": [
+          "Implants",
+          "perio",
+          "guided-bone-regeneration-principles-barrier-membranes-bone-graft-materials"
+        ]
+      },
+      {
+        "id": "localized-ridge-augmentation-flap-management-particulate-block-grafts-complications",
+        "title": "Localized Ridge Augmentation: Flap Management, Particulate & Block Grafts, Complications",
+        "category": "Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 287,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/localized-ridge-augmentation-flap-management-particulate-block-grafts-complications",
+        "order": 287,
+        "tags": [
+          "Implants",
+          "perio",
+          "localized-ridge-augmentation-flap-management-particulate-block-grafts-complications"
+        ]
+      },
+      {
+        "id": "management-of-extractions-immediate-delayed-staged-implant-placement",
+        "title": "Management of Extractions: Immediate, Delayed & Staged Implant Placement",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 288,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/management-of-extractions-immediate-delayed-staged-implant-placement",
+        "order": 288,
+        "tags": [
+          "Implants",
+          "perio",
+          "management-of-extractions-immediate-delayed-staged-implant-placement"
+        ]
+      },
+      {
+        "id": "maxillary-sinus-elevation-indications-contraindications-applied-anatomy-planning",
+        "title": "Maxillary Sinus Elevation: Indications, Contraindications, Applied Anatomy & Planning",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 289,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/maxillary-sinus-elevation-indications-contraindications-applied-anatomy-planning",
+        "order": 289,
+        "tags": [
+          "Implants",
+          "perio",
+          "maxillary-sinus-elevation-indications-contraindications-applied-anatomy-planning"
+        ]
+      },
+      {
+        "id": "sinus-elevation-techniques-osteotome-lateral-window-with-complications",
+        "title": "Sinus Elevation Techniques: Osteotome & Lateral Window, with Complications",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 290,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/sinus-elevation-techniques-osteotome-lateral-window-with-complications",
+        "order": 290,
+        "tags": [
+          "Implants",
+          "perio",
+          "sinus-elevation-techniques-osteotome-lateral-window-with-complications"
+        ]
+      },
+      {
+        "id": "vertical-bone-augmentation-distraction-osteogenesis-growth-factors-bmp-prp",
+        "title": "Vertical Bone Augmentation, Distraction Osteogenesis & Growth Factors (BMP, PRP)",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 291,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/vertical-bone-augmentation-distraction-osteogenesis-growth-factors-bmp-prp",
+        "order": 291,
+        "tags": [
+          "Implants",
+          "perio",
+          "vertical-bone-augmentation-distraction-osteogenesis-growth-factors-bmp-prp"
+        ]
+      },
+      {
+        "id": "computer-assisted-implant-surgery-cais-uses-sequence-of-steps-registration",
+        "title": "Computer-Assisted Implant Surgery (CAIS): Uses, Sequence of Steps & Registration",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 292,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/computer-assisted-implant-surgery-cais-uses-sequence-of-steps-registration",
+        "order": 292,
+        "tags": [
+          "Implants",
+          "perio",
+          "computer-assisted-implant-surgery-cais-uses-sequence-of-steps-registration"
+        ]
+      },
+      {
+        "id": "implant-navigation-tracking-systems-viewers-advantages-limitations-of-cais",
+        "title": "Implant Navigation: Tracking Systems, Viewers, Advantages & Limitations of CAIS",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 293,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-navigation-tracking-systems-viewers-advantages-limitations-of-cais",
+        "order": 293,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-navigation-tracking-systems-viewers-advantages-limitations-of-cais"
+        ]
+      },
+      {
+        "id": "implant-biomechanics-load-bearing-capacity-nonaxial-loads-overload",
+        "title": "Implant Biomechanics: Load-Bearing Capacity, Nonaxial Loads & Overload",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 294,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-biomechanics-load-bearing-capacity-nonaxial-loads-overload",
+        "order": 294,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-biomechanics-load-bearing-capacity-nonaxial-loads-overload"
+        ]
+      },
+      {
+        "id": "implant-planning-for-the-edentulous-patient-overdenture-vs-fixed-prosthesis-a-p-spread",
+        "title": "Implant Planning for the Edentulous Patient: Overdenture vs Fixed Prosthesis & A-P Spread",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 295,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-planning-for-the-edentulous-patient-overdenture-vs-fixed-prosthesis-a-p-spread",
+        "order": 295,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-planning-for-the-edentulous-patient-overdenture-vs-fixed-prosthesis-a-p-spread"
+        ]
+      },
+      {
+        "id": "posterior-implant-restorations-avoiding-overload-tooth-implant-connection-early-loading",
+        "title": "Posterior Implant Restorations, Avoiding Overload, Tooth-Implant Connection & Early Loading",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 296,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/posterior-implant-restorations-avoiding-overload-tooth-implant-connection-early-loading",
+        "order": 296,
+        "tags": [
+          "Implants",
+          "perio",
+          "posterior-implant-restorations-avoiding-overload-tooth-implant-connection-early-loading"
+        ]
+      },
+      {
+        "id": "implant-success-vs-survival-prevalence-of-complications-surgical-complications",
+        "title": "Implant Success vs Survival, Prevalence of Complications & Surgical Complications",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 297,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-success-vs-survival-prevalence-of-complications-surgical-complications",
+        "order": 297,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-success-vs-survival-prevalence-of-complications-surgical-complications"
+        ]
+      },
+      {
+        "id": "peri-implant-mucositis-peri-implantitis-features-diagnosis-management",
+        "title": "Peri-implant Mucositis & Peri-implantitis: Features, Diagnosis & Management",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 298,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/peri-implant-mucositis-peri-implantitis-features-diagnosis-management",
+        "order": 298,
+        "tags": [
+          "Implants",
+          "perio",
+          "peri-implant-mucositis-peri-implantitis-features-diagnosis-management"
+        ]
+      },
+      {
+        "id": "implant-failure-early-late-with-technical-esthetic-phonetic-complications",
+        "title": "Implant Failure (Early & Late) with Technical, Esthetic & Phonetic Complications",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 299,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-failure-early-late-with-technical-esthetic-phonetic-complications",
+        "order": 299,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-failure-early-late-with-technical-esthetic-phonetic-complications"
+        ]
+      },
+      {
+        "id": "dental-implants-definitions-history-biomaterials-classification",
+        "title": "Dental Implants: Definitions, History, Biomaterials & Classification",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 300,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/dental-implants-definitions-history-biomaterials-classification",
+        "order": 300,
+        "tags": [
+          "Implants",
+          "perio",
+          "dental-implants-definitions-history-biomaterials-classification"
+        ]
+      },
+      {
+        "id": "biological-considerations-of-implants-interfaces-bone-quality-phases-of-healing",
+        "title": "Biological Considerations of Implants: Interfaces, Bone Quality & Phases of Healing",
+        "category": "Implants",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 301,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/biological-considerations-of-implants-interfaces-bone-quality-phases-of-healing",
+        "order": 301,
+        "tags": [
+          "Implants",
+          "perio",
+          "biological-considerations-of-implants-interfaces-bone-quality-phases-of-healing"
+        ]
+      },
+      {
+        "id": "implant-treatment-planning-indications-surgery-surgical-complications-ecp-summary",
+        "title": "Implant Treatment Planning, Indications, Surgery & Surgical Complications (ECP Summary)",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 302,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-treatment-planning-indications-surgery-surgical-complications-ecp-summary",
+        "order": 302,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-treatment-planning-indications-surgery-surgical-complications-ecp-summary"
+        ]
+      },
+      {
+        "id": "supportive-periodontal-therapy-rationale-objectives-recall-program",
+        "title": "Supportive Periodontal Therapy: Rationale, Objectives & Recall Program",
+        "category": "Supportive Periodontal Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 303,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/supportive-periodontal-therapy-rationale-objectives-recall-program",
+        "order": 303,
+        "tags": [
+          "Supportive Periodontal Therapy",
+          "perio",
+          "supportive-periodontal-therapy-rationale-objectives-recall-program"
+        ]
+      },
+      {
+        "id": "recurrence-of-periodontal-disease-merin-classification-recall-intervals-referral",
+        "title": "Recurrence of Periodontal Disease, Merin Classification, Recall Intervals & Referral",
+        "category": "Supportive Periodontal Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 304,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/recurrence-of-periodontal-disease-merin-classification-recall-intervals-referral",
+        "order": 304,
+        "tags": [
+          "Supportive Periodontal Therapy",
+          "perio",
+          "recurrence-of-periodontal-disease-merin-classification-recall-intervals-referral"
+        ]
+      },
+      {
+        "id": "maintenance-of-dental-implants-special-recall-patients",
+        "title": "Maintenance of Dental Implants & Special Recall Patients",
+        "category": "Supportive Periodontal Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 305,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/maintenance-of-dental-implants-special-recall-patients",
+        "order": 305,
+        "tags": [
+          "Supportive Periodontal Therapy",
+          "perio",
+          "maintenance-of-dental-implants-special-recall-patients"
+        ]
+      },
+      {
+        "id": "results-of-periodontal-treatment-control-of-gingivitis-attachment-loss",
+        "title": "Results of Periodontal Treatment: Control of Gingivitis & Attachment Loss",
+        "category": "Supportive Periodontal Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 306,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/results-of-periodontal-treatment-control-of-gingivitis-attachment-loss",
+        "order": 306,
+        "tags": [
+          "Supportive Periodontal Therapy",
+          "perio",
+          "results-of-periodontal-treatment-control-of-gingivitis-attachment-loss"
+        ]
+      },
+      {
+        "id": "tooth-mortality-in-treated-vs-untreated-periodontitis",
+        "title": "Tooth Mortality in Treated vs Untreated Periodontitis",
+        "category": "Supportive Periodontal Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 307,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/tooth-mortality-in-treated-vs-untreated-periodontitis",
+        "order": 307,
+        "tags": [
+          "Supportive Periodontal Therapy",
+          "perio",
+          "tooth-mortality-in-treated-vs-untreated-periodontitis"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 131,
+        "readingTime": "131 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 308,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 286,
+        "order": 308,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
