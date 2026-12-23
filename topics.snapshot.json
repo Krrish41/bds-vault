@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798062417.656416",
+  "generatedAt": "1798063724.4558437",
   "portals": {
     "surgery": [
       {
@@ -3626,18 +3626,322 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 31,
-        "readingTime": "31 min read",
+        "id": "insertion-i-appointment-fit-extension",
+        "title": "Insertion I: Appointment, Fit & Extension",
+        "category": "Removable Partial Dentures: Denture Insertion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 127,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/insertion-i-appointment-fit-extension",
+        "order": 127,
+        "tags": [
+          "Removable Partial Dentures: Denture Insertion",
+          "prosthodontics",
+          "insertion-i-appointment-fit-extension"
+        ]
+      },
+      {
+        "id": "insertion-ii-occlusal-correction-clasp-adjustment",
+        "title": "Insertion II: Occlusal Correction & Clasp Adjustment",
+        "category": "Removable Partial Dentures: Denture Insertion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 128,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/insertion-ii-occlusal-correction-clasp-adjustment",
+        "order": 128,
+        "tags": [
+          "Removable Partial Dentures: Denture Insertion",
+          "prosthodontics",
+          "insertion-ii-occlusal-correction-clasp-adjustment"
+        ]
+      },
+      {
+        "id": "insertion-iii-patient-instructions-postinsertion-problems",
+        "title": "Insertion III: Patient Instructions & Postinsertion Problems",
+        "category": "Removable Partial Dentures: Denture Insertion",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 129,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/insertion-iii-patient-instructions-postinsertion-problems",
+        "order": 129,
+        "tags": [
+          "Removable Partial Dentures: Denture Insertion",
+          "prosthodontics",
+          "insertion-iii-patient-instructions-postinsertion-problems"
+        ]
+      },
+      {
+        "id": "refitting-i-need-for-refitting-relining",
+        "title": "Refitting I: Need for Refitting & Relining",
+        "category": "Removable Partial Dentures: Refitting and Repair",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 130,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/refitting-i-need-for-refitting-relining",
+        "order": 130,
+        "tags": [
+          "Removable Partial Dentures: Refitting and Repair",
+          "prosthodontics",
+          "refitting-i-need-for-refitting-relining"
+        ]
+      },
+      {
+        "id": "refitting-ii-rebasing-reconstruction",
+        "title": "Refitting II: Rebasing & Reconstruction",
+        "category": "Removable Partial Dentures: Refitting and Repair",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 131,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/refitting-ii-rebasing-reconstruction",
+        "order": 131,
+        "tags": [
+          "Removable Partial Dentures: Refitting and Repair",
+          "prosthodontics",
+          "refitting-ii-rebasing-reconstruction"
+        ]
+      },
+      {
+        "id": "repair-of-removable-partial-dentures",
+        "title": "Repair of Removable Partial Dentures",
+        "category": "Removable Partial Dentures: Refitting and Repair",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 132,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/repair-of-removable-partial-dentures",
+        "order": 132,
+        "tags": [
+          "Removable Partial Dentures: Refitting and Repair",
+          "prosthodontics",
+          "repair-of-removable-partial-dentures"
+        ]
+      },
+      {
+        "id": "forms-i-overview-interim-partial-denture",
+        "title": "Forms I: Overview & Interim Partial Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 133,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-i-overview-interim-partial-denture",
+        "order": 133,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-i-overview-interim-partial-denture"
+        ]
+      },
+      {
+        "id": "forms-ii-transitional-partial-denture",
+        "title": "Forms II: Transitional Partial Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 134,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-ii-transitional-partial-denture",
+        "order": 134,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-ii-transitional-partial-denture"
+        ]
+      },
+      {
+        "id": "forms-iii-treatment-partial-denture",
+        "title": "Forms III: Treatment Partial Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 135,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-iii-treatment-partial-denture",
+        "order": 135,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-iii-treatment-partial-denture"
+        ]
+      },
+      {
+        "id": "forms-iv-immediate-partial-denture",
+        "title": "Forms IV: Immediate Partial Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 136,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-iv-immediate-partial-denture",
+        "order": 136,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-iv-immediate-partial-denture"
+        ]
+      },
+      {
+        "id": "forms-v-guide-plane-swing-lock-dentures",
+        "title": "Forms V: Guide Plane & Swing-Lock Dentures",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 137,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-v-guide-plane-swing-lock-dentures",
+        "order": 137,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-v-guide-plane-swing-lock-dentures"
+        ]
+      },
+      {
+        "id": "forms-vi-i-bar-removable-partial-denture",
+        "title": "Forms VI: I-bar Removable Partial Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 138,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-vi-i-bar-removable-partial-denture",
+        "order": 138,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-vi-i-bar-removable-partial-denture"
+        ]
+      },
+      {
+        "id": "forms-vii-rpi-rpa-systems",
+        "title": "Forms VII: RPI & RPA Systems",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 139,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-vii-rpi-rpa-systems",
+        "order": 139,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-vii-rpi-rpa-systems"
+        ]
+      },
+      {
+        "id": "forms-viii-partial-overdenture-implant-supported-denture",
+        "title": "Forms VIII: Partial Overdenture & Implant-Supported Denture",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 140,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-viii-partial-overdenture-implant-supported-denture",
+        "order": 140,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-viii-partial-overdenture-implant-supported-denture"
+        ]
+      },
+      {
+        "id": "forms-ix-unilateral-two-part-claspless-dentures",
+        "title": "Forms IX: Unilateral, Two-Part & Claspless Dentures",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 141,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-ix-unilateral-two-part-claspless-dentures",
+        "order": 141,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-ix-unilateral-two-part-claspless-dentures"
+        ]
+      },
+      {
+        "id": "forms-x-spoon-every-disjunct-dentures",
+        "title": "Forms X: Spoon, Every & Disjunct Dentures",
+        "category": "Removable Partial Dentures: Forms of Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 142,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/forms-x-spoon-every-disjunct-dentures",
+        "order": 142,
+        "tags": [
+          "Removable Partial Dentures: Forms of Partial Dentures",
+          "prosthodontics",
+          "forms-x-spoon-every-disjunct-dentures"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 34,
+        "readingTime": "34 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 143,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 127,
+        "order": 143,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
