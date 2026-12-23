@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798055393.2186573",
+  "generatedAt": "1798056533.007862",
   "portals": {
     "surgery": [
       {
@@ -3398,18 +3398,246 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 29,
-        "readingTime": "29 min read",
+        "id": "secondary-impressions-i-anatomic-functional-impressions",
+        "title": "Secondary Impressions I: Anatomic & Functional Impressions",
+        "category": "Removable Partial Dentures: Secondary Impressions & Master Cast",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 115,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/secondary-impressions-i-anatomic-functional-impressions",
+        "order": 115,
+        "tags": [
+          "Removable Partial Dentures: Secondary Impressions & Master Cast",
+          "prosthodontics",
+          "secondary-impressions-i-anatomic-functional-impressions"
+        ]
+      },
+      {
+        "id": "secondary-impressions-ii-support-of-the-distal-extension-base",
+        "title": "Secondary Impressions II: Support of the Distal Extension Base",
+        "category": "Removable Partial Dentures: Secondary Impressions & Master Cast",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 116,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/secondary-impressions-ii-support-of-the-distal-extension-base",
+        "order": 116,
+        "tags": [
+          "Removable Partial Dentures: Secondary Impressions & Master Cast",
+          "prosthodontics",
+          "secondary-impressions-ii-support-of-the-distal-extension-base"
+        ]
+      },
+      {
+        "id": "secondary-impressions-iii-classification-pick-up-impressions",
+        "title": "Secondary Impressions III: Classification & Pick-up Impressions",
+        "category": "Removable Partial Dentures: Secondary Impressions & Master Cast",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 117,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/secondary-impressions-iii-classification-pick-up-impressions",
+        "order": 117,
+        "tags": [
+          "Removable Partial Dentures: Secondary Impressions & Master Cast",
+          "prosthodontics",
+          "secondary-impressions-iii-classification-pick-up-impressions"
+        ]
+      },
+      {
+        "id": "secondary-impressions-iv-functional-relining-fluid-wax",
+        "title": "Secondary Impressions IV: Functional Relining & Fluid Wax",
+        "category": "Removable Partial Dentures: Secondary Impressions & Master Cast",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 118,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/secondary-impressions-iv-functional-relining-fluid-wax",
+        "order": 118,
+        "tags": [
+          "Removable Partial Dentures: Secondary Impressions & Master Cast",
+          "prosthodontics",
+          "secondary-impressions-iv-functional-relining-fluid-wax"
+        ]
+      },
+      {
+        "id": "secondary-impressions-v-selective-pressure-altered-cast-master-cast",
+        "title": "Secondary Impressions V: Selective Pressure, Altered Cast & Master Cast",
+        "category": "Removable Partial Dentures: Secondary Impressions & Master Cast",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 119,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/secondary-impressions-v-selective-pressure-altered-cast-master-cast",
+        "order": 119,
+        "tags": [
+          "Removable Partial Dentures: Secondary Impressions & Master Cast",
+          "prosthodontics",
+          "secondary-impressions-v-selective-pressure-altered-cast-master-cast"
+        ]
+      },
+      {
+        "id": "fabrication-i-preparing-duplicating-the-master-cast",
+        "title": "Fabrication I: Preparing & Duplicating the Master Cast",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 120,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-i-preparing-duplicating-the-master-cast",
+        "order": 120,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-i-preparing-duplicating-the-master-cast"
+        ]
+      },
+      {
+        "id": "fabrication-ii-waxing-spruing-the-framework",
+        "title": "Fabrication II: Waxing & Spruing the Framework",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 121,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-ii-waxing-spruing-the-framework",
+        "order": 121,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-ii-waxing-spruing-the-framework"
+        ]
+      },
+      {
+        "id": "fabrication-iii-investing-burnout-casting-finishing",
+        "title": "Fabrication III: Investing, Burnout, Casting & Finishing",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 122,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-iii-investing-burnout-casting-finishing",
+        "order": 122,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-iii-investing-burnout-casting-finishing"
+        ]
+      },
+      {
+        "id": "fabrication-iv-framework-try-in",
+        "title": "Fabrication IV: Framework Try-in",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 123,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-iv-framework-try-in",
+        "order": 123,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-iv-framework-try-in"
+        ]
+      },
+      {
+        "id": "fabrication-v-record-bases-occlusal-rims-occlusal-registration",
+        "title": "Fabrication V: Record Bases, Occlusal Rims & Occlusal Registration",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 124,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-v-record-bases-occlusal-rims-occlusal-registration",
+        "order": 124,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-v-record-bases-occlusal-rims-occlusal-registration"
+        ]
+      },
+      {
+        "id": "fabrication-vi-selection-of-denture-base-replacement-teeth",
+        "title": "Fabrication VI: Selection of Denture Base & Replacement Teeth",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 125,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-vi-selection-of-denture-base-replacement-teeth",
+        "order": 125,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-vi-selection-of-denture-base-replacement-teeth"
+        ]
+      },
+      {
+        "id": "fabrication-vii-tooth-arrangement-occlusion-try-in-processing",
+        "title": "Fabrication VII: Tooth Arrangement, Occlusion, Try-in & Processing",
+        "category": "Removable Partial Dentures: Fabrication",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 126,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fabrication-vii-tooth-arrangement-occlusion-try-in-processing",
+        "order": 126,
+        "tags": [
+          "Removable Partial Dentures: Fabrication",
+          "prosthodontics",
+          "fabrication-vii-tooth-arrangement-occlusion-try-in-processing"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 31,
+        "readingTime": "31 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 127,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 115,
+        "order": 127,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
