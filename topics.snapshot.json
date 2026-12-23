@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798048590.762869",
+  "generatedAt": "1798050018.574126",
   "portals": {
     "surgery": [
       {
@@ -43346,18 +43346,341 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 97,
-        "readingTime": "97 min read",
+        "id": "forensic-odontology-and-the-role-of-the-pedodontist",
+        "title": "Forensic Odontology and the Role of the Pedodontist",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
         "chapter": 387,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/forensic-odontology-and-the-role-of-the-pedodontist",
+        "order": 387,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "forensic-odontology-and-the-role-of-the-pedodontist"
+        ]
+      },
+      {
+        "id": "child-abuse-definitions-types-and-recognition",
+        "title": "Child Abuse: Definitions, Types and Recognition",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 388,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/child-abuse-definitions-types-and-recognition",
+        "order": 388,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "child-abuse-definitions-types-and-recognition"
+        ]
+      },
+      {
+        "id": "physical-child-abuse-bruises-and-marks",
+        "title": "Physical Child Abuse: Bruises and Marks",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 389,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/physical-child-abuse-bruises-and-marks",
+        "order": 389,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "physical-child-abuse-bruises-and-marks"
+        ]
+      },
+      {
+        "id": "child-sexual-abuse-and-munchausen-syndrome-by-proxy",
+        "title": "Child Sexual Abuse and Munchausen Syndrome by Proxy",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 390,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/child-sexual-abuse-and-munchausen-syndrome-by-proxy",
+        "order": 390,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "child-sexual-abuse-and-munchausen-syndrome-by-proxy"
+        ]
+      },
+      {
+        "id": "child-neglect-nutritional-healthcare-dental-safety-emotional-and-physical",
+        "title": "Child Neglect: Nutritional, Healthcare, Dental, Safety, Emotional and Physical",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 391,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/child-neglect-nutritional-healthcare-dental-safety-emotional-and-physical",
+        "order": 391,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "child-neglect-nutritional-healthcare-dental-safety-emotional-and-physical"
+        ]
+      },
+      {
+        "id": "child-abuse-role-of-the-pedodontist-prevention-law-and-management",
+        "title": "Child Abuse: Role of the Pedodontist, Prevention, Law and Management",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 392,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/child-abuse-role-of-the-pedodontist-prevention-law-and-management",
+        "order": 392,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "child-abuse-role-of-the-pedodontist-prevention-law-and-management"
+        ]
+      },
+      {
+        "id": "bite-marks-definition-classification-mechanism-and-factors",
+        "title": "Bite Marks: Definition, Classification, Mechanism and Factors",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 393,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/bite-marks-definition-classification-mechanism-and-factors",
+        "order": 393,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "bite-marks-definition-classification-mechanism-and-factors"
+        ]
+      },
+      {
+        "id": "identification-and-analysis-of-bite-marks",
+        "title": "Identification and Analysis of Bite Marks",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 394,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/identification-and-analysis-of-bite-marks",
+        "order": 394,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "identification-and-analysis-of-bite-marks"
+        ]
+      },
+      {
+        "id": "dental-identification-records-dna-lip-prints-and-sex",
+        "title": "Dental Identification: Records, DNA, Lip Prints and Sex",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 395,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/dental-identification-records-dna-lip-prints-and-sex",
+        "order": 395,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "dental-identification-records-dna-lip-prints-and-sex"
+        ]
+      },
+      {
+        "id": "dental-age-assessment-in-forensic-pedodontics",
+        "title": "Dental Age Assessment in Forensic Pedodontics",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 396,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/dental-age-assessment-in-forensic-pedodontics",
+        "order": 396,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "dental-age-assessment-in-forensic-pedodontics"
+        ]
+      },
+      {
+        "id": "basic-concepts-in-genetics-phenotype-genotype-chromosome-and-gene",
+        "title": "Basic Concepts in Genetics: Phenotype, Genotype, Chromosome and Gene",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 397,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/basic-concepts-in-genetics-phenotype-genotype-chromosome-and-gene",
+        "order": 397,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "basic-concepts-in-genetics-phenotype-genotype-chromosome-and-gene"
+        ]
+      },
+      {
+        "id": "chromosomal-abnormalities-structural-and-numerical",
+        "title": "Chromosomal Abnormalities: Structural and Numerical",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 398,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/chromosomal-abnormalities-structural-and-numerical",
+        "order": 398,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "chromosomal-abnormalities-structural-and-numerical"
+        ]
+      },
+      {
+        "id": "genetic-basis-of-dental-disorders",
+        "title": "Genetic Basis of Dental Disorders",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 399,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/genetic-basis-of-dental-disorders",
+        "order": 399,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "genetic-basis-of-dental-disorders"
+        ]
+      },
+      {
+        "id": "single-gene-multifactorial-and-cancer-genetics",
+        "title": "Single Gene, Multifactorial and Cancer Genetics",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 400,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/single-gene-multifactorial-and-cancer-genetics",
+        "order": 400,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "single-gene-multifactorial-and-cancer-genetics"
+        ]
+      },
+      {
+        "id": "genetic-counselling-and-prenatal-diagnosis",
+        "title": "Genetic Counselling and Prenatal Diagnosis",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 401,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/genetic-counselling-and-prenatal-diagnosis",
+        "order": 401,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "genetic-counselling-and-prenatal-diagnosis"
+        ]
+      },
+      {
+        "id": "human-gene-therapy",
+        "title": "Human Gene Therapy",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 402,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/human-gene-therapy",
+        "order": 402,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "human-gene-therapy"
+        ]
+      },
+      {
+        "id": "advances-in-genetics-dna-vaccines-biochips-and-cloning",
+        "title": "Advances in Genetics: DNA Vaccines, Biochips and Cloning",
+        "category": "Oral Pathology and Forensics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 403,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/advances-in-genetics-dna-vaccines-biochips-and-cloning",
+        "order": 403,
+        "tags": [
+          "Oral Pathology and Forensics",
+          "pedo",
+          "advances-in-genetics-dna-vaccines-biochips-and-cloning"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
+        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 101,
+        "readingTime": "101 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 404,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "order": 387,
+        "order": 404,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "pedo",
