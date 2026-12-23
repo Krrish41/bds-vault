@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1797999615.9545147",
+  "generatedAt": "1798001334.1175926",
   "portals": {
     "surgery": [
       {
@@ -16607,18 +16607,512 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 114,
-        "readingTime": "114 min read",
+        "id": "sterilization-terminology-physical-methods-dry-heat-moist-heat-filtration-radiation",
+        "title": "Sterilization: Terminology & Physical Methods (Dry Heat, Moist Heat, Filtration, Radiation)",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
         "chapter": 260,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/sterilization-terminology-physical-methods-dry-heat-moist-heat-filtration-radiation",
+        "order": 260,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "sterilization-terminology-physical-methods-dry-heat-moist-heat-filtration-radiation"
+        ]
+      },
+      {
+        "id": "chemical-sterilization-disinfectants-alcohols-aldehydes-phenols-halogens-gases",
+        "title": "Chemical Sterilization & Disinfectants: Alcohols, Aldehydes, Phenols, Halogens & Gases",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 261,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/chemical-sterilization-disinfectants-alcohols-aldehydes-phenols-halogens-gases",
+        "order": 261,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "chemical-sterilization-disinfectants-alcohols-aldehydes-phenols-halogens-gases"
+        ]
+      },
+      {
+        "id": "dental-instrument-classification-cdc-biomedical-waste-management",
+        "title": "Dental Instrument Classification (CDC) & Biomedical Waste Management",
+        "category": "Surgical Therapy",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 262,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/dental-instrument-classification-cdc-biomedical-waste-management",
+        "order": 262,
+        "tags": [
+          "Surgical Therapy",
+          "perio",
+          "dental-instrument-classification-cdc-biomedical-waste-management"
+        ]
+      },
+      {
+        "id": "preparing-the-periodontium-for-restorations-rationale-sequence-control-of-active-disease",
+        "title": "Preparing the Periodontium for Restorations: Rationale, Sequence & Control of Active Disease",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 263,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/preparing-the-periodontium-for-restorations-rationale-sequence-control-of-active-disease",
+        "order": 263,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "preparing-the-periodontium-for-restorations-rationale-sequence-control-of-active-disease"
+        ]
+      },
+      {
+        "id": "preprosthetic-periodontal-surgery-crown-lengthening-ridge-preservation-ridge-reconstruction",
+        "title": "Preprosthetic Periodontal Surgery: Crown Lengthening, Ridge Preservation & Ridge Reconstruction",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 264,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/preprosthetic-periodontal-surgery-crown-lengthening-ridge-preservation-ridge-reconstruction",
+        "order": 264,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "preprosthetic-periodontal-surgery-crown-lengthening-ridge-preservation-ridge-reconstruction"
+        ]
+      },
+      {
+        "id": "restoration-margins-biologic-width-options-violation-evaluation-correction",
+        "title": "Restoration Margins & Biologic Width: Options, Violation, Evaluation & Correction",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 265,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/restoration-margins-biologic-width-options-violation-evaluation-correction",
+        "order": 265,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "restoration-margins-biologic-width-options-violation-evaluation-correction"
+        ]
+      },
+      {
+        "id": "margin-placement-rules-tissue-retraction-electrosurgery",
+        "title": "Margin Placement Rules, Tissue Retraction & Electrosurgery",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 266,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/margin-placement-rules-tissue-retraction-electrosurgery",
+        "order": 266,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "margin-placement-rules-tissue-retraction-electrosurgery"
+        ]
+      },
+      {
+        "id": "provisional-restorations-marginal-fit-crown-contour-debris-material-hypersensitivity",
+        "title": "Provisional Restorations, Marginal Fit, Crown Contour, Debris & Material Hypersensitivity",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 267,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/provisional-restorations-marginal-fit-crown-contour-debris-material-hypersensitivity",
+        "order": 267,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "provisional-restorations-marginal-fit-crown-contour-debris-material-hypersensitivity"
+        ]
+      },
+      {
+        "id": "interproximal-embrasures-the-interdental-papilla-open-embrasure-and-recession",
+        "title": "Interproximal Embrasures & the Interdental Papilla: Open Embrasure and Recession",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 268,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/interproximal-embrasures-the-interdental-papilla-open-embrasure-and-recession",
+        "order": 268,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "interproximal-embrasures-the-interdental-papilla-open-embrasure-and-recession"
+        ]
+      },
+      {
+        "id": "pontic-design-sanitary-ridge-lap-modified-ridge-lap-ovate",
+        "title": "Pontic Design: Sanitary, Ridge-Lap, Modified Ridge-Lap & Ovate",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 269,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pontic-design-sanitary-ridge-lap-modified-ridge-lap-ovate",
+        "order": 269,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "pontic-design-sanitary-ridge-lap-modified-ridge-lap-ovate"
+        ]
+      },
+      {
+        "id": "occlusion-in-restorative-therapy-root-resected-teeth-anterior-esthetic-surgery",
+        "title": "Occlusion in Restorative Therapy, Root-Resected Teeth & Anterior Esthetic Surgery",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 270,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/occlusion-in-restorative-therapy-root-resected-teeth-anterior-esthetic-surgery",
+        "order": 270,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "occlusion-in-restorative-therapy-root-resected-teeth-anterior-esthetic-surgery"
+        ]
+      },
+      {
+        "id": "splints-in-periodontal-therapy-definition-classification-principles-indications",
+        "title": "Splints in Periodontal Therapy: Definition, Classification, Principles, Indications",
+        "category": "Periodontal-Restorative",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 271,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/splints-in-periodontal-therapy-definition-classification-principles-indications",
+        "order": 271,
+        "tags": [
+          "Periodontal-Restorative",
+          "perio",
+          "splints-in-periodontal-therapy-definition-classification-principles-indications"
+        ]
+      },
+      {
+        "id": "dental-implant-geometry-endosseous-subperiosteal-transmandibular-types",
+        "title": "Dental Implant Geometry: Endosseous, Subperiosteal & Transmandibular Types",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 272,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/dental-implant-geometry-endosseous-subperiosteal-transmandibular-types",
+        "order": 272,
+        "tags": [
+          "Implants",
+          "perio",
+          "dental-implant-geometry-endosseous-subperiosteal-transmandibular-types"
+        ]
+      },
+      {
+        "id": "implant-surface-characteristics-titanium-additive-subtractive-treatments-wettability",
+        "title": "Implant Surface Characteristics: Titanium, Additive & Subtractive Treatments, Wettability",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 273,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-surface-characteristics-titanium-additive-subtractive-treatments-wettability",
+        "order": 273,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-surface-characteristics-titanium-additive-subtractive-treatments-wettability"
+        ]
+      },
+      {
+        "id": "osseointegration-stages-of-bone-healing-primary-secondary-stability-measurement",
+        "title": "Osseointegration: Stages of Bone Healing, Primary & Secondary Stability, Measurement",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 274,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/osseointegration-stages-of-bone-healing-primary-secondary-stability-measurement",
+        "order": 274,
+        "tags": [
+          "Implants",
+          "perio",
+          "osseointegration-stages-of-bone-healing-primary-secondary-stability-measurement"
+        ]
+      },
+      {
+        "id": "soft-tissue-around-implants-vs-natural-teeth-seal-fibers-probing-function",
+        "title": "Soft Tissue around Implants vs Natural Teeth: Seal, Fibers, Probing & Function",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 275,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/soft-tissue-around-implants-vs-natural-teeth-seal-fibers-probing-function",
+        "order": 275,
+        "tags": [
+          "Implants",
+          "perio",
+          "soft-tissue-around-implants-vs-natural-teeth-seal-fibers-probing-function"
+        ]
+      },
+      {
+        "id": "implant-case-types-indications-edentulous-partially-edentulous-single-tooth",
+        "title": "Implant Case Types & Indications: Edentulous, Partially Edentulous & Single Tooth",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 276,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-case-types-indications-edentulous-partially-edentulous-single-tooth",
+        "order": 276,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-case-types-indications-edentulous-partially-edentulous-single-tooth"
+        ]
+      },
+      {
+        "id": "pretreatment-evaluation-of-the-implant-patient-space-requirements",
+        "title": "Pretreatment Evaluation of the Implant Patient & Space Requirements",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 277,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/pretreatment-evaluation-of-the-implant-patient-space-requirements",
+        "order": 277,
+        "tags": [
+          "Implants",
+          "perio",
+          "pretreatment-evaluation-of-the-implant-patient-space-requirements"
+        ]
+      },
+      {
+        "id": "risk-factors-contraindications-for-implant-therapy",
+        "title": "Risk Factors & Contraindications for Implant Therapy",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 278,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/risk-factors-contraindications-for-implant-therapy",
+        "order": 278,
+        "tags": [
+          "Implants",
+          "perio",
+          "risk-factors-contraindications-for-implant-therapy"
+        ]
+      },
+      {
+        "id": "posttreatment-evaluation-of-implants-maintenance",
+        "title": "Posttreatment Evaluation of Implants & Maintenance",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 279,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/posttreatment-evaluation-of-implants-maintenance",
+        "order": 279,
+        "tags": [
+          "Implants",
+          "perio",
+          "posttreatment-evaluation-of-implants-maintenance"
+        ]
+      },
+      {
+        "id": "implant-imaging-i-periapical-occlusal-panoramic-cephalometric-radiographs",
+        "title": "Implant Imaging I: Periapical, Occlusal, Panoramic & Cephalometric Radiographs",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 280,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-imaging-i-periapical-occlusal-panoramic-cephalometric-radiographs",
+        "order": 280,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-imaging-i-periapical-occlusal-panoramic-cephalometric-radiographs"
+        ]
+      },
+      {
+        "id": "implant-imaging-ii-conventional-tomography-ct-cbct-simulation-software",
+        "title": "Implant Imaging II: Conventional Tomography, CT, CBCT & Simulation Software",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 281,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-imaging-ii-conventional-tomography-ct-cbct-simulation-software",
+        "order": 281,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-imaging-ii-conventional-tomography-ct-cbct-simulation-software"
+        ]
+      },
+      {
+        "id": "radiographic-evaluation-of-implant-sites-radiographic-guides-choice-of-imaging",
+        "title": "Radiographic Evaluation of Implant Sites, Radiographic Guides & Choice of Imaging",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 282,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/radiographic-evaluation-of-implant-sites-radiographic-guides-choice-of-imaging",
+        "order": 282,
+        "tags": [
+          "Implants",
+          "perio",
+          "radiographic-evaluation-of-implant-sites-radiographic-guides-choice-of-imaging"
+        ]
+      },
+      {
+        "id": "implant-selection-general-principles-of-implant-surgery-one-stage-vs-two-stage",
+        "title": "Implant Selection & General Principles of Implant Surgery: One-Stage vs Two-Stage",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 283,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/implant-selection-general-principles-of-implant-surgery-one-stage-vs-two-stage",
+        "order": 283,
+        "tags": [
+          "Implants",
+          "perio",
+          "implant-selection-general-principles-of-implant-surgery-one-stage-vs-two-stage"
+        ]
+      },
+      {
+        "id": "first-stage-implant-surgery-flap-drilling-sequence-placement-closure",
+        "title": "First-Stage Implant Surgery: Flap, Drilling Sequence, Placement & Closure",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 284,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/first-stage-implant-surgery-flap-drilling-sequence-placement-closure",
+        "order": 284,
+        "tags": [
+          "Implants",
+          "perio",
+          "first-stage-implant-surgery-flap-drilling-sequence-placement-closure"
+        ]
+      },
+      {
+        "id": "second-stage-exposure-surgery-one-stage-nonsubmerged-implant-placement",
+        "title": "Second-Stage Exposure Surgery & One-Stage Nonsubmerged Implant Placement",
+        "category": "Implants",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 285,
+        "type": "essay",
+        "url": "https://krrish41.github.io/periodontology/#/topic/second-stage-exposure-surgery-one-stage-nonsubmerged-implant-placement",
+        "order": 285,
+        "tags": [
+          "Implants",
+          "perio",
+          "second-stage-exposure-surgery-one-stage-nonsubmerged-implant-placement"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
+        "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 123,
+        "readingTime": "123 min read",
+        "portal": "perio",
+        "portalName": "Periodontology Pro",
+        "paper": "Year IV \u00b7 Periodontology",
+        "chapter": 286,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/periodontology/#/topic/rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
-        "order": 260,
+        "order": 286,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "perio",
