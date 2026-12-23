@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798037761.929618",
+  "generatedAt": "1798038573.690249",
   "portals": {
     "surgery": [
       {
@@ -2752,18 +2752,132 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 23,
-        "readingTime": "23 min read",
+        "id": "major-connectors-i-definition-requirements-design",
+        "title": "Major Connectors I: Definition, Requirements & Design",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 81,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/major-connectors-i-definition-requirements-design",
+        "order": 81,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "major-connectors-i-definition-requirements-design"
+        ]
+      },
+      {
+        "id": "major-connectors-ii-maxillary-major-connectors",
+        "title": "Major Connectors II: Maxillary Major Connectors",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 82,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/major-connectors-ii-maxillary-major-connectors",
+        "order": 82,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "major-connectors-ii-maxillary-major-connectors"
+        ]
+      },
+      {
+        "id": "major-connectors-iii-mandibular-major-connectors",
+        "title": "Major Connectors III: Mandibular Major Connectors",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 83,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/major-connectors-iii-mandibular-major-connectors",
+        "order": 83,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "major-connectors-iii-mandibular-major-connectors"
+        ]
+      },
+      {
+        "id": "minor-connectors-tissue-stops-finish-lines",
+        "title": "Minor Connectors, Tissue Stops & Finish Lines",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 84,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/minor-connectors-tissue-stops-finish-lines",
+        "order": 84,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "minor-connectors-tissue-stops-finish-lines"
+        ]
+      },
+      {
+        "id": "rests-rest-seats-i-functions-classification-occlusal-rest",
+        "title": "Rests & Rest Seats I: Functions, Classification & Occlusal Rest",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 85,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/rests-rest-seats-i-functions-classification-occlusal-rest",
+        "order": 85,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "rests-rest-seats-i-functions-classification-occlusal-rest"
+        ]
+      },
+      {
+        "id": "rests-rest-seats-ii-canine-rests-lingual-incisal",
+        "title": "Rests & Rest Seats II: Canine Rests (Lingual & Incisal)",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 86,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/rests-rest-seats-ii-canine-rests-lingual-incisal",
+        "order": 86,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "rests-rest-seats-ii-canine-rests-lingual-incisal"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 24,
+        "readingTime": "24 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 87,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 81,
+        "order": 87,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
