@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798018949.9676733",
+  "generatedAt": "1798021275.7090766",
   "portals": {
     "surgery": [
       {
@@ -37798,18 +37798,588 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 76,
-        "readingTime": "76 min read",
+        "id": "the-handicapped-child-definitions-classification-and-attitudes",
+        "title": "The Handicapped Child: Definitions, Classification and Attitudes",
+        "category": "Special Child",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
         "chapter": 297,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/the-handicapped-child-definitions-classification-and-attitudes",
+        "order": 297,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "the-handicapped-child-definitions-classification-and-attitudes"
+        ]
+      },
+      {
+        "id": "barriers-to-care-accessibility-guidelines-role-of-the-dental-assistant-and-preventive-care",
+        "title": "Barriers to Care, Accessibility Guidelines, Role of the Dental Assistant and Preventive Care",
+        "category": "Special Child",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 298,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/barriers-to-care-accessibility-guidelines-role-of-the-dental-assistant-and-preventive-care",
+        "order": 298,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "barriers-to-care-accessibility-guidelines-role-of-the-dental-assistant-and-preventive-care"
+        ]
+      },
+      {
+        "id": "mental-retardation-down-s-syndrome-and-learning-disability",
+        "title": "Mental Retardation, Down's Syndrome and Learning Disability",
+        "category": "Special Child",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 299,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/mental-retardation-down-s-syndrome-and-learning-disability",
+        "order": 299,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "mental-retardation-down-s-syndrome-and-learning-disability"
+        ]
+      },
+      {
+        "id": "cerebral-palsy-types-oral-features-and-dental-management",
+        "title": "Cerebral Palsy: Types, Oral Features and Dental Management",
+        "category": "Special Child",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 300,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cerebral-palsy-types-oral-features-and-dental-management",
+        "order": 300,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "cerebral-palsy-types-oral-features-and-dental-management"
+        ]
+      },
+      {
+        "id": "epilepsy-seizure-types-oral-features-and-office-management",
+        "title": "Epilepsy: Seizure Types, Oral Features and Office Management",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 301,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/epilepsy-seizure-types-oral-features-and-office-management",
+        "order": 301,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "epilepsy-seizure-types-oral-features-and-office-management"
+        ]
+      },
+      {
+        "id": "childhood-autism-theories-features-and-dental-management",
+        "title": "Childhood Autism: Theories, Features and Dental Management",
+        "category": "Special Child",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 302,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/childhood-autism-theories-features-and-dental-management",
+        "order": 302,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "childhood-autism-theories-features-and-dental-management"
+        ]
+      },
+      {
+        "id": "visual-impairment-and-hearing-loss-etiology-classification-and-dental-management",
+        "title": "Visual Impairment and Hearing Loss: Etiology, Classification and Dental Management",
+        "category": "Special Child",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 303,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/visual-impairment-and-hearing-loss-etiology-classification-and-dental-management",
+        "order": 303,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "visual-impairment-and-hearing-loss-etiology-classification-and-dental-management"
+        ]
+      },
+      {
+        "id": "heart-disease-in-children-and-antibiotic-prophylaxis-for-infective-endocarditis",
+        "title": "Heart Disease in Children and Antibiotic Prophylaxis for Infective Endocarditis",
+        "category": "Special Child",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 304,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/heart-disease-in-children-and-antibiotic-prophylaxis-for-infective-endocarditis",
+        "order": 304,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "heart-disease-in-children-and-antibiotic-prophylaxis-for-infective-endocarditis"
+        ]
+      },
+      {
+        "id": "diabetes-mellitus-in-children-oral-features-dental-management-and-emergencies",
+        "title": "Diabetes Mellitus in Children: Oral Features, Dental Management and Emergencies",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 305,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/diabetes-mellitus-in-children-oral-features-dental-management-and-emergencies",
+        "order": 305,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "diabetes-mellitus-in-children-oral-features-dental-management-and-emergencies"
+        ]
+      },
+      {
+        "id": "cystic-fibrosis-asthma-and-chronic-renal-failure-oral-features-and-dental-management",
+        "title": "Cystic Fibrosis, Asthma and Chronic Renal Failure: Oral Features and Dental Management",
+        "category": "Special Child",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 306,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cystic-fibrosis-asthma-and-chronic-renal-failure-oral-features-and-dental-management",
+        "order": 306,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "cystic-fibrosis-asthma-and-chronic-renal-failure-oral-features-and-dental-management"
+        ]
+      },
+      {
+        "id": "leukemia-and-anemias-in-children-oral-manifestations-and-dental-management",
+        "title": "Leukemia and Anemias in Children: Oral Manifestations and Dental Management",
+        "category": "Special Child",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 307,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/leukemia-and-anemias-in-children-oral-manifestations-and-dental-management",
+        "order": 307,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "leukemia-and-anemias-in-children-oral-manifestations-and-dental-management"
+        ]
+      },
+      {
+        "id": "hemophilia-von-willebrand-s-disease-and-platelet-disorders-dental-management",
+        "title": "Hemophilia, Von Willebrand's Disease and Platelet Disorders: Dental Management",
+        "category": "Special Child",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 308,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/hemophilia-von-willebrand-s-disease-and-platelet-disorders-dental-management",
+        "order": 308,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "hemophilia-von-willebrand-s-disease-and-platelet-disorders-dental-management"
+        ]
+      },
+      {
+        "id": "hiv-infection-and-aids-in-children-oral-manifestations-treatment-and-prevention",
+        "title": "HIV Infection and AIDS in Children: Oral Manifestations, Treatment and Prevention",
+        "category": "Special Child",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 309,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/hiv-infection-and-aids-in-children-oral-manifestations-treatment-and-prevention",
+        "order": 309,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "hiv-infection-and-aids-in-children-oral-manifestations-treatment-and-prevention"
+        ]
+      },
+      {
+        "id": "cleft-lip-and-palate-definitions-history-and-development-of-the-palate",
+        "title": "Cleft Lip and Palate: Definitions, History and Development of the Palate",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 310,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cleft-lip-and-palate-definitions-history-and-development-of-the-palate",
+        "order": 310,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "cleft-lip-and-palate-definitions-history-and-development-of-the-palate"
+        ]
+      },
+      {
+        "id": "cleft-lip-and-palate-pathogenesis-incidence-etiology-and-syndromes",
+        "title": "Cleft Lip and Palate: Pathogenesis, Incidence, Etiology and Syndromes",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 311,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cleft-lip-and-palate-pathogenesis-incidence-etiology-and-syndromes",
+        "order": 311,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "cleft-lip-and-palate-pathogenesis-incidence-etiology-and-syndromes"
+        ]
+      },
+      {
+        "id": "classification-of-cleft-lip-and-palate",
+        "title": "Classification of Cleft Lip and Palate",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 312,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/classification-of-cleft-lip-and-palate",
+        "order": 312,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "classification-of-cleft-lip-and-palate"
+        ]
+      },
+      {
+        "id": "clinical-features-dental-problems-and-facial-growth-in-cleft-lip-and-palate",
+        "title": "Clinical Features, Dental Problems and Facial Growth in Cleft Lip and Palate",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 313,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/clinical-features-dental-problems-and-facial-growth-in-cleft-lip-and-palate",
+        "order": 313,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "clinical-features-dental-problems-and-facial-growth-in-cleft-lip-and-palate"
+        ]
+      },
+      {
+        "id": "cleft-palate-team-parental-attitudes-and-genetic-counseling",
+        "title": "Cleft Palate Team, Parental Attitudes and Genetic Counseling",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 314,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cleft-palate-team-parental-attitudes-and-genetic-counseling",
+        "order": 314,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "cleft-palate-team-parental-attitudes-and-genetic-counseling"
+        ]
+      },
+      {
+        "id": "neonatal-care-and-feeding-of-the-infant-with-cleft-lip-and-palate",
+        "title": "Neonatal Care and Feeding of the Infant with Cleft Lip and Palate",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 315,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/neonatal-care-and-feeding-of-the-infant-with-cleft-lip-and-palate",
+        "order": 315,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "neonatal-care-and-feeding-of-the-infant-with-cleft-lip-and-palate"
+        ]
+      },
+      {
+        "id": "treatment-plan-of-cleft-lip-and-palate-four-stages-lip-repair-and-palate-repair",
+        "title": "Treatment Plan of Cleft Lip and Palate: Four Stages, Lip Repair and Palate Repair",
+        "category": "Special Child",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 316,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/treatment-plan-of-cleft-lip-and-palate-four-stages-lip-repair-and-palate-repair",
+        "order": 316,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "treatment-plan-of-cleft-lip-and-palate-four-stages-lip-repair-and-palate-repair"
+        ]
+      },
+      {
+        "id": "age-specific-and-branch-specific-intervention-in-cleft-lip-and-palate",
+        "title": "Age Specific and Branch Specific Intervention in Cleft Lip and Palate",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 317,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/age-specific-and-branch-specific-intervention-in-cleft-lip-and-palate",
+        "order": 317,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "age-specific-and-branch-specific-intervention-in-cleft-lip-and-palate"
+        ]
+      },
+      {
+        "id": "pediatric-prosthodontics-scope-child-considerations-and-treatment-planning",
+        "title": "Pediatric Prosthodontics: Scope, Child Considerations and Treatment Planning",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 318,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/pediatric-prosthodontics-scope-child-considerations-and-treatment-planning",
+        "order": 318,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "pediatric-prosthodontics-scope-child-considerations-and-treatment-planning"
+        ]
+      },
+      {
+        "id": "crowns-for-young-permanent-teeth-all-ceramic-metal-ceramic-posterior-crown-post-and-core",
+        "title": "Crowns for Young Permanent Teeth: All-Ceramic, Metal Ceramic, Posterior Crown, Post and Core",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 319,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/crowns-for-young-permanent-teeth-all-ceramic-metal-ceramic-posterior-crown-post-and-core",
+        "order": 319,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "crowns-for-young-permanent-teeth-all-ceramic-metal-ceramic-posterior-crown-post-and-core"
+        ]
+      },
+      {
+        "id": "fixed-partial-denture-and-resin-bonded-retainers-in-young-patients",
+        "title": "Fixed Partial Denture and Resin Bonded Retainers in Young Patients",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 320,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/fixed-partial-denture-and-resin-bonded-retainers-in-young-patients",
+        "order": 320,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "fixed-partial-denture-and-resin-bonded-retainers-in-young-patients"
+        ]
+      },
+      {
+        "id": "removable-partial-denture-in-children",
+        "title": "Removable Partial Denture in Children",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 321,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/removable-partial-denture-in-children",
+        "order": 321,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "removable-partial-denture-in-children"
+        ]
+      },
+      {
+        "id": "complete-denture-construction-for-a-child-patient",
+        "title": "Complete Denture Construction for a Child Patient",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 322,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/complete-denture-construction-for-a-child-patient",
+        "order": 322,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "complete-denture-construction-for-a-child-patient"
+        ]
+      },
+      {
+        "id": "ectodermal-dysplasia-features-and-denture-rehabilitation",
+        "title": "Ectodermal Dysplasia: Features and Denture Rehabilitation",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 323,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/ectodermal-dysplasia-features-and-denture-rehabilitation",
+        "order": 323,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "ectodermal-dysplasia-features-and-denture-rehabilitation"
+        ]
+      },
+      {
+        "id": "overdentures-and-immediate-dentures-in-children",
+        "title": "Overdentures and Immediate Dentures in Children",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 324,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/overdentures-and-immediate-dentures-in-children",
+        "order": 324,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "overdentures-and-immediate-dentures-in-children"
+        ]
+      },
+      {
+        "id": "obturators-and-the-intraoral-appliance-for-infants",
+        "title": "Obturators and the Intraoral Appliance for Infants",
+        "category": "Special Child",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 325,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/obturators-and-the-intraoral-appliance-for-infants",
+        "order": 325,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "obturators-and-the-intraoral-appliance-for-infants"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthesis-definition-history-objectives-and-types",
+        "title": "Maxillofacial Prosthesis: Definition, History, Objectives and Types",
+        "category": "Special Child",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 326,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/maxillofacial-prosthesis-definition-history-objectives-and-types",
+        "order": 326,
+        "tags": [
+          "Special Child",
+          "pedo",
+          "maxillofacial-prosthesis-definition-history-objectives-and-types"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
+        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 82,
+        "readingTime": "82 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 327,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "order": 297,
+        "order": 327,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "pedo",
