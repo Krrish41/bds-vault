@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798045341.79117",
+  "generatedAt": "1798047648.9289145",
   "portals": {
     "surgery": [
       {
@@ -35060,18 +35060,778 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 97,
-        "readingTime": "97 min read",
+        "id": "conventional-tomography-body-section-radiography-principle-movements-fulcrum-systems-and-uses",
+        "title": "Conventional Tomography (Body Section Radiography): Principle, Movements, Fulcrum Systems and Uses",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "omr",
         "portalName": "Oral Medicine and Radiology Pro",
         "paper": "Year IV \u00b7 OMR",
         "chapter": 783,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/conventional-tomography-body-section-radiography-principle-movements-fulcrum-systems-and-uses",
+        "order": 783,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "conventional-tomography-body-section-radiography-principle-movements-fulcrum-systems-and-uses"
+        ]
+      },
+      {
+        "id": "computed-tomography-principle-indications-gantry-x-ray-tube-detectors-and-scanning-geometry",
+        "title": "Computed Tomography: Principle, Indications, Gantry, X-ray Tube, Detectors and Scanning Geometry",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 784,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/computed-tomography-principle-indications-gantry-x-ray-tube-detectors-and-scanning-geometry",
+        "order": 784,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "computed-tomography-principle-indications-gantry-x-ray-tube-detectors-and-scanning-geometry"
+        ]
+      },
+      {
+        "id": "ct-scanning-parameters-collimation-increment-pitch-rotation-time-mas-patient-preparation-positioning-and-radiation-dose",
+        "title": "CT Scanning Parameters (Collimation, Increment, Pitch, Rotation Time, mAs), Patient Preparation, Positioning and Radiation Dose",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 785,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ct-scanning-parameters-collimation-increment-pitch-rotation-time-mas-patient-preparation-positioning-and-radiation-dose",
+        "order": 785,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "ct-scanning-parameters-collimation-increment-pitch-rotation-time-mas-patient-preparation-positioning-and-radiation-dose"
+        ]
+      },
+      {
+        "id": "ct-image-display-consoles-pixel-voxel-hounsfield-units-partial-volume-effect-filters-and-windowing",
+        "title": "CT Image Display: Consoles, Pixel, Voxel, Hounsfield Units, Partial Volume Effect, Filters and Windowing",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 786,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ct-image-display-consoles-pixel-voxel-hounsfield-units-partial-volume-effect-filters-and-windowing",
+        "order": 786,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "ct-image-display-consoles-pixel-voxel-hounsfield-units-partial-volume-effect-filters-and-windowing"
+        ]
+      },
+      {
+        "id": "ct-image-generation-back-projection-and-convolution-ct-artifacts-advantages-and-limitations",
+        "title": "CT Image Generation (Back Projection and Convolution), CT Artifacts, Advantages and Limitations",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 787,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/ct-image-generation-back-projection-and-convolution-ct-artifacts-advantages-and-limitations",
+        "order": 787,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "ct-image-generation-back-projection-and-convolution-ct-artifacts-advantages-and-limitations"
+        ]
+      },
+      {
+        "id": "generations-of-ct-scanners-electron-beam-helical-multislice-dual-source-256-slice-inverse-geometry-ct-and-volume-imaging",
+        "title": "Generations of CT Scanners; Electron Beam, Helical, Multislice, Dual Source, 256 Slice, Inverse Geometry CT and Volume Imaging",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 788,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/generations-of-ct-scanners-electron-beam-helical-multislice-dual-source-256-slice-inverse-geometry-ct-and-volume-imaging",
+        "order": 788,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "generations-of-ct-scanners-electron-beam-helical-multislice-dual-source-256-slice-inverse-geometry-ct-and-volume-imaging"
+        ]
+      },
+      {
+        "id": "three-dimensional-ct-multiplanar-reformatting-ssd-mip-volume-rendering-virtual-endoscopy-and-ct-angiography",
+        "title": "Three-dimensional CT: Multiplanar Reformatting, SSD, MIP, Volume Rendering, Virtual Endoscopy and CT Angiography",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 789,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/three-dimensional-ct-multiplanar-reformatting-ssd-mip-volume-rendering-virtual-endoscopy-and-ct-angiography",
+        "order": 789,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "three-dimensional-ct-multiplanar-reformatting-ssd-mip-volume-rendering-virtual-endoscopy-and-ct-angiography"
+        ]
+      },
+      {
+        "id": "dentascan-imaging-procedure-indications-advantages-and-limitations-interactive-ct",
+        "title": "Dentascan Imaging: Procedure, Indications, Advantages and Limitations; Interactive CT",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 790,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/dentascan-imaging-procedure-indications-advantages-and-limitations-interactive-ct",
+        "order": 790,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "dentascan-imaging-procedure-indications-advantages-and-limitations-interactive-ct"
+        ]
+      },
+      {
+        "id": "cone-beam-computed-tomography-cbct-principle-exposure-comparison-with-ct-and-dental-applications",
+        "title": "Cone Beam Computed Tomography (CBCT): Principle, Exposure, Comparison with CT and Dental Applications",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 791,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/cone-beam-computed-tomography-cbct-principle-exposure-comparison-with-ct-and-dental-applications",
+        "order": 791,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "cone-beam-computed-tomography-cbct-principle-exposure-comparison-with-ct-and-dental-applications"
+        ]
+      },
+      {
+        "id": "tuned-aperture-computed-tomography-tact-spect-ct-and-pet-ct-hybrid-scanners-and-the-ct-glossary",
+        "title": "Tuned Aperture Computed Tomography (TACT), SPECT/CT and PET/CT Hybrid Scanners, and the CT Glossary",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 792,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/tuned-aperture-computed-tomography-tact-spect-ct-and-pet-ct-hybrid-scanners-and-the-ct-glossary",
+        "order": 792,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "tuned-aperture-computed-tomography-tact-spect-ct-and-pet-ct-hybrid-scanners-and-the-ct-glossary"
+        ]
+      },
+      {
+        "id": "magnetic-resonance-imaging-history-indications-nuclear-spin-precession-larmor-frequency-and-resonance",
+        "title": "Magnetic Resonance Imaging: History, Indications, Nuclear Spin, Precession, Larmor Frequency and Resonance",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 793,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/magnetic-resonance-imaging-history-indications-nuclear-spin-precession-larmor-frequency-and-resonance",
+        "order": 793,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "magnetic-resonance-imaging-history-indications-nuclear-spin-precession-larmor-frequency-and-resonance"
+        ]
+      },
+      {
+        "id": "mri-equipment-types-of-magnet-gradient-coils-shim-coils-and-radiofrequency-coils",
+        "title": "MRI Equipment: Types of Magnet, Gradient Coils, Shim Coils and Radiofrequency Coils",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 794,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/mri-equipment-types-of-magnet-gradient-coils-shim-coils-and-radiofrequency-coils",
+        "order": 794,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "mri-equipment-types-of-magnet-gradient-coils-shim-coils-and-radiofrequency-coils"
+        ]
+      },
+      {
+        "id": "mri-relaxation-t1-t2-and-t2-star-repetition-time-echo-time-and-t1-weighted-versus-t2-weighted-images",
+        "title": "MRI Relaxation: T1, T2 and T2-star, Repetition Time, Echo Time, and T1-weighted versus T2-weighted Images",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 795,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/mri-relaxation-t1-t2-and-t2-star-repetition-time-echo-time-and-t1-weighted-versus-t2-weighted-images",
+        "order": 795,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "mri-relaxation-t1-t2-and-t2-star-repetition-time-echo-time-and-t1-weighted-versus-t2-weighted-images"
+        ]
+      },
+      {
+        "id": "other-factors-affecting-the-mr-signal-flip-angle-fid-proton-density-susceptibility-hemorrhage-flow-chemical-shift-and-the-mr-imaging-process",
+        "title": "Other Factors Affecting the MR Signal (Flip Angle, FID, Proton Density, Susceptibility, Hemorrhage, Flow, Chemical Shift) and the MR Imaging Process",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 796,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/other-factors-affecting-the-mr-signal-flip-angle-fid-proton-density-susceptibility-hemorrhage-flow-chemical-shift-and-the-mr-imaging-process",
+        "order": 796,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "other-factors-affecting-the-mr-signal-flip-angle-fid-proton-density-susceptibility-hemorrhage-flow-chemical-shift-and-the-mr-imaging-process"
+        ]
+      },
+      {
+        "id": "basic-mr-pulse-sequences-spin-echo-outflow-effect-multislice-imaging-inversion-recovery-stir-gradient-echo-and-multi-echo",
+        "title": "Basic MR Pulse Sequences: Spin-echo, Outflow Effect, Multislice Imaging, Inversion-recovery, STIR, Gradient-echo and Multi-echo",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 797,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/basic-mr-pulse-sequences-spin-echo-outflow-effect-multislice-imaging-inversion-recovery-stir-gradient-echo-and-multi-echo",
+        "order": 797,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "basic-mr-pulse-sequences-spin-echo-outflow-effect-multislice-imaging-inversion-recovery-stir-gradient-echo-and-multi-echo"
+        ]
+      },
+      {
+        "id": "fast-mr-pulse-sequences-fast-spin-echo-ssfse-haste-turbo-inversion-recovery-fast-gradient-echo-echo-planar-grase-and-spiral",
+        "title": "Fast MR Pulse Sequences: Fast Spin-echo, SSFSE/HASTE, Turbo Inversion Recovery, Fast Gradient-echo, Echo-planar, GRASE and Spiral",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 798,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/fast-mr-pulse-sequences-fast-spin-echo-ssfse-haste-turbo-inversion-recovery-fast-gradient-echo-echo-planar-grase-and-spiral",
+        "order": 798,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "fast-mr-pulse-sequences-fast-spin-echo-ssfse-haste-turbo-inversion-recovery-fast-gradient-echo-echo-planar-grase-and-spiral"
+        ]
+      },
+      {
+        "id": "mr-contrast-media-mechanism-of-action-chemical-structure-relaxivity-dosage-and-side-effects",
+        "title": "MR Contrast Media: Mechanism of Action, Chemical Structure, Relaxivity, Dosage and Side Effects",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 799,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/mr-contrast-media-mechanism-of-action-chemical-structure-relaxivity-dosage-and-side-effects",
+        "order": 799,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "mr-contrast-media-mechanism-of-action-chemical-structure-relaxivity-dosage-and-side-effects"
+        ]
+      },
+      {
+        "id": "groups-of-mr-contrast-media-extracellular-blood-pool-hepatocyte-res-lymph-node-tumor-and-antigen-specific-hyperpolarized-gases-and-compartment-fillers",
+        "title": "Groups of MR Contrast Media: Extracellular, Blood-pool, Hepatocyte, RES, Lymph Node, Tumor and Antigen Specific, Hyperpolarized Gases and Compartment Fillers",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 800,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/groups-of-mr-contrast-media-extracellular-blood-pool-hepatocyte-res-lymph-node-tumor-and-antigen-specific-hyperpolarized-gases-and-compartment-fillers",
+        "order": 800,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "groups-of-mr-contrast-media-extracellular-blood-pool-hepatocyte-res-lymph-node-tumor-and-antigen-specific-hyperpolarized-gases-and-compartment-fillers"
+        ]
+      },
+      {
+        "id": "mri-advantages-limitations-safety-risks-contraindications-and-current-trends",
+        "title": "MRI: Advantages, Limitations, Safety, Risks, Contraindications and Current Trends",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 801,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/mri-advantages-limitations-safety-risks-contraindications-and-current-trends",
+        "order": 801,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "mri-advantages-limitations-safety-risks-contraindications-and-current-trends"
+        ]
+      },
+      {
+        "id": "mri-glossary-complete-list-of-terms-from-alternating-current-to-voxel",
+        "title": "MRI Glossary: Complete List of Terms from Alternating Current to Voxel",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 45,
+        "readingTime": "45 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 802,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/mri-glossary-complete-list-of-terms-from-alternating-current-to-voxel",
+        "order": 802,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "mri-glossary-complete-list-of-terms-from-alternating-current-to-voxel"
+        ]
+      },
+      {
+        "id": "scanography-and-radiographic-image-storage-via-laser-optical-technology",
+        "title": "Scanography and Radiographic Image Storage via Laser Optical Technology",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 803,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/scanography-and-radiographic-image-storage-via-laser-optical-technology",
+        "order": 803,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "scanography-and-radiographic-image-storage-via-laser-optical-technology"
+        ]
+      },
+      {
+        "id": "nuclear-medicine-radionuclide-imaging-tracers-gamma-camera-bone-scan-and-salivary-scan",
+        "title": "Nuclear Medicine: Radionuclide Imaging, Tracers, Gamma Camera, Bone Scan and Salivary Scan",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 804,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/nuclear-medicine-radionuclide-imaging-tracers-gamma-camera-bone-scan-and-salivary-scan",
+        "order": 804,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "nuclear-medicine-radionuclide-imaging-tracers-gamma-camera-bone-scan-and-salivary-scan"
+        ]
+      },
+      {
+        "id": "diagnostic-ultrasound-principle-transducer-a-scan-b-scan-continuous-ultrasound-and-clinical-applications",
+        "title": "Diagnostic Ultrasound: Principle, Transducer, A-scan, B-scan, Continuous Ultrasound and Clinical Applications",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 805,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/diagnostic-ultrasound-principle-transducer-a-scan-b-scan-continuous-ultrasound-and-clinical-applications",
+        "order": 805,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "diagnostic-ultrasound-principle-transducer-a-scan-b-scan-continuous-ultrasound-and-clinical-applications"
+        ]
+      },
+      {
+        "id": "tmj-arthrography-and-arthroscopy-technique-indications-information-obtained-limitations-and-advantages",
+        "title": "TMJ Arthrography and Arthroscopy: Technique, Indications, Information Obtained, Limitations and Advantages",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 806,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/tmj-arthrography-and-arthroscopy-technique-indications-information-obtained-limitations-and-advantages",
+        "order": 806,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "tmj-arthrography-and-arthroscopy-technique-indications-information-obtained-limitations-and-advantages"
+        ]
+      },
+      {
+        "id": "xeroradiography-principle-plate-latent-image-development-edge-enhancement-uses-advantages-and-disadvantages",
+        "title": "Xeroradiography: Principle, Plate, Latent Image, Development, Edge Enhancement, Uses, Advantages and Disadvantages",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 807,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/xeroradiography-principle-plate-latent-image-development-edge-enhancement-uses-advantages-and-disadvantages",
+        "order": 807,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "xeroradiography-principle-plate-latent-image-development-edge-enhancement-uses-advantages-and-disadvantages"
+        ]
+      },
+      {
+        "id": "sialography-definition-indications-contraindications-and-water-soluble-versus-fat-soluble-contrast-media",
+        "title": "Sialography: Definition, Indications, Contraindications, and Water Soluble versus Fat Soluble Contrast Media",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 808,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/sialography-definition-indications-contraindications-and-water-soluble-versus-fat-soluble-contrast-media",
+        "order": 808,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "sialography-definition-indications-contraindications-and-water-soluble-versus-fat-soluble-contrast-media"
+        ]
+      },
+      {
+        "id": "sialography-equipment-cannulation-filling-phase-radiographic-projections-and-evacuation-or-parenchymal-phase",
+        "title": "Sialography: Equipment, Cannulation, Filling Phase, Radiographic Projections and Evacuation or Parenchymal Phase",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 809,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/sialography-equipment-cannulation-filling-phase-radiographic-projections-and-evacuation-or-parenchymal-phase",
+        "order": 809,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "sialography-equipment-cannulation-filling-phase-radiographic-projections-and-evacuation-or-parenchymal-phase"
+        ]
+      },
+      {
+        "id": "digital-radiography-definition-purpose-radiation-exposure-intraoral-and-extraoral-methods-and-equipment",
+        "title": "Digital Radiography: Definition, Purpose, Radiation Exposure, Intraoral and Extraoral Methods, and Equipment",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 810,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-radiography-definition-purpose-radiation-exposure-intraoral-and-extraoral-methods-and-equipment",
+        "order": 810,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-radiography-definition-purpose-radiation-exposure-intraoral-and-extraoral-methods-and-equipment"
+        ]
+      },
+      {
+        "id": "digital-image-formation-analog-versus-digital-pixels-analog-to-digital-conversion-terminology-and-detector-characteristics",
+        "title": "Digital Image Formation: Analog versus Digital, Pixels, Analog-to-Digital Conversion, Terminology and Detector Characteristics",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 811,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-image-formation-analog-versus-digital-pixels-analog-to-digital-conversion-terminology-and-detector-characteristics",
+        "order": 811,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-image-formation-analog-versus-digital-pixels-analog-to-digital-conversion-terminology-and-detector-characteristics"
+        ]
+      },
+      {
+        "id": "digital-detectors-charge-coupled-device-cmos-charge-injection-device-photostimulable-phosphor-plates-and-flat-panel-detectors",
+        "title": "Digital Detectors: Charge Coupled Device, CMOS, Charge Injection Device, Photostimulable Phosphor Plates and Flat Panel Detectors",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 812,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-detectors-charge-coupled-device-cmos-charge-injection-device-photostimulable-phosphor-plates-and-flat-panel-detectors",
+        "order": 812,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-detectors-charge-coupled-device-cmos-charge-injection-device-photostimulable-phosphor-plates-and-flat-panel-detectors"
+        ]
+      },
+      {
+        "id": "film-versus-ccd-cmos-versus-psp-clinical-handling-physical-properties-and-radiation-dose-ranges",
+        "title": "Film versus CCD/CMOS versus PSP: Clinical Handling, Physical Properties and Radiation Dose Ranges",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 813,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/film-versus-ccd-cmos-versus-psp-clinical-handling-physical-properties-and-radiation-dose-ranges",
+        "order": 813,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "film-versus-ccd-cmos-versus-psp-clinical-handling-physical-properties-and-radiation-dose-ranges"
+        ]
+      },
+      {
+        "id": "digital-image-display-and-processing-restoration-enhancement-analysis-compression-and-synthesis",
+        "title": "Digital Image Display and Processing: Restoration, Enhancement, Analysis, Compression and Synthesis",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 814,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-image-display-and-processing-restoration-enhancement-analysis-compression-and-synthesis",
+        "order": 814,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-image-display-and-processing-restoration-enhancement-analysis-compression-and-synthesis"
+        ]
+      },
+      {
+        "id": "digital-subtraction-radiography-principle-technique-interpretation-and-applications",
+        "title": "Digital Subtraction Radiography: Principle, Technique, Interpretation and Applications",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 815,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-subtraction-radiography-principle-technique-interpretation-and-applications",
+        "order": 815,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-subtraction-radiography-principle-technique-interpretation-and-applications"
+        ]
+      },
+      {
+        "id": "digital-radiography-advantages-disadvantages-and-other-clinical-applications-of-digital-imaging",
+        "title": "Digital Radiography: Advantages, Disadvantages and Other Clinical Applications of Digital Imaging",
+        "category": "Radiology: Advanced Imaging",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 816,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/digital-radiography-advantages-disadvantages-and-other-clinical-applications-of-digital-imaging",
+        "order": 816,
+        "tags": [
+          "Radiology: Advanced Imaging",
+          "omr",
+          "digital-radiography-advantages-disadvantages-and-other-clinical-applications-of-digital-imaging"
+        ]
+      },
+      {
+        "id": "radiographic-prescription-importance-of-dental-radiographs-common-examinations-responsibilities-and-professional-goals",
+        "title": "Radiographic Prescription: Importance of Dental Radiographs, Common Examinations, Responsibilities and Professional Goals",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 817,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/radiographic-prescription-importance-of-dental-radiographs-common-examinations-responsibilities-and-professional-goals",
+        "order": 817,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "radiographic-prescription-importance-of-dental-radiographs-common-examinations-responsibilities-and-professional-goals"
+        ]
+      },
+      {
+        "id": "quality-assurance-and-quality-control-tests-x-ray-machines-fresh-film-test-screens-and-cassettes-and-darkroom-lighting-coin-test",
+        "title": "Quality Assurance and Quality Control Tests: X-ray Machines, Fresh Film Test, Screens and Cassettes, and Darkroom Lighting (Coin Test)",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 818,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/quality-assurance-and-quality-control-tests-x-ray-machines-fresh-film-test-screens-and-cassettes-and-darkroom-lighting-coin-test",
+        "order": 818,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "quality-assurance-and-quality-control-tests-x-ray-machines-fresh-film-test-screens-and-cassettes-and-darkroom-lighting-coin-test"
+        ]
+      },
+      {
+        "id": "quality-control-of-film-processing-reference-and-stepwedge-radiographs-clearing-test-quality-administration-and-the-radiation-dosimetry-report",
+        "title": "Quality Control of Film Processing (Reference and Stepwedge Radiographs, Clearing Test), Quality Administration and the Radiation Dosimetry Report",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 819,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/quality-control-of-film-processing-reference-and-stepwedge-radiographs-clearing-test-quality-administration-and-the-radiation-dosimetry-report",
+        "order": 819,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "quality-control-of-film-processing-reference-and-stepwedge-radiographs-clearing-test-quality-administration-and-the-radiation-dosimetry-report"
+        ]
+      },
+      {
+        "id": "infection-control-in-dental-radiography-routes-of-transmission-recommended-practices-and-checklist-before-during-and-after-exposure",
+        "title": "Infection Control in Dental Radiography: Routes of Transmission, Recommended Practices, and Checklist Before, During and After Exposure",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 820,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/infection-control-in-dental-radiography-routes-of-transmission-recommended-practices-and-checklist-before-during-and-after-exposure",
+        "order": 820,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "infection-control-in-dental-radiography-routes-of-transmission-recommended-practices-and-checklist-before-during-and-after-exposure"
+        ]
+      },
+      {
+        "id": "film-handling-during-processing-with-and-without-barrier-envelopes",
+        "title": "Film Handling during Processing: With and Without Barrier Envelopes",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 821,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/film-handling-during-processing-with-and-without-barrier-envelopes",
+        "order": 821,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "film-handling-during-processing-with-and-without-barrier-envelopes"
+        ]
+      },
+      {
+        "id": "legal-issues-in-dental-radiography-responsibility-informed-consent-records-ownership-and-refusal",
+        "title": "Legal Issues in Dental Radiography: Responsibility, Informed Consent, Records, Ownership and Refusal",
+        "category": "Radiology: Films and Processing",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 822,
+        "type": "essay",
+        "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/legal-issues-in-dental-radiography-responsibility-informed-consent-records-ownership-and-refusal",
+        "order": 822,
+        "tags": [
+          "Radiology: Films and Processing",
+          "omr",
+          "legal-issues-in-dental-radiography-responsibility-informed-consent-records-ownership-and-refusal"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
+        "title": "Rapid Revision Master Cheat Sheet: Oral Medicine and Radiology",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 105,
+        "readingTime": "105 min read",
+        "portal": "omr",
+        "portalName": "Oral Medicine and Radiology Pro",
+        "paper": "Year IV \u00b7 OMR",
+        "chapter": 823,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/oral-medicine-radiology/#/topic/rapid-revision-master-cheat-sheet-oral-medicine-and-radiology",
-        "order": 783,
+        "order": 823,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "omr",
