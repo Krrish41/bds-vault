@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798047648.9289145",
+  "generatedAt": "1798048590.762869",
   "portals": {
     "surgery": [
       {
@@ -3018,18 +3018,189 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 25,
-        "readingTime": "25 min read",
+        "id": "diagnosis-i-history-examination-for-a-removable-partial-denture",
+        "title": "Diagnosis I: History & Examination for a Removable Partial Denture",
+        "category": "Removable Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 95,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/diagnosis-i-history-examination-for-a-removable-partial-denture",
+        "order": 95,
+        "tags": [
+          "Removable Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "diagnosis-i-history-examination-for-a-removable-partial-denture"
+        ]
+      },
+      {
+        "id": "diagnosis-ii-diagnostic-impressions-diagnostic-casts",
+        "title": "Diagnosis II: Diagnostic Impressions & Diagnostic Casts",
+        "category": "Removable Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 96,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/diagnosis-ii-diagnostic-impressions-diagnostic-casts",
+        "order": 96,
+        "tags": [
+          "Removable Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "diagnosis-ii-diagnostic-impressions-diagnostic-casts"
+        ]
+      },
+      {
+        "id": "diagnosis-iii-derived-diagnosis-treatment-planning",
+        "title": "Diagnosis III: Derived Diagnosis & Treatment Planning",
+        "category": "Removable Partial Dentures: Diagnosis and Treatment Planning",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 97,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/diagnosis-iii-derived-diagnosis-treatment-planning",
+        "order": 97,
+        "tags": [
+          "Removable Partial Dentures: Diagnosis and Treatment Planning",
+          "prosthodontics",
+          "diagnosis-iii-derived-diagnosis-treatment-planning"
+        ]
+      },
+      {
+        "id": "surveying-i-dental-surveyor-its-parts-tools-uses",
+        "title": "Surveying I: Dental Surveyor, Its Parts, Tools & Uses",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 98,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-i-dental-surveyor-its-parts-tools-uses",
+        "order": 98,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-i-dental-surveyor-its-parts-tools-uses"
+        ]
+      },
+      {
+        "id": "surveying-ii-step-by-step-survey-of-a-diagnostic-cast-tripoding",
+        "title": "Surveying II: Step-by-Step Survey of a Diagnostic Cast & Tripoding",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 99,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-ii-step-by-step-survey-of-a-diagnostic-cast-tripoding",
+        "order": 99,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-ii-step-by-step-survey-of-a-diagnostic-cast-tripoding"
+        ]
+      },
+      {
+        "id": "surveying-iii-path-of-insertion-factors-affecting-it",
+        "title": "Surveying III: Path of Insertion & Factors Affecting It",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 100,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-iii-path-of-insertion-factors-affecting-it",
+        "order": 100,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-iii-path-of-insertion-factors-affecting-it"
+        ]
+      },
+      {
+        "id": "surveying-iv-guiding-planes",
+        "title": "Surveying IV: Guiding Planes",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 101,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-iv-guiding-planes",
+        "order": 101,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-iv-guiding-planes"
+        ]
+      },
+      {
+        "id": "surveying-v-survey-lines-near-zone-far-zone",
+        "title": "Surveying V: Survey Lines, Near Zone & Far Zone",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 102,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-v-survey-lines-near-zone-far-zone",
+        "order": 102,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-v-survey-lines-near-zone-far-zone"
+        ]
+      },
+      {
+        "id": "surveying-vi-master-cast-block-out-relief-crowns-attachments",
+        "title": "Surveying VI: Master Cast, Block Out, Relief, Crowns & Attachments",
+        "category": "Removable Partial Dentures: Surveying",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 103,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/surveying-vi-master-cast-block-out-relief-crowns-attachments",
+        "order": 103,
+        "tags": [
+          "Removable Partial Dentures: Surveying",
+          "prosthodontics",
+          "surveying-vi-master-cast-block-out-relief-crowns-attachments"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 27,
+        "readingTime": "27 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 104,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 95,
+        "order": 104,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
