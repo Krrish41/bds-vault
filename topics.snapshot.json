@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798037455.2723975",
+  "generatedAt": "1798037761.929618",
   "portals": {
     "surgery": [
       {
@@ -15736,8 +15736,8 @@
         "id": "subantimicrobial-dose-doxycycline-matrix-metalloproteinases-mechanisms-of-action-clinical-evidence",
         "title": "Subantimicrobial-Dose Doxycycline: Matrix Metalloproteinases, Mechanisms of Action & Clinical Evidence",
         "category": "Nonsurgical Therapy",
-        "readMinutes": 5,
-        "readingTime": "5 min read",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
@@ -17731,8 +17731,8 @@
         "id": "rapid-revision-master-cheat-sheet-normal-periodontium-gingival-disease-numbers-ccp-vs-ecp-conflicts-classifications",
         "title": "Rapid Revision Master Cheat Sheet: Normal Periodontium & Gingival Disease Numbers, CCP vs ECP Conflicts & Classifications",
         "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 131,
-        "readingTime": "131 min read",
+        "readMinutes": 132,
+        "readingTime": "132 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",
