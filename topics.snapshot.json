@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798011065.383891",
+  "generatedAt": "1798013998.020124",
   "portals": {
     "surgery": [
       {
@@ -34454,18 +34454,360 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 71,
-        "readingTime": "71 min read",
+        "id": "medical-emergencies-in-the-child-dental-patient-definition-prevention-principles-and-quick-reference-table",
+        "title": "Medical Emergencies in the Child Dental Patient: Definition, Prevention, Principles and Quick Reference Table",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
         "chapter": 279,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/medical-emergencies-in-the-child-dental-patient-definition-prevention-principles-and-quick-reference-table",
+        "order": 279,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "medical-emergencies-in-the-child-dental-patient-definition-prevention-principles-and-quick-reference-table"
+        ]
+      },
+      {
+        "id": "syncope-shock-hypotension-and-hypertension-in-the-dental-chair",
+        "title": "Syncope, Shock, Hypotension and Hypertension in the Dental Chair",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 280,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/syncope-shock-hypotension-and-hypertension-in-the-dental-chair",
+        "order": 280,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "syncope-shock-hypotension-and-hypertension-in-the-dental-chair"
+        ]
+      },
+      {
+        "id": "allergic-reaction-and-anaphylaxis-gell-and-coombs-classification-signs-and-management",
+        "title": "Allergic Reaction and Anaphylaxis: Gell and Coombs Classification, Signs and Management",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 281,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/allergic-reaction-and-anaphylaxis-gell-and-coombs-classification-signs-and-management",
+        "order": 281,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "allergic-reaction-and-anaphylaxis-gell-and-coombs-classification-signs-and-management"
+        ]
+      },
+      {
+        "id": "respiratory-emergencies-airway-obstruction-aspirated-objects-asthma-and-hyperventilation",
+        "title": "Respiratory Emergencies: Airway Obstruction, Aspirated Objects, Asthma and Hyperventilation",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 282,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/respiratory-emergencies-airway-obstruction-aspirated-objects-asthma-and-hyperventilation",
+        "order": 282,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "respiratory-emergencies-airway-obstruction-aspirated-objects-asthma-and-hyperventilation"
+        ]
+      },
+      {
+        "id": "cardiac-emergencies-and-stroke-angina-myocardial-infarction-cardiopulmonary-arrest-and-cerebrovascular-accident",
+        "title": "Cardiac Emergencies and Stroke: Angina, Myocardial Infarction, Cardiopulmonary Arrest and Cerebrovascular Accident",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 283,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cardiac-emergencies-and-stroke-angina-myocardial-infarction-cardiopulmonary-arrest-and-cerebrovascular-accident",
+        "order": 283,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "cardiac-emergencies-and-stroke-angina-myocardial-infarction-cardiopulmonary-arrest-and-cerebrovascular-accident"
+        ]
+      },
+      {
+        "id": "diabetic-emergencies-acute-adrenal-insufficiency-and-epileptic-seizures",
+        "title": "Diabetic Emergencies, Acute Adrenal Insufficiency and Epileptic Seizures",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 284,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/diabetic-emergencies-acute-adrenal-insufficiency-and-epileptic-seizures",
+        "order": 284,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "diabetic-emergencies-acute-adrenal-insufficiency-and-epileptic-seizures"
+        ]
+      },
+      {
+        "id": "toxic-reactions-to-local-anesthetic-and-epinephrine-and-the-hypochlorite-accident",
+        "title": "Toxic Reactions to Local Anesthetic and Epinephrine, and the Hypochlorite Accident",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 285,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/toxic-reactions-to-local-anesthetic-and-epinephrine-and-the-hypochlorite-accident",
+        "order": 285,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "toxic-reactions-to-local-anesthetic-and-epinephrine-and-the-hypochlorite-accident"
+        ]
+      },
+      {
+        "id": "cardiopulmonary-resuscitation-principles-the-change-from-a-b-c-to-c-a-b-and-cpr-for-adults",
+        "title": "Cardiopulmonary Resuscitation: Principles, the Change from A-B-C to C-A-B, and CPR for Adults",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 286,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cardiopulmonary-resuscitation-principles-the-change-from-a-b-c-to-c-a-b-and-cpr-for-adults",
+        "order": 286,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "cardiopulmonary-resuscitation-principles-the-change-from-a-b-c-to-c-a-b-and-cpr-for-adults"
+        ]
+      },
+      {
+        "id": "cpr-for-children-and-infants-with-the-summary-of-basic-life-support-components",
+        "title": "CPR for Children and Infants, with the Summary of Basic Life Support Components",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 287,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/cpr-for-children-and-infants-with-the-summary-of-basic-life-support-components",
+        "order": 287,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "cpr-for-children-and-infants-with-the-summary-of-basic-life-support-components"
+        ]
+      },
+      {
+        "id": "general-anesthesia-in-children-definition-history-objectives-indications-and-preanesthetic-medication",
+        "title": "General Anesthesia in Children: Definition, History, Objectives, Indications and Preanesthetic Medication",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 288,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/general-anesthesia-in-children-definition-history-objectives-indications-and-preanesthetic-medication",
+        "order": 288,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "general-anesthesia-in-children-definition-history-objectives-indications-and-preanesthetic-medication"
+        ]
+      },
+      {
+        "id": "procedure-of-general-anesthesia-care-pathway-consent-personnel-monitoring-and-discharge",
+        "title": "Procedure of General Anesthesia: Care Pathway, Consent, Personnel, Monitoring and Discharge",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 289,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/procedure-of-general-anesthesia-care-pathway-consent-personnel-monitoring-and-discharge",
+        "order": 289,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "procedure-of-general-anesthesia-care-pathway-consent-personnel-monitoring-and-discharge"
+        ]
+      },
+      {
+        "id": "stages-of-anesthesia-guedel-and-complications-of-general-anesthesia",
+        "title": "Stages of Anesthesia (Guedel) and Complications of General Anesthesia",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 290,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/stages-of-anesthesia-guedel-and-complications-of-general-anesthesia",
+        "order": 290,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "stages-of-anesthesia-guedel-and-complications-of-general-anesthesia"
+        ]
+      },
+      {
+        "id": "drugs-used-for-general-anesthesia-inhalational-and-intravenous-agents",
+        "title": "Drugs Used for General Anesthesia: Inhalational and Intravenous Agents",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 291,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/drugs-used-for-general-anesthesia-inhalational-and-intravenous-agents",
+        "order": 291,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "drugs-used-for-general-anesthesia-inhalational-and-intravenous-agents"
+        ]
+      },
+      {
+        "id": "principles-of-pediatric-pharmacology-how-the-growing-body-handles-drugs",
+        "title": "Principles of Pediatric Pharmacology: How the Growing Body Handles Drugs",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 292,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/principles-of-pediatric-pharmacology-how-the-growing-body-handles-drugs",
+        "order": 292,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "principles-of-pediatric-pharmacology-how-the-growing-body-handles-drugs"
+        ]
+      },
+      {
+        "id": "drug-dosage-formulas-and-calculation-in-children",
+        "title": "Drug Dosage Formulas and Calculation in Children",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 293,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/drug-dosage-formulas-and-calculation-in-children",
+        "order": 293,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "drug-dosage-formulas-and-calculation-in-children"
+        ]
+      },
+      {
+        "id": "pain-and-analgesics-in-children",
+        "title": "Pain and Analgesics in Children",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 294,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/pain-and-analgesics-in-children",
+        "order": 294,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "pain-and-analgesics-in-children"
+        ]
+      },
+      {
+        "id": "antibiotic-therapy-resistance-and-prophylaxis-in-children",
+        "title": "Antibiotic Therapy, Resistance and Prophylaxis in Children",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 295,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/antibiotic-therapy-resistance-and-prophylaxis-in-children",
+        "order": 295,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "antibiotic-therapy-resistance-and-prophylaxis-in-children"
+        ]
+      },
+      {
+        "id": "commonly-used-antibiotics-in-children-doses-actions-forms-and-side-effects",
+        "title": "Commonly Used Antibiotics in Children: Doses, Actions, Forms and Side Effects",
+        "category": "Hospital Dentistry and Drugs",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 296,
+        "type": "essay",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/commonly-used-antibiotics-in-children-doses-actions-forms-and-side-effects",
+        "order": 296,
+        "tags": [
+          "Hospital Dentistry and Drugs",
+          "pedo",
+          "commonly-used-antibiotics-in-children-doses-actions-forms-and-side-effects"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
+        "title": "Rapid Revision Master Cheat Sheet: Pulp Therapy, Dental and Maxillofacial Trauma",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 76,
+        "readingTime": "76 min read",
+        "portal": "pedo",
+        "portalName": "Pedodontics Pro",
+        "paper": "Year IV \u00b7 Pedodontics",
+        "chapter": 297,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/pedodontics/#/topic/rapid-revision-master-cheat-sheet-pulp-therapy-dental-and-maxillofacial-trauma",
-        "order": 279,
+        "order": 297,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "pedo",
