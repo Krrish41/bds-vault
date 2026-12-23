@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798051201.6341097",
+  "generatedAt": "1798052205.0993166",
   "portals": {
     "surgery": [
       {
@@ -3189,18 +3189,227 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 27,
-        "readingTime": "27 min read",
+        "id": "design-i-biomechanics-levers-fulcrum-lines",
+        "title": "Design I: Biomechanics, Levers & Fulcrum Lines",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 104,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-i-biomechanics-levers-fulcrum-lines",
+        "order": 104,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-i-biomechanics-levers-fulcrum-lines"
+        ]
+      },
+      {
+        "id": "design-ii-factors-influencing-stress-on-abutment-teeth",
+        "title": "Design II: Factors Influencing Stress on Abutment Teeth",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 105,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-ii-factors-influencing-stress-on-abutment-teeth",
+        "order": 105,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-ii-factors-influencing-stress-on-abutment-teeth"
+        ]
+      },
+      {
+        "id": "design-iii-controlling-stress-by-retention-clasps-splinting",
+        "title": "Design III: Controlling Stress by Retention, Clasps & Splinting",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 106,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-iii-controlling-stress-by-retention-clasps-splinting",
+        "order": 106,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-iii-controlling-stress-by-retention-clasps-splinting"
+        ]
+      },
+      {
+        "id": "design-iv-controlling-stress-by-the-other-components",
+        "title": "Design IV: Controlling Stress by the Other Components",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 107,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-iv-controlling-stress-by-the-other-components",
+        "order": 107,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-iv-controlling-stress-by-the-other-components"
+        ]
+      },
+      {
+        "id": "design-v-principles-philosophies-of-design-stress-breakers",
+        "title": "Design V: Principles & Philosophies of Design, Stress Breakers",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 108,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-v-principles-philosophies-of-design-stress-breakers",
+        "order": 108,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-v-principles-philosophies-of-design-stress-breakers"
+        ]
+      },
+      {
+        "id": "design-vi-essentials-for-each-kennedy-class-design-procedure",
+        "title": "Design VI: Essentials for Each Kennedy Class & Design Procedure",
+        "category": "Removable Partial Dentures: Principles and Design",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 109,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/design-vi-essentials-for-each-kennedy-class-design-procedure",
+        "order": 109,
+        "tags": [
+          "Removable Partial Dentures: Principles and Design",
+          "prosthodontics",
+          "design-vi-essentials-for-each-kennedy-class-design-procedure"
+        ]
+      },
+      {
+        "id": "mouth-preparation-i-definition-objectives-nonprosthodontic-preparation",
+        "title": "Mouth Preparation I: Definition, Objectives & Nonprosthodontic Preparation",
+        "category": "Removable Partial Dentures: Mouth Preparation",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 110,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mouth-preparation-i-definition-objectives-nonprosthodontic-preparation",
+        "order": 110,
+        "tags": [
+          "Removable Partial Dentures: Mouth Preparation",
+          "prosthodontics",
+          "mouth-preparation-i-definition-objectives-nonprosthodontic-preparation"
+        ]
+      },
+      {
+        "id": "mouth-preparation-ii-occlusal-plane-malalignment-weakened-teeth",
+        "title": "Mouth Preparation II: Occlusal Plane, Malalignment & Weakened Teeth",
+        "category": "Removable Partial Dentures: Mouth Preparation",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 111,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mouth-preparation-ii-occlusal-plane-malalignment-weakened-teeth",
+        "order": 111,
+        "tags": [
+          "Removable Partial Dentures: Mouth Preparation",
+          "prosthodontics",
+          "mouth-preparation-ii-occlusal-plane-malalignment-weakened-teeth"
+        ]
+      },
+      {
+        "id": "mouth-preparation-iii-guiding-planes-height-of-contour-retentive-undercuts",
+        "title": "Mouth Preparation III: Guiding Planes, Height of Contour & Retentive Undercuts",
+        "category": "Removable Partial Dentures: Mouth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 112,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mouth-preparation-iii-guiding-planes-height-of-contour-retentive-undercuts",
+        "order": 112,
+        "tags": [
+          "Removable Partial Dentures: Mouth Preparation",
+          "prosthodontics",
+          "mouth-preparation-iii-guiding-planes-height-of-contour-retentive-undercuts"
+        ]
+      },
+      {
+        "id": "mouth-preparation-iv-occlusal-rest-seats",
+        "title": "Mouth Preparation IV: Occlusal Rest Seats",
+        "category": "Removable Partial Dentures: Mouth Preparation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 113,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mouth-preparation-iv-occlusal-rest-seats",
+        "order": 113,
+        "tags": [
+          "Removable Partial Dentures: Mouth Preparation",
+          "prosthodontics",
+          "mouth-preparation-iv-occlusal-rest-seats"
+        ]
+      },
+      {
+        "id": "mouth-preparation-v-cingulum-incisal-rest-seats-cast-restorations",
+        "title": "Mouth Preparation V: Cingulum & Incisal Rest Seats, Cast Restorations",
+        "category": "Removable Partial Dentures: Mouth Preparation",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 114,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/mouth-preparation-v-cingulum-incisal-rest-seats-cast-restorations",
+        "order": 114,
+        "tags": [
+          "Removable Partial Dentures: Mouth Preparation",
+          "prosthodontics",
+          "mouth-preparation-v-cingulum-incisal-rest-seats-cast-restorations"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 29,
+        "readingTime": "29 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 115,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 104,
+        "order": 115,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
