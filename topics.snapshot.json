@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798064800.3120708",
+  "generatedAt": "1798065943.9282978",
   "portals": {
     "surgery": [
       {
@@ -3930,18 +3930,227 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 34,
-        "readingTime": "34 min read",
+        "id": "fixed-partial-dentures-i-definitions-indications-contraindications",
+        "title": "Fixed Partial Dentures I: Definitions, Indications & Contraindications",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 143,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-i-definitions-indications-contraindications",
+        "order": 143,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-i-definitions-indications-contraindications"
+        ]
+      },
+      {
+        "id": "fixed-partial-dentures-ii-classification",
+        "title": "Fixed Partial Dentures II: Classification",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 144,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-ii-classification",
+        "order": 144,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-ii-classification"
+        ]
+      },
+      {
+        "id": "fixed-partial-dentures-iii-conventional-cantilever-spring-cantilever-fixed-fixed-fixed-movable",
+        "title": "Fixed Partial Dentures III: Conventional, Cantilever, Spring Cantilever, Fixed-Fixed & Fixed-Movable",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 145,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-iii-conventional-cantilever-spring-cantilever-fixed-fixed-fixed-movable",
+        "order": 145,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-iii-conventional-cantilever-spring-cantilever-fixed-fixed-fixed-movable"
+        ]
+      },
+      {
+        "id": "fixed-partial-dentures-iv-fixed-removable-fpd-andrews-bridge",
+        "title": "Fixed Partial Dentures IV: Fixed-Removable FPD & Andrews Bridge",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 146,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-iv-fixed-removable-fpd-andrews-bridge",
+        "order": 146,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-iv-fixed-removable-fpd-andrews-bridge"
+        ]
+      },
+      {
+        "id": "fixed-partial-dentures-v-types-by-material",
+        "title": "Fixed Partial Dentures V: Types by Material",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 147,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-v-types-by-material",
+        "order": 147,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-v-types-by-material"
+        ]
+      },
+      {
+        "id": "fixed-partial-dentures-vi-duration-of-use-splints-telescopic-copings",
+        "title": "Fixed Partial Dentures VI: Duration of Use, Splints & Telescopic Copings",
+        "category": "Fixed Partial Dentures: Introduction",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 148,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fixed-partial-dentures-vi-duration-of-use-splints-telescopic-copings",
+        "order": 148,
+        "tags": [
+          "Fixed Partial Dentures: Introduction",
+          "prosthodontics",
+          "fixed-partial-dentures-vi-duration-of-use-splints-telescopic-copings"
+        ]
+      },
+      {
+        "id": "fpd-component-parts-i-retainers-their-selection",
+        "title": "FPD Component Parts I: Retainers & Their Selection",
+        "category": "Fixed Partial Dentures: Component Parts",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 149,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-component-parts-i-retainers-their-selection",
+        "order": 149,
+        "tags": [
+          "Fixed Partial Dentures: Component Parts",
+          "prosthodontics",
+          "fpd-component-parts-i-retainers-their-selection"
+        ]
+      },
+      {
+        "id": "fpd-component-parts-ii-pontics-by-mucosal-contact",
+        "title": "FPD Component Parts II: Pontics by Mucosal Contact",
+        "category": "Fixed Partial Dentures: Component Parts",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 150,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-component-parts-ii-pontics-by-mucosal-contact",
+        "order": 150,
+        "tags": [
+          "Fixed Partial Dentures: Component Parts",
+          "prosthodontics",
+          "fpd-component-parts-ii-pontics-by-mucosal-contact"
+        ]
+      },
+      {
+        "id": "fpd-component-parts-iii-pontic-materials-custom-made-prefabricated-pontics",
+        "title": "FPD Component Parts III: Pontic Materials, Custom-Made & Prefabricated Pontics",
+        "category": "Fixed Partial Dentures: Component Parts",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 151,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-component-parts-iii-pontic-materials-custom-made-prefabricated-pontics",
+        "order": 151,
+        "tags": [
+          "Fixed Partial Dentures: Component Parts",
+          "prosthodontics",
+          "fpd-component-parts-iii-pontic-materials-custom-made-prefabricated-pontics"
+        ]
+      },
+      {
+        "id": "fpd-component-parts-iv-pontic-design-the-residual-ridge",
+        "title": "FPD Component Parts IV: Pontic Design & the Residual Ridge",
+        "category": "Fixed Partial Dentures: Component Parts",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 152,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-component-parts-iv-pontic-design-the-residual-ridge",
+        "order": 152,
+        "tags": [
+          "Fixed Partial Dentures: Component Parts",
+          "prosthodontics",
+          "fpd-component-parts-iv-pontic-design-the-residual-ridge"
+        ]
+      },
+      {
+        "id": "fpd-component-parts-v-connectors",
+        "title": "FPD Component Parts V: Connectors",
+        "category": "Fixed Partial Dentures: Component Parts",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 153,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-component-parts-v-connectors",
+        "order": 153,
+        "tags": [
+          "Fixed Partial Dentures: Component Parts",
+          "prosthodontics",
+          "fpd-component-parts-v-connectors"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 35,
+        "readingTime": "35 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 154,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 143,
+        "order": 154,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
