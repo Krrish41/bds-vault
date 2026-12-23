@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798042245.2399147",
+  "generatedAt": "1798043335.7012994",
   "portals": {
     "surgery": [
       {
@@ -2866,18 +2866,170 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 24,
-        "readingTime": "24 min read",
+        "id": "direct-retainers-i-classification-clasp-assembly",
+        "title": "Direct Retainers I: Classification & Clasp Assembly",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 12,
+        "readingTime": "12 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 87,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/direct-retainers-i-classification-clasp-assembly",
+        "order": 87,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "direct-retainers-i-classification-clasp-assembly"
+        ]
+      },
+      {
+        "id": "direct-retainers-ii-requirements-of-a-clasp-retention",
+        "title": "Direct Retainers II: Requirements of a Clasp & Retention",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 88,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/direct-retainers-ii-requirements-of-a-clasp-retention",
+        "order": 88,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "direct-retainers-ii-requirements-of-a-clasp-retention"
+        ]
+      },
+      {
+        "id": "direct-retainers-iii-cast-circumferential-clasps",
+        "title": "Direct Retainers III: Cast Circumferential Clasps",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 11,
+        "readingTime": "11 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 89,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/direct-retainers-iii-cast-circumferential-clasps",
+        "order": 89,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "direct-retainers-iii-cast-circumferential-clasps"
+        ]
+      },
+      {
+        "id": "direct-retainers-iv-combination-bar-clasps-clasp-selection",
+        "title": "Direct Retainers IV: Combination & Bar Clasps, Clasp Selection",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 90,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/direct-retainers-iv-combination-bar-clasps-clasp-selection",
+        "order": 90,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "direct-retainers-iv-combination-bar-clasps-clasp-selection"
+        ]
+      },
+      {
+        "id": "direct-retainers-v-intracoronal-retainers-attachments",
+        "title": "Direct Retainers V: Intracoronal Retainers & Attachments",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 91,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/direct-retainers-v-intracoronal-retainers-attachments",
+        "order": 91,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "direct-retainers-v-intracoronal-retainers-attachments"
+        ]
+      },
+      {
+        "id": "indirect-retainers",
+        "title": "Indirect Retainers",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 10,
+        "readingTime": "10 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 92,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/indirect-retainers",
+        "order": 92,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "indirect-retainers"
+        ]
+      },
+      {
+        "id": "denture-base-of-a-removable-partial-denture",
+        "title": "Denture Base of a Removable Partial Denture",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 93,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/denture-base-of-a-removable-partial-denture",
+        "order": 93,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "denture-base-of-a-removable-partial-denture"
+        ]
+      },
+      {
+        "id": "artificial-teeth-for-removable-partial-dentures",
+        "title": "Artificial Teeth for Removable Partial Dentures",
+        "category": "Removable Partial Dentures: Component Parts",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 94,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/artificial-teeth-for-removable-partial-dentures",
+        "order": 94,
+        "tags": [
+          "Removable Partial Dentures: Component Parts",
+          "prosthodontics",
+          "artificial-teeth-for-removable-partial-dentures"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 25,
+        "readingTime": "25 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 95,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 87,
+        "order": 95,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
