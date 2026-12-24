@@ -46,6 +46,7 @@
       // Initialize Timer & Audio
       if (window.BdsTimer) window.BdsTimer.init();
       if (this.initAudio) this.initAudio();
+      try { if (localStorage.getItem('bds.player.small') === '1') this.togglePlayerSize(true); } catch (e) {}
     },
 
     /* -------------------------------------------------------------
@@ -1319,6 +1320,26 @@
       } else if (typeof window.playContinuousChapterAudio === 'function') {
         window.playContinuousChapterAudio();
       }
+    },
+
+    /* Voice Walk player: where the narration is, and the small one-line form used on narrow screens */
+    playerAt(percent) {
+      const at = Math.max(0, Math.min(100, percent || 0));
+      const range = document.getElementById('audioProgressScrubber');
+      if (range) range.value = at;
+      const player = document.getElementById('masterAudioDock');
+      if (player) player.style.setProperty('--at', at + '%');
+    },
+
+    togglePlayerSize(small) {
+      const player = document.getElementById('masterAudioDock');
+      if (!player) return;
+      const now = typeof small === 'boolean' ? small : !player.classList.contains('small');
+      player.classList.toggle('small', now);
+      const btn = player.querySelector('.player-size');
+      const label = now ? 'Show all player controls' : 'Make the player smaller';
+      if (btn) { btn.title = label; btn.setAttribute('aria-label', label); btn.setAttribute('aria-expanded', String(!now)); }
+      try { localStorage.setItem('bds.player.small', now ? '1' : '0'); } catch (e) {}
     },
 
     setAudioPlayingState(isPlaying) {

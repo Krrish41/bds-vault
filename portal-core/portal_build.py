@@ -190,6 +190,37 @@ class Portal:
         out.append("</svg>")
         return "".join(out)
 
+    def player_html(self, icons):
+        """The Voice Walk player. It is the last part of the notes column, so it never covers the notes."""
+        chevron = '<svg viewBox="0 0 24 24" width="{0}" height="{0}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+        speeds = "".join(f'<option value="{v}">{v}x</option>' for v in ("1", "1.25", "1.5", "2"))
+        return f"""<section id="masterAudioDock" class="player hidden" aria-label="Voice Walk player">
+            <div class="player-inner">
+                <button class="player-title" onclick="openAudioSectionModal()" title="Choose what to listen to">
+                    <span class="player-section"><strong id="audioDockTrackTitle">15-Mark Answer</strong>{chevron.format(16)}</span>
+                    <span class="player-topic" id="audioDockChapterTitle"></span>
+                </button>
+                <div class="player-buttons">
+                    <button class="player-btn player-skip" onclick="prevAudioTrack()" title="Previous topic" aria-label="Previous topic">{icons["prev_track"]}</button>
+                    <button class="player-btn player-play" onclick="togglePlayPauseAudio()" id="audioDockPlayPauseBtn" aria-label="Play">{icons["play"]}</button>
+                    <button class="player-btn player-skip" onclick="nextAudioTrack()" title="Next topic" aria-label="Next topic">{icons["next_track"]}</button>
+                </div>
+                <div class="player-progress">
+                    <span id="audioCurrentTime">0:00</span>
+                    <input type="range" id="audioProgressScrubber" min="0" max="100" step="0.1" value="0" oninput="onAudioScrub(this.value)" aria-label="Position in the narration">
+                    <span id="audioDuration">0:00</span>
+                </div>
+                <div class="player-options">
+                    <select id="playerSpeed" class="player-speed" onchange="setAudioPlaybackRate(Number(this.value))" aria-label="Speed" title="Speed">{speeds}</select>
+                    <select id="audioVoiceSelect" class="player-voice" onchange="onVoiceSelected(this.value)" aria-label="Voice" title="Voice"><option value="auto">Auto</option></select>
+                    <div class="player-window">
+                        <button class="player-btn player-size" onclick="CoreEngine.togglePlayerSize()" title="Make the player smaller" aria-label="Make the player smaller">{chevron.format(20)}</button>
+                        <button class="player-btn" onclick="closeAudioDock()" title="Stop and close" aria-label="Stop and close">{icons["close"]}</button>
+                    </div>
+                </div>
+            </div>
+        </section>"""
+
     def markdown_header(self):
         """Book key and star link for the Markdown edition."""
         lines = ["**[Star BDS Clinical Vault on GitHub](%s)** if these notes help you.\n" % VAULT_REPO,
