@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798070833.0638137",
+  "generatedAt": "1798072020.7825475",
   "portals": {
     "surgery": [
       {
@@ -4614,18 +4614,284 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 39,
-        "readingTime": "39 min read",
+        "id": "fluid-control-i-isolation-suction-devices-antisialogogues",
+        "title": "Fluid Control I: Isolation, Suction Devices & Antisialogogues",
+        "category": "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 179,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fluid-control-i-isolation-suction-devices-antisialogogues",
+        "order": 179,
+        "tags": [
+          "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+          "prosthodontics",
+          "fluid-control-i-isolation-suction-devices-antisialogogues"
+        ]
+      },
+      {
+        "id": "gingival-displacement-ii-principles-classification-mechanical-chemical-methods",
+        "title": "Gingival Displacement II: Principles, Classification, Mechanical & Chemical Methods",
+        "category": "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 180,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/gingival-displacement-ii-principles-classification-mechanical-chemical-methods",
+        "order": 180,
+        "tags": [
+          "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+          "prosthodontics",
+          "gingival-displacement-ii-principles-classification-mechanical-chemical-methods"
+        ]
+      },
+      {
+        "id": "gingival-displacement-iii-retraction-cords-chemicals-cord-techniques",
+        "title": "Gingival Displacement III: Retraction Cords, Chemicals & Cord Techniques",
+        "category": "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 181,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/gingival-displacement-iii-retraction-cords-chemicals-cord-techniques",
+        "order": 181,
+        "tags": [
+          "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+          "prosthodontics",
+          "gingival-displacement-iii-retraction-cords-chemicals-cord-techniques"
+        ]
+      },
+      {
+        "id": "gingival-displacement-iv-gingettage-electrosurgery-soft-tissue-lasers",
+        "title": "Gingival Displacement IV: Gingettage, Electrosurgery & Soft Tissue Lasers",
+        "category": "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 182,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/gingival-displacement-iv-gingettage-electrosurgery-soft-tissue-lasers",
+        "order": 182,
+        "tags": [
+          "Fixed Partial Dentures: Fluid Control and Gingival Displacement",
+          "prosthodontics",
+          "gingival-displacement-iv-gingettage-electrosurgery-soft-tissue-lasers"
+        ]
+      },
+      {
+        "id": "fpd-impressions-i-objectives-ideal-requirements-reversible-hydrocolloid",
+        "title": "FPD Impressions I: Objectives, Ideal Requirements & Reversible Hydrocolloid",
+        "category": "Fixed Partial Dentures: Impression Making",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 183,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-impressions-i-objectives-ideal-requirements-reversible-hydrocolloid",
+        "order": 183,
+        "tags": [
+          "Fixed Partial Dentures: Impression Making",
+          "prosthodontics",
+          "fpd-impressions-i-objectives-ideal-requirements-reversible-hydrocolloid"
+        ]
+      },
+      {
+        "id": "fpd-impressions-ii-elastomeric-rubber-base-impression-materials",
+        "title": "FPD Impressions II: Elastomeric (Rubber Base) Impression Materials",
+        "category": "Fixed Partial Dentures: Impression Making",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 184,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-impressions-ii-elastomeric-rubber-base-impression-materials",
+        "order": 184,
+        "tags": [
+          "Fixed Partial Dentures: Impression Making",
+          "prosthodontics",
+          "fpd-impressions-ii-elastomeric-rubber-base-impression-materials"
+        ]
+      },
+      {
+        "id": "fpd-impressions-iii-trays-adhesives-the-triple-tray-closed-mouth-technique",
+        "title": "FPD Impressions III: Trays, Adhesives & the Triple Tray (Closed-Mouth) Technique",
+        "category": "Fixed Partial Dentures: Impression Making",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 185,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-impressions-iii-trays-adhesives-the-triple-tray-closed-mouth-technique",
+        "order": 185,
+        "tags": [
+          "Fixed Partial Dentures: Impression Making",
+          "prosthodontics",
+          "fpd-impressions-iii-trays-adhesives-the-triple-tray-closed-mouth-technique"
+        ]
+      },
+      {
+        "id": "fpd-impressions-iv-single-double-impression-techniques-putty-wash-custom-tray",
+        "title": "FPD Impressions IV: Single & Double Impression Techniques, Putty-Wash & Custom Tray",
+        "category": "Fixed Partial Dentures: Impression Making",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 186,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-impressions-iv-single-double-impression-techniques-putty-wash-custom-tray",
+        "order": 186,
+        "tags": [
+          "Fixed Partial Dentures: Impression Making",
+          "prosthodontics",
+          "fpd-impressions-iv-single-double-impression-techniques-putty-wash-custom-tray"
+        ]
+      },
+      {
+        "id": "fpd-impressions-v-copper-band-h-h-matrix-pin-impressions-disinfection-evaluation",
+        "title": "FPD Impressions V: Copper Band, H & H, Matrix & Pin Impressions; Disinfection & Evaluation",
+        "category": "Fixed Partial Dentures: Impression Making",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 187,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-impressions-v-copper-band-h-h-matrix-pin-impressions-disinfection-evaluation",
+        "order": 187,
+        "tags": [
+          "Fixed Partial Dentures: Impression Making",
+          "prosthodontics",
+          "fpd-impressions-v-copper-band-h-h-matrix-pin-impressions-disinfection-evaluation"
+        ]
+      },
+      {
+        "id": "provisional-restorations-i-need-ideal-requirements-classification",
+        "title": "Provisional Restorations I: Need, Ideal Requirements & Classification",
+        "category": "Fixed Partial Dentures: Provisional Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 188,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/provisional-restorations-i-need-ideal-requirements-classification",
+        "order": 188,
+        "tags": [
+          "Fixed Partial Dentures: Provisional Restorations",
+          "prosthodontics",
+          "provisional-restorations-i-need-ideal-requirements-classification"
+        ]
+      },
+      {
+        "id": "provisional-restorations-ii-resins-bis-acryl-composites-preformed-crowns",
+        "title": "Provisional Restorations II: Resins, Bis-Acryl Composites & Preformed Crowns",
+        "category": "Fixed Partial Dentures: Provisional Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 189,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/provisional-restorations-ii-resins-bis-acryl-composites-preformed-crowns",
+        "order": 189,
+        "tags": [
+          "Fixed Partial Dentures: Provisional Restorations",
+          "prosthodontics",
+          "provisional-restorations-ii-resins-bis-acryl-composites-preformed-crowns"
+        ]
+      },
+      {
+        "id": "provisional-restorations-iii-direct-technique-polycarbonate-index-overimpression",
+        "title": "Provisional Restorations III: Direct Technique (Polycarbonate, Index & Overimpression)",
+        "category": "Fixed Partial Dentures: Provisional Restorations",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 190,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/provisional-restorations-iii-direct-technique-polycarbonate-index-overimpression",
+        "order": 190,
+        "tags": [
+          "Fixed Partial Dentures: Provisional Restorations",
+          "prosthodontics",
+          "provisional-restorations-iii-direct-technique-polycarbonate-index-overimpression"
+        ]
+      },
+      {
+        "id": "provisional-restorations-iv-indirect-direct-indirect-techniques",
+        "title": "Provisional Restorations IV: Indirect & Direct-Indirect Techniques",
+        "category": "Fixed Partial Dentures: Provisional Restorations",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 191,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/provisional-restorations-iv-indirect-direct-indirect-techniques",
+        "order": 191,
+        "tags": [
+          "Fixed Partial Dentures: Provisional Restorations",
+          "prosthodontics",
+          "provisional-restorations-iv-indirect-direct-indirect-techniques"
+        ]
+      },
+      {
+        "id": "provisional-restorations-v-cementation-removal-limitations",
+        "title": "Provisional Restorations V: Cementation, Removal & Limitations",
+        "category": "Fixed Partial Dentures: Provisional Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 192,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/provisional-restorations-v-cementation-removal-limitations",
+        "order": 192,
+        "tags": [
+          "Fixed Partial Dentures: Provisional Restorations",
+          "prosthodontics",
+          "provisional-restorations-v-cementation-removal-limitations"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 41,
+        "readingTime": "41 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 193,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 179,
+        "order": 193,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
