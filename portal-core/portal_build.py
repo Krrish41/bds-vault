@@ -212,6 +212,9 @@ class Portal:
         data_dir = os.path.join(self.base_dir, "data")
         os.makedirs(data_dir, exist_ok=True)
         light = [{k: ch[k] for k in LIGHT_FIELDS if k in ch} for ch in chapters]
+        for ch in light:  # tags that only repeat the topic's own fields are rebuilt by the search
+            if set(ch.get("tags") or []) <= {ch.get("category"), ch.get("slug"), ch.get("id"), self.key}:
+                ch.pop("tags", None)
         files, written = [], set()
         for n, start in enumerate(range(0, len(chapters), CHUNK_SIZE)):
             part = {start + i: {k: v for k, v in ch.items() if k not in LIGHT_FIELDS}

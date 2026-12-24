@@ -394,7 +394,7 @@
             <button class="accordion-toggle-all" id="btnToggleAllGroups" onclick="CoreEngine.toggleAllGroups()">Collapse all</button>
           </div>
           <div class="sidebar-groups-list" id="sidebarGroupsList" role="tree" aria-label="Topics grouped by category">
-            ${this.renderCategoryGroupsHtml(categories)}
+            ${this.drawerMode() && !sidebarEl.classList.contains('open') ? '' : this.compact(this.renderCategoryGroupsHtml(categories))}
           </div>
         </div>
 
@@ -415,6 +415,55 @@
       `;
 
       this.updateProgressDisplays();
+      if (!this._drawerWatch && window.matchMedia) {
+        this._drawerWatch = window.matchMedia('(max-width: 1023px)');
+        this._drawerWatch.addEventListener('change', () => { if (!this.drawerMode()) this.ensureTopicList(); });
+      }
+    },
+
+    drawerMode() {
+      return !!(window.matchMedia && window.matchMedia('(max-width: 1023px)').matches);
+    },
+
+    // Drops the line breaks and indentation between tags: about half the nodes of a long list
+    compact(html) {
+      return html.replace(/>\s*\n\s*</g, '><').replace(/>\s*\n\s*/g, '>').replace(/\s*\n\s*</g, '<');
+    },
+
+    // On phones and tablets the topic list is built when the drawer is first opened
+    ensureTopicList() {
+      const list = document.getElementById('sidebarGroupsList');
+      if (!list || list.firstElementChild || !this.topics.length) return;
+      list.innerHTML = this.compact(this.renderCategoryGroupsHtml(this.getGroupedTopics()));
+      const active = list.querySelector('.topic-row.active');
+      if (active) active.scrollIntoView({ block: 'center' });
+    },
+
+    // Dashboard cards: the first screens at once, the rest as the reader scrolls
+    fillCards(grid, cards) {
+      if (this._cardWatch) this._cardWatch.disconnect();
+      if (!grid) return;
+      let shown = 0;
+      const add = (upTo) => {
+        grid.insertAdjacentHTML('beforeend', this.compact(cards.slice(shown, upTo).join('')));
+        shown = Math.min(upTo, cards.length);
+        this._cardsShown = shown;
+      };
+      add(Math.max(48, this._cardsShown || 0));
+      if (shown >= cards.length || !window.IntersectionObserver) { add(cards.length); return; }
+      const end = document.createElement('div');
+      end.className = 'dash-cards-end';
+      end.setAttribute('aria-hidden', 'true');
+      grid.after(end);
+      let root = grid.parentElement;
+      while (root && root !== document.body && !/auto|scroll/.test(getComputedStyle(root).overflowY)) root = root.parentElement;
+      this._cardWatch = new IntersectionObserver((seen) => {
+        if (!seen.some(s => s.isIntersecting)) return;
+        add(shown + 48);
+        this._cardWatch.unobserve(end);
+        if (shown >= cards.length) { this._cardWatch.disconnect(); end.remove(); } else this._cardWatch.observe(end);
+      }, { root: root && root !== document.body ? root : null, rootMargin: '1200px 0px' });
+      this._cardWatch.observe(end);
     },
 
     getGroupedTopics() {
@@ -506,6 +555,7 @@
     },
 
     toggleAllGroups() {
+      this.ensureTopicList();
       const groupEls = document.querySelectorAll('.category-group');
       const allCollapsed = Array.from(groupEls).every(el => el.classList.contains('collapsed'));
       const btn = document.getElementById('btnToggleAllGroups');
@@ -533,16 +583,20 @@
       try {
         const raw = localStorage.getItem(key);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            const map = {};
-            parsed.forEach(id => { map[id] = true; });
-            return map;
-          }
-          if (typeof parsed === 'object') return parsed;
+          // Parsed once, then reused until the saved text changes. Callers that edit the map copy it first.
+          if (this._doneRaw === raw) return this._doneMap;
+          return this._remember(raw, JSON.parse(raw));
         }
       } catch (e) {}
       return {};
+    },
+
+    _remember(raw, parsed) {
+      let map = parsed;
+      if (Array.isArray(parsed)) { map = {}; parsed.forEach(id => { map[id] = true; }); }
+      this._doneRaw = raw;
+      this._doneMap = map && typeof map === 'object' ? map : {};
+      return this._doneMap;
     },
 
     isTopicCompleted(topicId) {
@@ -562,7 +616,7 @@
 
     toggleTopicComplete(topicId, topicIdx) {
       const key = `bds.${this.portalKey}.progress`;
-      const map = this.getCompletedTopicsMap();
+      const map = { ...this.getCompletedTopicsMap() };
       const willBeCompleted = !map[topicId];
       if (willBeCompleted) map[topicId] = true;
       else delete map[topicId];
@@ -618,6 +672,7 @@
         const cb = row.querySelector('.topic-checkbox');
         if (cb && id) {
           const isDone = !!map[id];
+          if (cb.getAttribute('aria-checked') === String(isDone)) return;
           cb.classList.toggle('checked', isDone);
           cb.setAttribute('aria-checked', isDone ? 'true' : 'false');
           cb.innerHTML = isDone ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '';
@@ -882,6 +937,8 @@
 
       if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
 
+      if (q || this.statusFilter !== 'all') this.ensureTopicList();
+      const rows = new Map([...document.querySelectorAll('.topic-row')].map(r => [r.getAttribute('data-topic-id'), r]));
       let matchingCount = 0;
       const groups = this.getGroupedTopics();
 
@@ -891,11 +948,11 @@
 
         items.forEach(it => {
           const ch = it.topic;
-          const row = document.querySelector(`.topic-row[data-topic-id="${ch.id}"]`);
+          const row = rows.get(String(ch.id));
           if (!row) return;
 
           // Search criteria: title, category, tags, and sections
-          const tagsStr = (ch.tags || []).join(' ').toLowerCase();
+          const tagsStr = (ch.tags || [ch.slug, ch.id]).join(' ').toLowerCase();
           const matchesQuery = !q ||
             ch.title.toLowerCase().includes(q) ||
             (ch.category && ch.category.toLowerCase().includes(q)) ||
@@ -1143,6 +1200,7 @@
         document.querySelectorAll('.topic-row').forEach(r => r.classList.remove('active'));
       } else {
         document.body.classList.remove('is-dashboard');
+        this._cardsShown = 0;
         const catStr = category ? `${category} › ` : '';
         const numStr = chapterNum ? `${chapterNum}. ` : '';
         headingEl.textContent = `${catStr}${numStr}${title}`;
@@ -1211,6 +1269,7 @@
       if (!sidebar) return;
 
       if (open) {
+        this.ensureTopicList();
         sidebar.classList.add('open');
         if (scrim) scrim.classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -1577,8 +1636,6 @@ Expected behavior:
         if (e.key === this.STORAGE_KEY) this.render();
       });
 
-      if (this.localInterval) clearInterval(this.localInterval);
-      this.localInterval = setInterval(() => this.tick(), 500);
     },
 
     tick() {
@@ -1718,6 +1775,9 @@ Expected behavior:
 
     render() {
       const state = this.getState();
+      // The clock ticks only while a session is running
+      if (state.status === 'running' && !this.localInterval) this.localInterval = setInterval(() => this.tick(), 500);
+      else if (state.status !== 'running' && this.localInterval) { clearInterval(this.localInterval); this.localInterval = null; }
       if (state.status === 'running') {
         const remaining = Math.max(0, Math.round((state.targetEndTime - Date.now()) / 1000));
         this.updateDisplays(remaining, true, false);

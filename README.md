@@ -51,6 +51,7 @@ portal-core/design-tokens.json   names, colours, icons, books and marking scheme
 portal-core/core-shell.css       the look of every portal
 portal-core/core-engine.js       theme, timer, voice, search and page routing
 portal-core/portal_build.py      building blocks shared by the portal build scripts
+portal-core/*.woff2              the two site fonts (SIL Open Font License, see FONT-LICENSES.md)
 update_hub_html.py               builds index.html, hub-topics.js and favicon.svg
 topics.snapshot.json             the topic list of all subjects
 ```
