@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798075781.9395683",
+  "generatedAt": "1798077482.8558607",
   "portals": {
     "surgery": [
       {
@@ -5127,18 +5127,360 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 43,
-        "readingTime": "43 min read",
+        "id": "try-in-i-evaluation-on-the-cast-seating-proximal-contacts-margins-stability",
+        "title": "Try-in I: Evaluation on the Cast, Seating, Proximal Contacts, Margins & Stability",
+        "category": "Fixed Partial Dentures: Try-in and Cementation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 206,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/try-in-i-evaluation-on-the-cast-seating-proximal-contacts-margins-stability",
+        "order": 206,
+        "tags": [
+          "Fixed Partial Dentures: Try-in and Cementation",
+          "prosthodontics",
+          "try-in-i-evaluation-on-the-cast-seating-proximal-contacts-margins-stability"
+        ]
+      },
+      {
+        "id": "try-in-ii-occlusion-contours-aesthetics-finishing-polishing",
+        "title": "Try-in II: Occlusion, Contours, Aesthetics, Finishing & Polishing",
+        "category": "Fixed Partial Dentures: Try-in and Cementation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 207,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/try-in-ii-occlusion-contours-aesthetics-finishing-polishing",
+        "order": 207,
+        "tags": [
+          "Fixed Partial Dentures: Try-in and Cementation",
+          "prosthodontics",
+          "try-in-ii-occlusion-contours-aesthetics-finishing-polishing"
+        ]
+      },
+      {
+        "id": "luting-agents-i-mechanisms-ideal-requirements-zinc-based-cements",
+        "title": "Luting Agents I: Mechanisms, Ideal Requirements & Zinc-Based Cements",
+        "category": "Fixed Partial Dentures: Try-in and Cementation",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 208,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/luting-agents-i-mechanisms-ideal-requirements-zinc-based-cements",
+        "order": 208,
+        "tags": [
+          "Fixed Partial Dentures: Try-in and Cementation",
+          "prosthodontics",
+          "luting-agents-i-mechanisms-ideal-requirements-zinc-based-cements"
+        ]
+      },
+      {
+        "id": "luting-agents-ii-glass-ionomer-resin-modified-glass-ionomer-resin-cements",
+        "title": "Luting Agents II: Glass Ionomer, Resin-Modified Glass Ionomer & Resin Cements",
+        "category": "Fixed Partial Dentures: Try-in and Cementation",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 209,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/luting-agents-ii-glass-ionomer-resin-modified-glass-ionomer-resin-cements",
+        "order": 209,
+        "tags": [
+          "Fixed Partial Dentures: Try-in and Cementation",
+          "prosthodontics",
+          "luting-agents-ii-glass-ionomer-resin-modified-glass-ionomer-resin-cements"
+        ]
+      },
+      {
+        "id": "cementation-procedure-postcementation-instructions",
+        "title": "Cementation Procedure & Postcementation Instructions",
+        "category": "Fixed Partial Dentures: Try-in and Cementation",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 210,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/cementation-procedure-postcementation-instructions",
+        "order": 210,
+        "tags": [
+          "Fixed Partial Dentures: Try-in and Cementation",
+          "prosthodontics",
+          "cementation-procedure-postcementation-instructions"
+        ]
+      },
+      {
+        "id": "fpd-failures-i-classification-caries-pulpal-endodontic-periodontal-failure",
+        "title": "FPD Failures I: Classification; Caries, Pulpal, Endodontic & Periodontal Failure",
+        "category": "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 211,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-failures-i-classification-caries-pulpal-endodontic-periodontal-failure",
+        "order": 211,
+        "tags": [
+          "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+          "prosthodontics",
+          "fpd-failures-i-classification-caries-pulpal-endodontic-periodontal-failure"
+        ]
+      },
+      {
+        "id": "fpd-failures-ii-perforation-subpontic-inflammation-occlusal-general-maintenance-failure",
+        "title": "FPD Failures II: Perforation, Subpontic Inflammation, Occlusal, General & Maintenance Failure",
+        "category": "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 212,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-failures-ii-perforation-subpontic-inflammation-occlusal-general-maintenance-failure",
+        "order": 212,
+        "tags": [
+          "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+          "prosthodontics",
+          "fpd-failures-ii-perforation-subpontic-inflammation-occlusal-general-maintenance-failure"
+        ]
+      },
+      {
+        "id": "fpd-failures-iii-loss-of-retention-connector-failure-occlusal-wear-tooth-fracture-retrofit",
+        "title": "FPD Failures III: Loss of Retention, Connector Failure, Occlusal Wear, Tooth Fracture & Retrofit",
+        "category": "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 213,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-failures-iii-loss-of-retention-connector-failure-occlusal-wear-tooth-fracture-retrofit",
+        "order": 213,
+        "tags": [
+          "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+          "prosthodontics",
+          "fpd-failures-iii-loss-of-retention-connector-failure-occlusal-wear-tooth-fracture-retrofit"
+        ]
+      },
+      {
+        "id": "fpd-failures-iv-porcelain-fracture-in-metal-ceramic-all-ceramic-restorations-and-its-repair",
+        "title": "FPD Failures IV: Porcelain Fracture in Metal-Ceramic & All-Ceramic Restorations and Its Repair",
+        "category": "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 214,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-failures-iv-porcelain-fracture-in-metal-ceramic-all-ceramic-restorations-and-its-repair",
+        "order": 214,
+        "tags": [
+          "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+          "prosthodontics",
+          "fpd-failures-iv-porcelain-fracture-in-metal-ceramic-all-ceramic-restorations-and-its-repair"
+        ]
+      },
+      {
+        "id": "fpd-failures-v-aesthetic-psychogenic-failure-crown-removers-removal-of-a-failed-fpd",
+        "title": "FPD Failures V: Aesthetic & Psychogenic Failure; Crown Removers & Removal of a Failed FPD",
+        "category": "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 215,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/fpd-failures-v-aesthetic-psychogenic-failure-crown-removers-removal-of-a-failed-fpd",
+        "order": 215,
+        "tags": [
+          "Fixed Partial Dentures: Failures in Fixed Partial Dentures",
+          "prosthodontics",
+          "fpd-failures-v-aesthetic-psychogenic-failure-crown-removers-removal-of-a-failed-fpd"
+        ]
+      },
+      {
+        "id": "metal-free-ceramics-i-need-history-advantages-contraindications-classification",
+        "title": "Metal-Free Ceramics I: Need, History, Advantages, Contraindications & Classification",
+        "category": "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 216,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/metal-free-ceramics-i-need-history-advantages-contraindications-classification",
+        "order": 216,
+        "tags": [
+          "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+          "prosthodontics",
+          "metal-free-ceramics-i-need-history-advantages-contraindications-classification"
+        ]
+      },
+      {
+        "id": "metal-free-ceramics-ii-mechanisms-of-strengthening-leucite-to-zirconia",
+        "title": "Metal-Free Ceramics II: Mechanisms of Strengthening, Leucite to Zirconia",
+        "category": "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 217,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/metal-free-ceramics-ii-mechanisms-of-strengthening-leucite-to-zirconia",
+        "order": 217,
+        "tags": [
+          "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+          "prosthodontics",
+          "metal-free-ceramics-ii-mechanisms-of-strengthening-leucite-to-zirconia"
+        ]
+      },
+      {
+        "id": "metal-free-ceramics-iii-methods-of-fabrication-slurry-castable-slip-cast-heat-pressed-cad-cam",
+        "title": "Metal-Free Ceramics III: Methods of Fabrication - Slurry, Castable, Slip-Cast, Heat-Pressed & CAD-CAM",
+        "category": "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 218,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/metal-free-ceramics-iii-methods-of-fabrication-slurry-castable-slip-cast-heat-pressed-cad-cam",
+        "order": 218,
+        "tags": [
+          "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+          "prosthodontics",
+          "metal-free-ceramics-iii-methods-of-fabrication-slurry-castable-slip-cast-heat-pressed-cad-cam"
+        ]
+      },
+      {
+        "id": "metal-free-ceramics-iv-all-ceramic-bridges-clinical-procedure-adhesive-cementation",
+        "title": "Metal-Free Ceramics IV: All-Ceramic Bridges, Clinical Procedure & Adhesive Cementation",
+        "category": "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 219,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/metal-free-ceramics-iv-all-ceramic-bridges-clinical-procedure-adhesive-cementation",
+        "order": 219,
+        "tags": [
+          "Fixed Partial Dentures: Metal-Free Ceramic Restorations",
+          "prosthodontics",
+          "metal-free-ceramics-iv-all-ceramic-bridges-clinical-procedure-adhesive-cementation"
+        ]
+      },
+      {
+        "id": "resin-bonded-fpd-i-definition-development-indications-advantages-disadvantages",
+        "title": "Resin-Bonded FPD I: Definition, Development, Indications, Advantages & Disadvantages",
+        "category": "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 220,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/resin-bonded-fpd-i-definition-development-indications-advantages-disadvantages",
+        "order": 220,
+        "tags": [
+          "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+          "prosthodontics",
+          "resin-bonded-fpd-i-definition-development-indications-advantages-disadvantages"
+        ]
+      },
+      {
+        "id": "resin-bonded-fpd-ii-classification-rochette-maryland-virginia-cast-mesh-adhesive-bridges",
+        "title": "Resin-Bonded FPD II: Classification - Rochette, Maryland, Virginia, Cast Mesh & Adhesive Bridges",
+        "category": "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 221,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/resin-bonded-fpd-ii-classification-rochette-maryland-virginia-cast-mesh-adhesive-bridges",
+        "order": 221,
+        "tags": [
+          "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+          "prosthodontics",
+          "resin-bonded-fpd-ii-classification-rochette-maryland-virginia-cast-mesh-adhesive-bridges"
+        ]
+      },
+      {
+        "id": "resin-bonded-fpd-iii-tooth-preparation-design-for-anterior-and-posterior-abutments",
+        "title": "Resin-Bonded FPD III: Tooth Preparation & Design for Anterior and Posterior Abutments",
+        "category": "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 222,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/resin-bonded-fpd-iii-tooth-preparation-design-for-anterior-and-posterior-abutments",
+        "order": 222,
+        "tags": [
+          "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+          "prosthodontics",
+          "resin-bonded-fpd-iii-tooth-preparation-design-for-anterior-and-posterior-abutments"
+        ]
+      },
+      {
+        "id": "resin-bonded-fpd-iv-impression-provisional-bonding-recall-causes-of-failure",
+        "title": "Resin-Bonded FPD IV: Impression, Provisional, Bonding, Recall & Causes of Failure",
+        "category": "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 223,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/resin-bonded-fpd-iv-impression-provisional-bonding-recall-causes-of-failure",
+        "order": 223,
+        "tags": [
+          "Fixed Partial Dentures: Resin-Bonded Fixed Partial Dentures",
+          "prosthodontics",
+          "resin-bonded-fpd-iv-impression-provisional-bonding-recall-causes-of-failure"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 47,
+        "readingTime": "47 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 224,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 206,
+        "order": 224,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
