@@ -54,7 +54,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #042f2e 60%, #0d9488 100%)",
       "pdfName": "General_Surgery_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/general-surgery/",
-      "topicCountExpected": 23
+      "topicCountExpected": 24
     },
     "medicine": {
       "name": "General Medicine Pro",
@@ -74,7 +74,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #1e1b4b 60%, #4338ca 100%)",
       "pdfName": "General_Medicine_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/General-Medicine/",
-      "topicCountExpected": 20
+      "topicCountExpected": 21
     },
     "pathology": {
       "name": "Oral Pathology Pro",
@@ -95,7 +95,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #3b0764 60%, #6b21a8 100%)",
       "pdfName": "Oral_Pathology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/Oral-Pathology/",
-      "topicCountExpected": 20
+      "topicCountExpected": 21
     },
     "prosthodontics": {
       "name": "Prosthodontics Pro",
@@ -115,7 +115,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #082f49 60%, #0284c7 100%)",
       "pdfName": "Prosthodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/prosthodontics/",
-      "topicCountExpected": 9
+      "topicCountExpected": 266
     },
     "omfs": {
       "name": "Oral and Maxillofacial Surgery Pro",
@@ -135,7 +135,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #451a03 60%, #b45309 100%)",
       "pdfName": "Oral_Surgery_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/oral-surgery/",
-      "topicCountExpected": 0
+      "topicCountExpected": 480
     },
     "perio": {
       "name": "Periodontology Pro",
@@ -155,7 +155,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #083344 60%, #0e7490 100%)",
       "pdfName": "Periodontology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/periodontology/",
-      "topicCountExpected": 0
+      "topicCountExpected": 308
     },
     "ortho": {
       "name": "Orthodontics Pro",
@@ -175,7 +175,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #2e1065 60%, #6d28d9 100%)",
       "pdfName": "Orthodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/orthodontics/",
-      "topicCountExpected": 0
+      "topicCountExpected": 115
     },
     "omr": {
       "name": "Oral Medicine and Radiology Pro",
@@ -195,7 +195,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #172554 60%, #1d4ed8 100%)",
       "pdfName": "Oral_Medicine_and_Radiology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/oral-medicine-radiology/",
-      "topicCountExpected": 0
+      "topicCountExpected": 971
     },
     "pedo": {
       "name": "Pedodontics Pro",
@@ -215,7 +215,7 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #4c0519 60%, #be123c 100%)",
       "pdfName": "Pedodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/pedodontics/",
-      "topicCountExpected": 0
+      "topicCountExpected": 450
     },
     "vault": {
       "name": "BDS Clinical Vault",
@@ -233,7 +233,7 @@
       "accentContrast": "#042f2e",
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #111827 50%, #1e293b 100%)",
       "liveUrl": "https://krrish41.github.io/bds-vault/",
-      "topicCountExpected": 63
+      "topicCountExpected": 2656
     }
   }
 }
