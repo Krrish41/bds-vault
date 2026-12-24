@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798080739.344389",
+  "generatedAt": "1798082380.2098653",
   "portals": {
     "surgery": [
       {
@@ -5640,6 +5640,310 @@
         ]
       },
       {
+        "id": "attachment-retained-dentures-i-definitions-precision-semiprecision-attachments-function-retention",
+        "title": "Attachment-Retained Dentures I: Definitions, Precision & Semiprecision Attachments, Function & Retention",
+        "category": "Miscellaneous: Attachment-Retained Dentures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 233,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/attachment-retained-dentures-i-definitions-precision-semiprecision-attachments-function-retention",
+        "order": 233,
+        "tags": [
+          "Miscellaneous: Attachment-Retained Dentures",
+          "prosthodontics",
+          "attachment-retained-dentures-i-definitions-precision-semiprecision-attachments-function-retention"
+        ]
+      },
+      {
+        "id": "attachment-retained-dentures-ii-intracoronal-extracoronal-auxiliary-attachments-and-their-use-with-partial-dentures",
+        "title": "Attachment-Retained Dentures II: Intracoronal, Extracoronal & Auxiliary Attachments, and Their Use with Partial Dentures",
+        "category": "Miscellaneous: Attachment-Retained Dentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 234,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/attachment-retained-dentures-ii-intracoronal-extracoronal-auxiliary-attachments-and-their-use-with-partial-dentures",
+        "order": 234,
+        "tags": [
+          "Miscellaneous: Attachment-Retained Dentures",
+          "prosthodontics",
+          "attachment-retained-dentures-ii-intracoronal-extracoronal-auxiliary-attachments-and-their-use-with-partial-dentures"
+        ]
+      },
+      {
+        "id": "overdentures-i-definition-rationale-advantages-disadvantages-indications-contraindications",
+        "title": "Overdentures I: Definition, Rationale, Advantages, Disadvantages, Indications & Contraindications",
+        "category": "Miscellaneous: Overdentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 235,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/overdentures-i-definition-rationale-advantages-disadvantages-indications-contraindications",
+        "order": 235,
+        "tags": [
+          "Miscellaneous: Overdentures",
+          "prosthodontics",
+          "overdentures-i-definition-rationale-advantages-disadvantages-indications-contraindications"
+        ]
+      },
+      {
+        "id": "overdentures-ii-treatment-planning-abutment-selection-clinical-procedure-immediate-overdentures",
+        "title": "Overdentures II: Treatment Planning, Abutment Selection, Clinical Procedure & Immediate Overdentures",
+        "category": "Miscellaneous: Overdentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 236,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/overdentures-ii-treatment-planning-abutment-selection-clinical-procedure-immediate-overdentures",
+        "order": 236,
+        "tags": [
+          "Miscellaneous: Overdentures",
+          "prosthodontics",
+          "overdentures-ii-treatment-planning-abutment-selection-clinical-procedure-immediate-overdentures"
+        ]
+      },
+      {
+        "id": "overdentures-iii-types-bare-roots-copings-telescopic-crowns-stud-attachments",
+        "title": "Overdentures III: Types - Bare Roots, Copings, Telescopic Crowns & Stud Attachments",
+        "category": "Miscellaneous: Overdentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 237,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/overdentures-iii-types-bare-roots-copings-telescopic-crowns-stud-attachments",
+        "order": 237,
+        "tags": [
+          "Miscellaneous: Overdentures",
+          "prosthodontics",
+          "overdentures-iii-types-bare-roots-copings-telescopic-crowns-stud-attachments"
+        ]
+      },
+      {
+        "id": "overdentures-iv-bar-attachments-hader-dolder-ackermann-magnetic-attachments",
+        "title": "Overdentures IV: Bar Attachments (Hader, Dolder, Ackermann) & Magnetic Attachments",
+        "category": "Miscellaneous: Overdentures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 238,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/overdentures-iv-bar-attachments-hader-dolder-ackermann-magnetic-attachments",
+        "order": 238,
+        "tags": [
+          "Miscellaneous: Overdentures",
+          "prosthodontics",
+          "overdentures-iv-bar-attachments-hader-dolder-ackermann-magnetic-attachments"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-i-definition-objectives-classification-traumatic-defects",
+        "title": "Maxillofacial Prosthetics I: Definition, Objectives, Classification & Traumatic Defects",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 239,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-i-definition-objectives-classification-traumatic-defects",
+        "order": 239,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-i-definition-objectives-classification-traumatic-defects"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-ii-cleft-lip-palate-embryology-veau-classification-team-prostheses",
+        "title": "Maxillofacial Prosthetics II: Cleft Lip & Palate - Embryology, Veau Classification, Team & Prostheses",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 240,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-ii-cleft-lip-palate-embryology-veau-classification-team-prostheses",
+        "order": 240,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-ii-cleft-lip-palate-embryology-veau-classification-team-prostheses"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-iii-acquired-maxillary-defects-surgical-considerations-aramany-s-classification",
+        "title": "Maxillofacial Prosthetics III: Acquired Maxillary Defects, Surgical Considerations & Aramany's Classification",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 241,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-iii-acquired-maxillary-defects-surgical-considerations-aramany-s-classification",
+        "order": 241,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-iii-acquired-maxillary-defects-surgical-considerations-aramany-s-classification"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-iv-velopharyngeal-defects-palatal-lift-speech-aid-meatal-obturator",
+        "title": "Maxillofacial Prosthetics IV: Velopharyngeal Defects - Palatal Lift, Speech Aid & Meatal Obturator",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 242,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-iv-velopharyngeal-defects-palatal-lift-speech-aid-meatal-obturator",
+        "order": 242,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-iv-velopharyngeal-defects-palatal-lift-speech-aid-meatal-obturator"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-v-obturators-surgical-interim-definitive-hollow-bulb",
+        "title": "Maxillofacial Prosthetics V: Obturators - Surgical, Interim, Definitive & Hollow Bulb",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 243,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-v-obturators-surgical-interim-definitive-hollow-bulb",
+        "order": 243,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-v-obturators-surgical-interim-definitive-hollow-bulb"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-vi-obturator-design-for-aramany-classes-edentulous-maxillectomy",
+        "title": "Maxillofacial Prosthetics VI: Obturator Design for Aramany Classes & Edentulous Maxillectomy",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 244,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-vi-obturator-design-for-aramany-classes-edentulous-maxillectomy",
+        "order": 244,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-vi-obturator-design-for-aramany-classes-edentulous-maxillectomy"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-vii-mandibular-defects-classification-guidance-flange-resection-prostheses",
+        "title": "Maxillofacial Prosthetics VII: Mandibular Defects - Classification, Guidance Flange & Resection Prostheses",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 245,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-vii-mandibular-defects-classification-guidance-flange-resection-prostheses",
+        "order": 245,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-vii-mandibular-defects-classification-guidance-flange-resection-prostheses"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-viii-retention-clasps-magnets-adhesives-implants",
+        "title": "Maxillofacial Prosthetics VIII: Retention - Clasps, Magnets, Adhesives & Implants",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 246,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-viii-retention-clasps-magnets-adhesives-implants",
+        "order": 246,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-viii-retention-clasps-magnets-adhesives-implants"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-ix-extraoral-prostheses-eye-ear-nose-radiation-appliances",
+        "title": "Maxillofacial Prosthetics IX: Extraoral Prostheses (Eye, Ear, Nose) & Radiation Appliances",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 247,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-ix-extraoral-prostheses-eye-ear-nose-radiation-appliances",
+        "order": 247,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-ix-extraoral-prostheses-eye-ear-nose-radiation-appliances"
+        ]
+      },
+      {
+        "id": "maxillofacial-prosthetics-x-materials-acrylics-vinyls-polyurethanes-silicones-adhesives",
+        "title": "Maxillofacial Prosthetics X: Materials - Acrylics, Vinyls, Polyurethanes, Silicones & Adhesives",
+        "category": "Miscellaneous: Maxillofacial Prosthetics",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 248,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/maxillofacial-prosthetics-x-materials-acrylics-vinyls-polyurethanes-silicones-adhesives",
+        "order": 248,
+        "tags": [
+          "Miscellaneous: Maxillofacial Prosthetics",
+          "prosthodontics",
+          "maxillofacial-prosthetics-x-materials-acrylics-vinyls-polyurethanes-silicones-adhesives"
+        ]
+      },
+      {
         "id": "smile-design-i-components-of-a-smile-facial-gingival-aesthetics",
         "title": "Smile Design I: Components of a Smile, Facial & Gingival Aesthetics",
         "category": "Miscellaneous: Smile Design",
@@ -5648,10 +5952,10 @@
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 233,
+        "chapter": 249,
         "type": "essay",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-i-components-of-a-smile-facial-gingival-aesthetics",
-        "order": 233,
+        "order": 249,
         "tags": [
           "Miscellaneous: Smile Design",
           "prosthodontics",
@@ -5667,10 +5971,10 @@
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 234,
+        "chapter": 250,
         "type": "essay",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-ii-macroaesthetics-lips-smile-line-midline-incisors-embrasures-buccal-corridor",
-        "order": 234,
+        "order": 250,
         "tags": [
           "Miscellaneous: Smile Design",
           "prosthodontics",
@@ -5686,10 +5990,10 @@
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 235,
+        "chapter": 251,
         "type": "essay",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-iii-microaesthetics-golden-proportion-golden-percentage-facial-proportions",
-        "order": 235,
+        "order": 251,
         "tags": [
           "Miscellaneous: Smile Design",
           "prosthodontics",
@@ -5700,15 +6004,15 @@
         "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
         "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
         "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 49,
-        "readingTime": "49 min read",
+        "readMinutes": 52,
+        "readingTime": "52 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
-        "chapter": 236,
+        "chapter": 252,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 236,
+        "order": 252,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
