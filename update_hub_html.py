@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-BDS Clinical Vault — Master Hub Generator & Compiler
-Generates the consolidated, ultra-consistent index.html for BDS Clinical Vault.
-Enforces:
-- Solid full-bleed sticky header (64px) with single-color sans wordmark
-- Slim segmented progress strip (<=56px) directly under hero
-- Exactly 3 fixed-height portal cards with identical anatomy and 2x2 topic preview grid
-- Topic Panel dialog (desktop popover anchored to button / mobile bottom sheet)
-- Re-homed 15-mark rubrics and chairside cutoffs inside Quick Reference modal
-- Calm design tokens (Surgery teal, Medicine indigo #6366f1, Pathology orchid)
-- Accurate data-driven counts (23 Surgery + 20 Medicine + 20 Pathology = 63 University Monograph Essays)
-- 20 stable data-testid hooks for Playwright consistency testing
+BDS Clinical Vault: hub page generator.
+
+Reads portal-core/design-tokens.json (names, colours, icons, descriptions, marking schemes) and
+topics.snapshot.json (every topic of every portal), and writes:
+  index.html      the page
+  hub-topics.js   the topic list, loaded after the page has drawn
+
+Every subject card, progress segment and search group is made by the same code from the tokens, so a
+new subject needs no edit here. Run sync_portal_core.py --full to refresh the snapshot first.
 """
 
+import hashlib
+import html
 import json
 import os
 import re
@@ -31,21 +31,23 @@ with open(TOKENS_PATH, "r", encoding="utf-8") as f:
 portals = snapshot["portals"]
 portal_tokens = tokens_data.get("portals", {})
 
-# Include all curriculum topics (university essays and rapid revision master cheat sheets)
-surgery_topics = portals.get("surgery", [])
-medicine_topics = portals.get("medicine", [])
-pathology_topics = portals.get("pathology", [])
+SUBJECTS = [(k, t, portals.get(k, [])) for k, t in portal_tokens.items() if k != "vault"]
+YEARS = {3: "III", 4: "IV"}
+by_year = {y: [s for s in SUBJECTS if s[1].get("year") == y] for y in YEARS}
+year_topics = {y: sum(len(t) for _, _, t in by_year[y]) for y in YEARS}
+total_topics = sum(year_topics.values())
+VAULT = portal_tokens["vault"]
+REPO_URL = "https://github.com/Krrish41/bds-vault"
+print(f"Topics: {total_topics} (Year III: {year_topics[3]}, Year IV: {year_topics[4]})")
 
-year4_portals = []
-for _k, _tok in portal_tokens.items():
-    if _k != "vault" and _tok.get("year") == 4:
-        _topics = portals.get(_k, [])
-        year4_portals.append((_k, _tok, _topics))
 
-year3_essays = len(surgery_topics) + len(medicine_topics) + len(pathology_topics)
-year4_essays = sum(len(_t) for _, _, _t in year4_portals)
-total_essays = year3_essays + year4_essays
-print(f"Loaded verified curriculum topics: {total_essays} (Year III: {year3_essays}, Year IV: {year4_essays})")
+def esc(text):
+    return html.escape(str(text), quote=True)
+
+
+def icon(token, gid):
+    return token["icon"].replace("{gid}", gid)
+
 
 # Helper for display titles
 def get_short_title(title):
@@ -59,364 +61,125 @@ def get_short_title(title):
         cleaned = cleaned[:26].strip() + '…'
     return cleaned
 
-# 4 Topic Preview bubbles per card
-surgery_previews = surgery_topics[:4]
-medicine_previews = medicine_topics[:4]
-pathology_previews = pathology_topics[:4]
+def ink_vars(tok):
+    """Per-subject colours; the page CSS picks the dark or light ink from the theme."""
+    return (f"--c: {tok['accentPrimary']}; --ink-d: {tok['accentInkDark']}; --ink-l: {tok['accentInkLight']}; "
+            f"--grad: {tok['progressGradient']}; --btn: {tok['accentBtnBg']}; --btn-h: {tok['accentBtnHover']};")
 
-# Comprehensive search array (63 essays + Spotters, Flashcards, Schematics)
-all_search_topics = []
-for t in surgery_topics:
-    all_search_topics.append({
-        "title": t["title"],
-        "sub": "General Surgery Pro",
-        "tag": "Paper I",
-        "category": t.get("category", "General Surgery"),
-        "type": "essay",
-        "url": t["url"],
-        "paper": "surgery"
-    })
-for t in medicine_topics:
-    all_search_topics.append({
-        "title": t["title"],
-        "sub": "General Medicine Pro",
-        "tag": "Paper II",
-        "category": t.get("category", "General Medicine"),
-        "type": "essay",
-        "url": t["url"],
-        "paper": "medicine"
-    })
-for t in pathology_topics:
-    all_search_topics.append({
-        "title": t["title"],
-        "sub": "Oral Pathology Pro",
-        "tag": "Year III · Paper III",
-        "category": t.get("category", "Oral Pathology"),
-        "type": "essay",
-        "url": t["url"],
-        "paper": "pathology"
-    })
-for _k, _tok, _topics in year4_portals:
-    for t in _topics:
-        all_search_topics.append({
-            "title": t["title"],
-            "sub": _tok["name"],
-            "tag": _tok.get("paper", f"Year IV · {_tok['shortName']}"),
-            "category": t.get("category", _tok["name"]),
-            "type": "essay",
-            "url": t["url"],
-            "paper": _k
-        })
 
-# Spotters
-all_search_topics.extend([
-    {
-        "title": "Surgical Instruments, Specimen & Clinical Spotters",
-        "sub": "General Surgery Pro",
-        "tag": "Spotters",
-        "category": "Clinical Spotters",
-        "type": "spotters",
-        "url": "https://krrish41.github.io/general-surgery/#/spotters",
-        "paper": "surgery"
-    },
-    {
-        "title": "Hemodynamic, ECG & Bedside Spotters",
-        "sub": "General Medicine Pro",
-        "tag": "Spotters",
-        "category": "Clinical Spotters",
-        "type": "spotters",
-        "url": "https://krrish41.github.io/General-Medicine/#/spotters",
-        "paper": "medicine"
-    },
-    {
-        "title": "Microscopic Spotters & Histopathology Carousel (40 Cards)",
-        "sub": "Oral Pathology Pro",
-        "tag": "Spotters",
-        "category": "Clinical Spotters",
-        "type": "spotters",
-        "url": "https://krrish41.github.io/Oral-Pathology/#/spotters",
-        "paper": "pathology"
-    }
-])
+PDF_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>'
 
-# Flashcards
-all_search_topics.extend([
-    {
-        "title": "General Surgery Rapid Recall Viva Flashcards",
-        "sub": "General Surgery Pro",
-        "tag": "Flashcards",
-        "category": "Active Recall",
-        "type": "flashcards",
-        "url": "https://krrish41.github.io/general-surgery/#/simulator",
-        "paper": "surgery"
-    },
-    {
-        "title": "General Medicine Active Recall Flashcards",
-        "sub": "General Medicine Pro",
-        "tag": "Flashcards",
-        "category": "Active Recall",
-        "type": "flashcards",
-        "url": "https://krrish41.github.io/General-Medicine/#/simulator",
-        "paper": "medicine"
-    },
-    {
-        "title": "Oral Pathology Active Recall Flashcards",
-        "sub": "Oral Pathology Pro",
-        "tag": "Flashcards",
-        "category": "Active Recall",
-        "type": "flashcards",
-        "url": "https://krrish41.github.io/Oral-Pathology/#/simulator",
-        "paper": "pathology"
-    }
-])
 
-# Schematics
-all_search_topics.extend([
-    {
-        "title": "Neck Triangles & Fascial Planes Surgical Schematics",
-        "sub": "General Surgery Pro",
-        "tag": "Schematics",
-        "category": "Must-Draw Schematics",
-        "type": "schematics",
-        "url": "https://krrish41.github.io/general-surgery/#/spotters",
-        "paper": "surgery"
-    },
-    {
-        "title": "Cardiovascular Flow, Shock & Resuscitation Algorithms",
-        "sub": "General Medicine Pro",
-        "tag": "Schematics",
-        "category": "Must-Draw Schematics",
-        "type": "schematics",
-        "url": "https://krrish41.github.io/General-Medicine/#/spotters",
-        "paper": "medicine"
-    },
-    {
-        "title": "Odontogenic Lesion & Salivary Microscopic Schematics",
-        "sub": "Oral Pathology Pro",
-        "tag": "Schematics",
-        "category": "Must-Draw Schematics",
-        "type": "schematics",
-        "url": "https://krrish41.github.io/Oral-Pathology/#/spotters",
-        "paper": "pathology"
-    }
-])
-
-# Serialized dataset for inline JS
-all_topics_json = json.dumps(all_search_topics)
-surgery_topics_json = json.dumps(surgery_topics)
-medicine_topics_json = json.dumps(medicine_topics)
-pathology_topics_json = json.dumps(pathology_topics)
-
-# Per-portal inline SVG icons for Year IV cards (keyed by portal key, shield fallback)
-PORTAL_ICONS = {
-    "prosthodontics": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44" fill="none" stroke="{accent}" stroke-width="4" stroke-linecap="round"/>'
-        '<line x1="12" y1="34" x2="52" y2="34" stroke="#f8fafc" stroke-width="2" stroke-dasharray="3 3"/>'
-        '<circle cx="32" cy="16" r="3.5" fill="#f8fafc"/>'
-        '</svg>'
-    ),
-    "omfs": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M18 46 L36 28 L42 18 L46 22 L38 30 L20 48 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'
-        '<path d="M18 22 H28 M23 17 V27" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
-        '<line x1="34" y1="26" x2="40" y2="32" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "perio": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M22 18 C22 14 26 14 32 16 C38 14 42 14 42 18 C42 26 40 31 38 36 L36 48 L32 40 L28 48 L26 36 C24 31 22 26 22 18 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
-        '<path d="M14 33 Q23 27 32 33 Q41 39 50 33" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "ortho": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<rect x="14" y="22" width="12" height="12" rx="2.5" fill="none" stroke="{accent}" stroke-width="3"/>'
-        '<rect x="38" y="22" width="12" height="12" rx="2.5" fill="none" stroke="{accent}" stroke-width="3"/>'
-        '<line x1="10" y1="28" x2="54" y2="28" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
-        '<path d="M14 44 C22 50 42 50 50 44" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "omr": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M16 24 V16 H24 M40 16 H48 V24 M48 40 V48 H40 M24 48 H16 V40" fill="none" stroke="{accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="32" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.5"/>'
-        '<line x1="32" y1="20" x2="32" y2="44" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>'
-        '<line x1="20" y1="32" x2="44" y2="32" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "pedo": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M22 25 C22 19 27 18 32 21 C37 18 42 19 42 25 C42 33 39 40 37 47 C36 49 34 49 33 46 L32 41 L31 46 C30 49 28 49 27 47 C25 40 22 33 22 25 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
-        '<path d="M46 14 V20 M43 17 H49" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-    "endo": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<path d="M20 20 C20 14 26 14 32 17 C38 14 44 14 44 20 C44 29 41 37 39 48 C38 50 36 50 35 47 L32 37 L29 47 C28 50 26 50 25 48 C23 37 20 29 20 20 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
-        '<path d="M28 24 L30 33 L28 44 M36 24 L34 33 L36 44 M28 24 H36" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-        '</svg>'
-    ),
-    "phd": (
-        '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-        '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-        '<circle cx="32" cy="32" r="16" fill="none" stroke="{accent}" stroke-width="3"/>'
-        '<ellipse cx="32" cy="32" rx="8" ry="16" fill="none" stroke="{accent}" stroke-width="2" stroke-opacity="0.8"/>'
-        '<path d="M26 32 H38 M32 26 V38" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>'
-        '</svg>'
-    ),
-}
-
-_DEFAULT_PORTAL_ICON = (
-    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-    '<rect width="64" height="64" rx="14" fill="{bg}" stroke="{accent}" stroke-opacity="0.45" stroke-width="2"/>'
-    '<path d="M32 14 L46 20 V33 C46 42 40 48 32 51 C24 48 18 42 18 33 V20 Z" fill="none" stroke="{accent}" stroke-width="3" stroke-linejoin="round"/>'
-    '<path d="M27 32 H37 M32 27 V37" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>'
-    '</svg>'
-)
-
-# Dynamic Year IV HTML/JS fragments (generated purely from design-tokens.json + topics.snapshot.json)
-year4_segments_html = ""
-year4_breakdown_html = ""
-year4_cards_html = ""
-year4_portal_data_obj = {}
-year4_subject_stats_obj = {}
-year4_search_groups_list = []
-
-for _k, _tok, _topics in year4_portals:
-    _name = _tok["name"]
-    _short = _tok.get("shortName", _name)
-    _paper = _tok.get("paper", f"Year IV · {_short}")
-    _accent = _tok["accentPrimary"]
-    _bg = _tok.get("accentContrast", "#082f49")
-    _btn_bg = _tok.get("accentBtnBg", _accent)
-    _btn_hover = _tok.get("accentBtnHover", _accent)
-    _tag_bg = _tok.get("accentLight", "rgba(56, 189, 248, 0.12)")
-    _tag_text = _tok.get("accentText", _accent)
-    _url = _tok["liveUrl"]
-    _pdf = _url.rstrip("/") + "/" + _tok.get("pdfName", "")
-    _icon_svg = PORTAL_ICONS.get(_k, _DEFAULT_PORTAL_ICON).format(accent=_accent, bg=_bg)
-    _previews = _topics[:4]
-    _bubbles = "".join(
-        f'<a href="{p["url"]}" target="_blank" class="preview-bubble" title="{p["title"]}" data-testid="hub-topic-bubble">{get_short_title(p["title"])}</a>'
-        for p in _previews
-    )
-    year4_segments_html += (
-        f'<a href="{_url}" target="_blank" rel="noopener noreferrer" '
-        f'class="progress-strip-segment segment-year4" data-portal="{_k}" '
-        f'data-testid="progress-strip-segment-{_k}" '
-        f'style="width: calc({len(_topics)} / {total_essays} * 100%);" '
-        f'aria-label="{_paper}: {_short}. {len(_topics)} topics. Click to launch portal." '
-        f'title="{_paper}: {_short} — Click to launch portal">'
-        f'<div class="segment-fill" id="stripFill_{_k}" style="width: 0%; background: {_accent};"></div></a>'
-    )
-    year4_breakdown_html += (
-        f'<div class="breakdown-row" style="--row-dot: {_accent};">'
-        f'<span class="breakdown-dot" style="background: {_accent};"></span>'
-        f'<span>{_short}: <strong id="breakdownVal_{_k}">0/{len(_topics)}</strong></span></div>'
-    )
-    year4_cards_html += f"""
-            <div class="portal-card card-year4" id="{_k}" data-testid="hub-card-{_k}" style="--y4-accent: {_accent}; --y4-tag-bg: {_tag_bg}; --y4-tag-text: {_tag_text}; --y4-btn: {_btn_bg}; --y4-btn-hover: {_btn_hover};">
-                <svg class="corner-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                    <path d="M22 68 C22 30 38 18 50 18 C62 18 78 30 78 68" stroke-width="2"/>
-                    <line x1="18" y1="50" x2="82" y2="50" stroke-width="1.5" stroke-dasharray="3 3"/>
-                </svg>
+def card_html(key, tok, topics):
+    url = tok["liveUrl"]
+    bubbles = "".join(
+        f'<a href="{esc(p["url"])}" target="_blank" rel="noopener" class="preview-bubble" title="{esc(p["title"])}" data-testid="hub-topic-bubble">{esc(get_short_title(p["title"]))}</a>'
+        for p in topics[:4])
+    return f"""
+            <article class="portal-card" id="{key}" data-testid="hub-card-{key}" style="{ink_vars(tok)}">
                 <div class="card-header-row">
-                    <span class="card-paper-tag" style="background: {_tag_bg}; color: {_tag_text}; border: 1px solid {_accent}55;">{_paper}</span>
-                    <div class="card-essay-count">
-                        <span class="essay-count-num">{len(_topics)}</span>
-                        <span class="essay-count-label">topics</span>
-                    </div>
+                    <span class="card-paper-tag">{esc(tok["paper"])}</span>
+                    <div class="card-essay-count"><span class="essay-count-num">{len(topics)}</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" title="{_name}">
-                        {_icon_svg}
-                    </div>
+                    <div class="card-logo-box" aria-hidden="true">{icon(tok, "card_" + key)}</div>
                     <div class="card-title-stack">
-                        <h2 class="card-portal-title editorial-heading">{_short}</h2>
-                        <span class="card-specialty-sub">Final-Year BDS Clinical Specialty</span>
+                        <h2 class="card-portal-title editorial-heading">{esc(tok["shortName"])}</h2>
+                        <span class="card-specialty-sub">{esc(tok["specialty"])}</span>
                     </div>
                 </div>
-                <p class="card-desc">
-                    Source-cited exam essays, verbatim definitions, clinical and laboratory steps, viva pearls, flashcards, and original vector schematics.
-                </p>
-                <div class="card-features-row">
-                    <span class="feature-chip">Voice Walk</span>
-                    <span class="feature-chip">Exam Simulator</span>
-                    <span class="feature-chip">Spotters</span>
-                    <span class="feature-chip">Flashcards</span>
-                    <span class="feature-chip">Monograph</span>
-                </div>
+                <p class="card-desc">{esc(tok["description"])}</p>
                 <div class="card-topic-preview-box">
-                    <div class="preview-bubbles-grid">
-                        {_bubbles}
-                    </div>
-                    <button class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('{_k}', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">
-                        View all {len(_topics)} topics ▸
-                    </button>
+                    <div class="preview-bubbles-grid">{bubbles}</div>
+                    <button type="button" class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('{key}', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">View all {len(topics)} topics</button>
                 </div>
                 <div class="card-progress-row">
-                    <div class="card-track">
-                        <div class="card-fill" id="cardProgressFill_{_k}" style="width: 0%; background: {_accent};"></div>
-                    </div>
-                    <span id="cardProgressText_{_k}">0 of {len(_topics)} done</span>
+                    <div class="card-track"><div class="card-fill" id="cardFill_{key}"></div></div>
+                    <span id="cardText_{key}">0 of {len(topics)} done</span>
                 </div>
                 <div class="card-actions-dock">
-                    <a href="{_url}" target="_blank" class="btn-launch" data-testid="launch-portal" style="background: {_btn_bg};">
-                        Launch Portal →
-                    </a>
-                    <a href="{_pdf}" target="_blank" class="btn-pdf" data-testid="portal-pdf" title="Download Master PDF">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        PDF
-                    </a>
+                    <a href="{url}" target="_blank" rel="noopener" class="btn-launch" data-testid="launch-portal">Open {esc(tok["shortName"])}</a>
+                    <a href="{url}{tok["pdfName"]}" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF">{PDF_ICON} PDF</a>
                 </div>
-            </div>"""
-    year4_portal_data_obj[_k] = {
-        "name": _short,
-        "badge": _paper,
-        "tagColor": _accent,
-        "url": _url,
-        "topics": _topics,
-    }
-    year4_subject_stats_obj[_k] = {
-        "name": f"{_short} · {_paper}",
-        "badge": f"{len(_topics)} topics",
-        "color": _accent,
-        "url": _url,
-        "total": len(_topics),
-        "done": 0,
-        "pct": 0,
-    }
-    year4_search_groups_list.append({"key": _k, "label": f"{_name} (Year IV)"})
+            </article>"""
 
-year4_portal_data_json = json.dumps(year4_portal_data_obj)
-year4_subject_stats_json = json.dumps(year4_subject_stats_obj)
-year4_search_groups_json = json.dumps(year4_search_groups_list)
-year4_meta_json = json.dumps([
-    {"key": _k, "total": len(_topics)} for _k, _tok, _topics in year4_portals
-])
+
+def strip_html(year):
+    """Progress strip of one year: only that year's subjects, each as wide as its share of the topics."""
+    segs = rows = ""
+    for key, tok, topics in by_year[year]:
+        segs += (f'<a href="{tok["liveUrl"]}" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="{key}" '
+                 f'data-testid="progress-strip-segment-{key}" style="flex: {len(topics)} 1 0; {ink_vars(tok)}" '
+                 f'aria-label="{esc(tok["shortName"])}, {len(topics)} topics. Open portal."><div class="segment-fill" id="stripFill_{key}"></div></a>')
+        rows += (f'<div class="breakdown-row" style="{ink_vars(tok)}"><span class="breakdown-dot"></span>'
+                 f'<span>{esc(tok["shortName"])}: <strong id="breakdownVal_{key}">0 / {len(topics)}</strong></span></div>')
+    hidden = "" if year == 3 else " hidden"
+    return f"""
+        <section class="progress-strip-container" id="year{year}Strip" data-year="{year}" data-testid="progress-strip-{year}" aria-label="Year {YEARS[year]} progress"{hidden}>
+            <div class="progress-strip-inner">
+                <button type="button" class="progress-strip-left" aria-expanded="false" onclick="toggleBreakdown(this)" title="Show progress by subject">
+                    <span class="progress-pulse-dot"></span>
+                    <span>Year {YEARS[year]} progress</span>
+                    <span class="progress-strip-right" id="yearStats{year}">0 of {year_topics[year]} done, 0%</span>
+                </button>
+                <div class="progress-strip-track" role="navigation" aria-label="Year {YEARS[year]} subjects">{segs}</div>
+            </div>
+            <div class="progress-breakdown-popover">{rows}</div>
+        </section>"""
+
+
+# Study tools that every portal has: shown once above the cards. Pressing one lists the year's subjects.
+TOOLS = [
+    ("audio", "Voice Walk", "Listen while you walk", "#0d9488, #0891b2", '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'),
+    ("simulator", "Exam Simulator", "Mark your own 15-mark answer", "#4f46e5, #7c3aed", '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
+    ("spotters", "Spotters", "Labelled diagrams to identify", "#b45309, #dc2626", '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.6-4.6M11 8v6M8 11h6"/>'),
+    ("flashcards", "Flashcards", "Quick recall before a viva", "#be185d, #9333ea", '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>'),
+    ("notes", "Master Notes", "The whole subject in one PDF", "#0369a1, #1d4ed8", '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+]
+tools_html = "".join(
+    f'<button type="button" class="tool-tile" data-tool="{key}" data-testid="tool-{key}" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)">'
+    f'<span class="tool-icon" style="background: linear-gradient(135deg, {grad});"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></span>'
+    f'<span class="tool-text"><strong>{name}</strong><span>{line}</span></span></button>'
+    for key, name, line, grad, path in TOOLS)
+
+cards_html = {y: "".join(card_html(*s) for s in by_year[y]) for y in YEARS}
+
+# Topic list for the search box and the topic panels: loaded after the page, one short row per topic.
+topic_rows = {}
+for _k, _tok, _topics in SUBJECTS:
+    _cats = list(dict.fromkeys(t.get("category") or _tok["name"] for t in _topics))
+    topic_rows[_k] = {"c": _cats, "t": [[t["title"], t["id"], _cats.index(t.get("category") or _tok["name"])] for t in _topics]}
+    assert all(t["url"] == _tok["liveUrl"] + "#/topic/" + t["id"] for t in _topics), _k
+topics_js = "window.HUB_TOPICS=" + json.dumps(topic_rows, ensure_ascii=False, separators=(",", ":")) + ";\n"
+with open(os.path.join(HUB_DIR, "hub-topics.js"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(topics_js)
+topics_version = hashlib.sha256(topics_js.encode("utf-8")).hexdigest()[:10]
+
+subjects_json = json.dumps({k: {
+    "name": t["shortName"], "full": t["name"], "paper": t["paper"], "year": t["year"], "url": t["liveUrl"],
+    "color": t["accentPrimary"], "btn": t["accentBtnBg"], "total": len(tp), "scheme": t["markingScheme"],
+} for k, t, tp in SUBJECTS}, ensure_ascii=False)
+scheme_tabs_html = "".join(
+    f'<button type="button" class="rubric-tab-btn" id="rubricTabBtn-{k}" onclick="switchRubric(\'{k}\')">{esc(t["shortName"].replace(" Pro", ""))}</button>'
+    for k, t, _ in SUBJECTS)
+hub_version = tokens_data["version"]
+# favicon.svg is the vault icon itself, so the tab, the header and the footer always match
+favicon_version = hashlib.sha256(VAULT["icon"].encode("utf-8")).hexdigest()[:8]
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="BDS Clinical Vault — Year III and Year IV BDS University Examination Compendium and Clinical Command Suite.">
+    <meta name="description" content="Free exam notes for Year III and Year IV BDS: nine subjects with 15-mark answers, viva questions, flashcards, labelled diagrams and audio.">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#090a12" id="metaThemeColor">
-    <title>BDS Clinical Vault — Year III &amp; IV University Examination Command Suite</title>
+    <title>BDS Clinical Vault: Year III and IV exam notes</title>
     
     <!-- PWA & Device Support -->
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v={favicon_version}">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v={favicon_version}">
     
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -458,38 +221,18 @@ html_content = f"""<!DOCTYPE html>
 
             --text-primary: #f8fafc;
             --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
+            --text-muted: #a3b1c6;
 
             --accent-emerald: #10b981;
             --accent-amber: #f59e0b;
             --accent-rose: #f43f5e;
 
-            /* Paper I: General Surgery (Clinical Surgical Teal) */
-            --surgery-accent: #14b8a6;
-            --surgery-accent-dark: #0d9488;
-            --surgery-tag-bg: rgba(20, 184, 166, 0.12);
-            --surgery-tag-border: rgba(20, 184, 166, 0.30);
-            --surgery-tag-text: #5eead4;
-            --surgery-btn: #0d9488;
-            --surgery-btn-hover: #0f766e;
-
-            /* Paper II: General Medicine (Diagnostic Clinical Indigo) */
-            --medicine-accent: #6366f1;
-            --medicine-accent-dark: #4f46e5;
-            --medicine-tag-bg: rgba(99, 102, 241, 0.12);
-            --medicine-tag-border: rgba(99, 102, 241, 0.30);
-            --medicine-tag-text: #c7d2fe;
-            --medicine-btn: #4f46e5;
-            --medicine-btn-hover: #4338ca;
-
-            /* Paper III: Oral Pathology (Histological Orchid / Magenta) */
-            --pathology-accent: #c084fc;
-            --pathology-accent-dark: #9333ea;
-            --pathology-tag-bg: rgba(192, 132, 252, 0.12);
-            --pathology-tag-border: rgba(192, 132, 252, 0.30);
-            --pathology-tag-text: #f3e8ff;
-            --pathology-btn: #9333ea;
-            --pathology-btn-hover: #7e22ce;
+            --vault-ink: #5eead4;
+            --vault-btn: #0f766e;
+            --amber-ink: #fbbf24;
+            --green-ink: #4ade80;
+            --tint: rgba(255, 255, 255, 0.045);
+            --tint-strong: rgba(255, 255, 255, 0.09);
 
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
             --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
@@ -513,41 +256,18 @@ html_content = f"""<!DOCTYPE html>
             --border-subtle: #f1f5f9;
 
             --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
+            --text-secondary: #3f4d63;
+            --text-muted: #52627a;
 
-            --surgery-accent: #0d9488;
-            --surgery-tag-bg: rgba(13, 148, 136, 0.08);
-            --surgery-tag-border: rgba(13, 148, 136, 0.25);
-            --surgery-tag-text: #0f766e;
-            --surgery-btn: #0d9488;
-            --surgery-btn-hover: #115e59;
-
-            --medicine-accent: #4f46e5;
-            --medicine-tag-bg: rgba(79, 70, 229, 0.08);
-            --medicine-tag-border: rgba(79, 70, 229, 0.25);
-            --medicine-tag-text: #3730a3;
-            --medicine-btn: #4f46e5;
-            --medicine-btn-hover: #4338ca;
-
-            --pathology-accent: #9333ea;
-            --pathology-tag-bg: rgba(147, 51, 234, 0.08);
-            --pathology-tag-border: rgba(147, 51, 234, 0.25);
-            --pathology-tag-text: #6b21a8;
-            --pathology-btn: #9333ea;
-            --pathology-btn-hover: #7e22ce;
+            --vault-ink: #115e59;
+            --amber-ink: #92400e;
+            --green-ink: #047857;
+            --tint: rgba(15, 23, 42, 0.04);
+            --tint-strong: rgba(15, 23, 42, 0.08);
 
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
             --shadow-md: 0 6px 18px -4px rgba(0, 0, 0, 0.08);
             --shadow-lg: 0 14px 34px -6px rgba(0, 0, 0, 0.12);
-        }}
-
-        @supports (color: oklch(0 0 0)) {{
-            :root {{
-                --surgery-accent: oklch(0.68 0.11 180);
-                --medicine-accent: oklch(0.58 0.11 275);
-                --pathology-accent: oklch(0.66 0.11 315);
-            }}
         }}
 
         /* Reset & Base Setup */
@@ -579,13 +299,13 @@ html_content = f"""<!DOCTYPE html>
             background: transparent;
         }}
         ::-webkit-scrollbar-thumb {{
-            background: rgba(255, 255, 255, 0.2);
+            background: var(--tint-strong);
             border-radius: 8px;
             border: 2px solid transparent;
             background-clip: content-box;
         }}
         ::-webkit-scrollbar-thumb:hover {{
-            background: rgba(255, 255, 255, 0.35);
+            background: var(--tint-strong);
             background-clip: content-box;
         }}
         ::-webkit-scrollbar-button {{
@@ -667,7 +387,7 @@ html_content = f"""<!DOCTYPE html>
             align-items: center;
             justify-content: center;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             flex-shrink: 0;
         }}
         .brand-logo-tile img {{
@@ -765,7 +485,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .search-back-btn:hover {{
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
         }}
 
         .hub-search-results {{
@@ -798,7 +518,7 @@ html_content = f"""<!DOCTYPE html>
             width: 44px;
             height: 44px;
             border-radius: var(--radius-sm);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
@@ -808,7 +528,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .mobile-search-btn:hover,
         .mobile-overflow-btn:hover {{
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
             color: var(--text-primary);
         }}
         .overflow-timer-dot {{
@@ -880,7 +600,7 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         .overflow-timer-card {{
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             padding: 12px;
@@ -923,12 +643,12 @@ html_content = f"""<!DOCTYPE html>
         .overflow-timer-btn.primary {{
             background: var(--accent-emerald, #10b981);
             color: #090a12;
-            border-color: var(--accent-emerald, #10b981);
+            border-color: var(--vault-ink);
             flex: 1.4;
         }}
         .overflow-timer-btn.active {{
-            border-color: var(--accent-emerald, #10b981);
-            color: var(--accent-emerald, #10b981);
+            border-color: var(--vault-ink);
+            color: var(--vault-ink);
         }}
 
         .overflow-action-row {{
@@ -939,7 +659,7 @@ html_content = f"""<!DOCTYPE html>
             gap: 12px;
             padding: 0 14px;
             border-radius: var(--radius-sm);
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
             font-size: 0.88rem;
@@ -950,7 +670,7 @@ html_content = f"""<!DOCTYPE html>
             box-sizing: border-box;
         }}
         .overflow-action-row:hover {{
-            background: rgba(255, 255, 255, 0.07);
+            background: var(--tint);
         }}
         .hub-search-group {{
             margin-bottom: 6px;
@@ -976,7 +696,7 @@ html_content = f"""<!DOCTYPE html>
             gap: 10px;
         }}
         .hub-search-item:hover, .hub-search-item.selected {{
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             color: var(--text-primary);
         }}
         .hub-search-item-title {{
@@ -989,7 +709,7 @@ html_content = f"""<!DOCTYPE html>
             font-family: 'JetBrains Mono', monospace;
             padding: 2px 6px;
             border-radius: 4px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--tint);
             color: var(--text-muted);
             white-space: nowrap;
             flex-shrink: 0;
@@ -1005,7 +725,7 @@ html_content = f"""<!DOCTYPE html>
             align-items: center;
             justify-content: space-between;
             padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             color: var(--text-secondary);
@@ -1017,7 +737,7 @@ html_content = f"""<!DOCTYPE html>
             transition: all 0.15s ease;
         }}
         .panel-category-header:hover {{
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             color: var(--text-primary);
         }}
         .panel-category-chevron {{
@@ -1136,18 +856,18 @@ html_content = f"""<!DOCTYPE html>
             font-weight: 700;
             cursor: pointer;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             color: var(--text-secondary);
             transition: all 0.15s ease;
         }}
         .timer-ctrl-btn:hover {{
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
             color: var(--text-primary);
         }}
         .timer-ctrl-btn.active {{
             background: rgba(99, 102, 241, 0.15);
             border-color: #6366f1;
-            color: #a5b4fc;
+            color: var(--vault-ink);
         }}
         .timer-ctrl-btn.primary {{
             background: var(--text-primary);
@@ -1178,17 +898,6 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-muted);
             margin-bottom: 8px;
             flex-wrap: wrap;
-        }}
-        .trust-badge {{
-            background: rgba(20, 184, 166, 0.10);
-            color: var(--surgery-tag-text);
-            border: 1px solid var(--surgery-tag-border);
-            padding: 2px 8px;
-            border-radius: var(--radius-pill);
-            font-weight: 700;
-            font-size: 0.70rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
         }}
         .hero-title {{
             font-size: 2.1rem;
@@ -1243,8 +952,8 @@ html_content = f"""<!DOCTYPE html>
         .progress-strip-track {{
             flex: 1;
             height: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--tint);
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-pill);
             display: flex;
             align-items: stretch;
@@ -1257,7 +966,7 @@ html_content = f"""<!DOCTYPE html>
         .progress-strip-segment {{
             height: 100%;
             min-height: 8px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--tint);
             position: relative;
             overflow: hidden;
             display: block;
@@ -1276,23 +985,12 @@ html_content = f"""<!DOCTYPE html>
             right: 0;
             z-index: 2;
         }}
-        .segment-surgery {{
-            border-top-left-radius: 9999px;
-            border-bottom-left-radius: 9999px;
-        }}
-        .segment-pathology {{
-            border-top-right-radius: 9999px;
-            border-bottom-right-radius: 9999px;
-        }}
         .segment-fill {{
             height: 100%;
             transition: width 0.5s ease;
             border-radius: var(--radius-pill);
             pointer-events: none;
         }}
-        .segment-surgery .segment-fill {{ background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%); }}
-        .segment-medicine .segment-fill {{ background: linear-gradient(90deg, #6366f1 0%, #4f46e5 50%, #10b981 100%); }}
-        .segment-pathology .segment-fill {{ background: linear-gradient(90deg, #d946ef 0%, #c026d3 50%, #10b981 100%); }}
 
         .progress-strip-segment:hover,
         .progress-strip-segment:focus-visible {{
@@ -1303,18 +1001,6 @@ html_content = f"""<!DOCTYPE html>
         .progress-strip-segment:focus-visible {{
             outline: 2px solid var(--accent-emerald);
             outline-offset: 2px;
-        }}
-        .segment-surgery:hover,
-        .segment-surgery:focus-visible {{
-            box-shadow: 0 0 12px rgba(20, 184, 166, 0.55);
-        }}
-        .segment-medicine:hover,
-        .segment-medicine:focus-visible {{
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.55);
-        }}
-        .segment-pathology:hover,
-        .segment-pathology:focus-visible {{
-            box-shadow: 0 0 12px rgba(217, 70, 239, 0.55);
         }}
 
         .progress-strip-right {{
@@ -1331,8 +1017,8 @@ html_content = f"""<!DOCTYPE html>
             top: calc(100% + 8px);
             left: 50%;
             transform: translateX(-50%) translateY(4px);
-            background: #101322;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-strong);
             border-radius: 8px;
             padding: 10px 14px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -1355,9 +1041,9 @@ html_content = f"""<!DOCTYPE html>
             left: 50%;
             width: 10px;
             height: 10px;
-            background: #101322;
-            border-left: 1px solid rgba(255, 255, 255, 0.14);
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            background: var(--bg-surface-elevated);
+            border-left: 1px solid var(--border-strong);
+            border-top: 1px solid var(--border-strong);
             transform: translateX(-50%) rotate(45deg);
             pointer-events: none;
             transition: left 0.15s ease;
@@ -1373,7 +1059,7 @@ html_content = f"""<!DOCTYPE html>
             height: 8px;
             border-radius: 50%;
             flex-shrink: 0;
-            background: var(--surgery-accent);
+            background: var(--accent-emerald);
             box-shadow: 0 0 8px currentColor;
         }}
         .segment-tooltip-title {{
@@ -1388,10 +1074,10 @@ html_content = f"""<!DOCTYPE html>
             font-size: 0.72rem;
             font-weight: 600;
             color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             padding: 2px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
         }}
         .segment-tooltip-bottom {{
             display: flex;
@@ -1451,9 +1137,6 @@ html_content = f"""<!DOCTYPE html>
             height: 7px;
             border-radius: 50%;
         }}
-        .surgery-row .breakdown-dot {{ background: var(--surgery-accent); }}
-        .medicine-row .breakdown-dot {{ background: var(--medicine-accent); }}
-        .pathology-row .breakdown-dot {{ background: var(--pathology-accent); }}
 
         /* =============================================================
            5. FIXED-HEIGHT PORTAL CARDS (IDENTICAL ANATOMY, BALANCED GRID)
@@ -1484,16 +1167,6 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         /* Subtle Corner Watermarks */
-        .corner-watermark {{
-            position: absolute;
-            bottom: -15px;
-            right: -15px;
-            width: 120px;
-            height: 120px;
-            pointer-events: none;
-            opacity: 0.04;
-            z-index: 0;
-        }}
 
         /* 1. Header Row */
         .card-header-row {{
@@ -1597,16 +1270,6 @@ html_content = f"""<!DOCTYPE html>
             flex-wrap: wrap;
             z-index: 1;
         }}
-        .feature-chip {{
-            font-size: 0.72rem;
-            font-weight: 600;
-            padding: 2px 7px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            white-space: nowrap;
-        }}
 
         /* 5. Fixed-Height Topic Preview Area (2x2 Grid + View All Button) */
         .card-topic-preview-box {{
@@ -1632,18 +1295,15 @@ html_content = f"""<!DOCTYPE html>
             overflow: hidden;
             text-overflow: ellipsis;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--tint);
             color: var(--text-secondary);
             transition: all 0.15s ease;
         }}
         .preview-bubble:hover {{
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             color: var(--text-primary);
             border-color: var(--border-strong);
         }}
-        .card-surgery .preview-bubble:hover {{ border-color: var(--surgery-accent); color: var(--surgery-tag-text); }}
-        .card-medicine .preview-bubble:hover {{ border-color: var(--medicine-accent); color: var(--medicine-tag-text); }}
-        .card-pathology .preview-bubble:hover {{ border-color: var(--pathology-accent); color: var(--pathology-tag-text); }}
 
         .btn-view-all-topics {{
             width: 100%;
@@ -1651,7 +1311,7 @@ html_content = f"""<!DOCTYPE html>
             border-radius: 6px;
             font-size: 0.78rem;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
@@ -1662,13 +1322,10 @@ html_content = f"""<!DOCTYPE html>
             transition: all 0.15s ease;
         }}
         .btn-view-all-topics:hover {{
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
             color: var(--text-primary);
             border-color: var(--border-strong);
         }}
-        .card-surgery .btn-view-all-topics:hover {{ border-color: var(--surgery-accent); color: var(--surgery-tag-text); }}
-        .card-medicine .btn-view-all-topics:hover {{ border-color: var(--medicine-accent); color: var(--medicine-tag-text); }}
-        .card-pathology .btn-view-all-topics:hover {{ border-color: var(--pathology-accent); color: var(--pathology-tag-text); }}
 
         /* 6. Card Progress Row */
         .card-progress-row {{
@@ -1684,7 +1341,7 @@ html_content = f"""<!DOCTYPE html>
         .card-track {{
             flex: 1;
             height: 5px;
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             border-radius: var(--radius-pill);
             overflow: hidden;
         }}
@@ -1693,9 +1350,6 @@ html_content = f"""<!DOCTYPE html>
             border-radius: var(--radius-pill);
             transition: width 0.4s ease;
         }}
-        .card-surgery .card-fill {{ background: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%); }}
-        .card-medicine .card-fill {{ background: linear-gradient(90deg, #6366f1 0%, #4f46e5 50%, #10b981 100%); }}
-        .card-pathology .card-fill {{ background: linear-gradient(90deg, #d946ef 0%, #c026d3 50%, #10b981 100%); }}
 
         /* 7. Action Dock (Pinned Flush via margin-top: auto) */
         .card-actions-dock {{
@@ -1727,15 +1381,12 @@ html_content = f"""<!DOCTYPE html>
             transform: translateY(-1px);
             filter: brightness(1.08);
         }}
-        .card-surgery .btn-launch {{ background: var(--surgery-btn); }}
-        .card-medicine .btn-launch {{ background: var(--medicine-btn); }}
-        .card-pathology .btn-launch {{ background: var(--pathology-btn); }}
 
         .btn-pdf {{
             height: 44px;
             padding: 0 14px;
             border-radius: var(--radius-sm);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             font-size: 0.82rem;
@@ -1748,16 +1399,13 @@ html_content = f"""<!DOCTYPE html>
             transition: all 0.15s ease;
         }}
         .btn-pdf:hover {{
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
             color: var(--text-primary);
             border-color: var(--border-strong);
             transform: translateY(-1px);
         }}
 
         /* Distinct Portal Accents */
-        .card-surgery .card-paper-tag {{ background: var(--surgery-tag-bg); color: var(--surgery-tag-text); border: 1px solid var(--surgery-tag-border); }}
-        .card-medicine .card-paper-tag {{ background: var(--medicine-tag-bg); color: var(--medicine-tag-text); border: 1px solid var(--medicine-tag-border); }}
-        .card-pathology .card-paper-tag {{ background: var(--pathology-tag-bg); color: var(--pathology-tag-text); border: 1px solid var(--pathology-tag-border); }}
 
         /* =============================================================
            6. TOPIC PANEL OVERLAY (DESKTOP POPOVER & MOBILE BOTTOM SHEET)
@@ -1874,7 +1522,7 @@ html_content = f"""<!DOCTYPE html>
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
@@ -1885,7 +1533,7 @@ html_content = f"""<!DOCTYPE html>
             transition: all 0.15s ease;
         }}
         .panel-close-btn:hover {{
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--tint-strong);
             color: var(--text-primary);
         }}
 
@@ -1950,7 +1598,7 @@ html_content = f"""<!DOCTYPE html>
             border: 1px solid transparent;
         }}
         .panel-topic-row:hover {{
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             color: var(--text-primary);
             border-color: var(--border-subtle);
         }}
@@ -1987,7 +1635,7 @@ html_content = f"""<!DOCTYPE html>
             margin-top: 10px;
             padding: 6px 12px;
             border-radius: 6px;
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
@@ -2066,8 +1714,8 @@ html_content = f"""<!DOCTYPE html>
         }}
         .lab-tab-btn.active {{
             color: var(--text-primary);
-            border-bottom-color: var(--surgery-accent);
-            background: rgba(255, 255, 255, 0.03);
+            border-bottom-color: var(--accent-emerald);
+            background: var(--tint);
         }}
         .lab-modal-body {{
             padding: 20px;
@@ -2088,7 +1736,7 @@ html_content = f"""<!DOCTYPE html>
         .data-table th {{
             font-weight: 700;
             color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.02);
+            background: var(--tint);
             position: sticky;
             top: 0;
         }}
@@ -2101,7 +1749,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .rubric-segmented-bar {{
             display: inline-flex;
-            background: rgba(0, 0, 0, 0.25);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             padding: 3px;
@@ -2129,7 +1777,7 @@ html_content = f"""<!DOCTYPE html>
             margin-top: 10px;
         }}
         .rubric-step-box {{
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             padding: 12px;
@@ -2141,7 +1789,7 @@ html_content = f"""<!DOCTYPE html>
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.70rem;
             font-weight: 700;
-            color: var(--surgery-accent);
+            color: var(--accent-emerald);
         }}
         .rubric-step-name {{
             font-size: 0.84rem;
@@ -2200,7 +1848,7 @@ html_content = f"""<!DOCTYPE html>
             height: 36px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2239,7 +1887,7 @@ html_content = f"""<!DOCTYPE html>
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 4px;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             display: inline-flex;
@@ -2249,7 +1897,7 @@ html_content = f"""<!DOCTYPE html>
         .footer-badge.verified-badge {{
             background: rgba(16, 185, 129, 0.10);
             border-color: rgba(16, 185, 129, 0.28);
-            color: #34d399;
+            color: var(--green-ink);
         }}
 
         /* 2-Column Navigation Grid */
@@ -2328,7 +1976,7 @@ html_content = f"""<!DOCTYPE html>
             text-decoration: none;
             cursor: pointer;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.04);
+            background: var(--tint);
             color: var(--text-secondary);
             transition: all 0.15s ease;
             width: 100%;
@@ -2336,26 +1984,26 @@ html_content = f"""<!DOCTYPE html>
             text-align: left;
         }}
         .footer-action-pill:hover {{
-            background: rgba(255, 255, 255, 0.08);
+            background: var(--tint-strong);
             border-color: var(--border-strong);
             color: var(--text-primary);
         }}
         .footer-action-pill.star-pill:hover {{
             border-color: rgba(251, 191, 36, 0.4);
-            color: #fcd34d;
+            color: var(--amber-ink);
             box-shadow: 0 0 12px rgba(251, 191, 36, 0.15);
         }}
         .footer-action-pill.star-pill svg {{
-            color: #fcd34d;
+            color: var(--amber-ink);
             flex-shrink: 0;
         }}
         .footer-action-pill.feedback-pill:hover {{
             border-color: rgba(99, 102, 241, 0.4);
-            color: #a5b4fc;
+            color: var(--vault-ink);
             box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
         }}
         .footer-action-pill.feedback-pill svg {{
-            color: #818cf8;
+            color: var(--vault-ink);
             flex-shrink: 0;
         }}
         .footer-contact-row {{
@@ -2373,7 +2021,7 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-primary);
         }}
         .footer-contact-email {{
-            color: #818cf8;
+            color: var(--vault-ink);
             font-weight: 600;
         }}
 
@@ -2543,16 +2191,6 @@ html_content = f"""<!DOCTYPE html>
             .portal-card {{
                 padding: 18px 16px;
             }}
-            .corner-watermark {{
-                top: 10px;
-                right: 10px;
-                bottom: auto;
-                left: auto;
-                opacity: 0.035;
-                pointer-events: none;
-                width: 80px;
-                height: 80px;
-            }}
 
             /* Compact 2-row progress strip */
             .progress-strip-container {{
@@ -2711,10 +2349,10 @@ html_content = f"""<!DOCTYPE html>
         /* Star button and feedback link styling */
         .star-nav-btn:hover {{
             border-color: rgba(245, 158, 11, 0.45);
-            color: #fcd34d;
+            color: var(--amber-ink);
         }}
         .footer-link.star-link:hover {{
-            color: #fcd34d;
+            color: var(--amber-ink);
         }}
 
         /* Feedback & Bug Report Modal (Hub Embedded) */
@@ -2782,7 +2420,7 @@ html_content = f"""<!DOCTYPE html>
             line-height: 1.45;
         }}
         .bds-feedback-close {{
-            background: rgba(255, 255, 255, 0.06);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: 50%;
             width: 32px;
@@ -2796,7 +2434,7 @@ html_content = f"""<!DOCTYPE html>
             flex-shrink: 0;
         }}
         .bds-feedback-close:hover {{
-            background: rgba(255, 255, 255, 0.14);
+            background: var(--tint-strong);
             color: var(--text-primary);
         }}
         .bds-feedback-body {{
@@ -2809,7 +2447,7 @@ html_content = f"""<!DOCTYPE html>
             box-sizing: border-box;
         }}
         .bds-contact-card {{
-            background: rgba(0, 0, 0, 0.25);
+            background: var(--tint);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 14px 16px;
@@ -2830,7 +2468,7 @@ html_content = f"""<!DOCTYPE html>
             border-radius: 8px;
             background: rgba(99, 102, 241, 0.14);
             border: 1px solid rgba(99, 102, 241, 0.30);
-            color: #818cf8;
+            color: var(--vault-ink);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2872,13 +2510,13 @@ html_content = f"""<!DOCTYPE html>
             cursor: pointer;
             transition: all 0.15s ease;
             border: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--tint);
             color: var(--text-secondary);
             text-decoration: none;
             white-space: nowrap;
         }}
         .bds-btn-pill:hover {{
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--tint-strong);
             color: var(--text-primary);
             border-color: var(--border-strong);
         }}
@@ -2901,8 +2539,8 @@ html_content = f"""<!DOCTYPE html>
             display: inline-flex;
             gap: 4px;
             padding: 4px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--tint);
+            border: 1px solid var(--border-color);
             border-radius: 9999px;
         }}
         .year-tab {{
@@ -2932,14 +2570,6 @@ html_content = f"""<!DOCTYPE html>
         .portal-cards-grid.hidden-panel {{
             display: none !important;
         }}
-        .portal-card.card-year4:hover {{
-            border-color: var(--y4-accent);
-        }}
-        .portal-card.card-year4 .preview-bubble:hover,
-        .portal-card.card-year4 .btn-view-all-topics:hover {{
-            border-color: var(--y4-accent);
-            color: var(--y4-tag-text);
-        }}
         .bds-template-section {{
             display: flex;
             flex-direction: column;
@@ -2960,7 +2590,7 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-muted);
         }}
         .bds-template-box {{
-            background: #090a12;
+            background: var(--bg-base);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 12px 14px;
@@ -2977,7 +2607,7 @@ html_content = f"""<!DOCTYPE html>
         .bds-feedback-footer {{
             padding: 12px 20px;
             border-top: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.18);
+            background: var(--tint);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -2993,7 +2623,7 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-muted);
         }}
         .bds-github-star-hint a {{
-            color: #fcd34d;
+            color: var(--amber-ink);
             text-decoration: none;
             font-weight: 600;
         }}
@@ -3009,6 +2639,108 @@ html_content = f"""<!DOCTYPE html>
                 transition-duration: 0.01ms !important;
             }}
         }}
+
+        /* =============================================================
+           SHARED LAYER: subject colours, study tools, phone rules
+           Each card, segment and row carries --c, --ink-d, --ink-l, --grad, --btn, --btn-h.
+           ============================================================= */
+        button, input, select, textarea {{ font-family: inherit; }}
+        [hidden] {{ display: none !important; }}
+        :focus-visible {{ outline: 2px solid var(--vault-ink); outline-offset: 2px; }}
+        .portal-card, .breakdown-row {{ --ink: var(--ink-d); }}
+        [data-theme="light"] .portal-card, [data-theme="light"] .breakdown-row {{ --ink: var(--ink-l); }}
+        .brand-logo-tile {{ border: 0; background: none; overflow: hidden; }}
+        .brand-logo-tile svg, .footer-brand-logo svg {{ width: 100%; height: 100%; display: block; }}
+        .footer-brand-logo {{ border: 0; background: none; padding: 0; overflow: hidden; }}
+
+        .portal-card {{ min-width: 0; }}
+        .portal-card:hover, .portal-card:focus-within {{ border-color: var(--c); box-shadow: 0 0 0 1px var(--c), var(--shadow-md); }}
+        .card-paper-tag {{ background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--ink); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }}
+        .card-logo-box {{ width: 48px; height: 48px; border-radius: 11px; }}
+        .card-logo-box svg {{ width: 48px; height: 48px; }}
+        .card-title-stack {{ min-width: 0; }}
+        .card-specialty-sub {{ text-transform: none; letter-spacing: 0; font-size: 0.82rem; }}
+        .card-desc {{ display: block; min-height: 0; max-height: none; overflow: visible; }}
+        .preview-bubbles-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+        .preview-bubble {{ min-width: 0; }}
+        .preview-bubble:hover, .btn-view-all-topics:hover {{ border-color: var(--c); color: var(--ink); }}
+        .btn-view-all-topics {{ height: 36px; }}
+        .card-topic-preview-box {{ margin-top: auto; }}
+        .card-actions-dock {{ margin-top: 0; }}
+        .card-fill, .segment-fill {{ width: 0; background: var(--grad); }}
+        .btn-launch {{ background: var(--btn); }}
+        .btn-launch:hover {{ background: var(--btn-h); filter: none; }}
+        .breakdown-dot {{ background: var(--c); flex-shrink: 0; }}
+
+        .year-tab {{ color: var(--text-secondary); min-height: 40px; padding: 8px 22px; }}
+        .year-tab[aria-selected="true"] {{ background: var(--vault-btn); color: #ffffff; box-shadow: none; }}
+
+        .progress-strip-container {{ padding: 8px 18px; margin-bottom: 20px; }}
+        .progress-strip-inner {{ height: auto; min-height: 36px; }}
+        .progress-strip-left {{ background: none; border: 0; cursor: pointer; min-height: 36px; padding: 0; text-align: left; }}
+        .progress-strip-right {{ margin-left: 8px; }}
+        .progress-strip-segment {{ min-width: 14px; background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 4px; }}
+        .progress-strip-segment:first-child {{ border-radius: 9999px 4px 4px 9999px; }}
+        .progress-strip-segment:last-child {{ border-radius: 4px 9999px 9999px 4px; }}
+        .progress-strip-segment:hover, .progress-strip-segment:focus-visible {{ filter: none; box-shadow: 0 0 0 2px var(--c); }}
+        .progress-segment-tooltip {{ min-width: 180px; pointer-events: none !important; }}
+        .progress-breakdown-popover {{ flex-wrap: wrap; white-space: normal; max-width: calc(100% - 40px); }}
+
+        .tools-band {{ position: relative; margin-bottom: 24px; padding: 16px 18px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);
+            background: linear-gradient(100deg, rgba(20, 184, 166, 0.13), rgba(99, 102, 241, 0.13) 55%, rgba(217, 70, 239, 0.11)), var(--bg-surface); }}
+        .tools-heading {{ font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; color: var(--text-primary); }}
+        .tools-row {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }}
+        .tool-tile {{ display: flex; align-items: center; gap: 11px; padding: 11px 12px; min-width: 0; text-align: left; cursor: pointer; border-radius: 12px;
+            background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary); transition: transform 0.15s ease, border-color 0.15s ease; }}
+        .tool-tile:hover, .tool-tile[aria-expanded="true"] {{ border-color: var(--vault-ink); transform: translateY(-2px); }}
+        .tool-icon {{ flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }}
+        .tool-icon svg {{ width: 20px; height: 20px; }}
+        .tool-text {{ display: grid; min-width: 0; line-height: 1.3; }}
+        .tool-text strong {{ font-size: 0.9rem; font-weight: 700; }}
+        .tool-text span {{ font-size: 0.76rem; color: var(--text-secondary); }}
+        .tool-picker {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }}
+        .tool-picker-label {{ font-size: 0.84rem; font-weight: 700; margin-right: 4px; }}
+        .tool-choice {{ display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 9999px; font-size: 0.84rem; font-weight: 600;
+            color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-strong); text-decoration: none; }}
+        .tool-choice:hover {{ border-color: var(--vault-ink); }}
+
+        .hub-search-item-tag {{ max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+        .hub-search-more {{ width: 100%; min-height: 36px; background: none; border: 0; cursor: pointer; text-align: left; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; color: var(--vault-ink); }}
+        .rubric-segmented-bar {{ flex-wrap: wrap; }}
+        .rubric-tab-btn {{ min-height: 36px; }}
+        .rubric-tab-btn.active, .lab-tab-btn.active {{ background: var(--vault-btn); color: #ffffff; border-color: transparent; }}
+        .rubric-desc {{ font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }}
+        .rubric-step-num {{ color: var(--vault-ink); }}
+        .rubric-step-look {{ font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary); }}
+        .timer-ctrl-btn.primary, .overflow-timer-btn.primary, .bds-btn-pill.primary {{ background: var(--vault-btn); border-color: var(--vault-btn); color: #ffffff !important; }}
+        .bds-btn-pill.primary:hover {{ background: #115e59; box-shadow: none; }}
+        .lab-modal-body {{ overflow-x: auto; }}
+
+        .lab-tab-btn {{ color: var(--text-secondary); flex-shrink: 0; min-height: 44px; }}
+        .lab-modal-tabs {{ flex-shrink: 0; overflow-x: auto; overflow-y: hidden; }}
+        .overflow-close-btn {{ min-width: 40px; min-height: 40px; font-size: 1.4rem; }}
+        .panel-launch-link {{ display: inline-flex; align-items: center; min-height: 36px; color: var(--vault-ink); }}
+        .panel-paper-badge {{ white-space: nowrap; }}
+        .panel-header-info {{ flex-wrap: wrap; min-width: 0; }}
+        @media (max-width: 1180px) {{ .tools-row {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
+        @media (max-width: 767px) {{
+            .brand-wordmark {{ max-width: none; white-space: normal; font-size: 0.88rem; line-height: 1.15; }}
+            .progress-strip-left {{ justify-content: flex-start; flex-wrap: nowrap; }}
+            .progress-strip-right {{ margin-left: auto; white-space: nowrap; }}
+            .tools-band {{ padding: 14px; }}
+            .tools-row {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }}
+            .tool-tile {{ padding: 9px 10px; gap: 9px; }}
+            .tool-tile:last-child {{ grid-column: 1 / -1; }}
+            .tool-icon {{ flex-basis: 34px; width: 34px; height: 34px; }}
+            .tool-text span {{ font-size: 0.75rem; }}
+            .year-tabs {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; }}
+            .year-tab {{ min-height: 44px; }}
+            .progress-strip-inner {{ gap: 6px; }}
+            .progress-strip-track {{ flex: none; }}
+            .preview-bubble, .btn-view-all-topics {{ min-height: 40px; line-height: 26px; }}
+            .timer-ctrl-btn, .overflow-timer-btn, .bds-btn-pill, .lab-tab-btn, .rubric-tab-btn, .footer-link-btn, .footer-contact-row {{ min-height: 40px; }}
+            .bds-contact-email {{ display: inline-flex; align-items: center; min-height: 34px; }}
+        }}
     </style>
 </head>
 <body>
@@ -3017,11 +2749,11 @@ html_content = f"""<!DOCTYPE html>
     <header class="header-solid" data-testid="hub-header" id="hubHeader">
         <a href="#" class="brand-link" onclick="window.scrollTo({{top:0, behavior:'smooth'}})" aria-label="BDS Clinical Vault Home">
             <div class="brand-logo-tile">
-                <img src="favicon.svg" width="26" height="26" alt="BDS Clinical Vault Shield Logo">
+                {icon(VAULT, "logoHeader")}
             </div>
             <div class="brand-wordmark-group">
                 <span class="brand-wordmark cinzel-brand">BDS CLINICAL VAULT</span>
-                <span class="brand-sub">Year III &amp; IV Command Suite</span>
+                <span class="brand-sub">Year III &amp; IV exam notes</span>
             </div>
         </a>
 
@@ -3032,7 +2764,7 @@ html_content = f"""<!DOCTYPE html>
             </button>
             <div class="hub-search-box">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="hubSearchInput" class="hub-search-input" data-testid="search" placeholder="Search essays, spotters, cutoffs... (/)" autocomplete="off" oninput="onHubSearchInput(this.value)" onfocus="onHubSearchFocus()">
+                <input type="search" id="hubSearchInput" class="hub-search-input" data-testid="search" placeholder="Search every topic ( / )" autocomplete="off" oninput="onHubSearchInput(this.value)" onfocus="onHubSearchFocus()">
                 <button type="button" class="hub-search-clear" id="hubSearchClear" style="display:none;" onclick="clearHubSearch()" aria-label="Clear search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
             </div>
             <div class="hub-search-results" id="hubSearchResults" style="display:none;"></div>
@@ -3097,7 +2829,7 @@ html_content = f"""<!DOCTYPE html>
         <div class="hub-overflow-scrim" id="hubOverflowScrim" onclick="closeHubOverflow()"></div>
         <div class="hub-overflow-menu" id="hubOverflowMenu" role="dialog" aria-modal="true" aria-labelledby="overflowMenuTitle">
             <div class="overflow-header-row">
-                <span class="overflow-menu-title" id="overflowMenuTitle">Ecosystem Controls</span>
+                <span class="overflow-menu-title" id="overflowMenuTitle">Menu</span>
                 <button type="button" class="overflow-close-btn" id="hubOverflowCloseBtn" onclick="closeHubOverflow()" aria-label="Close menu">&times;</button>
             </div>
             
@@ -3145,341 +2877,32 @@ html_content = f"""<!DOCTYPE html>
     <main class="main-content" id="appRoot">
         <!-- Hero Banner -->
         <section class="hero-banner">
-            <div class="hero-trust-bar">
-                <span class="trust-badge">Accredited Standard</span>
-                <span>Year III &amp; IV syllabus · {total_essays} topics · Accredited</span>
-            </div>
-            <h1 class="hero-title editorial-heading">Dental Surgery &amp; Clinical Sciences</h1>
-            <p class="hero-sub">Consolidated high-yield examination portals: 15-mark university essay blueprints, bedside emergency protocols, microscopic spotters, and continuous audio walk islands.</p>
+            <h1 class="hero-title editorial-heading">BDS exam notes, Year III and Year IV</h1>
+            <p class="hero-sub">Nine subjects and {total_topics:,} topics: 15-mark answers, viva questions, labelled diagrams, flashcards and audio. Free, with the book and page beside the facts.</p>
         </section>
 
-        <!-- 2b. MULTI-YEAR SEGMENTED TABS (Year III | Year IV) -->
         <div class="year-tabs-wrap">
-            <div class="year-tabs" role="tablist" aria-label="Curriculum year" data-testid="year-tabs">
-                <button type="button" class="year-tab" role="tab" id="tabYear3" data-year="3" data-testid="year-tab-3" aria-selected="true" aria-controls="year3Grid" tabindex="0">Year III ({year3_essays})</button>
-                <button type="button" class="year-tab" role="tab" id="tabYear4" data-year="4" data-testid="year-tab-4" aria-selected="false" aria-controls="year4Grid" tabindex="-1">Year IV ({year4_essays})</button>
+            <div class="year-tabs" role="tablist" aria-label="Year" data-testid="year-tabs">
+                <button type="button" class="year-tab" role="tab" id="tabYear3" data-year="3" data-testid="year-tab-3" aria-selected="true" aria-controls="year3Grid" tabindex="0">Year III ({len(by_year[3])})</button>
+                <button type="button" class="year-tab" role="tab" id="tabYear4" data-year="4" data-testid="year-tab-4" aria-selected="false" aria-controls="year4Grid" tabindex="-1">Year IV ({len(by_year[4])})</button>
             </div>
         </div>
+{strip_html(3)}{strip_html(4)}
 
-        <!-- 3. SLIM OVERALL PROGRESS STRIP (<=56px) -->
-        <section class="progress-strip-container" data-testid="progress-strip">
-            <div class="progress-strip-inner">
-                <div class="progress-strip-left" id="progressOverallToggle" style="cursor: pointer;" title="Click for multi-paper breakdown">
-                    <div style="display:flex; align-items:center; gap:8px;">
-                        <span class="progress-pulse-dot"></span>
-                        <span>Overall Progress</span>
-                    </div>
-                    <div class="progress-strip-right">
-                        <span id="progressOverallStats">0 of {total_essays} completed · 0%</span>
-                    </div>
-                </div>
-                <div class="progress-strip-track" id="progressStripTrack" role="navigation" aria-label="Curriculum subjects progress">
-                    <a href="https://krrish41.github.io/general-surgery/" target="_blank" rel="noopener noreferrer" class="progress-strip-segment segment-surgery" data-portal="surgery" data-testid="progress-strip-segment-surgery" style="width: calc({len(surgery_topics)} / {total_essays} * 100%);" aria-label="Paper I: Surgery Pro. {len(surgery_topics)} topics. Click to launch portal." title="Paper I: Surgery Pro — Click to launch portal">
-                        <div class="segment-fill" id="stripFillSurgery" style="width: 0%;"></div>
-                    </a>
-                    <a href="https://krrish41.github.io/General-Medicine/" target="_blank" rel="noopener noreferrer" class="progress-strip-segment segment-medicine" data-portal="medicine" data-testid="progress-strip-segment-medicine" style="width: calc({len(medicine_topics)} / {total_essays} * 100%);" aria-label="Paper II: Medicine Pro. {len(medicine_topics)} topics. Click to launch portal." title="Paper II: Medicine Pro — Click to launch portal">
-                        <div class="segment-fill" id="stripFillMedicine" style="width: 0%;"></div>
-                    </a>
-                    <a href="https://krrish41.github.io/Oral-Pathology/" target="_blank" rel="noopener noreferrer" class="progress-strip-segment segment-pathology" data-portal="pathology" data-testid="progress-strip-segment-pathology" style="width: calc({len(pathology_topics)} / {total_essays} * 100%);" aria-label="Paper III: Pathology Pro. {len(pathology_topics)} topics. Click to launch portal." title="Paper III: Pathology Pro — Click to launch portal">
-                        <div class="segment-fill" id="stripFillPathology" style="width: 0%;"></div>
-                    </a>
-                    {year4_segments_html}
-                </div>
-            </div>
-
-            <!-- Segment Hover Tooltip (Subject Specific) -->
-            <div class="progress-segment-tooltip" id="progressSegmentTooltip" role="tooltip" aria-hidden="true" title="Click to launch portal">
-                <div class="segment-tooltip-inner">
-                    <div class="segment-tooltip-top">
-                        <span class="segment-tooltip-dot" id="segTooltipDot"></span>
-                        <span class="segment-tooltip-title" id="segTooltipTitle">Surgery Pro · Paper I</span>
-                        <span class="segment-tooltip-badge" id="segTooltipBadge">{len(surgery_topics)} topics</span>
-                    </div>
-                    <div class="segment-tooltip-bottom">
-                        <span class="segment-tooltip-stats" id="segTooltipStats">0 of {len(surgery_topics)} completed (0%)</span>
-                        <span class="segment-tooltip-cta">
-                            <span>Launch Portal</span>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
-                    </div>
-                </div>
-                <div class="segment-tooltip-arrow" id="segTooltipArrow"></div>
-            </div>
-
-            <!-- Tap/Click Breakdown Popover for Overall Progress -->
-            <div class="progress-breakdown-popover" id="progressBreakdownPopover">
-                <div class="breakdown-row surgery-row">
-                    <span class="breakdown-dot"></span>
-                    <span>Surgery: <strong id="breakdownValSurgery">0/{len(surgery_topics)}</strong></span>
-                </div>
-                <div class="breakdown-row medicine-row">
-                    <span class="breakdown-dot"></span>
-                    <span>Medicine: <strong id="breakdownValMedicine">0/{len(medicine_topics)}</strong></span>
-                </div>
-                <div class="breakdown-row pathology-row">
-                    <span class="breakdown-dot"></span>
-                    <span>Pathology: <strong id="breakdownValPathology">0/{len(pathology_topics)}</strong></span>
-                </div>
-                {year4_breakdown_html}
-            </div>
+        <section class="tools-band" aria-label="Study tools in every subject" data-testid="tools-band">
+            <h2 class="tools-heading">Five ways to study, in every subject</h2>
+            <div class="tools-row">{tools_html}</div>
+            <div class="tool-picker" id="toolPicker" hidden></div>
         </section>
 
-        <!-- 4. FIXED-HEIGHT PORTAL CARDS (3 COLUMNS AT DESKTOP) -->
-        <div class="portal-cards-grid" id="year3Grid" role="tabpanel" aria-labelledby="tabYear3" data-testid="year-panel-3">
-            
-            <!-- CARD 1: GENERAL SURGERY PRO -->
-            <div class="portal-card card-surgery" id="surgery" data-testid="hub-card-surgery">
-                <svg class="corner-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                    <circle cx="50" cy="50" r="40" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <line x1="50" y1="10" x2="50" y2="90" stroke-width="1.5"/>
-                    <line x1="10" y1="50" x2="90" y2="50" stroke-width="1.5"/>
-                </svg>
-
-                <div class="card-header-row">
-                    <span class="card-paper-tag">Paper I · Surgery</span>
-                    <div class="card-essay-count">
-                        <span class="essay-count-num">{len(surgery_topics)}</span>
-                        <span class="essay-count-label">essays</span>
-                    </div>
-                </div>
-
-                <div class="card-identity-row">
-                    <div class="card-logo-box" title="General Surgery Pro">
-                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="surgBgCard" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#0f766e"/>
-                                    <stop offset="100%" stop-color="#042f2e"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="512" height="512" rx="112" fill="url(#surgBgCard)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/>
-                            <g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M128 384 L244 268" stroke-width="28"/>
-                                <line x1="148" y1="336" x2="164" y2="352" stroke="#5eead4" stroke-width="10"/>
-                                <line x1="172" y1="312" x2="188" y2="328" stroke="#5eead4" stroke-width="10"/>
-                                <line x1="196" y1="288" x2="212" y2="304" stroke="#5eead4" stroke-width="10"/>
-                                <path d="M236 276 L252 260" stroke="#f8fafc" stroke-width="34"/>
-                                <path d="M244 268 L384 128 C416 148 400 200 364 236 C324 276 276 280 244 268 Z" fill="#5eead4" fill-opacity="0.25" stroke="#ffffff" stroke-width="24"/>
-                                <line x1="272" y1="240" x2="324" y2="188" stroke="#5eead4" stroke-width="12"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="card-title-stack">
-                        <h2 class="card-portal-title editorial-heading">Surgery Pro</h2>
-                        <span class="card-specialty-sub">Clinical Surgical Oncology &amp; Trauma</span>
-                    </div>
-                </div>
-
-                <p class="card-desc">
-                    Surgical anatomy, wound healing, shock resuscitation, Parkland burns formula, cervical triangles, and thyroid oncology monographs.
-                </p>
-
-                <div class="card-features-row">
-                    <span class="feature-chip">Voice Walk</span>
-                    <span class="feature-chip">Exam Simulator</span>
-                    <span class="feature-chip">Spotters</span>
-                    <span class="feature-chip">Flashcards</span>
-                    <span class="feature-chip">Monograph</span>
-                </div>
-
-                <div class="card-topic-preview-box">
-                    <div class="preview-bubbles-grid">
-                        <a href="{surgery_previews[0]['url']}" target="_blank" class="preview-bubble" title="{surgery_previews[0]['title']}" data-testid="hub-topic-bubble">{get_short_title(surgery_previews[0]['title'])}</a>
-                        <a href="{surgery_previews[1]['url']}" target="_blank" class="preview-bubble" title="{surgery_previews[1]['title']}" data-testid="hub-topic-bubble">{get_short_title(surgery_previews[1]['title'])}</a>
-                        <a href="{surgery_previews[2]['url']}" target="_blank" class="preview-bubble" title="{surgery_previews[2]['title']}" data-testid="hub-topic-bubble">{get_short_title(surgery_previews[2]['title'])}</a>
-                        <a href="{surgery_previews[3]['url']}" target="_blank" class="preview-bubble" title="{surgery_previews[3]['title']}" data-testid="hub-topic-bubble">{get_short_title(surgery_previews[3]['title'])}</a>
-                    </div>
-                    <button class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('surgery', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">
-                        View all {len(surgery_topics)} topics ▸
-                    </button>
-                </div>
-
-                <div class="card-progress-row">
-                    <div class="card-track">
-                        <div class="card-fill" id="cardProgressFillSurgery" style="width: 0%;"></div>
-                    </div>
-                    <span id="cardProgressTextSurgery">0 of {len(surgery_topics)} done</span>
-                </div>
-
-                <div class="card-actions-dock">
-                    <a href="https://krrish41.github.io/general-surgery/" target="_blank" class="btn-launch" data-testid="launch-portal">
-                        Launch Portal →
-                    </a>
-                    <a href="https://krrish41.github.io/general-surgery/General_Surgery_Master_Notes.pdf" target="_blank" class="btn-pdf" data-testid="portal-pdf" title="Download Master PDF">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        PDF
-                    </a>
-                </div>
-            </div>
-
-            <!-- CARD 2: GENERAL MEDICINE PRO -->
-            <div class="portal-card card-medicine" id="medicine" data-testid="hub-card-medicine">
-                <svg class="corner-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                    <path d="M0 50h25l5-15 10 35 10-40 10 30 5-10h35" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-
-                <div class="card-header-row">
-                    <span class="card-paper-tag">Paper II · Medicine</span>
-                    <div class="card-essay-count">
-                        <span class="essay-count-num">{len(medicine_topics)}</span>
-                        <span class="essay-count-label">essays</span>
-                    </div>
-                </div>
-
-                <div class="card-identity-row">
-                    <div class="card-logo-box" title="General Medicine Pro">
-                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="medBgCard" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#1e3a8a"/>
-                                    <stop offset="100%" stop-color="#0f172a"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="512" height="512" rx="112" fill="url(#medBgCard)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/>
-                            <g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="26">
-                                <circle cx="180" cy="130" r="14" fill="#93c5fd" stroke="none"/>
-                                <circle cx="332" cy="130" r="14" fill="#93c5fd" stroke="none"/>
-                                <path d="M180 144 V180 C180 220 220 250 256 250 C292 250 332 220 332 180 V144"/>
-                                <path d="M256 250 V290 C256 360 190 390 190 340 C190 290 290 300 290 370 C290 410 320 410 336 410"/>
-                                <circle cx="356" cy="410" r="30" fill="#93c5fd" fill-opacity="0.25" stroke="#ffffff" stroke-width="24"/>
-                                <circle cx="356" cy="410" r="12" fill="#38bdf8" stroke="none"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="card-title-stack">
-                        <h2 class="card-portal-title editorial-heading">Medicine Pro</h2>
-                        <span class="card-specialty-sub">Internal Medicine &amp; Therapeutics</span>
-                    </div>
-                </div>
-
-                <p class="card-desc">
-                    Internal medicine diagnostics: modified Duke criteria for IE, Jones criteria, viral hepatitis, diabetic ketoacidosis, and chairside pharmacotherapy.
-                </p>
-
-                <div class="card-features-row">
-                    <span class="feature-chip">Voice Walk</span>
-                    <span class="feature-chip">Exam Simulator</span>
-                    <span class="feature-chip">Spotters</span>
-                    <span class="feature-chip">Flashcards</span>
-                    <span class="feature-chip">Monograph</span>
-                </div>
-
-                <div class="card-topic-preview-box">
-                    <div class="preview-bubbles-grid">
-                        <a href="{medicine_previews[0]['url']}" target="_blank" class="preview-bubble" title="{medicine_previews[0]['title']}" data-testid="hub-topic-bubble">{get_short_title(medicine_previews[0]['title'])}</a>
-                        <a href="{medicine_previews[1]['url']}" target="_blank" class="preview-bubble" title="{medicine_previews[1]['title']}" data-testid="hub-topic-bubble">{get_short_title(medicine_previews[1]['title'])}</a>
-                        <a href="{medicine_previews[2]['url']}" target="_blank" class="preview-bubble" title="{medicine_previews[2]['title']}" data-testid="hub-topic-bubble">{get_short_title(medicine_previews[2]['title'])}</a>
-                        <a href="{medicine_previews[3]['url']}" target="_blank" class="preview-bubble" title="{medicine_previews[3]['title']}" data-testid="hub-topic-bubble">{get_short_title(medicine_previews[3]['title'])}</a>
-                    </div>
-                    <button class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('medicine', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">
-                        View all {len(medicine_topics)} topics ▸
-                    </button>
-                </div>
-
-                <div class="card-progress-row">
-                    <div class="card-track">
-                        <div class="card-fill" id="cardProgressFillMedicine" style="width: 0%;"></div>
-                    </div>
-                    <span id="cardProgressTextMedicine">0 of {len(medicine_topics)} done</span>
-                </div>
-
-                <div class="card-actions-dock">
-                    <a href="https://krrish41.github.io/General-Medicine/" target="_blank" class="btn-launch" data-testid="launch-portal">
-                        Launch Portal →
-                    </a>
-                    <a href="https://krrish41.github.io/General-Medicine/General_Medicine_Master_Notes.pdf" target="_blank" class="btn-pdf" data-testid="portal-pdf" title="Download Master PDF">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        PDF
-                    </a>
-                </div>
-            </div>
-
-            <!-- CARD 3: ORAL PATHOLOGY PRO -->
-            <div class="portal-card card-pathology" id="pathology" data-testid="hub-card-pathology">
-                <svg class="corner-watermark" viewBox="0 0 100 100" fill="none" stroke="currentColor">
-                    <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" stroke-width="1.5"/>
-                    <circle cx="50" cy="50" r="14" stroke-width="1.5" stroke-dasharray="3 3"/>
-                </svg>
-
-                <div class="card-header-row">
-                    <span class="card-paper-tag">Paper III · Pathology</span>
-                    <div class="card-essay-count">
-                        <span class="essay-count-num">{len(pathology_topics)}</span>
-                        <span class="essay-count-label">essays</span>
-                    </div>
-                </div>
-
-                <div class="card-identity-row">
-                    <div class="card-logo-box" title="Oral Pathology Pro">
-                        <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="pathBgCard" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#581c87"/>
-                                    <stop offset="100%" stop-color="#1e102d"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="512" height="512" rx="112" fill="url(#pathBgCard)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/>
-                            <g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="24">
-                                <path d="M140 420 H372" stroke-width="28"/>
-                                <path d="M290 420 C290 340 370 330 370 230 C370 170 320 150 280 150"/>
-                                <path d="M190 310 H310" stroke-width="26" stroke="#c084fc"/>
-                                <path d="M280 150 L200 230" stroke-width="32" stroke="#ffffff"/>
-                                <circle cx="196" cy="234" r="16" fill="#c084fc" stroke="#ffffff" stroke-width="18"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="card-title-stack">
-                        <h2 class="card-portal-title editorial-heading">Pathology Pro</h2>
-                        <span class="card-specialty-sub">Maxillofacial Pathology &amp; Oncology</span>
-                    </div>
-                </div>
-
-                <p class="card-desc">
-                    Microscopic H&amp;E criteria, Vickers-Gorlin sign, Broders grading for OSCC, odontogenic cysts (OKC/KCOT), ameloblastoma variants, and caries histopathology.
-                </p>
-
-                <div class="card-features-row">
-                    <span class="feature-chip">Voice Walk</span>
-                    <span class="feature-chip">Exam Simulator</span>
-                    <span class="feature-chip">Spotters</span>
-                    <span class="feature-chip">Flashcards</span>
-                    <span class="feature-chip">Monograph</span>
-                </div>
-
-                <div class="card-topic-preview-box">
-                    <div class="preview-bubbles-grid">
-                        <a href="{pathology_previews[0]['url']}" target="_blank" class="preview-bubble" title="{pathology_previews[0]['title']}" data-testid="hub-topic-bubble">{get_short_title(pathology_previews[0]['title'])}</a>
-                        <a href="{pathology_previews[1]['url']}" target="_blank" class="preview-bubble" title="{pathology_previews[1]['title']}" data-testid="hub-topic-bubble">{get_short_title(pathology_previews[1]['title'])}</a>
-                        <a href="{pathology_previews[2]['url']}" target="_blank" class="preview-bubble" title="{pathology_previews[2]['title']}" data-testid="hub-topic-bubble">{get_short_title(pathology_previews[2]['title'])}</a>
-                        <a href="{pathology_previews[3]['url']}" target="_blank" class="preview-bubble" title="{pathology_previews[3]['title']}" data-testid="hub-topic-bubble">{get_short_title(pathology_previews[3]['title'])}</a>
-                    </div>
-                    <button class="btn-view-all-topics" data-testid="hub-view-all" onclick="openTopicPanel('pathology', this)" aria-haspopup="dialog" aria-expanded="false" aria-controls="topicPanel">
-                        View all {len(pathology_topics)} topics ▸
-                    </button>
-                </div>
-
-                <div class="card-progress-row">
-                    <div class="card-track">
-                        <div class="card-fill" id="cardProgressFillPathology" style="width: 0%;"></div>
-                    </div>
-                    <span id="cardProgressTextPathology">0 of {len(pathology_topics)} done</span>
-                </div>
-
-                <div class="card-actions-dock">
-                    <a href="https://krrish41.github.io/Oral-Pathology/" target="_blank" class="btn-launch" data-testid="launch-portal">
-                        Launch Portal →
-                    </a>
-                    <a href="https://krrish41.github.io/Oral-Pathology/Oral_Pathology_Master_Notes.pdf" target="_blank" class="btn-pdf" data-testid="portal-pdf" title="Download Master PDF">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        PDF
-                    </a>
-                </div>
-            </div>
-
+        <div class="progress-segment-tooltip" id="progressSegmentTooltip" role="tooltip" aria-hidden="true">
+            <div class="segment-tooltip-top"><span class="segment-tooltip-dot" id="segTooltipDot"></span><span class="segment-tooltip-title" id="segTooltipTitle"></span></div>
+            <span class="segment-tooltip-stats" id="segTooltipStats"></span>
         </div>
 
-        <div class="portal-cards-grid hidden-panel" id="year4Grid" role="tabpanel" aria-labelledby="tabYear4" data-testid="year-panel-4">
-            {year4_cards_html}
+        <div class="portal-cards-grid" id="year3Grid" role="tabpanel" aria-labelledby="tabYear3" data-testid="year-panel-3">{cards_html[3]}
+        </div>
+        <div class="portal-cards-grid hidden-panel" id="year4Grid" role="tabpanel" aria-labelledby="tabYear4" data-testid="year-panel-4">{cards_html[4]}
         </div>
     </main>
 
@@ -3490,9 +2913,9 @@ html_content = f"""<!DOCTYPE html>
         <div class="bottom-sheet-handle"></div>
         <div class="panel-header">
             <div class="panel-header-info">
-                <span class="panel-paper-badge" id="topicPanelBadge">Paper I</span>
-                <span class="panel-title" id="topicPanelTitle">Surgery Pro</span>
-                <span class="panel-count" id="topicPanelCount">23 topics</span>
+                <span class="panel-paper-badge" id="topicPanelBadge"></span>
+                <span class="panel-title" id="topicPanelTitle"></span>
+                <span class="panel-count" id="topicPanelCount"></span>
             </div>
             <button class="panel-close-btn" data-testid="topic-panel-close" onclick="closeTopicPanel()" aria-label="Close topics panel">&times;</button>
         </div>
@@ -3500,7 +2923,7 @@ html_content = f"""<!DOCTYPE html>
         <div class="panel-filter-row">
             <input type="text" id="topicPanelFilter" data-testid="topic-panel-filter" class="panel-filter-input" placeholder="Filter topics…" oninput="onFilterTopicPanel(this.value)" autocomplete="off">
             <button class="filter-clear-btn" id="topicFilterClear" onclick="clearTopicPanelFilter()" style="display:none;" aria-label="Clear filter">&times;</button>
-            <div id="topicPanelLiveRegion" class="sr-only" aria-live="polite">23 topics shown</div>
+            <div id="topicPanelLiveRegion" class="sr-only" aria-live="polite"></div>
         </div>
 
         <div class="panel-topics-list" id="topicPanelList" data-testid="topic-panel-list">
@@ -3513,7 +2936,7 @@ html_content = f"""<!DOCTYPE html>
         </div>
 
         <div class="panel-footer-bar">
-            <a href="#" id="topicPanelLaunchLink" target="_blank" class="panel-launch-link">Launch Portal →</a>
+            <a href="#" id="topicPanelLaunchLink" target="_blank" class="panel-launch-link">Open portal</a>
         </div>
     </div>
 
@@ -3522,28 +2945,22 @@ html_content = f"""<!DOCTYPE html>
         <div class="lab-modal-card" onclick="event.stopPropagation()">
             <div class="lab-modal-header">
                 <div>
-                    <h3 style="font-size:1.15rem; font-weight:700;">Quick Reference &amp; Clinical Blueprints</h3>
-                    <div style="font-size:0.75rem; color:var(--text-muted);">Dental Chairside Safety Margins &amp; Preoperative Screening Parameters</div>
+                    <h3 style="font-size:1.15rem; font-weight:700;">Quick Reference</h3>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Marking schemes, chairside cutoffs and normal values</div>
                 </div>
                 <button class="nav-btn" onclick="toggleLabModal()" style="padding:6px 12px;">Close</button>
             </div>
             <div class="lab-modal-tabs">
-                <button class="lab-tab-btn active" id="labTabBtn-rubric" onclick="switchLabTab('rubric')">15-Mark University Blueprints</button>
-                <button class="lab-tab-btn" id="labTabBtn-cutoffs" onclick="switchLabTab('cutoffs')">Chairside Surgical Cutoffs</button>
-                <button class="lab-tab-btn" id="labTabBtn-norm" onclick="switchLabTab('norm')">Normal Laboratory Reference</button>
+                <button class="lab-tab-btn active" id="labTabBtn-rubric" onclick="switchLabTab('rubric')">Marking Schemes</button>
+                <button class="lab-tab-btn" id="labTabBtn-cutoffs" onclick="switchLabTab('cutoffs')">Chairside Cutoffs</button>
+                <button class="lab-tab-btn" id="labTabBtn-norm" onclick="switchLabTab('norm')">Normal Values</button>
             </div>
             <div class="lab-modal-body">
                 <!-- Tab 1: Re-homed 15-Mark University Rubrics -->
                 <div id="labTabContent-rubric">
                     <div class="rubric-modal-wrap">
-                        <div class="rubric-segmented-bar">
-                            <button class="rubric-tab-btn active" id="rubricTabBtn-surgery" onclick="switchRubric('surgery')">Paper I: Surgery</button>
-                            <button class="rubric-tab-btn" id="rubricTabBtn-medicine" onclick="switchRubric('medicine')">Paper II: Medicine</button>
-                            <button class="rubric-tab-btn" id="rubricTabBtn-pathology" onclick="switchRubric('pathology')">Paper III: Pathology</button>
-                        </div>
-                        <p id="rubricDescText" style="font-size:0.86rem; color:var(--text-secondary); line-height:1.5;">
-                            General Surgery 15-mark essay structure: applied surgical anatomy, operative steps, surgical instruments, and postoperative complication protocols.
-                        </p>
+                        <div class="rubric-segmented-bar">{scheme_tabs_html}</div>
+                        <p id="rubricDescText" class="rubric-desc">How a 15-mark answer is split. The Exam Simulator in each subject uses the same scheme.</p>
                         <div class="rubric-steps-grid" id="rubricGridContainer">
                             <!-- Populated Dynamically by switchRubric() -->
                         </div>
@@ -3603,26 +3020,21 @@ html_content = f"""<!DOCTYPE html>
     <!-- 8. STRUCTURED PROFESSIONAL FOOTER & QUICK REFERENCES -->
     <footer class="hub-footer" data-testid="hub-footer">
         <div class="footer-inner">
-            <!-- Brand & Accreditation Row -->
+            <!-- Brand Row -->
             <div class="footer-brand-block">
                 <div class="footer-brand-header">
                     <div class="footer-brand-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
+                        {icon(VAULT, "logoFooter")}
                     </div>
                     <div class="footer-brand-text">
                         <span class="footer-brand-title cinzel-brand">BDS CLINICAL VAULT</span>
-                        <span class="footer-brand-tagline">Consolidated Year III &amp; Year IV Dental Surgery &amp; Clinical Sciences Examination Command Suite</span>
+                        <span class="footer-brand-tagline">Free exam notes for Year III and Year IV BDS</span>
                     </div>
                 </div>
                 <div class="footer-badges-row">
                     <span class="footer-badge">Year III &amp; IV BDS Syllabus</span>
-                    <span class="footer-badge">Version 2.2.0</span>
-                    <span class="footer-badge verified-badge">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        Zero Clinical Omission
-                    </span>
+                    <span class="footer-badge">Version {hub_version}</span>
+                    <span class="footer-badge">{total_topics:,} topics</span>
                 </div>
             </div>
 
@@ -3635,13 +3047,13 @@ html_content = f"""<!DOCTYPE html>
                         <li>
                             <button type="button" class="footer-link-btn" onclick="toggleLabModal('rubric')">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
-                                <span>15-Mark University Blueprints</span>
+                                <span>Marking Schemes</span>
                             </button>
                         </li>
                         <li>
                             <button type="button" class="footer-link-btn" onclick="toggleLabModal('cutoffs')">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
-                                <span>Chairside Surgical Cutoffs</span>
+                                <span>Chairside Cutoffs</span>
                             </button>
                         </li>
                         <li>
@@ -3666,7 +3078,7 @@ html_content = f"""<!DOCTYPE html>
                             <span>Report Bug / Send Feedback</span>
                         </button>
                         <a href="mailto:krrish4173@gmail.com?subject=[BDS%20Vault%20Bug%20Report]" class="footer-contact-row" title="Direct Email Bug Report">
-                            <span class="footer-contact-label">Lead Author:</span>
+                            <span class="footer-contact-label">Email:</span>
                             <span class="footer-contact-email mono-num">krrish4173@gmail.com</span>
                         </a>
                     </div>
@@ -3675,227 +3087,85 @@ html_content = f"""<!DOCTYPE html>
 
             <!-- Bottom Copyright & Academic Ethics -->
             <div class="footer-bottom-bar">
-                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Peer-reviewed academic clinical compendium &middot; Strictly non-commercial</span>
-                <span class="footer-accreditation">Designed for University BDS &amp; MBBS Examination Candidates</span>
+                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Free and non-commercial &middot; Study notes, not clinical advice</span>
+                <span class="footer-accreditation">Made by a BDS student for BDS students</span>
             </div>
         </div>
     </footer>
 
     <!-- 9. SCRIPT ENGINE -->
     <script>
-        // --- 1. Dataset Constants ---
-        const ALL_TOPICS = {all_topics_json};
-        const SURGERY_TOPICS = {surgery_topics_json};
-        const MEDICINE_TOPICS = {medicine_topics_json};
-        const PATHOLOGY_TOPICS = {pathology_topics_json};
+        // --- 1. Subjects (topic titles arrive in hub-topics.js) ---
+        const SUBJECTS = {subjects_json};
+        const HTML_ESCAPES = {{ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }};
+        const escHtml = s => String(s).replace(/[&<>"]/g, c => HTML_ESCAPES[c]);
+        let allTopics = null;
 
-        const YEAR4_PORTAL_DATA = {year4_portal_data_json};
-        const YEAR4_SUBJECT_STATS = {year4_subject_stats_json};
-        const YEAR4_SEARCH_GROUPS = {year4_search_groups_json};
-        const YEAR4_META = {year4_meta_json};
+        function topicsOf(key) {{
+            const data = (window.HUB_TOPICS || {{}})[key];
+            if (!data) return [];
+            const s = SUBJECTS[key];
+            return data.t.map(([title, id, cat]) => ({{ id, title, category: data.c[cat], url: `${{s.url}}#/topic/${{id}}`, key }}));
+        }}
 
-        const PORTAL_DATA = Object.assign({{
-            surgery: {{
-                name: "Surgery Pro",
-                badge: "Paper I",
-                tagColor: "var(--surgery-accent)",
-                url: "https://krrish41.github.io/general-surgery/",
-                topics: SURGERY_TOPICS
-            }},
-            medicine: {{
-                name: "Medicine Pro",
-                badge: "Paper II",
-                tagColor: "var(--medicine-accent)",
-                url: "https://krrish41.github.io/General-Medicine/",
-                topics: MEDICINE_TOPICS
-            }},
-            pathology: {{
-                name: "Pathology Pro",
-                badge: "Paper III",
-                tagColor: "var(--pathology-accent)",
-                url: "https://krrish41.github.io/Oral-Pathology/",
-                topics: PATHOLOGY_TOPICS
-            }}
-        }}, YEAR4_PORTAL_DATA);
+        /* Runs fn once the topic list is there (at once if it already is). */
+        function withTopics(fn) {{
+            if (window.HUB_TOPICS) {{ fn(); return; }}
+            const tag = document.getElementById('hubTopicsScript');
+            if (tag) tag.addEventListener('load', fn, {{ once: true }});
+        }}
 
-        // --- 2. Live Progress Calculation from localStorage across All Portals ---
-        const SUBJECT_STATS = Object.assign({{
-            surgery: {{
-                name: "Surgery Pro · Paper I",
-                badge: "{len(surgery_topics)} topics",
-                color: "var(--surgery-accent)",
-                url: "https://krrish41.github.io/general-surgery/",
-                total: {len(surgery_topics)},
-                done: 0,
-                pct: 0
-            }},
-            medicine: {{
-                name: "Medicine Pro · Paper II",
-                badge: "{len(medicine_topics)} topics",
-                color: "var(--medicine-accent)",
-                url: "https://krrish41.github.io/General-Medicine/",
-                total: {len(medicine_topics)},
-                done: 0,
-                pct: 0
-            }},
-            pathology: {{
-                name: "Oral Pathology Pro · Paper III",
-                badge: "{len(pathology_topics)} topics",
-                color: "var(--pathology-accent)",
-                url: "https://krrish41.github.io/Oral-Pathology/",
-                total: {len(pathology_topics)},
-                done: 0,
-                pct: 0
-            }}
-        }}, YEAR4_SUBJECT_STATS);
+        // --- 2. Progress, read from what each portal saved in this browser ---
+        function doneMap(key) {{
+            const legacy = key === 'pathology' ? 'oral_pathology_completed_topics' : `${{key}}_completed_topics`;
+            try {{ return JSON.parse(localStorage.getItem(`bds.${{key}}.progress`) || localStorage.getItem(legacy) || '{{}}') || {{}}; }}
+            catch (e) {{ return {{}}; }}
+        }}
 
         function calculateOverallProgress() {{
-            try {{
-                const getCount = (k1, k2) => {{
-                    const raw = localStorage.getItem(k1) || localStorage.getItem(k2) || '{{}}';
-                    try {{ return Object.keys(JSON.parse(raw)).length; }} catch(e) {{ return 0; }}
-                }};
-
-                const surgDone = getCount('bds.surgery.progress', 'surgery_completed_topics');
-                const medDone = getCount('bds.medicine.progress', 'medicine_completed_topics');
-                const pathDone = getCount('bds.pathology.progress', 'oral_pathology_completed_topics');
-
-                let year4DoneTotal = 0;
-                YEAR4_META.forEach(m => {{
-                    const d = getCount(`bds.${{m.key}}.progress`, `${{m.key}}_completed_topics`);
-                    const p = m.total > 0 ? Math.min(100, Math.round((d / m.total) * 100)) : 0;
-                    year4DoneTotal += d;
-                    if (SUBJECT_STATS[m.key]) {{
-                        SUBJECT_STATS[m.key].done = d;
-                        SUBJECT_STATS[m.key].pct = p;
-                    }}
-                    const sf = document.getElementById(`stripFill_${{m.key}}`);
-                    if (sf) sf.style.width = `${{p}}%`;
-                    const bv = document.getElementById(`breakdownVal_${{m.key}}`);
-                    if (bv) bv.textContent = `${{d}} / ${{m.total}}`;
-                    const cf = document.getElementById(`cardProgressFill_${{m.key}}`);
-                    if (cf) cf.style.width = `${{p}}%`;
-                    const ct = document.getElementById(`cardProgressText_${{m.key}}`);
-                    if (ct) ct.textContent = `${{d}} of ${{m.total}} done`;
-                }});
-
-                const totalCompleted = surgDone + medDone + pathDone + year4DoneTotal;
-                const totalTopics = {total_essays};
-                const pct = Math.min(100, Math.round((totalCompleted / totalTopics) * 100));
-
-                const overallEl = document.getElementById('progressOverallStats');
-                if (overallEl) overallEl.textContent = `${{totalCompleted}} of ${{totalTopics}} completed · ${{pct}}%`;
-
-                // Segment fills in overall strip
-                const surgPct = Math.min(100, Math.round((surgDone / {len(surgery_topics)}) * 100));
-                const medPct = Math.min(100, Math.round((medDone / {len(medicine_topics)}) * 100));
-                const pathPct = Math.min(100, Math.round((pathDone / {len(pathology_topics)}) * 100));
-
-                SUBJECT_STATS.surgery.done = surgDone;
-                SUBJECT_STATS.surgery.pct = surgPct;
-                SUBJECT_STATS.medicine.done = medDone;
-                SUBJECT_STATS.medicine.pct = medPct;
-                SUBJECT_STATS.pathology.done = pathDone;
-                SUBJECT_STATS.pathology.pct = pathPct;
-
-                const fillSurg = document.getElementById('stripFillSurgery');
-                const fillMed = document.getElementById('stripFillMedicine');
-                const fillPath = document.getElementById('stripFillPathology');
-                if (fillSurg) fillSurg.style.width = `${{surgPct}}%`;
-                if (fillMed) fillMed.style.width = `${{medPct}}%`;
-                if (fillPath) fillPath.style.width = `${{pathPct}}%`;
-
-                // Tooltip breakdown numbers
-                const bdSurg = document.getElementById('breakdownValSurgery');
-                const bdMed = document.getElementById('breakdownValMedicine');
-                const bdPath = document.getElementById('breakdownValPathology');
-                if (bdSurg) bdSurg.textContent = `${{surgDone}} / {len(surgery_topics)}`;
-                if (bdMed) bdMed.textContent = `${{medDone}} / {len(medicine_topics)}`;
-                if (bdPath) bdPath.textContent = `${{pathDone}} / {len(pathology_topics)}`;
-
-                // Individual Card progress bars
-                const cardFillSurg = document.getElementById('cardProgressFillSurgery');
-                const cardTxtSurg = document.getElementById('cardProgressTextSurgery');
-                if (cardFillSurg) cardFillSurg.style.width = `${{surgPct}}%`;
-                if (cardTxtSurg) cardTxtSurg.textContent = `${{surgDone}} of {len(surgery_topics)} done`;
-
-                const cardFillMed = document.getElementById('cardProgressFillMedicine');
-                const cardTxtMed = document.getElementById('cardProgressTextMedicine');
-                if (cardFillMed) cardFillMed.style.width = `${{medPct}}%`;
-                if (cardTxtMed) cardTxtMed.textContent = `${{medDone}} of {len(medicine_topics)} done`;
-
-                const cardFillPath = document.getElementById('cardProgressFillPathology');
-                const cardTxtPath = document.getElementById('cardProgressTextPathology');
-                if (cardFillPath) cardFillPath.style.width = `${{pathPct}}%`;
-                if (cardTxtPath) cardTxtPath.textContent = `${{pathDone}} of {len(pathology_topics)} done`;
-
-            }} catch (e) {{
-                console.log('Error calculating study progress:', e);
-            }}
+            const years = {{}};
+            Object.entries(SUBJECTS).forEach(([key, s]) => {{
+                s.done = Math.min(s.total, Object.values(doneMap(key)).filter(Boolean).length);
+                s.pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+                const width = s.total ? s.done / s.total * 100 : 0;
+                ['stripFill_', 'cardFill_'].forEach(id => {{ const el = document.getElementById(id + key); if (el) el.style.width = `${{width}}%`; }});
+                const row = document.getElementById(`breakdownVal_${{key}}`);
+                if (row) row.textContent = `${{s.done}} / ${{s.total}}`;
+                const txt = document.getElementById(`cardText_${{key}}`);
+                if (txt) txt.textContent = `${{s.done}} of ${{s.total}} done`;
+                const y = years[s.year] = years[s.year] || {{ done: 0, total: 0 }};
+                y.done += s.done;
+                y.total += s.total;
+            }});
+            Object.entries(years).forEach(([year, y]) => {{
+                const el = document.getElementById(`yearStats${{year}}`);
+                if (el) el.textContent = `${{y.done}} of ${{y.total}} done, ${{Math.round(y.done / y.total * 100)}}%`;
+            }});
         }}
 
         calculateOverallProgress();
         window.addEventListener('focus', calculateOverallProgress);
 
         // --- 2b. Progress Strip Segment Tooltip Positioning & Interactions ---
-        let activeHoveredPortal = null;
-        let tooltipHideTimeout = null;
-
-        function showSegmentTooltip(segEl) {{
-            clearTimeout(tooltipHideTimeout);
-            const portal = segEl.getAttribute('data-portal');
-            const data = SUBJECT_STATS[portal];
-            if (!data) return;
-            activeHoveredPortal = portal;
-
-            const tooltip = document.getElementById('progressSegmentTooltip');
-            const dot = document.getElementById('segTooltipDot');
-            const title = document.getElementById('segTooltipTitle');
-            const badge = document.getElementById('segTooltipBadge');
-            const stats = document.getElementById('segTooltipStats');
-            const arrow = document.getElementById('segTooltipArrow');
-            const container = document.querySelector('.progress-strip-container');
-
-            if (!tooltip || !container) return;
-
-            if (dot) {{
-                dot.style.background = data.color;
-                dot.style.boxShadow = `0 0 8px ${{data.color}}`;
-            }}
-            if (title) title.textContent = data.name;
-            if (badge) badge.textContent = data.badge;
-            if (stats) stats.textContent = `${{data.done}} of ${{data.total}} completed (${{data.pct}}%)`;
-
-            tooltip.classList.add('visible');
-            tooltip.setAttribute('aria-hidden', 'false');
-
-            const containerRect = container.getBoundingClientRect();
-            const segRect = segEl.getBoundingClientRect();
-            const segCenterX = segRect.left + (segRect.width / 2) - containerRect.left;
-
-            const tooltipWidth = tooltip.offsetWidth || 260;
-            const halfWidth = tooltipWidth / 2;
-            const minLeft = halfWidth + 12;
-            const maxLeft = containerRect.width - halfWidth - 12;
-            const clampedLeft = Math.max(minLeft, Math.min(segCenterX, maxLeft));
-
-            tooltip.style.left = `${{clampedLeft}}px`;
-
-            if (arrow) {{
-                const arrowOffset = Math.round(segCenterX - clampedLeft);
-                arrow.style.left = `calc(50% + ${{arrowOffset}}px)`;
-            }}
+        function showSegmentTooltip(seg) {{
+            const s = SUBJECTS[seg.dataset.portal];
+            const tip = document.getElementById('progressSegmentTooltip');
+            const strip = seg.closest('.progress-strip-container');
+            if (!s || !tip || !strip) return;
+            document.getElementById('segTooltipDot').style.background = s.color;
+            document.getElementById('segTooltipTitle').textContent = s.name;
+            document.getElementById('segTooltipStats').textContent = `${{s.done}} of ${{s.total}} done (${{s.pct}}%)`;
+            strip.appendChild(tip);
+            tip.classList.add('visible');
+            tip.setAttribute('aria-hidden', 'false');
+            const box = strip.getBoundingClientRect(), r = seg.getBoundingClientRect(), half = tip.offsetWidth / 2;
+            tip.style.left = `${{Math.max(half + 8, Math.min(r.left + r.width / 2 - box.left, box.width - half - 8))}}px`;
         }}
 
         function hideSegmentTooltip() {{
-            tooltipHideTimeout = setTimeout(() => {{
-                const tooltip = document.getElementById('progressSegmentTooltip');
-                if (tooltip) {{
-                    tooltip.classList.remove('visible');
-                    tooltip.setAttribute('aria-hidden', 'true');
-                }}
-                activeHoveredPortal = null;
-            }}, 120);
+            const tip = document.getElementById('progressSegmentTooltip');
+            tip.classList.remove('visible');
+            tip.setAttribute('aria-hidden', 'true');
         }}
 
         document.querySelectorAll('.progress-strip-segment').forEach(seg => {{
@@ -3905,43 +3175,48 @@ html_content = f"""<!DOCTYPE html>
             seg.addEventListener('blur', hideSegmentTooltip);
         }});
 
-        const progressTooltipEl = document.getElementById('progressSegmentTooltip');
-        if (progressTooltipEl) {{
-            progressTooltipEl.addEventListener('mouseenter', () => clearTimeout(tooltipHideTimeout));
-            progressTooltipEl.addEventListener('mouseleave', hideSegmentTooltip);
-            progressTooltipEl.addEventListener('click', () => {{
-                if (activeHoveredPortal && SUBJECT_STATS[activeHoveredPortal]) {{
-                    window.open(SUBJECT_STATS[activeHoveredPortal].url, '_blank', 'noopener,noreferrer');
-                }}
+        function closeBreakdowns(except) {{
+            document.querySelectorAll('.progress-strip-left').forEach(btn => {{
+                if (btn === except) return;
+                btn.setAttribute('aria-expanded', 'false');
+                btn.closest('.progress-strip-container').querySelector('.progress-breakdown-popover').classList.remove('open');
             }});
         }}
 
-        // Overall progress toggle popover
-        const overallToggleBtn = document.getElementById('progressOverallToggle');
-        const overallPopoverEl = document.getElementById('progressBreakdownPopover');
-        if (overallToggleBtn && overallPopoverEl) {{
-            overallToggleBtn.addEventListener('click', (e) => {{
-                e.stopPropagation();
-                overallPopoverEl.classList.toggle('open');
-            }});
-            document.addEventListener('click', (e) => {{
-                if (!overallPopoverEl.contains(e.target) && !overallToggleBtn.contains(e.target)) {{
-                    overallPopoverEl.classList.remove('open');
-                }}
-            }});
+        function toggleBreakdown(btn) {{
+            const open = btn.closest('.progress-strip-container').querySelector('.progress-breakdown-popover').classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(open));
+        }}
+        document.addEventListener('click', e => closeBreakdowns(e.target.closest('.progress-strip-left')));
+
+        // --- 2c. Study tools: press one, then choose the subject to open it in ---
+        let activeYear = '3';
+        function pickTool(btn) {{
+            const picker = document.getElementById('toolPicker');
+            const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+            document.querySelectorAll('.tool-tile').forEach(b => b.setAttribute('aria-expanded', 'false'));
+            picker.hidden = wasOpen;
+            if (wasOpen) return;
+            btn.setAttribute('aria-expanded', 'true');
+            const name = btn.querySelector('strong').textContent;
+            picker.innerHTML = `<span class="tool-picker-label">Open ${{escHtml(name)}} in</span>` + Object.values(SUBJECTS)
+                .filter(s => String(s.year) === activeYear)
+                .map(s => `<a class="tool-choice" href="${{s.url}}#/${{btn.dataset.tool}}" target="_blank" rel="noopener"><span class="breakdown-dot" style="background:${{s.color}}"></span>${{escHtml(s.name.replace(' Pro', ''))}}</a>`).join('');
         }}
 
         // --- 3. Topic Panel Logic (Popover on Desktop, Bottom Sheet on Mobile) ---
         let currentPanelPortal = null;
 
         function openTopicPanel(portalKey, triggerBtn) {{
+            if (!window.HUB_TOPICS) {{ withTopics(() => openTopicPanel(portalKey, triggerBtn)); return; }}
             if (currentPanelPortal === portalKey && isTopicPanelOpen()) {{
                 closeTopicPanel();
                 return;
             }}
             currentPanelPortal = portalKey;
-            const data = PORTAL_DATA[portalKey];
-            if (!data) return;
+            const s = SUBJECTS[portalKey];
+            if (!s) return;
+            const data = {{ name: s.name, badge: s.paper, tagColor: s.btn, url: s.url, topics: topicsOf(portalKey) }};
 
             // Update Header & Badge
             const badgeEl = document.getElementById('topicPanelBadge');
@@ -3959,7 +3234,7 @@ html_content = f"""<!DOCTYPE html>
             if (countEl) countEl.textContent = `${{data.topics.length}} topics`;
             if (launchEl) {{
                 launchEl.href = data.url;
-                launchEl.textContent = `Launch ${{data.name}} →`;
+                launchEl.textContent = `Open ${{data.name}}`;
             }}
             if (filterInput) {{
                 filterInput.placeholder = `Filter ${{data.name}} topics…`;
@@ -3993,14 +3268,7 @@ html_content = f"""<!DOCTYPE html>
             const listEl = document.getElementById('topicPanelList');
             if (!listEl) return;
 
-            // Read completion status from localStorage
-            let completedObj = {{}};
-            try {{
-                const key1 = `bds.${{portalKey}}.progress`;
-                const key2 = `${{portalKey}}_completed_topics`;
-                const raw = localStorage.getItem(key1) || localStorage.getItem(key2) || '{{}}';
-                completedObj = JSON.parse(raw);
-            }} catch(e) {{}}
+            const completedObj = doneMap(portalKey);
 
             // Group by category
             const categories = {{}};
@@ -4019,9 +3287,9 @@ html_content = f"""<!DOCTYPE html>
                         ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
                         : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>';
                     return `
-                        <a href="${{t.url}}" target="_blank" class="panel-topic-row" data-title="${{t.title.toLowerCase()}}" onclick="closeTopicPanel(false)">
+                        <a href="${{t.url}}" target="_blank" class="panel-topic-row" data-title="${{escHtml(t.title.toLowerCase())}}" onclick="closeTopicPanel(false)">
                             <span class="panel-topic-num">${{numStr}}</span>
-                            <span class="panel-topic-title">${{t.title}}</span>
+                            <span class="panel-topic-title">${{escHtml(t.title)}}</span>
                             <span class="panel-topic-tick ${{isDone ? 'completed' : ''}}" title="${{isDone ? 'Completed' : 'Not completed'}}">${{tickSvg}}</span>
                         </a>
                     `;
@@ -4033,7 +3301,7 @@ html_content = f"""<!DOCTYPE html>
                     return `
                         <div class="panel-category-group">
                             <button type="button" class="panel-category-header" onclick="this.parentElement.classList.toggle('collapsed')">
-                                <span>${{cat}} (${{catDoneCount}}/${{items.length}})</span>
+                                <span>${{escHtml(cat)}} (${{catDoneCount}}/${{items.length}})</span>
                                 <span class="panel-category-chevron"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
                             </button>
                             <div class="panel-category-items">
@@ -4044,9 +3312,9 @@ html_content = f"""<!DOCTYPE html>
                                         ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
                                         : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>';
                                     return `
-                                        <a href="${{t.url}}" target="_blank" class="panel-topic-row" data-title="${{t.title.toLowerCase()}}" onclick="closeTopicPanel(false)">
+                                        <a href="${{t.url}}" target="_blank" class="panel-topic-row" data-title="${{escHtml(t.title.toLowerCase())}}" onclick="closeTopicPanel(false)">
                                             <span class="panel-topic-num">${{numStr}}</span>
-                                            <span class="panel-topic-title">${{t.title}}</span>
+                                            <span class="panel-topic-title">${{escHtml(t.title)}}</span>
                                             <span class="panel-topic-tick ${{isDone ? 'completed' : ''}}" title="${{isDone ? 'Completed' : 'Not completed'}}">${{catTickSvg}}</span>
                                         </a>
                                     `;
@@ -4108,7 +3376,7 @@ html_content = f"""<!DOCTYPE html>
             if (panel) panel.classList.remove('open');
             document.body.style.overflow = '';
 
-            const trigger = document.querySelector(`.card-${{currentPanelPortal}} .btn-view-all-topics`);
+            const trigger = document.querySelector(`#${{currentPanelPortal}} .btn-view-all-topics`);
             if (trigger) {{
                 trigger.setAttribute('aria-expanded', 'false');
                 trigger.focus();
@@ -4122,6 +3390,7 @@ html_content = f"""<!DOCTYPE html>
 
         function onFilterTopicPanel(val) {{
             const q = val.toLowerCase().trim();
+            const words = q.split(/\\s+/).filter(Boolean);
             const list = document.getElementById('topicPanelList');
             const empty = document.getElementById('topicPanelEmpty');
             const clearBtn = document.getElementById('topicFilterClear');
@@ -4134,7 +3403,9 @@ html_content = f"""<!DOCTYPE html>
             let visibleCount = 0;
             items.forEach(item => {{
                 const title = item.getAttribute('data-title') || '';
-                const match = !q || title.includes(q);
+                const group = item.closest('.panel-category-group');
+                const text = title + ' ' + (group ? group.querySelector('.panel-category-header').textContent.toLowerCase() : '');
+                const match = words.every(w => text.includes(w));
                 item.style.display = match ? 'flex' : 'none';
                 if (match) visibleCount++;
             }});
@@ -4165,14 +3436,14 @@ html_content = f"""<!DOCTYPE html>
         // Popover repositioning on scroll/resize
         window.addEventListener('resize', () => {{
             if (isTopicPanelOpen() && window.innerWidth >= 768) {{
-                const trigger = document.querySelector(`.card-${{currentPanelPortal}} .btn-view-all-topics`);
+                const trigger = document.querySelector(`#${{currentPanelPortal}} .btn-view-all-topics`);
                 const panel = document.getElementById('topicPanel');
                 if (trigger && panel) positionPopover(panel, trigger);
             }}
         }});
         window.addEventListener('scroll', () => {{
             if (isTopicPanelOpen() && window.innerWidth >= 768) {{
-                const trigger = document.querySelector(`.card-${{currentPanelPortal}} .btn-view-all-topics`);
+                const trigger = document.querySelector(`#${{currentPanelPortal}} .btn-view-all-topics`);
                 const panel = document.getElementById('topicPanel');
                 if (trigger && panel) positionPopover(panel, trigger);
             }}
@@ -4356,9 +3627,9 @@ html_content = f"""<!DOCTYPE html>
             if (startBtn) {{
                 startBtn.textContent = isRunning ? 'Pause Focus' : 'Start Focus';
                 if (isRunning) {{
-                    startBtn.style.background = 'var(--accent-amber, #f59e0b)';
+                    startBtn.style.background = '#b45309';
                 }} else {{
-                    startBtn.style.background = 'var(--accent-emerald, #10b981)';
+                    startBtn.style.background = 'var(--vault-btn)';
                 }}
             }}
             if (overBtn) {{
@@ -4371,66 +3642,16 @@ html_content = f"""<!DOCTYPE html>
         window.addEventListener('bds:timer-state', syncOverflowTimerDisplay);
 
         // --- 6. Quick Reference Modal Tabs & Rubrics ---
-        const RUBRIC_MODELS = {{
-            surgery: {{
-                desc: "General Surgery 15-mark essay structure: applied surgical anatomy, operative steps, surgical instruments, and postoperative complication protocols.",
-                steps: [
-                    {{ num: "01", name: "Definition & Classification", marks: "2.0 Marks" }},
-                    {{ num: "02", name: "Surgical Anatomy & Relations", marks: "2.5 Marks" }},
-                    {{ num: "03", name: "Etiopathogenesis", marks: "1.5 Marks" }},
-                    {{ num: "04", name: "Clinical Presentation & Signs", marks: "2.5 Marks" }},
-                    {{ num: "05", name: "Diagnostic Workup & Staging", marks: "2.0 Marks" }},
-                    {{ num: "06", name: "Operative Steps & Technique", marks: "3.0 Marks" }},
-                    {{ num: "07", name: "Complications & Viva Pearls", marks: "1.5 Marks" }}
-                ]
-            }},
-            medicine: {{
-                desc: "General Medicine 15-mark essay structure: diagnostic criteria matrices (Duke/Jones), bedside physical examination signs, and emergency pharmacotherapy.",
-                steps: [
-                    {{ num: "01", name: "Definition & Etiology", marks: "2.0 Marks" }},
-                    {{ num: "02", name: "Pathophysiology & Hemodynamics", marks: "2.5 Marks" }},
-                    {{ num: "03", name: "Clinical Signs & Stages", marks: "2.5 Marks" }},
-                    {{ num: "04", name: "Diagnostic Criteria & Labs", marks: "2.5 Marks" }},
-                    {{ num: "05", name: "Emergency Pharmacotherapy", marks: "3.0 Marks" }},
-                    {{ num: "06", name: "Supportive Care & Monitoring", marks: "1.5 Marks" }},
-                    {{ num: "07", name: "Prognosis & Chairside Pearls", marks: "1.0 Mark" }}
-                ]
-            }},
-            pathology: {{
-                desc: "Oral Pathology 15-mark essay structure: WHO histological classification, microscopic pathognomonics, Broders grading, and microscopic spotter features.",
-                steps: [
-                    {{ num: "01", name: "Definition & WHO Classification", marks: "2.0 Marks" }},
-                    {{ num: "02", name: "Histopathogenesis & Origins", marks: "2.0 Marks" }},
-                    {{ num: "03", name: "Clinical & Radiographic Features", marks: "2.5 Marks" }},
-                    {{ num: "04", name: "Microscopic H&E Criteria", marks: "3.5 Marks" }},
-                    {{ num: "05", name: "Histological Grading (Broders)", marks: "2.0 Marks" }},
-                    {{ num: "06", name: "Differential Diagnosis Table", marks: "2.0 Marks" }},
-                    {{ num: "07", name: "Must-Draw Schematics & Pearls", marks: "1.0 Mark" }}
-                ]
-            }}
-        }};
-
-        function switchRubric(paper) {{
-            document.querySelectorAll('.rubric-tab-btn').forEach(b => b.classList.remove('active'));
-            const activeBtn = document.getElementById(`rubricTabBtn-${{paper}}`);
-            if (activeBtn) activeBtn.classList.add('active');
-
-            const model = RUBRIC_MODELS[paper];
-            if (!model) return;
-
-            const descEl = document.getElementById('rubricDescText');
-            if (descEl) descEl.textContent = model.desc;
-
-            const grid = document.getElementById('rubricGridContainer');
-            if (grid) {{
-                grid.innerHTML = model.steps.map(s => `
-                    <div class="rubric-step-box">
-                        <span class="rubric-step-num">Step ${{s.num}}</span>
-                        <span class="rubric-step-name">${{s.name}}</span>
-                        <span class="rubric-step-marks">${{s.marks}} Allocated</span>
-                    </div>
-                `).join('');
-            }}
+        function switchRubric(key) {{
+            const s = SUBJECTS[key];
+            if (!s) return;
+            document.querySelectorAll('.rubric-tab-btn').forEach(b => b.classList.toggle('active', b.id === `rubricTabBtn-${{key}}`));
+            document.getElementById('rubricGridContainer').innerHTML = s.scheme.map((p, i) => `
+                <div class="rubric-step-box">
+                    <span class="rubric-step-num">${{i + 1}}. ${{escHtml(p.marks)}}</span>
+                    <span class="rubric-step-name">${{escHtml(p.part)}}</span>
+                    <span class="rubric-step-look">${{escHtml(p.look)}}</span>
+                </div>`).join('');
         }}
 
         function toggleLabModal(defaultTab = 'rubric') {{
@@ -4461,7 +3682,7 @@ html_content = f"""<!DOCTYPE html>
             if (rubricView) rubricView.style.display = tab === 'rubric' ? 'block' : 'none';
 
             if (tab === 'rubric') {{
-                switchRubric('surgery');
+                switchRubric(Object.keys(SUBJECTS).find(k => String(SUBJECTS[k].year) === activeYear));
             }}
         }}
 
@@ -4481,32 +3702,23 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         function onHubSearchFocus() {{
-            const input = document.getElementById('hubSearchInput');
-            if (input && input.value.trim().length > 0) {{
-                onHubSearchInput(input.value);
-            }} else {{
-                renderHubSearchResults(ALL_TOPICS.slice(0, 8), '');
-            }}
+            onHubSearchInput(document.getElementById('hubSearchInput').value);
         }}
 
+        const TOOL_NAMES = {{ audio: 'Voice Walk', simulator: 'Exam Simulator', spotters: 'Spotters', flashcards: 'Flashcards', notes: 'Master Notes PDF' }};
+
         function onHubSearchInput(query) {{
-            const q = query.toLowerCase().trim();
-            const clearBtn = document.getElementById('hubSearchClear');
-            const resultsBox = document.getElementById('hubSearchResults');
-            if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none';
-
-            if (!q) {{
-                renderHubSearchResults(ALL_TOPICS.slice(0, 8), '');
-                return;
+            if (!window.HUB_TOPICS) {{ withTopics(() => onHubSearchInput(query)); return; }}
+            if (!allTopics) {{
+                allTopics = Object.keys(SUBJECTS).flatMap(key => topicsOf(key).map(t => ({{ ...t, find: `${{t.title}} ${{t.category}} ${{SUBJECTS[key].full}}`.toLowerCase() }})));
+                Object.entries(TOOL_NAMES).forEach(([tool, name]) => Object.entries(SUBJECTS).forEach(([key, s]) =>
+                    allTopics.push({{ title: `${{s.name}}: ${{name}}`, category: 'Study tools', url: `${{s.url}}#/${{tool}}`, key: 'tools', find: `${{name}} ${{s.full}}`.toLowerCase() }})));
             }}
-
-            const filtered = ALL_TOPICS.filter(t =>
-                t.title.toLowerCase().includes(q) ||
-                (t.category && t.category.toLowerCase().includes(q)) ||
-                (t.sub && t.sub.toLowerCase().includes(q)) ||
-                (t.tag && t.tag.toLowerCase().includes(q))
-            );
-            renderHubSearchResults(filtered, q);
+            const words = query.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+            const clearBtn = document.getElementById('hubSearchClear');
+            if (clearBtn) clearBtn.style.display = words.length ? 'inline-block' : 'none';
+            renderHubSearchResults(words.length ? allTopics.filter(t => words.every(w => t.find.includes(w)))
+                : Object.keys(SUBJECTS).filter(k => String(SUBJECTS[k].year) === activeYear).flatMap(k => topicsOf(k).slice(0, 2)));
         }}
 
         function clearHubSearch() {{
@@ -4521,59 +3733,41 @@ html_content = f"""<!DOCTYPE html>
             if (resultsBox) resultsBox.style.display = 'none';
         }}
 
-        function renderHubSearchResults(list, query) {{
+        function renderHubSearchResults(list) {{
             const box = document.getElementById('hubSearchResults');
             if (!box) return;
 
             if (list.length === 0) {{
-                box.innerHTML = '<div style="padding:14px; text-align:center; color:var(--text-muted); font-size:0.84rem;">No matching curriculum essays or tools found.</div>';
+                box.innerHTML = '<div style="padding:14px; text-align:center; color:var(--text-muted); font-size:0.84rem;">No topic matches. Try one main word, such as a disease or a name.</div>';
                 box.style.display = 'flex';
                 return;
             }}
 
-            // Group by category / type
-            const groups = {{
-                'surgery': {{ label: 'General Surgery Curriculum (Year III)', items: [] }},
-                'medicine': {{ label: 'General Medicine Curriculum (Year III)', items: [] }},
-                'pathology': {{ label: 'Oral Pathology Curriculum (Year III)', items: [] }},
-                'spotters': {{ label: 'Microscopic & Surgical Spotters', items: [] }},
-                'flashcards': {{ label: 'Active Recall Flashcards', items: [] }},
-                'schematics': {{ label: 'Schematics & Algorithms', items: [] }}
-            }};
-            const groupOrder = ['surgery', 'medicine', 'pathology'];
-            YEAR4_SEARCH_GROUPS.forEach(g => {{
-                groups[g.key] = {{ label: g.label, items: [] }};
-                groupOrder.push(g.key);
-            }});
-            groupOrder.push('spotters', 'flashcards', 'schematics');
-
-            list.forEach(item => {{
-                if (item.type === 'spotters') groups['spotters'].items.push(item);
-                else if (item.type === 'flashcards') groups['flashcards'].items.push(item);
-                else if (item.type === 'schematics') groups['schematics'].items.push(item);
-                else if (groups[item.paper]) groups[item.paper].items.push(item);
-            }});
-
+            const groups = {{}};
+            list.forEach(t => (groups[t.key] = groups[t.key] || []).push(t));
             let html = '';
-            for (const key of groupOrder) {{
-                const g = groups[key];
-                if (g.items.length > 0) {{
-                    html += `
-                        <div class="hub-search-group">
-                            <div class="hub-search-group-title">${{g.label}}</div>
-                            ${{g.items.slice(0, 6).map(it => `
-                                <a href="${{it.url}}" target="_blank" class="hub-search-item" onclick="document.getElementById('hubSearchResults').style.display='none'">
-                                    <span class="hub-search-item-title">${{it.title}}</span>
-                                    <span class="hub-search-item-tag">${{it.tag}}</span>
-                                </a>
-                            `).join('')}}
-                        </div>
-                    `;
-                }}
-            }}
+            Object.entries(groups).forEach(([key, items]) => {{
+                const s = SUBJECTS[key];
+                html += `<div class="hub-search-group"><div class="hub-search-group-title">${{s ? escHtml(s.name) + ' (' + items.length + ')' : 'Study tools'}}</div>` +
+                    items.slice(0, 6).map(t => `<a href="${{t.url}}" target="_blank" rel="noopener" class="hub-search-item" onclick="document.getElementById('hubSearchResults').style.display='none'">
+                        <span class="hub-search-item-title">${{escHtml(t.title)}}</span><span class="hub-search-item-tag">${{escHtml(t.category)}}</span></a>`).join('') +
+                    (s && items.length > 6 ? `<button type="button" class="hub-search-more" onclick="showAllMatches('${{key}}')">See all ${{items.length}} in ${{escHtml(s.name)}}</button>` : '') + '</div>';
+            }});
 
             box.innerHTML = html;
             box.style.display = 'flex';
+        }}
+
+        /* Opens the subject's topic panel already filtered by the search words. */
+        function showAllMatches(key) {{
+            const words = document.getElementById('hubSearchInput').value.trim();
+            document.getElementById('hubSearchResults').style.display = 'none';
+            closeMobileSearch();
+            window.applyHubYear(SUBJECTS[key].year);
+            openTopicPanel(key, document.querySelector(`#${{key}} .btn-view-all-topics`));
+            const input = document.getElementById('topicPanelFilter');
+            input.value = words;
+            onFilterTopicPanel(words);
         }}
 
         // Close search results when clicking outside
@@ -4593,7 +3787,9 @@ html_content = f"""<!DOCTYPE html>
                 if (isTopicPanelOpen()) closeTopicPanel();
                 const labModal = document.getElementById('labModal');
                 if (labModal && labModal.classList.contains('open')) toggleLabModal();
-                clearHubSearch();
+                if (document.activeElement && document.activeElement.id === 'hubSearchInput') {{ clearHubSearch(); document.activeElement.blur(); }}
+                closeBreakdowns();
+                closeHubOverflow();
                 closeTimerPopover();
             }}
         }});
@@ -4606,6 +3802,10 @@ html_content = f"""<!DOCTYPE html>
             if (!tab3 || !tab4 || !p3 || !p4) return;
             const applyYear = (yr, writeHash) => {{
                 const is4 = String(yr) === '4';
+                activeYear = is4 ? '4' : '3';
+                document.querySelectorAll('.progress-strip-container').forEach(s => {{ s.hidden = s.dataset.year !== activeYear; }});
+                document.querySelectorAll('.tool-tile').forEach(b => b.setAttribute('aria-expanded', 'false'));
+                document.getElementById('toolPicker').hidden = true;
                 tab3.setAttribute('aria-selected', String(!is4));
                 tab4.setAttribute('aria-selected', String(is4));
                 tab3.tabIndex = is4 ? -1 : 0;
@@ -4617,6 +3817,7 @@ html_content = f"""<!DOCTYPE html>
                     try {{ history.replaceState(null, '', is4 ? '#/year/4' : '#/year/3'); }} catch(e) {{}}
                 }}
             }};
+            window.applyHubYear = yr => applyYear(yr, true);
             const resolveYear = () => {{
                 const h = (location.hash || '').trim();
                 if (h === '#/year/4') return '4';
@@ -4642,12 +3843,15 @@ html_content = f"""<!DOCTYPE html>
             applyYear(resolveYear(), false);
         }})();
     </script>
-    <script src="portal-core/core-engine.js"></script>
+    <script src="hub-topics.js?v={topics_version}" id="hubTopicsScript" defer></script>
+    <script src="portal-core/core-engine.js?v={hub_version}" defer></script>
 </body>
 </html>
 """
 
-with open(INDEX_PATH, "w", encoding="utf-8") as f:
+with open(os.path.join(HUB_DIR, "favicon.svg"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(icon(VAULT, "vault") + "\n")
+with open(INDEX_PATH, "w", encoding="utf-8", newline="\n") as f:
     f.write(html_content)
 
-print(f"Successfully generated clean, unified BDS Clinical Vault Hub -> {INDEX_PATH}")
+print(f"Hub written: {INDEX_PATH}")

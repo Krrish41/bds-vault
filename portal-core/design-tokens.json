@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "BDS Clinical Vault Ecosystem Design Tokens",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "neutrals": {
     "bg-base": "#090a12",
     "bg-surface": "#101322",
@@ -54,7 +54,85 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #042f2e 60%, #0d9488 100%)",
       "pdfName": "General_Surgery_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/general-surgery/",
-      "topicCountExpected": 24
+      "topicCountExpected": 24,
+      "icon": "<svg viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"{gid}\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#0f766e\"/><stop offset=\"100%\" stop-color=\"#042f2e\"/></linearGradient></defs><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#{gid})\" stroke=\"rgba(255,255,255,0.20)\" stroke-width=\"16\"/><g fill=\"none\" stroke=\"#f8fafc\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M128 384 L244 268\" stroke-width=\"28\"/><line x1=\"148\" y1=\"336\" x2=\"164\" y2=\"352\" stroke=\"#5eead4\" stroke-width=\"10\"/><line x1=\"172\" y1=\"312\" x2=\"188\" y2=\"328\" stroke=\"#5eead4\" stroke-width=\"10\"/><line x1=\"196\" y1=\"288\" x2=\"212\" y2=\"304\" stroke=\"#5eead4\" stroke-width=\"10\"/><path d=\"M236 276 L252 260\" stroke=\"#f8fafc\" stroke-width=\"34\"/><path d=\"M244 268 L384 128 C416 148 400 200 364 236 C324 276 276 280 244 268 Z\" fill=\"#5eead4\" fill-opacity=\"0.25\" stroke=\"#ffffff\" stroke-width=\"24\"/><line x1=\"272\" y1=\"240\" x2=\"324\" y2=\"188\" stroke=\"#5eead4\" stroke-width=\"12\"/></g></svg>",
+      "accentInkDark": "#2dd4bf",
+      "accentInkLight": "#0f766e",
+      "progressGradient": "linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%)",
+      "specialty": "Clinical Surgical Oncology & Trauma",
+      "description": "Surgical anatomy, wound healing, shock resuscitation, Parkland burns formula, cervical triangles, and thyroid oncology monographs.",
+      "sources": [
+        {
+          "code": "RSN Notes",
+          "title": "Class lecture notes, General Surgery",
+          "authors": "",
+          "pages": "Page numbers are pages of the notes."
+        },
+        {
+          "code": "TGN Notes",
+          "title": "Class lecture notes, thyroid gland",
+          "authors": "",
+          "pages": ""
+        },
+        {
+          "code": "NSN Notes",
+          "title": "Class lecture notes, neck swellings",
+          "authors": "",
+          "pages": ""
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definition, Classification & Epidemiology",
+          "marks": "1.5 Marks",
+          "look": "Formal clinical definition, subtypes, incidence & peak demographics"
+        },
+        {
+          "part": "Surgical Anatomy & Applied Embryology",
+          "marks": "2 Marks",
+          "look": "Fascial compartments, landmarks, triangle boundaries & embryonic remnants"
+        },
+        {
+          "part": "Etiopathogenesis & Microbiology",
+          "marks": "1.5 Marks",
+          "look": "Cellular injury mechanism, causative organisms, toxins & molecular triggers"
+        },
+        {
+          "part": "Clinical Presentation & Named Physical Signs",
+          "marks": "2 Marks",
+          "look": "Chronological symptoms, inspection, palpation (temperature, transillumination, movement)"
+        },
+        {
+          "part": "Structured Differential Diagnosis Table",
+          "marks": "1 Mark",
+          "look": "Structured comparative table contrasting close surgical conditions"
+        },
+        {
+          "part": "Diagnostic Workup & Staging Protocols",
+          "marks": "1.5 Marks",
+          "look": "Gold-standard investigations (Biopsy/FNAC, CT/MRI, ultrasound & staging classifications)"
+        },
+        {
+          "part": "Resuscitation & Preoperative Optimization Bundle",
+          "marks": "1 Mark",
+          "look": "ATLS ABCDE, fluid resuscitation, cross-matching, prophylactic antibiotics & glycemic control"
+        },
+        {
+          "part": "Surgical Technique & Dissection Landmarks",
+          "marks": "2.5 Marks",
+          "look": "Position, incision, exposure steps, neurovascular preservation & anatomical closure"
+        },
+        {
+          "part": "Complications Management (Immediate, Early, Late)",
+          "marks": "1 Mark",
+          "look": "Post-op hemorrhage, airway compromise, wound infection, nerve palsy & definitive remedies"
+        },
+        {
+          "part": "Viva Pearls & Must-Draw Schematics",
+          "marks": "1 Mark",
+          "look": "Examiner cross-examination points, high-yield numbers & clear labeled diagram outlines"
+        }
+      ]
     },
     "medicine": {
       "name": "General Medicine Pro",
@@ -63,10 +141,10 @@
       "paperId": "paper2",
       "year": 3,
       "accentPrimary": "#6366f1",
-      "accentPrimaryDark": "#0369a1",
-      "accentBtnBg": "#0369a1",
-      "accentBtnHover": "#0284c7",
-      "accentBtnBorder": "rgba(56, 189, 248, 0.55)",
+      "accentPrimaryDark": "#4338ca",
+      "accentBtnBg": "#4f46e5",
+      "accentBtnHover": "#4338ca",
+      "accentBtnBorder": "rgba(99, 102, 241, 0.55)",
       "accentLight": "rgba(99, 102, 241, 0.12)",
       "accentGlow": "rgba(99, 102, 241, 0.16)",
       "accentText": "#c7d2fe",
@@ -74,7 +152,65 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #1e1b4b 60%, #4338ca 100%)",
       "pdfName": "General_Medicine_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/General-Medicine/",
-      "topicCountExpected": 21
+      "topicCountExpected": 21,
+      "icon": "<svg viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"{gid}\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#1e3a8a\"/><stop offset=\"100%\" stop-color=\"#0f172a\"/></linearGradient></defs><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#{gid})\" stroke=\"rgba(255,255,255,0.20)\" stroke-width=\"16\"/><g fill=\"none\" stroke=\"#f8fafc\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"26\"><circle cx=\"180\" cy=\"130\" r=\"14\" fill=\"#93c5fd\" stroke=\"none\"/><circle cx=\"332\" cy=\"130\" r=\"14\" fill=\"#93c5fd\" stroke=\"none\"/><path d=\"M180 144 V180 C180 220 220 250 256 250 C292 250 332 220 332 180 V144\"/><path d=\"M256 250 V290 C256 360 190 390 190 340 C190 290 290 300 290 370 C290 410 320 410 336 410\"/><circle cx=\"356\" cy=\"410\" r=\"30\" fill=\"#93c5fd\" fill-opacity=\"0.25\" stroke=\"#ffffff\" stroke-width=\"24\"/><circle cx=\"356\" cy=\"410\" r=\"12\" fill=\"#38bdf8\" stroke=\"none\"/></g></svg>",
+      "accentInkDark": "#a5b4fc",
+      "accentInkLight": "#3730a3",
+      "progressGradient": "linear-gradient(90deg, #4f46e5 0%, #6366f1 50%, #10b981 100%)",
+      "specialty": "Internal Medicine & Therapeutics",
+      "description": "Internal medicine diagnostics: modified Duke criteria for IE, Jones criteria, viral hepatitis, diabetic ketoacidosis, and chairside pharmacotherapy.",
+      "sources": [
+        {
+          "code": "",
+          "title": "Davidson's Principles and Practice of Medicine",
+          "authors": "",
+          "pages": ""
+        },
+        {
+          "code": "",
+          "title": "Harrison's Principles of Internal Medicine",
+          "authors": "",
+          "pages": ""
+        },
+        {
+          "code": "",
+          "title": "Chugh, Clinical Medicine",
+          "authors": "",
+          "pages": ""
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definition & Classification",
+          "marks": "2 Marks",
+          "look": "Standard WHO/Harrison definition, clear etiological/clinical classification table with subtypes and epidemiology."
+        },
+        {
+          "part": "Pathogenesis & Applied Physiology",
+          "marks": "3 Marks",
+          "look": "Clear sequential hemodynamic or biochemical cascade, molecular triggers, and Layman's explanation box."
+        },
+        {
+          "part": "Clinical Presentation & Physical Signs",
+          "marks": "3 Marks",
+          "look": "Detailed systemic examination (Inspection, Palpation, Percussion, Auscultation) and named bedside clinical signs."
+        },
+        {
+          "part": "Diagnostic Workup & Criteria",
+          "marks": "2 Marks",
+          "look": "Specific criteria sets (Duke, Jones, ADA, Child-Pugh), laboratory investigations, imaging, and biopsy/culture protocols."
+        },
+        {
+          "part": "Comprehensive Management & Dental Precautions",
+          "marks": "3 Marks",
+          "look": "Emergency resuscitation (ABCs), first-line drug classes with generic names, exact dosages, and dental considerations (prophylaxis, bleeding cutoffs)."
+        },
+        {
+          "part": "Must-Draw Diagrams & Flowcharts",
+          "marks": "2 Marks",
+          "look": "Neat, labeled clinical algorithm, anatomical schematic, or biochemical flowchart."
+        }
+      ]
     },
     "pathology": {
       "name": "Oral Pathology Pro",
@@ -95,7 +231,60 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #3b0764 60%, #6b21a8 100%)",
       "pdfName": "Oral_Pathology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/Oral-Pathology/",
-      "topicCountExpected": 21
+      "topicCountExpected": 21,
+      "icon": "<svg viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"{gid}\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#581c87\"/><stop offset=\"100%\" stop-color=\"#1e102d\"/></linearGradient></defs><rect width=\"512\" height=\"512\" rx=\"112\" fill=\"url(#{gid})\" stroke=\"rgba(255,255,255,0.20)\" stroke-width=\"16\"/><g fill=\"none\" stroke=\"#f8fafc\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"24\"><path d=\"M140 420 H372\" stroke-width=\"28\"/><path d=\"M290 420 C290 340 370 330 370 230 C370 170 320 150 280 150\"/><path d=\"M190 310 H310\" stroke-width=\"26\" stroke=\"#c084fc\"/><path d=\"M280 150 L200 230\" stroke-width=\"32\" stroke=\"#ffffff\"/><circle cx=\"196\" cy=\"234\" r=\"16\" fill=\"#c084fc\" stroke=\"#ffffff\" stroke-width=\"18\"/></g></svg>",
+      "accentInkDark": "#d8b4fe",
+      "accentInkLight": "#6b21a8",
+      "progressGradient": "linear-gradient(90deg, #c026d3 0%, #d946ef 50%, #10b981 100%)",
+      "specialty": "Maxillofacial Pathology & Oncology",
+      "description": "Microscopic H&E criteria, Vickers-Gorlin sign, Broders grading for OSCC, odontogenic cysts (OKC/KCOT), ameloblastoma variants, and caries histopathology.",
+      "sources": [
+        {
+          "code": "",
+          "title": "Shafer's Textbook of Oral Pathology",
+          "authors": "",
+          "pages": ""
+        },
+        {
+          "code": "",
+          "title": "Neville, Oral and Maxillofacial Pathology",
+          "authors": "",
+          "pages": ""
+        },
+        {
+          "code": "",
+          "title": "Cawson's Essentials of Oral Pathology and Oral Medicine",
+          "authors": "",
+          "pages": ""
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definition, Origin & WHO Classification",
+          "marks": "2 Marks",
+          "look": "The definition, the cell or tissue of origin, and where the lesion sits in the WHO classification."
+        },
+        {
+          "part": "Aetiology & Pathogenesis",
+          "marks": "3 Marks",
+          "look": "Cause, risk factors and the sequence of changes, with the genes or organisms named where they are known."
+        },
+        {
+          "part": "Clinical & Radiographic Features",
+          "marks": "3 Marks",
+          "look": "Age, sex, site, signs and symptoms, then the radiographic appearance."
+        },
+        {
+          "part": "Histopathology",
+          "marks": "4 Marks",
+          "look": "Architecture, cells, the diagnostic microscopic signs by name, and special stains or immunofluorescence where used."
+        },
+        {
+          "part": "Differential Diagnosis, Management & Prognosis",
+          "marks": "3 Marks",
+          "look": "Closest look-alikes and how to separate them, treatment, recurrence and follow-up."
+        }
+      ]
     },
     "prosthodontics": {
       "name": "Prosthodontics Pro",
@@ -115,7 +304,59 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #082f49 60%, #0284c7 100%)",
       "pdfName": "Prosthodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/prosthodontics/",
-      "topicCountExpected": 266
+      "topicCountExpected": 266,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#082f49\" stroke=\"#38bdf8\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><path d=\"M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"12\" y1=\"34\" x2=\"52\" y2=\"34\" stroke=\"#f8fafc\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><circle cx=\"32\" cy=\"16\" r=\"3.5\" fill=\"#f8fafc\"/></svg>",
+      "accentInkDark": "#7dd3fc",
+      "accentInkLight": "#075985",
+      "progressGradient": "linear-gradient(90deg, #0369a1 0%, #38bdf8 50%, #2dd4bf 100%)",
+      "specialty": "Complete, Partial & Implant Prostheses",
+      "description": "Complete denture impressions and jaw relations, Kennedy classification and RPD design, crown and bridge preparation, implants, and maxillofacial prostheses.",
+      "sources": [
+        {
+          "code": "TPR",
+          "title": "Textbook of Prosthodontics, 2nd edition",
+          "authors": "V Rangarajan, TV Padmanabhan",
+          "pages": "Pages are those of the e-book edition, so a printed copy will differ. Use the chapter name to find the place."
+        },
+        {
+          "code": "TP2",
+          "title": "Textbook of Prosthodontics",
+          "authors": "Deepak Nallaswamy",
+          "pages": "Printed page = page shown minus 20."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definitions & Terminology",
+          "marks": "2 Marks",
+          "look": "Textbook or GPT definitions word for word."
+        },
+        {
+          "part": "Classifications",
+          "marks": "3 Marks",
+          "look": "Each classification with its author and every class described."
+        },
+        {
+          "part": "Anatomy & Governing Principles",
+          "marks": "3 Marks",
+          "look": "Every landmark as what it is, then why it matters for support, retention, stability or seal."
+        },
+        {
+          "part": "Clinical & Laboratory Steps, Materials",
+          "marks": "3 Marks",
+          "look": "Steps in the correct order, with the material, its properties and any time or temperature."
+        },
+        {
+          "part": "Comparisons, Errors & Numbers",
+          "marks": "2 Marks",
+          "look": "Differences in a table, common faults with cause and correction, and exact values."
+        },
+        {
+          "part": "Labelled Diagram",
+          "marks": "2 Marks",
+          "look": "A neat, labelled line drawing of the main structure, step or component."
+        }
+      ]
     },
     "omfs": {
       "name": "Oral and Maxillofacial Surgery Pro",
@@ -135,7 +376,53 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #451a03 60%, #b45309 100%)",
       "pdfName": "Oral_Surgery_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/oral-surgery/",
-      "topicCountExpected": 480
+      "topicCountExpected": 480,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#451a03\" stroke=\"#f59e0b\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><path d=\"M18 46 L36 28 L42 18 L46 22 L38 30 L20 48 Z\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18 22 H28 M23 17 V27\" stroke=\"#f8fafc\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"34\" y1=\"26\" x2=\"40\" y2=\"32\" stroke=\"#f8fafc\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+      "accentInkDark": "#fbbf24",
+      "accentInkLight": "#92400e",
+      "progressGradient": "linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fb7185 100%)",
+      "specialty": "Exodontia, Trauma & Jaw Surgery",
+      "description": "Local and general anaesthesia, exodontia and impactions, space infections, jaw fractures, TMJ ankylosis, orthognathic surgery, and medical emergencies.",
+      "sources": [
+        {
+          "code": "OMS",
+          "title": "Textbook of Oral and Maxillofacial Surgery, 4th edition (2016)",
+          "authors": "Neelima Anil Malik",
+          "pages": "Printed page = page shown minus 18."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definition & Classification",
+          "marks": "3 Marks",
+          "look": "The textbook definition, then every class or type with its author."
+        },
+        {
+          "part": "Cause, Anatomy & Mechanism",
+          "marks": "3 Marks",
+          "look": "Aetiology, the surgical anatomy that matters, and how the condition or drug acts."
+        },
+        {
+          "part": "Clinical Features & Investigations",
+          "marks": "3 Marks",
+          "look": "Signs and symptoms, the imaging or tests to ask for, and what each one shows."
+        },
+        {
+          "part": "Management or Technique",
+          "marks": "3 Marks",
+          "look": "Steps in order with instruments, landmarks and exact drug doses."
+        },
+        {
+          "part": "Complications & Prevention",
+          "marks": "2 Marks",
+          "look": "Each complication with its cause, prevention and management."
+        },
+        {
+          "part": "Labelled Diagram",
+          "marks": "1 Mark",
+          "look": "One neat, labelled drawing that supports the answer."
+        }
+      ]
     },
     "perio": {
       "name": "Periodontology Pro",
@@ -155,7 +442,59 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #083344 60%, #0e7490 100%)",
       "pdfName": "Periodontology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/periodontology/",
-      "topicCountExpected": 308
+      "topicCountExpected": 308,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#083344\" stroke=\"#06b6d4\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><path d=\"M22 18 C22 14 26 14 32 16 C38 14 42 14 42 18 C42 26 40 31 38 36 L36 48 L32 40 L28 48 L26 36 C24 31 22 26 22 18 Z\" fill=\"none\" stroke=\"#06b6d4\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M14 33 Q23 27 32 33 Q41 39 50 33\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "accentInkDark": "#67e8f9",
+      "accentInkLight": "#155e75",
+      "progressGradient": "linear-gradient(90deg, #0e7490 0%, #06b6d4 50%, #34d399 100%)",
+      "specialty": "Periodontium, Pockets & Regeneration",
+      "description": "Gingiva and periodontium in health, plaque and calculus, pocket and bone loss patterns, indices, scaling and root planing, flap surgery, and regeneration.",
+      "sources": [
+        {
+          "code": "CCP",
+          "title": "Carranza's Clinical Periodontology, 10th edition",
+          "authors": "Newman, Takei, Klokkevold, Carranza",
+          "pages": "Printed page = page shown minus 40."
+        },
+        {
+          "code": "ECP",
+          "title": "Essentials of Clinical Periodontology and Periodontics, 5th edition",
+          "authors": "Shantipriya Reddy",
+          "pages": "Printed page = page shown minus 26."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definitions",
+          "marks": "2 Marks",
+          "look": "The textbook definition word for word, with its author."
+        },
+        {
+          "part": "Classifications",
+          "marks": "3 Marks",
+          "look": "Each classification with its author and every class described."
+        },
+        {
+          "part": "Anatomy, Histology or Pathogenesis",
+          "marks": "4 Marks",
+          "look": "Structure, cells, fibers, mediators or sequence of events, whichever the topic asks for."
+        },
+        {
+          "part": "Clinical Features, Technique & Management",
+          "marks": "2 Marks",
+          "look": "What is seen or measured, then treatment steps in order with instruments or drugs."
+        },
+        {
+          "part": "Comparisons & Numbers",
+          "marks": "2 Marks",
+          "look": "Differences in a table, and exact widths, depths, doses or times."
+        },
+        {
+          "part": "Labelled Diagram",
+          "marks": "2 Marks",
+          "look": "A neat, labelled drawing of the structure, defect or technique."
+        }
+      ]
     },
     "ortho": {
       "name": "Orthodontics Pro",
@@ -175,7 +514,48 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #2e1065 60%, #6d28d9 100%)",
       "pdfName": "Orthodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/orthodontics/",
-      "topicCountExpected": 115
+      "topicCountExpected": 115,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#2e1065\" stroke=\"#8b5cf6\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><rect x=\"14\" y=\"22\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"3\"/><rect x=\"38\" y=\"22\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"3\"/><line x1=\"10\" y1=\"28\" x2=\"54\" y2=\"28\" stroke=\"#f8fafc\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M14 44 C22 50 42 50 50 44\" fill=\"none\" stroke=\"#8b5cf6\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "accentInkDark": "#c4b5fd",
+      "accentInkLight": "#5b21b6",
+      "progressGradient": "linear-gradient(90deg, #6d28d9 0%, #8b5cf6 50%, #ec4899 100%)",
+      "specialty": "Growth, Cephalometrics & Appliances",
+      "description": "Growth and development, Angle's classification, cephalometric analysis, anchorage and tooth movement, and removable, functional, and fixed appliances.",
+      "sources": [
+        {
+          "code": "OAS",
+          "title": "Orthodontics: The Art and Science, 3rd edition",
+          "authors": "SI Bhalajhi",
+          "pages": "Printed page = page shown minus 18."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definitions & Terms",
+          "marks": "2 Marks",
+          "look": "The textbook definition word for word."
+        },
+        {
+          "part": "Classifications With Authors",
+          "marks": "3 Marks",
+          "look": "Every system named with its author, each class described."
+        },
+        {
+          "part": "Principles, Landmarks & Clinical Features",
+          "marks": "4 Marks",
+          "look": "The mechanism, landmark, appliance part or clinical feature stated precisely, with numbers."
+        },
+        {
+          "part": "Comparison Tables",
+          "marks": "3 Marks",
+          "look": "Differences set out in a table with matching rows."
+        },
+        {
+          "part": "Diagrams & Numbers",
+          "marks": "3 Marks",
+          "look": "Labelled diagrams and exact values: angles, forces, distances and ages."
+        }
+      ]
     },
     "omr": {
       "name": "Oral Medicine and Radiology Pro",
@@ -195,7 +575,54 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #172554 60%, #1d4ed8 100%)",
       "pdfName": "Oral_Medicine_and_Radiology_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/oral-medicine-radiology/",
-      "topicCountExpected": 971
+      "topicCountExpected": 971,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#172554\" stroke=\"#3b82f6\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><path d=\"M16 24 V16 H24 M40 16 H48 V24 M48 40 V48 H40 M24 48 H16 V40\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"none\" stroke=\"#f8fafc\" stroke-width=\"2.5\"/><line x1=\"32\" y1=\"20\" x2=\"32\" y2=\"44\" stroke=\"#3b82f6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"32\" x2=\"44\" y2=\"32\" stroke=\"#3b82f6\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>",
+      "accentInkDark": "#93c5fd",
+      "accentInkLight": "#1e40af",
+      "progressGradient": "linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #22d3ee 100%)",
+      "specialty": "Oral Diagnosis & Dental Imaging",
+      "description": "Case history, ulcers and white lesions, orofacial pain, salivary gland and systemic disease, radiation physics, projections, and radiographic interpretation.",
+      "sources": [
+        {
+          "code": "TOM",
+          "title": "Textbook of Oral Medicine, 3rd edition",
+          "authors": "Anil Govindrao Ghom, Savita Anil Ghom",
+          "pages": "Printed page = page shown minus 24 (minus 25 in chapters 1 to 5, minus 23 from chapter 37)."
+        },
+        {
+          "code": "DMR",
+          "title": "Textbook of Dental and Maxillofacial Radiology, 2nd edition",
+          "authors": "Freny R Karjodkar",
+          "pages": "Printed page = page shown minus 16."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definition",
+          "marks": "2 Marks",
+          "look": "The textbook definition, with units or criteria where they apply."
+        },
+        {
+          "part": "Classification or Aetiology",
+          "marks": "3 Marks",
+          "look": "Every type named and described, or every cause grouped."
+        },
+        {
+          "part": "Clinical & Radiographic Features, or Mechanism",
+          "marks": "4 Marks",
+          "look": "For a disease: signs, symptoms and appearance. For radiology: the mechanism step by step with numbers."
+        },
+        {
+          "part": "Differential Diagnosis & Investigations",
+          "marks": "3 Marks",
+          "look": "Close look-alikes in a table, and the test that separates them."
+        },
+        {
+          "part": "Management, Diagram & Numbers",
+          "marks": "3 Marks",
+          "look": "Treatment with exact doses or safety limits, and one labelled diagram."
+        }
+      ]
     },
     "pedo": {
       "name": "Pedodontics Pro",
@@ -215,7 +642,72 @@
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #4c0519 60%, #be123c 100%)",
       "pdfName": "Pedodontics_Master_Notes.pdf",
       "liveUrl": "https://krrish41.github.io/pedodontics/",
-      "topicCountExpected": 450
+      "topicCountExpected": 450,
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#4c0519\" stroke=\"#f43f5e\" stroke-opacity=\"0.45\" stroke-width=\"2\"/><path d=\"M22 25 C22 19 27 18 32 21 C37 18 42 19 42 25 C42 33 39 40 37 47 C36 49 34 49 33 46 L32 41 L31 46 C30 49 28 49 27 47 C25 40 22 33 22 25 Z\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M46 14 V20 M43 17 H49\" stroke=\"#f8fafc\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "accentInkDark": "#fda4af",
+      "accentInkLight": "#9f1239",
+      "progressGradient": "linear-gradient(90deg, #be123c 0%, #f43f5e 50%, #fbbf24 100%)",
+      "specialty": "Child Dentistry & Behaviour Guidance",
+      "description": "Behaviour management, eruption and growth, caries prevention and fluorides, pulp therapy in primary and young teeth, space maintainers, and dental trauma.",
+      "sources": [
+        {
+          "code": "TPD4",
+          "title": "Textbook of Pediatric Dentistry, 4th edition",
+          "authors": "Nikhil Marwah",
+          "pages": "Printed page = page shown minus 36."
+        },
+        {
+          "code": "TOP",
+          "title": "Textbook of Pedodontics",
+          "authors": "Shobha Tandon",
+          "pages": "Printed page = page shown minus 7 (minus 11 from chapter 12.4)."
+        },
+        {
+          "code": "TPD",
+          "title": "Textbook of Pediatric Dentistry, 3rd edition",
+          "authors": "Nikhil Marwah",
+          "pages": "Older edition, cited only where the 4th edition dropped or changed something."
+        },
+        {
+          "code": "AAPD",
+          "title": "American Academy of Pediatric Dentistry guidelines",
+          "authors": "",
+          "pages": "Official guideline, cited by name."
+        },
+        {
+          "code": "IADT",
+          "title": "International Association of Dental Traumatology guidelines",
+          "authors": "",
+          "pages": "Official guideline, cited by name."
+        }
+      ],
+      "markingScheme": [
+        {
+          "part": "Definitions",
+          "marks": "2 Marks",
+          "look": "The definition with its author."
+        },
+        {
+          "part": "Classification",
+          "marks": "2 Marks",
+          "look": "Every type or group, with an example of each."
+        },
+        {
+          "part": "Features, Indications & Contraindications",
+          "marks": "3 Marks",
+          "look": "Clinical and radiographic points, or the indications and contraindications, in a table."
+        },
+        {
+          "part": "Management or Step-by-Step Procedure",
+          "marks": "5 Marks",
+          "look": "Numbered steps with exact materials, concentrations, doses and times, and how the child is managed."
+        },
+        {
+          "part": "Diagram, Comparisons & Numbers",
+          "marks": "3 Marks",
+          "look": "A labelled diagram, a difference table and exact values."
+        }
+      ]
     },
     "vault": {
       "name": "BDS Clinical Vault",
@@ -233,7 +725,10 @@
       "accentContrast": "#042f2e",
       "heroGradient": "linear-gradient(135deg, #090a12 0%, #111827 50%, #1e293b 100%)",
       "liveUrl": "https://krrish41.github.io/bds-vault/",
-      "topicCountExpected": 2656
+      "topicCountExpected": 2656,
+      "accentInkDark": "#5eead4",
+      "accentInkLight": "#115e59",
+      "icon": "<svg viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"{gid}\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0f766e\"/><stop offset=\"1\" stop-color=\"#312e81\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#{gid})\"/><path d=\"M17 22 C17 13 25 11 32 15 C39 11 47 13 47 22 C47 30 44 34 43 41 C42 48 41 53 38 53 C35 53 35.5 43 32 43 C28.5 43 29 53 26 53 C23 53 22 48 21 41 C20 34 17 30 17 22 Z\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"25\" r=\"4.4\" fill=\"#134e4a\"/><path d=\"M30.2 27 L28.4 36.5 H35.6 L33.8 27 Z\" fill=\"#134e4a\"/></svg>"
     }
   }
 }

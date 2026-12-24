@@ -1,5 +1,5 @@
 /**
- * BDS Clinical Vault — Canonical Core Engine (v2.2)
+ * BDS Clinical Vault — Canonical Core Engine (v3.0)
  * Shared PortalSidebar, PortalTopBar, Synchronized Focus Timer, Audio Walk & Navigation
  */
 
@@ -259,12 +259,14 @@
             this.toggleSidebar(false);
             this.closeTimerPopover();
             this.closeTopbarOverflow();
+            this.closeFeedbackModal();
+            this.closeBooks();
           }
           return;
         }
 
-        // Arrow navigation inside topic list (roving tabindex)
-        if (!isEditing && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        // Arrow navigation, only while the topic list has focus (elsewhere arrows scroll the page)
+        if (!isEditing && e.target.closest && e.target.closest('.sidebar-topics-wrapper') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
           const rows = Array.from(document.querySelectorAll('.topic-row:not([style*="display: none"])'));
           if (rows.length === 0) return;
           e.preventDefault();
@@ -405,7 +407,7 @@
               <span>Report Bug / Feedback</span>
             </button>
           </div>
-          <span class="footer-version">BDS Clinical Vault · v2.2.0</span>
+          <span class="footer-version">BDS Clinical Vault · v3.0.0</span>
         </div>
       `;
 
@@ -703,6 +705,144 @@
     },
 
     /* -------------------------------------------------------------
+       TOPIC STORE (full topics are loaded in small files, on demand)
+    ------------------------------------------------------------- */
+    store: null,
+
+    setTopicStore(list, meta) {
+      this.store = { list, size: meta.size, files: meta.files, done: {}, pending: {} };
+    },
+
+    addTopics(part) {
+      if (!this.store) return;
+      Object.keys(part).forEach(i => Object.assign(this.store.list[i], part[i], { _ready: true }));
+    },
+
+    isTopicReady(idx) {
+      return !this.store || !!(this.store.list[idx] && this.store.list[idx]._ready);
+    },
+
+    loadTopicFile(n) {
+      const st = this.store;
+      if (!st || st.done[n]) return Promise.resolve();
+      if (st.pending[n]) return st.pending[n];
+      st.pending[n] = new Promise((resolve, reject) => {
+        const el = document.createElement('script');
+        el.src = st.files[n];
+        el.onload = () => { st.done[n] = true; delete st.pending[n]; resolve(); };
+        el.onerror = () => { delete st.pending[n]; el.remove(); reject(new Error('Topic file did not load')); };
+        document.head.appendChild(el);
+      });
+      return st.pending[n];
+    },
+
+    whenReady(idx, fn) {
+      if (this.isTopicReady(idx)) { fn(); return Promise.resolve(); }
+      return this.loadTopicFile(Math.floor(idx / this.store.size)).then(fn);
+    },
+
+    // Used by a portal's chapter view: shows a placeholder, then calls render() if the reader is still on this topic
+    openWhenReady(idx, main, render, stillHere) {
+      main.innerHTML = '<div class="topic-loading" role="status"><span class="topic-loading-bar"></span><span class="topic-loading-bar"></span><span class="topic-loading-bar short"></span><p>Loading topic…</p></div>';
+      this.whenReady(idx, () => { if (stillHere()) render(); }).catch(() => {
+        if (!stillHere()) return;
+        main.innerHTML = '<div class="topic-loading" role="alert"><p>This topic did not load. Check your connection and try again.</p><button type="button" class="nav-btn nav-btn-primary" id="btnTopicRetry">Try again</button></div>';
+        document.getElementById('btnTopicRetry').onclick = () => this.openWhenReady(idx, main, render, stillHere);
+      });
+    },
+
+    loadAllTopics() {
+      if (!this.store) return Promise.resolve();
+      if (this.store.all) return this.store.all;
+      const files = this.store.files.map((_, n) => n);
+      const worker = () => files.length ? this.loadTopicFile(files.shift()).then(worker) : Promise.resolve();
+      this.store.all = Promise.all([worker(), worker(), worker(), worker()]).catch((e) => { this.store.all = null; throw e; });
+      return this.store.all;
+    },
+
+    /* -------------------------------------------------------------
+       BOOKS (full names behind the source codes)
+    ------------------------------------------------------------- */
+    escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    },
+
+    booksListHtml() {
+      const list = (this.config && this.config.sources) || [];
+      return '<ul class="books-list">' + list.map(s => `
+        <li class="books-item">
+          ${s.code ? `<span class="books-code">${this.escapeHtml(s.code)}</span>` : ''}
+          <span class="books-text"><strong>${this.escapeHtml(s.title)}</strong>${s.authors ? `<span>${this.escapeHtml(s.authors)}</span>` : ''}${s.pages ? `<span class="books-pages">${this.escapeHtml(s.pages)}</span>` : ''}</span>
+        </li>`).join('') + '</ul>';
+    },
+
+    booksHaveCodes() {
+      return ((this.config && this.config.sources) || []).some(s => s.code);
+    },
+
+    booksCardHtml() {
+      if (!this.config || !this.config.sources || !this.config.sources.length) return '';
+      const hint = this.booksHaveCodes()
+        ? 'The codes beside each fact name the book and page, so you can open it and check.'
+        : 'Standard textbooks for this paper.';
+      return `<section class="books-card" data-testid="books-card" aria-label="Books behind these notes">
+        <h2 class="books-heading">Books behind these notes</h2><p class="books-hint">${hint}</p>${this.booksListHtml()}</section>`;
+    },
+
+    // One line under a topic title: which code is which book
+    sourceLegendHtml(topic) {
+      const text = topic ? JSON.stringify(topic) : '';
+      const list = ((this.config && this.config.sources) || []).filter(s => s.code && (!topic || new RegExp('\\b' + s.code.split(' ')[0] + '\\b').test(text)));
+      if (!list.length) return '';
+      return `<button type="button" class="source-legend" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="See full book names">${list.map(s =>
+        `<span><b>${this.escapeHtml(s.code)}</b> ${this.escapeHtml(s.title.replace(/ \(\d{4}\)$/, ''))}</span>`).join('')}</button>`;
+    },
+
+    /* On narrow screens the open tab can sit off to the side: bring it into view. */
+    centerActiveTab() {
+      const tab = document.querySelector('.tab-btn.active');
+      const bar = tab && tab.closest('.tab-bar');
+      if (bar) bar.scrollLeft += tab.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - tab.offsetWidth) / 2;
+    },
+
+    openBooks() {
+      this.closeTopbarOverflow();
+      let overlay = document.getElementById('bdsBooksOverlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'bdsBooksOverlay';
+        overlay.className = 'bds-feedback-modal-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'bdsBooksTitle');
+        overlay.onclick = (e) => { if (e.target === overlay) CoreEngine.closeBooks(); };
+        overlay.innerHTML = `
+          <div class="bds-feedback-modal-card">
+            <div class="bds-feedback-header">
+              <div class="bds-feedback-title-wrap">
+                <div class="bds-feedback-title" id="bdsBooksTitle">Books behind these notes</div>
+                <div class="bds-feedback-sub">${this.booksHaveCodes() ? 'What each source code stands for. The number after a code is the page.' : 'Standard textbooks for this paper.'}</div>
+              </div>
+              <button type="button" class="bds-feedback-close" onclick="CoreEngine.closeBooks()" aria-label="Close dialog">&times;</button>
+            </div>
+            <div class="bds-feedback-body">${this.booksListHtml()}</div>
+          </div>`;
+        document.body.appendChild(overlay);
+      }
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      overlay.querySelector('.bds-feedback-close').focus();
+    },
+
+    closeBooks() {
+      const overlay = document.getElementById('bdsBooksOverlay');
+      if (overlay && overlay.classList.contains('open')) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    },
+
+    /* -------------------------------------------------------------
        SEARCH & FILTER PIPELINE
     ------------------------------------------------------------- */
     onSidebarSearch(rawQuery) {
@@ -732,7 +872,7 @@
             ch.title.toLowerCase().includes(q) ||
             (ch.category && ch.category.toLowerCase().includes(q)) ||
             tagsStr.includes(q) ||
-            (ch.sections && JSON.stringify(ch.sections).toLowerCase().includes(q));
+            (ch.sections && (ch._text || (ch._text = JSON.stringify(ch.sections).toLowerCase())).includes(q));
 
           // Check dashboard status filter
           const isDone = this.isTopicCompleted(ch.id);
@@ -779,11 +919,23 @@
         }
       });
 
+      // Titles match at once; the text inside topics is searched after the remaining files load
+      clearTimeout(this._deepSearchTimer);
+      const deep = q.length >= 3 && this.store && this.topics.some(t => !t._ready);
+      if (deep) {
+        this._deepSearchTimer = setTimeout(() => {
+          this.loadAllTopics().then(() => {
+            const input = document.getElementById('sidebarSearchInput');
+            if (input && input.value.trim().toLowerCase() === q) this.onSidebarSearch(q);
+          }).catch(() => { if (countEl) countEl.textContent = `${matchingCount} titles (offline: text not searched)`; });
+        }, 500);
+      }
+
       // Update feedback row
       if (feedbackRow && countEl) {
         if (q || this.statusFilter !== 'all') {
           feedbackRow.style.display = 'flex';
-          countEl.textContent = `${matchingCount} of ${this.topics.length} topics`;
+          countEl.textContent = `${matchingCount} of ${this.topics.length} topics${deep ? ', searching text…' : ''}`;
           if (crossEl) {
             crossEl.innerHTML = `Also in: <a href="javascript:void(0)" onclick="CoreEngine.triggerTool('spotters')">Spotters</a> · <a href="javascript:void(0)" onclick="CoreEngine.triggerTool('flashcards')">Flashcards</a>`;
           }
@@ -909,6 +1061,9 @@
             <span class="btn-text">Master PDF</span>
           </a>
 
+          <!-- 4b. Books behind the source codes -->
+          ${cfg.sources && cfg.sources.length ? `<button type="button" class="topbar-tool-btn books-btn" data-testid="books" onclick="CoreEngine.openBooks()" title="Books and source codes" aria-label="Books and source codes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="btn-text">Books</span></button>` : ''}
+
           <!-- 5. Star BDS Vault -->
           <a href="https://github.com/Krrish41/bds-vault" class="topbar-tool-btn star-btn" data-testid="star-vault" target="_blank" rel="noopener" title="Star BDS Vault on GitHub">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -927,6 +1082,7 @@
             <div class="topbar-overflow-menu" id="topbarOverflowMenu">
               <a href="${cfg.hubUrl || 'https://krrish41.github.io/bds-vault/'}" class="overflow-item">‹ Back to Vault</a>
               <a href="${cfg.pdfUrl || '#'}" class="overflow-item" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Master PDF</a>
+              <button class="overflow-item" onclick="CoreEngine.openBooks()"><svg width="14" height="14" style="margin-right:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Books and source codes</button>
               <button class="overflow-item" onclick="CoreEngine.toggleTheme()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>Toggle Theme</button>
               <a href="https://github.com/Krrish41/bds-vault" class="overflow-item" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Star on GitHub</a>
               <button class="overflow-item" onclick="CoreEngine.openFeedbackModal()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Report Bug / Feedback</button>

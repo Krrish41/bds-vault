@@ -1,7 +1,7 @@
 {
-  "name": "BDS Clinical Vault — 3rd Year University Command Suite",
+  "name": "BDS Clinical Vault",
   "short_name": "BDS Vault",
-  "description": "Unified 3rd Year University Command Suite for BDS Clinical Portals: Surgery, Medicine, and Oral Pathology",
+  "description": "Free exam notes for Year III and Year IV BDS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BDS CLINICAL VAULT — CANONICAL CORE STYLESHEET (v2.2)
+   BDS CLINICAL VAULT — CANONICAL CORE STYLESHEET (v3.0)
    Unified Component Shell for Surgery Pro, Medicine Pro, Pathology Pro & Hub
    ========================================================================== */
 
@@ -2196,3 +2196,186 @@ input[type="range"].rubric-slider:focus-visible::-webkit-slider-thumb,
   border-color: var(--accent-primary);
 }
 
+
+/* ===== UNIFIED PAGE LAYER (v3.0) ==========================================
+   Loaded by every portal. "html body" outranks the older per-portal rules, so
+   these parts look the same on all sites. Text colour always comes from
+   --accent-primary, which portal_build.py sets to a readable shade per theme.
+   ========================================================================== */
+html body {
+  --text-muted: #a3b1c6;
+  --surface-tint: rgba(255, 255, 255, 0.05);
+  --success-ink: #4ade80;
+  --warning-ink: #fbbf24;
+}
+html[data-theme="light"] body {
+  --text-muted: #52627a;
+  --surface-tint: rgba(15, 23, 42, 0.05);
+  --success-ink: #047857;
+  --warning-ink: #92400e;
+}
+
+/* Hover surfaces that were white-on-white in light mode */
+html[data-theme="light"] .tab-btn:hover:not(.active),
+html[data-theme="light"] .topbar-btn:hover,
+html[data-theme="light"] .topbar-tool-btn:hover,
+html[data-theme="light"] .bds-btn-pill:hover:not(.primary),
+html[data-theme="light"] .overflow-item:hover { background: rgba(15, 23, 42, 0.07); }
+html[data-theme="light"] .progress-bar-track { background: rgba(15, 23, 42, 0.1); }
+html[data-theme="light"] .topbar-tool-btn.star-btn:hover,
+html[data-theme="light"] .sidebar-action-btn.star-highlight:hover,
+html[data-theme="light"] .bds-github-star-hint a { color: #92400e; }
+html body .bds-template-box { background: var(--bg-base); color: var(--text-secondary); }
+html body .bds-feedback-footer { background: var(--surface-tint); }
+
+/* Badges, table heads, callouts: portal accent instead of fixed colours */
+html[data-theme] body .chapter-top-badge,
+html body .layman-badge,
+html body .dash-hero-badge {
+  background: var(--accent-light);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-accent);
+}
+html body .layman-header { flex-wrap: wrap; }
+html body .layman-badge { white-space: nowrap; }
+html body .inline-code { background: var(--accent-light); color: var(--accent-primary); }
+html body .formula-card { background: var(--accent-light); border-color: var(--border-accent); border-left-color: var(--accent-strong); }
+html body .callout-alert.alert-note { background: var(--accent-light); border-color: var(--border-accent); border-left-color: var(--accent-strong); }
+html body .data-table tbody tr:nth-child(even) { background: var(--surface-tint); }
+html body .data-table tbody tr:hover { background: var(--accent-light); }
+html body .dash-hero-stat { background: var(--surface-tint); }
+html body .dash-hero-stat strong { color: var(--text-primary) !important; }
+html body .toggle-complete-btn.is-completed { color: var(--success-ink); }
+html body .essay-body pre { background: #0f172a; color: #d1fae5; }
+html body .progress-bar-fill,
+html body .progress-bar-fill-dash { background: var(--progress-gradient, var(--accent-primary)); }
+html body .audio-card-btn { background: var(--accent-btn-bg) !important; color: #ffffff !important; }
+html body .audio-section-badge.viva { background: var(--accent-light); color: var(--accent-primary); border-color: var(--border-accent); }
+
+/* Types & Classifications: every card has the same rows, each the full card width */
+html body .types-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+html body .type-card { display: flex; flex-direction: column; }
+html body .type-card-labels { display: grid; gap: 6px; margin-bottom: 12px; }
+html body .type-card-labels:empty { display: none; }
+html body .type-card-badge,
+html body .type-card-stat {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+html body .type-card-badge { background: var(--accent-light); border: 1px solid var(--border-accent); color: var(--accent-primary); font-weight: 700; }
+html body .type-card-stat { background: var(--surface-tint); border: 1px solid var(--border-color); color: var(--text-primary); font-weight: 500; }
+
+/* Subject icon beside the dashboard title */
+html body .dash-hero-image-box {
+  width: 120px;
+  height: 120px;
+  background: none;
+  border: 0;
+  border-radius: 27px;
+  box-shadow: 0 10px 28px var(--accent-glow);
+}
+html body .dash-hero-image-box svg { width: 100%; height: 100%; display: block; }
+html body .sidebar-logo-tile { background: none; }
+html body .sidebar-logo-tile svg { width: 100%; height: 100%; display: block; }
+
+/* Books */
+.books-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px 22px; margin-bottom: 24px; }
+.books-heading { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
+.books-hint { font-size: 0.84rem; color: var(--text-secondary); margin: 2px 0 12px; line-height: 1.5; }
+.books-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.books-card .books-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px 24px; }
+.books-item { display: flex; align-items: flex-start; gap: 12px; }
+.books-code { flex: 0 0 auto; min-width: 58px; text-align: center; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; background: var(--accent-light); border: 1px solid var(--border-accent, var(--border-color)); color: var(--accent-primary); white-space: nowrap; }
+.books-text { display: grid; gap: 1px; min-width: 0; font-size: 0.86rem; line-height: 1.45; color: var(--text-secondary); }
+.books-text strong { color: var(--text-primary); font-weight: 700; }
+.books-pages { font-size: 0.78rem; color: var(--text-muted); }
+.source-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; padding: 0; background: none; border: 0; text-align: left; font: inherit; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); cursor: pointer; }
+.source-legend b { color: var(--accent-primary); font-family: var(--font-mono); font-weight: 700; margin-right: 3px; }
+.source-legend:hover span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Topic placeholder while its file loads */
+.topic-loading { max-width: 760px; margin: 48px auto; display: grid; gap: 14px; justify-items: start; color: var(--text-secondary); }
+.topic-loading-bar { width: 100%; height: 14px; border-radius: 7px; background: var(--surface-tint); animation: topicPulse 1.2s ease-in-out infinite; }
+.topic-loading-bar.short { width: 55%; }
+@keyframes topicPulse { 50% { opacity: 0.45; } }
+
+/* Long lists: the browser skips drawing what is off screen */
+.dash-topic-card { content-visibility: auto; contain-intrinsic-size: auto 176px; }
+.topic-row { content-visibility: auto; contain-intrinsic-size: auto 56px; }
+
+/* Phone and tablet */
+html body .essay-body table, html body .essay-section-card table { display: block; overflow-x: auto; max-width: 100%; }
+html body .essay-body .table-responsive table, html body .essay-section-card .table-responsive table { display: table; }
+html body .essay-body { overflow-wrap: break-word; }
+@media (max-width: 768px) {
+  html body .essay-section-card { padding: 18px 16px; }
+  html body .layman-card, html body .diagram-container, html body .exam-sim-card { padding: 18px 16px; }
+  html body .rubric-row { flex-direction: column; align-items: stretch; gap: 10px; }
+  html body .rubric-slider, html body .rubric-slider input[type="range"] { width: 100%; }
+  html body .category-scroll { flex-wrap: wrap; overflow: visible; }
+  html body .essay-body th, html body .essay-body td { min-width: 120px; padding: 8px 10px; }
+  html body .data-table th, html body .data-table td { padding: 9px 11px; }
+  .books-card { padding: 16px; }
+}
+@media (max-width: 767px) { .topbar-tool-btn.books-btn { display: none; } }
+
+/* Controls use the site font; the browser default is Arial */
+:where(button, input, select, textarea) { font-family: inherit; }
+html body button, html body .tab-btn, html body .nav-btn { font-family: var(--font-sans); }
+html body .topbar-timer-btn .timer-digits, html body [class*="timer-time"] { font-family: var(--font-mono); }
+
+/* Dialog parts that kept dark-mode colours in light mode */
+html body .timer-ctrl-btn.primary { background: var(--accent-btn-bg); border-color: var(--accent-btn-border); color: #ffffff; }
+html[data-theme="light"] .bds-contact-card { background: #ffffff; border-color: var(--border-color); }
+html body .bds-contact-icon { background: var(--accent-light); border-color: var(--border-accent); color: var(--accent-primary); }
+html body .bds-btn-pill.primary { background: var(--accent-btn-bg); border-color: var(--accent-btn-border); }
+html body .bds-btn-pill.primary:hover { background: var(--accent-btn-hover); box-shadow: none; }
+
+/* Long subject names wrap instead of being cut */
+html body .sidebar-wordmark { white-space: normal; overflow: visible; text-overflow: clip; font-size: 0.95rem; line-height: 1.15; }
+
+/* Cards in one row line up: label boxes, then title, then text, then button */
+@supports (grid-template-rows: subgrid) {
+  html body .type-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  html body .type-card > .type-card-labels { display: contents; }
+  html body .type-card .type-card-badge { grid-row: 1; margin-bottom: 6px; }
+  html body .type-card .type-card-stat { grid-row: 2; margin-bottom: 12px; }
+  html body .type-card .type-card-title { grid-row: 3; }
+  html body .type-card .type-card-summary { grid-row: 4; }
+  html body .type-card .type-card-expand-btn { grid-row: 5; justify-self: start; }
+}
+
+@media (max-width: 1024px) {
+  html body .sidebar:not(.open):not(.active), html body .portal-sidebar:not(.open):not(.active) { box-shadow: none; }
+  html body .dash-hero-image-box { display: block !important; width: 56px; height: 56px; border-radius: 13px; margin: 0; order: -1; }
+}
+html body .topbar-overflow-menu { min-width: 224px; }
+html body .overflow-item { min-height: 40px; }
+html body .overflow-item svg { flex: 0 0 16px; width: 16px; height: 16px; }
+
+/* Finger-sized controls on touch screens */
+@media (max-width: 1024px) {
+  html body .filter-chip, html body .toggle-complete-btn, html body .viva-reveal-btn, html body .bds-btn-pill,
+  html body .timer-ctrl-btn, html body .sidebar-action-btn, html body .accordion-toggle-all, html body .type-card-expand-btn { min-height: 38px; }
+  html body .filter-chip { padding: 6px 14px; font-size: 0.8rem; }
+  html body .accordion-toggle-all { padding: 6px 8px; }
+  html body .bds-contact-email { display: inline-flex; align-items: center; min-height: 34px; }
+  html body .source-legend { min-height: 34px; align-items: center; }
+  html body .rubric-slider input[type="range"] { box-sizing: content-box; height: 6px; padding: 14px 0; background-clip: content-box; }
+}
+
+/* Keep the topbar menu above the tab bar */
+html body .tab-bar-container { z-index: 5; }
+html body .topbar { z-index: 60; }
+
+/* The exam slider track was white on white in light mode */
+html[data-theme="light"] body .rubric-item-score-select input[type="range"],
+html[data-theme="light"] body .rubric-slider input[type="range"] { background-color: #cbd5e1; }
