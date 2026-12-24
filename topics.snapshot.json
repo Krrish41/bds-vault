@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798073398.1301637",
+  "generatedAt": "1798074782.3734236",
   "portals": {
     "surgery": [
       {
@@ -4880,18 +4880,265 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 41,
-        "readingTime": "41 min read",
+        "id": "shade-selection-i-colour-light-munsell-cielab-systems",
+        "title": "Shade Selection I: Colour, Light, Munsell & CIELAB Systems",
+        "category": "Fixed Partial Dentures: Shade Selection and Lab Communication",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 193,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/shade-selection-i-colour-light-munsell-cielab-systems",
+        "order": 193,
+        "tags": [
+          "Fixed Partial Dentures: Shade Selection and Lab Communication",
+          "prosthodontics",
+          "shade-selection-i-colour-light-munsell-cielab-systems"
+        ]
+      },
+      {
+        "id": "shade-selection-ii-colour-perception-metamerism-shade-guides-electronic-devices",
+        "title": "Shade Selection II: Colour Perception, Metamerism, Shade Guides & Electronic Devices",
+        "category": "Fixed Partial Dentures: Shade Selection and Lab Communication",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 194,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/shade-selection-ii-colour-perception-metamerism-shade-guides-electronic-devices",
+        "order": 194,
+        "tags": [
+          "Fixed Partial Dentures: Shade Selection and Lab Communication",
+          "prosthodontics",
+          "shade-selection-ii-colour-perception-metamerism-shade-guides-electronic-devices"
+        ]
+      },
+      {
+        "id": "shade-selection-iii-guidelines-shade-distribution-chart-lab-communication",
+        "title": "Shade Selection III: Guidelines, Shade Distribution Chart & Lab Communication",
+        "category": "Fixed Partial Dentures: Shade Selection and Lab Communication",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 195,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/shade-selection-iii-guidelines-shade-distribution-chart-lab-communication",
+        "order": 195,
+        "tags": [
+          "Fixed Partial Dentures: Shade Selection and Lab Communication",
+          "prosthodontics",
+          "shade-selection-iii-guidelines-shade-distribution-chart-lab-communication"
+        ]
+      },
+      {
+        "id": "lab-procedures-i-working-casts-die-materials-separate-dies-die-spacer",
+        "title": "Lab Procedures I: Working Casts, Die Materials, Separate Dies & Die Spacer",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 196,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-i-working-casts-die-materials-separate-dies-die-spacer",
+        "order": 196,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-i-working-casts-die-materials-separate-dies-die-spacer"
+        ]
+      },
+      {
+        "id": "lab-procedures-ii-removable-separable-dies-dowel-pins-pindex-di-lok-tray",
+        "title": "Lab Procedures II: Removable (Separable) Dies: Dowel Pins, Pindex & Di-Lok Tray",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 197,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-ii-removable-separable-dies-dowel-pins-pindex-di-lok-tray",
+        "order": 197,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-ii-removable-separable-dies-dowel-pins-pindex-di-lok-tray"
+        ]
+      },
+      {
+        "id": "lab-procedures-iii-inlay-wax-pkt-instruments-coping-axial-contours",
+        "title": "Lab Procedures III: Inlay Wax, PKT Instruments, Coping & Axial Contours",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 198,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-iii-inlay-wax-pkt-instruments-coping-axial-contours",
+        "order": 198,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-iii-inlay-wax-pkt-instruments-coping-axial-contours"
+        ]
+      },
+      {
+        "id": "lab-procedures-iv-occlusal-waxing-schemes-remargination-removal-of-the-pattern",
+        "title": "Lab Procedures IV: Occlusal Waxing Schemes, Remargination & Removal of the Pattern",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 199,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-iv-occlusal-waxing-schemes-remargination-removal-of-the-pattern",
+        "order": 199,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-iv-occlusal-waxing-schemes-remargination-removal-of-the-pattern"
+        ]
+      },
+      {
+        "id": "lab-procedures-v-anterior-wax-patterns-wax-cutback-pontic-patterns",
+        "title": "Lab Procedures V: Anterior Wax Patterns, Wax Cutback & Pontic Patterns",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 200,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-v-anterior-wax-patterns-wax-cutback-pontic-patterns",
+        "order": 200,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-v-anterior-wax-patterns-wax-cutback-pontic-patterns"
+        ]
+      },
+      {
+        "id": "lab-procedures-vi-sprue-crucible-former-casting-rings-ring-liners",
+        "title": "Lab Procedures VI: Sprue, Crucible Former, Casting Rings & Ring Liners",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 201,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-vi-sprue-crucible-former-casting-rings-ring-liners",
+        "order": 201,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-vi-sprue-crucible-former-casting-rings-ring-liners"
+        ]
+      },
+      {
+        "id": "lab-procedures-vii-investment-materials-burnout-casting-machines-casting-technique",
+        "title": "Lab Procedures VII: Investment Materials, Burnout, Casting Machines & Casting Technique",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 202,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-vii-investment-materials-burnout-casting-machines-casting-technique",
+        "order": 202,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-vii-investment-materials-burnout-casting-machines-casting-technique"
+        ]
+      },
+      {
+        "id": "lab-procedures-viii-casting-recovery-finishing-gold-alloys-casting-defects",
+        "title": "Lab Procedures VIII: Casting Recovery, Finishing, Gold Alloys & Casting Defects",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 7,
+        "readingTime": "7 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 203,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-viii-casting-recovery-finishing-gold-alloys-casting-defects",
+        "order": 203,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-viii-casting-recovery-finishing-gold-alloys-casting-defects"
+        ]
+      },
+      {
+        "id": "lab-procedures-ix-ceramic-resin-veneering-and-the-metal-ceramic-bond",
+        "title": "Lab Procedures IX: Ceramic & Resin Veneering and the Metal-Ceramic Bond",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 204,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-ix-ceramic-resin-veneering-and-the-metal-ceramic-bond",
+        "order": 204,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-ix-ceramic-resin-veneering-and-the-metal-ceramic-bond"
+        ]
+      },
+      {
+        "id": "lab-procedures-x-soldering-solders-flux-index-pre-and-postceramic-techniques",
+        "title": "Lab Procedures X: Soldering: Solders, Flux, Index & Pre- and Postceramic Techniques",
+        "category": "Fixed Partial Dentures: Lab Procedures",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 205,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/lab-procedures-x-soldering-solders-flux-index-pre-and-postceramic-techniques",
+        "order": 205,
+        "tags": [
+          "Fixed Partial Dentures: Lab Procedures",
+          "prosthodontics",
+          "lab-procedures-x-soldering-solders-flux-index-pre-and-postceramic-techniques"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 43,
+        "readingTime": "43 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 206,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 193,
+        "order": 206,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
