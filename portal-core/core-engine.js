@@ -182,7 +182,7 @@
       }
 
       if (hash.startsWith('#/topic/')) {
-        const slug = hash.replace('#/topic/', '').trim().toLowerCase();
+        const slug = hash.replace('#/topic/', '').split('?')[0].trim().toLowerCase();
         const foundIdx = this.topics.findIndex(t => {
           return (t.id && t.id.toLowerCase() === slug) ||
                  (t.slug && t.slug.toLowerCase() === slug);
