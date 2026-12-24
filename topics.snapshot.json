@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798078522.8830569",
+  "generatedAt": "1798079615.0532053",
   "portals": {
     "surgery": [
       {
@@ -5469,18 +5469,246 @@
         ]
       },
       {
-        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
-        "category": "Rapid Revision & Cheat Sheet",
-        "readMinutes": 47,
-        "readingTime": "47 min read",
+        "id": "endodontically-treated-teeth-i-principles-treatment-options-mutilated-teeth-why-a-post-is-used",
+        "title": "Endodontically Treated Teeth I: Principles, Treatment Options, Mutilated Teeth & Why a Post Is Used",
+        "category": "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
         "portal": "prosthodontics",
         "portalName": "Prosthodontics Pro",
         "paper": "Year IV \u00b7 Prosthodontics",
         "chapter": 224,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/endodontically-treated-teeth-i-principles-treatment-options-mutilated-teeth-why-a-post-is-used",
+        "order": 224,
+        "tags": [
+          "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+          "prosthodontics",
+          "endodontically-treated-teeth-i-principles-treatment-options-mutilated-teeth-why-a-post-is-used"
+        ]
+      },
+      {
+        "id": "endodontically-treated-teeth-ii-classification-of-posts-radicular-retainers",
+        "title": "Endodontically Treated Teeth II: Classification of Posts & Radicular Retainers",
+        "category": "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 225,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/endodontically-treated-teeth-ii-classification-of-posts-radicular-retainers",
+        "order": 225,
+        "tags": [
+          "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+          "prosthodontics",
+          "endodontically-treated-teeth-ii-classification-of-posts-radicular-retainers"
+        ]
+      },
+      {
+        "id": "endodontically-treated-teeth-iii-post-selection-ferrule-post-space-antirotation",
+        "title": "Endodontically Treated Teeth III: Post Selection, Ferrule, Post Space & Antirotation",
+        "category": "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 226,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/endodontically-treated-teeth-iii-post-selection-ferrule-post-space-antirotation",
+        "order": 226,
+        "tags": [
+          "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+          "prosthodontics",
+          "endodontically-treated-teeth-iii-post-selection-ferrule-post-space-antirotation"
+        ]
+      },
+      {
+        "id": "endodontically-treated-teeth-iv-cast-post-and-core-molar-posts-richmond-crown",
+        "title": "Endodontically Treated Teeth IV: Cast Post and Core, Molar Posts & Richmond Crown",
+        "category": "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 227,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/endodontically-treated-teeth-iv-cast-post-and-core-molar-posts-richmond-crown",
+        "order": 227,
+        "tags": [
+          "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+          "prosthodontics",
+          "endodontically-treated-teeth-iv-cast-post-and-core-molar-posts-richmond-crown"
+        ]
+      },
+      {
+        "id": "endodontically-treated-teeth-v-prefabricated-posts-post-cementation-cores",
+        "title": "Endodontically Treated Teeth V: Prefabricated Posts, Post Cementation & Cores",
+        "category": "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 228,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/endodontically-treated-teeth-v-prefabricated-posts-post-cementation-cores",
+        "order": 228,
+        "tags": [
+          "Fixed Partial Dentures: Restoration of Endodontically Treated Teeth",
+          "prosthodontics",
+          "endodontically-treated-teeth-v-prefabricated-posts-post-cementation-cores"
+        ]
+      },
+      {
+        "id": "ceramic-laminate-veneers-i-definitions-history-indications-contraindications-shade-selection",
+        "title": "Ceramic Laminate Veneers I: Definitions, History, Indications, Contraindications & Shade Selection",
+        "category": "Miscellaneous: Ceramic Laminate Veneers",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 229,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/ceramic-laminate-veneers-i-definitions-history-indications-contraindications-shade-selection",
+        "order": 229,
+        "tags": [
+          "Miscellaneous: Ceramic Laminate Veneers",
+          "prosthodontics",
+          "ceramic-laminate-veneers-i-definitions-history-indications-contraindications-shade-selection"
+        ]
+      },
+      {
+        "id": "ceramic-laminate-veneers-ii-types-steps-of-tooth-preparation",
+        "title": "Ceramic Laminate Veneers II: Types & Steps of Tooth Preparation",
+        "category": "Miscellaneous: Ceramic Laminate Veneers",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 230,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/ceramic-laminate-veneers-ii-types-steps-of-tooth-preparation",
+        "order": 230,
+        "tags": [
+          "Miscellaneous: Ceramic Laminate Veneers",
+          "prosthodontics",
+          "ceramic-laminate-veneers-ii-types-steps-of-tooth-preparation"
+        ]
+      },
+      {
+        "id": "ceramic-laminate-veneers-iii-impression-provisional-laboratory-stage-try-in-colour",
+        "title": "Ceramic Laminate Veneers III: Impression, Provisional, Laboratory Stage, Try-in & Colour",
+        "category": "Miscellaneous: Ceramic Laminate Veneers",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 231,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/ceramic-laminate-veneers-iii-impression-provisional-laboratory-stage-try-in-colour",
+        "order": 231,
+        "tags": [
+          "Miscellaneous: Ceramic Laminate Veneers",
+          "prosthodontics",
+          "ceramic-laminate-veneers-iii-impression-provisional-laboratory-stage-try-in-colour"
+        ]
+      },
+      {
+        "id": "ceramic-laminate-veneers-iv-bonding-finishing-maintenance-failures",
+        "title": "Ceramic Laminate Veneers IV: Bonding, Finishing, Maintenance & Failures",
+        "category": "Miscellaneous: Ceramic Laminate Veneers",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 232,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/ceramic-laminate-veneers-iv-bonding-finishing-maintenance-failures",
+        "order": 232,
+        "tags": [
+          "Miscellaneous: Ceramic Laminate Veneers",
+          "prosthodontics",
+          "ceramic-laminate-veneers-iv-bonding-finishing-maintenance-failures"
+        ]
+      },
+      {
+        "id": "smile-design-i-components-of-a-smile-facial-gingival-aesthetics",
+        "title": "Smile Design I: Components of a Smile, Facial & Gingival Aesthetics",
+        "category": "Miscellaneous: Smile Design",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 233,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-i-components-of-a-smile-facial-gingival-aesthetics",
+        "order": 233,
+        "tags": [
+          "Miscellaneous: Smile Design",
+          "prosthodontics",
+          "smile-design-i-components-of-a-smile-facial-gingival-aesthetics"
+        ]
+      },
+      {
+        "id": "smile-design-ii-macroaesthetics-lips-smile-line-midline-incisors-embrasures-buccal-corridor",
+        "title": "Smile Design II: Macroaesthetics - Lips, Smile Line, Midline, Incisors, Embrasures & Buccal Corridor",
+        "category": "Miscellaneous: Smile Design",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 234,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-ii-macroaesthetics-lips-smile-line-midline-incisors-embrasures-buccal-corridor",
+        "order": 234,
+        "tags": [
+          "Miscellaneous: Smile Design",
+          "prosthodontics",
+          "smile-design-ii-macroaesthetics-lips-smile-line-midline-incisors-embrasures-buccal-corridor"
+        ]
+      },
+      {
+        "id": "smile-design-iii-microaesthetics-golden-proportion-golden-percentage-facial-proportions",
+        "title": "Smile Design III: Microaesthetics, Golden Proportion, Golden Percentage & Facial Proportions",
+        "category": "Miscellaneous: Smile Design",
+        "readMinutes": 5,
+        "readingTime": "5 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 235,
+        "type": "essay",
+        "url": "https://krrish41.github.io/prosthodontics/#/topic/smile-design-iii-microaesthetics-golden-proportion-golden-percentage-facial-proportions",
+        "order": 235,
+        "tags": [
+          "Miscellaneous: Smile Design",
+          "prosthodontics",
+          "smile-design-iii-microaesthetics-golden-proportion-golden-percentage-facial-proportions"
+        ]
+      },
+      {
+        "id": "rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
+        "title": "Rapid Revision Master Cheat Sheet: Complete Dentures Diagnosis, Classifications & Numbers",
+        "category": "Rapid Revision & Cheat Sheet",
+        "readMinutes": 49,
+        "readingTime": "49 min read",
+        "portal": "prosthodontics",
+        "portalName": "Prosthodontics Pro",
+        "paper": "Year IV \u00b7 Prosthodontics",
+        "chapter": 236,
         "type": "cheat-sheet",
         "url": "https://krrish41.github.io/prosthodontics/#/topic/rapid-revision-master-cheat-sheet-complete-dentures-diagnosis-classifications-numbers",
-        "order": 224,
+        "order": 236,
         "tags": [
           "Rapid Revision & Cheat Sheet",
           "prosthodontics",
