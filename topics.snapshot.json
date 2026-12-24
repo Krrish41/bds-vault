@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798133803.0776093",
+  "generatedAt": "1798134759.7352576",
   "portals": {
     "surgery": [
       {
@@ -13606,8 +13606,8 @@
         "id": "actinomycotic-osteomyelitis-of-the-jaws-definition-types-pathogenesis-clinical-features-diagnosis-and-management",
         "title": "Actinomycotic Osteomyelitis of the Jaws: Definition, Types, Pathogenesis, Clinical Features, Diagnosis and Management",
         "category": "Orofacial Infections",
-        "readMinutes": 5,
-        "readingTime": "5 min read",
+        "readMinutes": 6,
+        "readingTime": "6 min read",
         "portal": "omfs",
         "portalName": "Oral and Maxillofacial Surgery Pro",
         "paper": "Year IV \u00b7 OMFS",
@@ -19251,8 +19251,8 @@
         "id": "subantimicrobial-dose-doxycycline-matrix-metalloproteinases-mechanisms-of-action-clinical-evidence",
         "title": "Subantimicrobial-Dose Doxycycline: Matrix Metalloproteinases, Mechanisms of Action & Clinical Evidence",
         "category": "Nonsurgical Therapy",
-        "readMinutes": 8,
-        "readingTime": "8 min read",
+        "readMinutes": 9,
+        "readingTime": "9 min read",
         "portal": "perio",
         "portalName": "Periodontology Pro",
         "paper": "Year IV \u00b7 Periodontology",

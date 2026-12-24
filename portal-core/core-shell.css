@@ -2398,9 +2398,10 @@ html body .source-legend { margin: 6px 0 0 -10px; padding: 6px 10px; border-radi
 html body .source-legend:hover { background: var(--bg-surface-2); color: var(--text-primary); }
 
 /* Voice Walk player. Last row of the notes column: it takes its own space, so it never covers the notes,
-   and it stays centred on them whether the side panel is open or hidden. It adapts to its own width. */
-.player { flex: 0 0 auto; position: sticky; bottom: 0; z-index: 20; container-type: inline-size; background: var(--bg-surface); border-top: 1px solid var(--border-strong); padding-bottom: env(safe-area-inset-bottom, 0px); color-scheme: dark; }
-html[data-theme="light"] .player { color-scheme: light; }
+   and it stays centred on them whether the side panel is open or hidden. It adapts to its own width.
+   Its colour is one step above the note cards and its top line is solid, so a card scrolling under it never blends in. */
+.player { flex: 0 0 auto; position: sticky; bottom: 0; z-index: 20; container-type: inline-size; --bg-surface-2: #333b38; --player-edge: #6b7773; background: var(--bg-surface-elevated); border-top: 1px solid var(--player-edge); box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.4); padding-bottom: env(safe-area-inset-bottom, 0px); color-scheme: dark; }
+html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3b8; box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.12); color-scheme: light; }
 .player.hidden { display: none; }
 .player-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "title title window" "progress progress progress" "speed buttons voice"; align-items: center; gap: 6px 12px; max-width: 960px; margin: 0 auto; padding: 8px 14px 12px; }
 .player button { font-family: inherit; color: var(--text-primary); background: transparent; border: 0; cursor: pointer; }
