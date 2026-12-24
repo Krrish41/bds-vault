@@ -176,7 +176,7 @@ html_content = f"""<!DOCTYPE html>
     <title>BDS Clinical Vault: Year III and IV exam notes</title>
     
     <!-- PWA & Device Support -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json?v={favicon_version}">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v={favicon_version}">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v={favicon_version}">
     
@@ -2718,7 +2718,7 @@ html_content = f"""<!DOCTYPE html>
         .card-topic-preview-box {{ background: none; border: 0; padding: 0; }}
         .preview-bubbles-grid {{ gap: 0 16px; border-top: 1px solid var(--border-color); }}
         .preview-bubble {{ background: none; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; padding: 7px 0; font-size: 0.84rem; text-align: left; color: var(--text-secondary); }}
-        .preview-bubble:hover {{ background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }}
+        .preview-bubble:hover {{ background: none; color: var(--ink); text-decoration: none; }}
         .btn-view-all-topics, .btn-view-all-topics:hover {{ background: none; border: 0; padding: 0; justify-content: flex-start; text-align: left; color: var(--ink); font-size: 0.86rem; font-weight: 600; }}
         .btn-view-all-topics:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
         .btn-launch {{ box-shadow: none; }}

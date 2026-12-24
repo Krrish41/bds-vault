@@ -184,43 +184,10 @@ body {
   transition: margin-left var(--transition-normal);
 }
 
-/* Rail Collapsed State (Desktop ≥1024px) */
-.portal-sidebar.rail-collapsed {
-  width: 72px;
-  min-width: 72px;
-}
-
-.portal-sidebar.rail-collapsed ~ .main-column {
-  margin-left: 72px;
-}
-
-.portal-sidebar.rail-collapsed .sidebar-wordmark,
-.portal-sidebar.rail-collapsed .sidebar-subtitle,
-.portal-sidebar.rail-collapsed .back-to-vault-link span,
-.portal-sidebar.rail-collapsed .sidebar-nav-item span,
-.portal-sidebar.rail-collapsed .sidebar-search-box,
-.portal-sidebar.rail-collapsed .sidebar-progress-card,
-.portal-sidebar.rail-collapsed .sidebar-topics-wrapper,
-.portal-sidebar.rail-collapsed .sidebar-footer {
-  display: none !important;
-}
-
-.portal-sidebar.rail-collapsed .sidebar-brand-block,
-.portal-sidebar.rail-collapsed .sidebar-back-row,
-.portal-sidebar.rail-collapsed .sidebar-nav-section {
-  padding-left: 0;
-  padding-right: 0;
-  justify-content: center;
-}
-
-
-.portal-sidebar.rail-collapsed .back-to-vault-link {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  padding: 0;
-  justify-content: center;
-  border-radius: var(--radius-sm);
+/* Side panel hidden (desktop, 1024px and up): it leaves completely and the notes get the width */
+@media (min-width: 1024px) {
+  .portal-sidebar.rail-collapsed { transform: translateX(-100%); visibility: hidden; transition: transform var(--transition-normal), visibility 0s linear 0.2s; }
+  .portal-sidebar.rail-collapsed ~ .main-column { margin-left: 0; }
 }
 
 
@@ -2378,3 +2345,36 @@ html body .essay-body p, html body .essay-body li { max-width: 74ch; }
   .dash-tool { gap: 9px; }
   .dash-tool-icon { flex-basis: 34px; width: 34px; height: 34px; }
 }
+
+/* Top bar: quiet icon buttons, and one logo that leads one level up when the side panel is not on screen */
+html body .portal-topbar .topbar-btn, html body .portal-topbar .topbar-tool-btn, html body .portal-topbar .topbar-nav-arrow,
+html body .portal-topbar .topbar-tool-btn.timer-btn { background: transparent; border-color: transparent; }
+html body .portal-topbar .topbar-btn:hover, html body .portal-topbar .topbar-tool-btn:hover, html body .portal-topbar .topbar-nav-arrow:hover,
+html body .portal-topbar .topbar-brand:hover { background: var(--bg-surface-2); border-color: transparent; color: var(--text-primary); }
+html body .portal-topbar .topbar-tool-btn.active, html body .portal-topbar .audio-walk-btn.is-playing { background: var(--accent-light); color: var(--accent-primary); }
+html body .portal-topbar .topbar-right { gap: 2px; }
+.topbar-brand { display: none; align-items: center; gap: 10px; flex: 0 0 auto; height: 44px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.topbar-brand-icon, .topbar-brand-icon svg { display: block; width: 30px; height: 30px; flex: none; }
+.timer-clock { flex: none; }
+@media (min-width: 1024px) {
+  body.is-dashboard .portal-sidebar.rail-collapsed ~ .main-column .topbar-brand.to-hub,
+  body:not(.is-dashboard) .portal-sidebar.rail-collapsed ~ .main-column .topbar-brand.to-dash { display: inline-flex; }
+  .portal-sidebar.rail-collapsed ~ .main-column .topbar-left { gap: 4px; }
+}
+@media (max-width: 1023px) {
+  body.is-dashboard .topbar-brand.to-hub, body:not(.is-dashboard) .topbar-brand.to-dash { display: inline-flex; }
+  html body .topbar-left { gap: 4px; }
+}
+body.is-dashboard .topbar-brand.to-hub + .topbar-brand + .topbar-title-block { color: var(--text-secondary); font-weight: 500; }
+@media (max-width: 767px) {
+  html body .portal-topbar { padding: 0 8px; gap: 4px; }
+  html body .portal-topbar .topbar-tool-btn, html body .portal-topbar .topbar-tool-btn.timer-btn { width: 44px; padding: 0; justify-content: center; }
+  html body .portal-topbar .timer-btn .timer-state-label { display: none; }
+  html body .portal-topbar .timer-btn.running { width: auto; padding: 0 8px; }
+  html body .portal-topbar .timer-btn.running .btn-text { display: inline; }
+  html body .topbar-overflow-menu .overflow-item { justify-content: flex-start; }
+}
+@media (max-width: 359px) { .topbar-brand { font-size: 0.82rem; gap: 6px; padding: 0 4px; } }
+
+/* Title, tabs and answer share one left edge */
+html body .master-essay-content, html body .flashcard-wrap, html body .topic-loading { margin-left: 0; margin-right: auto; }

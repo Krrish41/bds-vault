@@ -66,6 +66,10 @@ class Portal:
     def icon(self, gid="portalIcon", size=None):
         return icon_svg(self.t, gid, size)
 
+    def icon_version(self):
+        """Changes whenever the drawing changes, so no browser keeps an old tab or home-screen icon."""
+        return hashlib.sha256(self.t["icon"].encode("utf-8")).hexdigest()[:8]
+
     def favicon_data_url(self):
         return "data:image/svg+xml," + quote(self.icon("fav"), safe="")
 
@@ -95,7 +99,8 @@ class Portal:
     def dashboard_json(self):
         """What the shared dashboard header shows: name, description, icon and the study-tool icons."""
         tools = {k: v.replace("{gid}", "tool_" + k) for k, v in self.tokens["toolIcons"].items()}
-        return json.dumps({"name": self.t["name"], "about": self.t["description"], "icon": self.icon("heroIcon"), "tools": tools}, ensure_ascii=False)
+        return json.dumps({"name": self.t["name"], "about": self.t["description"], "icon": self.icon("heroIcon"), "barIcon": self.icon("barIcon"),
+                           "hubIcon": icon_svg(self.tokens["portals"]["vault"], "hubIcon"), "tools": tools}, ensure_ascii=False)
 
     # --------------------------------------------------------------- books
 

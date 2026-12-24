@@ -138,6 +138,8 @@
         if (this.railCollapsed) sidebar.classList.add('rail-collapsed');
         else sidebar.classList.remove('rail-collapsed');
       }
+      const btn = document.getElementById('btnRailToggle');
+      if (btn) btn.setAttribute('aria-expanded', String(!this.railCollapsed));
     },
 
     /* -------------------------------------------------------------
@@ -232,6 +234,7 @@
         // "/" focuses sidebar search when not typing in an input
         if (e.key === '/' && !isEditing) {
           e.preventDefault();
+          if (this.railCollapsed && window.innerWidth >= 1024) this.toggleSidebarRail();
           this.toggleSidebar(true);
           const searchInput = document.getElementById('sidebarSearchInput');
           if (searchInput) {
@@ -1029,13 +1032,21 @@
           <button class="topbar-btn drawer-toggle-btn" id="btnDrawerOpen" data-testid="sidebar-toggle" aria-label="Open navigation drawer" onclick="CoreEngine.toggleSidebar(true)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
-          <button class="topbar-btn rail-toggle-btn" id="btnRailToggle" data-testid="rail-toggle" aria-label="Toggle sidebar width" onclick="CoreEngine.toggleSidebarRail()">
+          <button class="topbar-btn rail-toggle-btn" id="btnRailToggle" data-testid="rail-toggle" aria-label="Show or hide the side panel" title="Show or hide the side panel" aria-expanded="${String(!this.railCollapsed)}" aria-controls="sidebar" onclick="CoreEngine.toggleSidebarRail()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+          </button>
+
+          <!-- One level up, shown when the side panel is not: the vault on the dashboard, the dashboard in a topic -->
+          <a class="topbar-brand to-hub" data-testid="topbar-hub" href="${cfg.hubUrl || 'https://krrish41.github.io/bds-vault/'}" title="Back to BDS Clinical Vault">
+            <span class="topbar-brand-icon" aria-hidden="true">${(cfg.dashboard && cfg.dashboard.hubIcon) || ''}</span><span>BDS Clinical Vault</span>
+          </a>
+          <button type="button" class="topbar-brand to-dash" data-testid="topbar-dashboard" onclick="CoreEngine.onDashboardClick()" title="${cfg.name || 'Portal'} dashboard" aria-label="${cfg.name || 'Portal'} dashboard">
+            <span class="topbar-brand-icon" aria-hidden="true">${(cfg.dashboard && cfg.dashboard.barIcon) || ''}</span>
           </button>
 
           <!-- Topbar Title / Breadcrumb -->
           <div class="topbar-title-block" data-testid="topbar-title" id="topbarTitle">
-            Exam Preparation Dashboard
+            Dashboard
           </div>
 
           <!-- Prev / Next Topic Navigation -->
@@ -1059,7 +1070,7 @@
           <!-- 2. Focus Timer with Popover (Synced across all portals and hub) -->
           <div class="topbar-timer-wrapper focus-timer-container">
             <button class="topbar-tool-btn timer-btn timer-nav-pill" data-testid="focus-timer" id="topbarTimerBtn" onclick="CoreEngine.toggleTimerPopover(event)" title="Toggle Focus Study Timer" aria-haspopup="dialog" aria-expanded="false">
-              <span class="timer-chip-dot"></span>
+              <svg class="timer-clock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2h5"/></svg>
               <span class="btn-text mono-num" id="topbarTimerText">25:00</span>
               <span class="timer-state-label" id="topbarTimerStateText">Focus</span>
             </button>
@@ -1103,9 +1114,9 @@
 
           <!-- 7. Overflow Menu (Small screens) -->
           <div class="topbar-overflow-wrapper" id="topbarOverflowWrapper">
-            <button class="topbar-tool-btn overflow-btn" data-testid="topbar-overflow" onclick="CoreEngine.toggleTopbarOverflow()" aria-label="More tools">⋯</button>
+            <button class="topbar-tool-btn overflow-btn" data-testid="topbar-overflow" onclick="CoreEngine.toggleTopbarOverflow()" aria-label="More tools"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
             <div class="topbar-overflow-menu" id="topbarOverflowMenu">
-              <a href="${cfg.hubUrl || 'https://krrish41.github.io/bds-vault/'}" class="overflow-item">‹ Back to Vault</a>
+              <a href="${cfg.hubUrl || 'https://krrish41.github.io/bds-vault/'}" class="overflow-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to Vault</a>
               <a href="${cfg.pdfUrl || '#'}" class="overflow-item" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Master PDF</a>
               <button class="overflow-item" onclick="CoreEngine.openBooks()"><svg width="14" height="14" style="margin-right:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Books and source codes</button>
               <button class="overflow-item" onclick="CoreEngine.toggleTheme()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:6px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>Toggle Theme</button>
@@ -1126,7 +1137,7 @@
 
       if (title === 'Dashboard') {
         document.body.classList.add('is-dashboard');
-        headingEl.textContent = 'Exam Preparation Dashboard';
+        headingEl.textContent = 'Dashboard';
         if (topicNav) topicNav.style.display = 'none';
         if (dashBtn) dashBtn.classList.add('active');
         document.querySelectorAll('.topic-row').forEach(r => r.classList.remove('active'));
