@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "1798087739.3857064",
+  "generatedAt": "1798088625.3571613",
   "portals": {
     "surgery": [
       {
@@ -48742,8 +48742,8 @@
         ]
       },
       {
-        "id": "the-handicapped-child-definitions-classification-and-attitudes",
-        "title": "The Handicapped Child: Definitions, Classification and Attitudes",
+        "id": "the-differently-abled-handicapped-child-definitions-classification-and-attitudes",
+        "title": "The Differently-abled (Handicapped) Child: Definitions, Classification and Attitudes",
         "category": "Special Child",
         "readMinutes": 9,
         "readingTime": "9 min read",
@@ -48752,20 +48752,20 @@
         "paper": "Year IV \u00b7 Pedodontics",
         "chapter": 361,
         "type": "essay",
-        "url": "https://krrish41.github.io/pedodontics/#/topic/the-handicapped-child-definitions-classification-and-attitudes",
+        "url": "https://krrish41.github.io/pedodontics/#/topic/the-differently-abled-handicapped-child-definitions-classification-and-attitudes",
         "order": 361,
         "tags": [
           "Special Child",
           "pedo",
-          "the-handicapped-child-definitions-classification-and-attitudes"
+          "the-differently-abled-handicapped-child-definitions-classification-and-attitudes"
         ]
       },
       {
         "id": "barriers-to-care-accessibility-guidelines-role-of-the-dental-assistant-and-preventive-care",
         "title": "Barriers to Care, Accessibility Guidelines, Role of the Dental Assistant and Preventive Care",
         "category": "Special Child",
-        "readMinutes": 7,
-        "readingTime": "7 min read",
+        "readMinutes": 8,
+        "readingTime": "8 min read",
         "portal": "pedo",
         "portalName": "Pedodontics Pro",
         "paper": "Year IV \u00b7 Pedodontics",
