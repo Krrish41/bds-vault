@@ -40,6 +40,7 @@
         }
         this.renderSidebar();
         this.renderTopBar();
+        this.initSectionJump();
         this.updateProgressDisplays();
       }
 
@@ -882,6 +883,108 @@
         `<span><b>${this.escapeHtml(s.code)}</b> ${this.escapeHtml(s.title.replace(/ \(\d{4}\)$/, ''))}</span>`).join('')}</button>`;
     },
 
+    /* Bold, italic and code marks of the content files as HTML. Code first, so marks inside it stay as written. */
+    inline(v) {
+      const codes = [];
+      return String(v == null ? '' : v).replace(/`([^`]+)`/g, (m, c) => '\uE000' + (codes.push(c) - 1) + '\uE001')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?![*\w])/g, '$1<em>$2</em>')
+        .replace(/\uE000(\d+)\uE001/g, (m, i) => '<code class="inline-code">' + codes[+i] + '</code>');
+    },
+
+    /* A text box drawn with lines: bold marks become HTML, and the cell keeps its width so the lines still meet. */
+    boxText(code) {
+      return code.split('\n').map(line => line.split('\u2502').map((c, i, all) => {
+        const marks = c.split('**').length - 1;
+        return c.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*\*/g, '') + (marks && i < all.length - 1 ? ' '.repeat(2 * marks - (c.endsWith(' ') ? 0 : 1)) : '');
+      }).join('\u2502')).join('\n');
+    },
+
+    /* A titled table from the content files. Looks the same as the tables inside the notes. */
+    tableHtml(t) {
+      const inline = v => this.inline(v);
+      const row = (cells, tag) => '<tr>' + cells.map(c => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>';
+      return `<h4 class="table-title">${inline(t.title)}</h4><div class="table-responsive"><table class="data-table"><thead>${row(t.headers, 'th')}</thead><tbody>${t.rows.map(r => row(r, 'td')).join('')}</tbody></table></div>`;
+    },
+
+    /* Anything that scrolls sideways fades at the edge that has more, so it is clear there is more */
+    watchSideScroll(el) {
+      if (!el) return;
+      const mark = () => {
+        el.classList.toggle('more-left', el.scrollLeft > 4);
+        el.classList.toggle('more-right', el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+      };
+      if (!el._sideWatched) {
+        el._sideWatched = true;
+        el.addEventListener('scroll', mark, { passive: true });
+        if (el.matches('.tab-bar, .section-jump-list')) {
+          ['left', 'right'].forEach(side => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'side-arrow side-arrow-' + side;
+            b.tabIndex = -1;
+            b.setAttribute('aria-hidden', 'true');
+            b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + (side === 'left' ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6') + '"/></svg>';
+            b.onclick = () => el.scrollBy({ left: (side === 'left' ? -1 : 1) * el.clientWidth * 0.7, behavior: 'smooth' });
+            el.after(b);
+          });
+        }
+      }
+      mark();
+    },
+
+    /* The bar of sections that stays at the top once the tabs have scrolled away */
+    initSectionJump() {
+      const main = document.getElementById('mainContent'), top = document.getElementById('portalTopBar');
+      if (!main || !top || document.getElementById('sectionJump')) return;
+      const names = { master: 'Answer', layman: "Layman's", types: 'Types', diagrams: 'Diagrams', viva: 'Viva', quiz: 'Flashcards', exam: 'Exam', notes: 'Notes' };
+      const nav = document.createElement('nav');
+      nav.id = 'sectionJump';
+      nav.className = 'section-jump';
+      nav.setAttribute('aria-label', 'Sections of this topic');
+      nav.innerHTML = '<div class="section-jump-bar"><div class="section-jump-inner"><div class="section-jump-list"></div><button type="button" class="section-jump-top" title="Back to the top" aria-label="Back to the top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div></div>';
+      top.after(nav);
+      const list = nav.querySelector('.section-jump-list');
+      const scroller = () => { for (let e = main; e; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1) return e; return main; };
+      nav.querySelector('.section-jump-top').onclick = () => scroller().scrollTo({ top: 0, behavior: 'smooth' });
+      list.onclick = e => {
+        const b = e.target.closest('[data-jump]');
+        if (!b) return;
+        window.switchTab(b.dataset.jump);
+        const s = scroller(), start = document.getElementById('tabContentContainer');
+        if (start) s.scrollTop += start.getBoundingClientRect().top - top.getBoundingClientRect().bottom - nav.firstElementChild.offsetHeight - 16;
+      };
+      const show = on => { nav.classList.toggle('shown', on); if (on) this.watchSideScroll(list); };
+      const seen = new IntersectionObserver(es => { const e = es[es.length - 1]; show(!e.isIntersecting && e.boundingClientRect.bottom <= top.getBoundingClientRect().bottom + 1); }, { rootMargin: '-64px 0px 0px 0px' });
+      let bar = null, waiting = false;
+      const refresh = () => {
+        waiting = false;
+        const now = main.querySelector('.tab-bar');
+        if (now !== bar) {
+          seen.disconnect();
+          show(false);
+          bar = now;
+          if (bar) {
+            list.innerHTML = [...bar.querySelectorAll('.tab-btn')].map(t => `<button type="button" data-jump="${t.dataset.tab}" title="${t.textContent.trim()}">${names[t.dataset.tab] || t.textContent.trim()}</button>`).join('');
+            seen.observe(bar);
+          }
+        }
+        if (!bar) return;
+        const open = bar.querySelector('.tab-btn.active');
+        list.querySelectorAll('[data-jump]').forEach(b => {
+          const on = !!open && b.dataset.jump === open.dataset.tab;
+          b.classList.toggle('current', on);
+          if (on) { b.setAttribute('aria-current', 'true'); list.scrollLeft = b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current');
+        });
+        this.watchSideScroll(bar);
+        this.watchSideScroll(list);
+        main.querySelectorAll('.table-responsive').forEach(t => this.watchSideScroll(t));
+      };
+      const later = () => { if (!waiting) { waiting = true; requestAnimationFrame(refresh); } };
+      new MutationObserver(later).observe(main, { childList: true, subtree: true });
+      window.addEventListener('resize', later);
+      later();
+    },
+
     /* On narrow screens the open tab can sit off to the side: bring it into view. */
     centerActiveTab() {
       const tab = document.querySelector('.tab-btn.active');
@@ -1331,9 +1434,67 @@
       if (player) player.style.setProperty('--at', at + '%');
     },
 
+    /* The two lists in the player, speed and voice. They always open upwards, from their own button. */
+    playerChoices(kind, choices, value) {
+      const list = document.querySelector(`.player-pick[data-pick="${kind}"] [role="listbox"]`);
+      if (!list) return;
+      list.innerHTML = choices.map(([v, label]) => `<button type="button" role="option" data-value="${v}">${label}</button>`).join('');
+      this.playerChoose(kind, value);
+    },
+
+    playerChoose(kind, value) {
+      const box = document.querySelector(`.player-pick[data-pick="${kind}"]`);
+      if (!box) return;
+      box.querySelectorAll('[role="option"]').forEach(o => {
+        const on = o.dataset.value === value;
+        o.setAttribute('aria-selected', String(on));
+        if (on) {
+          box.querySelector('.player-pill span').textContent = o.textContent;
+          box.querySelector('.player-pill').setAttribute('aria-label', (kind === 'speed' ? 'Speed: ' : 'Voice: ') + o.textContent);
+        }
+      });
+    },
+
+    togglePlayerMenu(kind, focusBack) {
+      let opened = null;
+      document.querySelectorAll('.player-pick').forEach(box => {
+        const menu = box.querySelector('.player-menu'), pill = box.querySelector('.player-pill');
+        const open = box.dataset.pick === kind && menu.hidden;
+        if (!menu.hidden && !open && focusBack) pill.focus();
+        menu.hidden = !open;
+        pill.setAttribute('aria-expanded', String(open));
+        if (open) opened = menu;
+      });
+      if (opened) (opened.querySelector('[aria-selected="true"]') || opened.querySelector('[role="option"]')).focus({ preventScroll: true });
+      if (this._playerMenuReady) return;
+      this._playerMenuReady = true;
+      document.addEventListener('click', e => {
+        const option = e.target.closest('.player-menu [role="option"]');
+        if (option) {
+          const which = option.closest('.player-pick').dataset.pick, value = option.dataset.value;
+          this.playerChoose(which, value);
+          this.togglePlayerMenu(null, true);
+          if (which === 'speed') window.setAudioPlaybackRate(Number(value)); else window.onVoiceSelected(value);
+        } else if (!e.target.closest('.player-pick')) this.togglePlayerMenu(null);
+      });
+      document.addEventListener('keydown', e => {
+        const menu = document.querySelector('.player-menu:not([hidden])');
+        if (!menu) return;
+        const all = [...menu.querySelectorAll('[role="option"]')], at = all.indexOf(document.activeElement);
+        if (e.key === 'Escape') this.togglePlayerMenu(null, true);
+        else if (e.key === 'Tab') return void this.togglePlayerMenu(null);
+        else if (e.key === 'ArrowDown') all[(at + 1) % all.length].focus();
+        else if (e.key === 'ArrowUp') all[(at - 1 + all.length) % all.length].focus();
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
+    },
+
     togglePlayerSize(small) {
       const player = document.getElementById('masterAudioDock');
       if (!player) return;
+      this.togglePlayerMenu(null);
       const now = typeof small === 'boolean' ? small : !player.classList.contains('small');
       player.classList.toggle('small', now);
       const btn = player.querySelector('.player-size');
@@ -2169,7 +2330,7 @@ Expected behavior:
       }
 
       // Scroll active tab into view
-      selectedTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      CoreEngine.centerActiveTab();
 
       // Reset panel scroll position
       const panel = document.getElementById('tabContentContainer') || document.querySelector('.topic-view-container');

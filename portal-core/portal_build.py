@@ -190,10 +190,69 @@ class Portal:
         out.append("</svg>")
         return "".join(out)
 
+    @staticmethod
+    def inline(text):
+        """Bold and italic marks of the content files as HTML, for the printed notes. Code first, so marks inside it stay as written."""
+        codes = []
+        out = re.sub(r"`[^`]+`", lambda m: f"\ue000{codes.append(m.group(0)) or len(codes) - 1}\ue001", str(text))
+        out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
+        out = re.sub(r"(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])", r"<em>\1</em>", out)
+        return re.sub("\ue000(\\d+)\ue001", lambda m: f"<code>{codes[int(m.group(1))][1:-1]}</code>", out)
+
+    @staticmethod
+    def box_text(code):
+        """A text box drawn with lines: bold marks become HTML, and the cell keeps its width so the lines still meet."""
+        def cell(part, last):
+            marks = part.count("**")
+            part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part).replace("**", "")
+            return part + ("" if last or not marks else " " * (2 * marks - (part[-1:] != " ")))
+        rows = [line.split("\u2502") for line in code.split("\n")]
+        return "\n".join("\u2502".join(cell(c, i == len(r) - 1) for i, c in enumerate(r)) for r in rows)
+
+    def print_section(self, text, parse, clean):
+        """One section of the printed notes. `parse` is the portal's own formatter; this corrects what it gets wrong:
+        spacing inside text boxes, boxes wider than the page, #### headings, and leftover text marks."""
+        boxes = [m.strip("\n").rstrip() for m in re.findall(r"```(?:[a-zA-Z0-9_\-]+)?\n?([\s\S]*?)```", text)]
+        out = parse(text)
+        found = re.findall(r"<pre[^>]*><code>[\s\S]*?</code></pre>", out)
+        assert len(found) == len(boxes), f"{len(boxes)} boxes in the text, {len(found)} printed"
+        for i, old in enumerate(found):
+            out = out.replace(old, f"\ue002{i}\ue003", 1)
+        out = re.sub(r'<p class="content-para">#{4,6} (.*?)</p>', r'<h4 class="sub-heading">\1</h4>', out)
+        out = re.sub(r"`([^`<\n]+)`", r"<code>\1</code>", out)
+        out = re.sub(r"\*\*([^*<\n]+?)\*\*", r"<strong>\1</strong>", out)
+        out = re.sub(r"\*\*(:?</h\d>)", r"\1", out)
+        for i, old in enumerate(found):
+            lines = [clean(l) if "$" in l or "\\" in l else l for l in boxes[i].split("\n")]
+            size = min(8, round(8 * 94 / max(map(len, lines)), 1))
+            body = self.box_text("\n".join(lines).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+            start = re.match(r"<pre[^>]*>", old).group(0).replace("overflow-x: auto", "overflow: visible").replace("font-size: 8pt", f"font-size: {size:g}pt")
+            out = out.replace(f"\ue002{i}\ue003", f'{start}<code style="padding: 0; background: none; font-size: inherit;">{body}</code></pre>')
+        return out
+
+    @staticmethod
+    def summary(text, limit=220):
+        """The first lines of a section for its card: no tables, headings or flow charts, and no mark cut in half."""
+        text = re.sub(r"```.*?(```|\Z)", " ", text, flags=re.S)
+        lines = [l.strip() for l in text.split("\n") if l.strip() and not l.strip().startswith(("|", "#"))]
+        out = " ".join(lines)
+        if len(out) > limit:
+            out = out[:limit].rsplit(" ", 1)[0]
+            while " " in out and (out.count("`") % 2 or re.sub(r"`[^`]*`", "", out).count("**") % 2):
+                out = out.rsplit(" ", 1)[0]
+            out = re.sub(r"[\s(*:;,]+$", "", out) + "..."
+        return out if len(out) > 3 else "Shown as a table or flow chart in the full answer."
+
     def player_html(self, icons):
         """The Voice Walk player. It is the last part of the notes column, so it never covers the notes."""
         chevron = '<svg viewBox="0 0 24 24" width="{0}" height="{0}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-        speeds = "".join(f'<option value="{v}">{v}x</option>' for v in ("1", "1.25", "1.5", "2"))
+        def pick(kind, label, value, choices):
+            options = "".join(f'<button type="button" role="option" data-value="{v}" aria-selected="{str(v == value).lower()}">{t}</button>' for v, t in choices)
+            return (f'<div class="player-pick player-{kind}" data-pick="{kind}"><button type="button" class="player-pill" aria-haspopup="listbox" aria-expanded="false" '
+                    f'onclick="CoreEngine.togglePlayerMenu(\'{kind}\')" aria-label="{label}: {dict(choices)[value]}"><span>{dict(choices)[value]}</span>{chevron.format(14)}</button>'
+                    f'<div class="player-menu" hidden><p>{label}</p><div role="listbox" aria-label="{label}">{options}</div></div></div>')
+        speed = pick("speed", "Speed", "1", [("1", "1x"), ("1.25", "1.25x"), ("1.5", "1.5x"), ("2", "2x")])
+        voice = pick("voice", "Voice", "auto", [("auto", "Auto")])
         return f"""<section id="masterAudioDock" class="player hidden" aria-label="Voice Walk player">
             <div class="player-inner">
                 <button class="player-title" onclick="openAudioSectionModal()" title="Choose what to listen to">
@@ -211,8 +270,8 @@ class Portal:
                     <span id="audioDuration">0:00</span>
                 </div>
                 <div class="player-options">
-                    <select id="playerSpeed" class="player-speed" onchange="setAudioPlaybackRate(Number(this.value))" aria-label="Speed" title="Speed">{speeds}</select>
-                    <select id="audioVoiceSelect" class="player-voice" onchange="onVoiceSelected(this.value)" aria-label="Voice" title="Voice"><option value="auto">Auto</option></select>
+                    {speed}
+                    {voice}
                     <div class="player-window">
                         <button class="player-btn player-size" onclick="CoreEngine.togglePlayerSize()" title="Make the player smaller" aria-label="Make the player smaller">{chevron.format(20)}</button>
                         <button class="player-btn" onclick="closeAudioDock()" title="Stop and close" aria-label="Stop and close">{icons["close"]}</button>
