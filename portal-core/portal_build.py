@@ -80,10 +80,22 @@ class Portal:
                   "--accent-strong: {1}; --progress-gradient: {2}; --accent-btn-bg: {3}; "
                   "--accent-btn-hover: {4}; --accent-btn-border: {5};").format(
                       rgb, t["accentPrimary"], t["progressGradient"], t["accentBtnBg"], t["accentBtnHover"], t["accentBtnBorder"])
-        dark = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkDark"], shared)
-        light = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkLight"], shared)
+        neutral = {"bg-base": ("bg-base",), "bg-surface": ("bg-surface", "bg-card", "bg-glass"), "bg-elevated": ("bg-card-hover", "bg-surface-elevated"),
+                   "bg-surface-2": ("bg-surface-2",), "border-color": ("border-color",), "border-strong": ("border-strong",),
+                   "text-primary": ("text-primary",), "text-secondary": ("text-secondary",), "text-muted": ("text-muted",)}
+
+        def surfaces(values):
+            return " ".join("--%s: %s;" % (name, values[k]) for k, names in neutral.items() for name in names)
+
+        dark = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkDark"], shared) + " " + surfaces(self.tokens["neutrals"])
+        light = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkLight"], shared) + " " + surfaces(self.tokens["neutralsLight"])
         return ('<style id="portalAccent">html, html[data-theme="dark"], html[data-theme="dark"] body {{ {0} }} '
                 'html[data-theme="light"], html[data-theme="light"] body {{ {1} }}</style>').format(dark, light)
+
+    def dashboard_json(self):
+        """What the shared dashboard header shows: name, description, icon and the study-tool icons."""
+        tools = {k: v.replace("{gid}", "tool_" + k) for k, v in self.tokens["toolIcons"].items()}
+        return json.dumps({"name": self.t["name"], "about": self.t["description"], "icon": self.icon("heroIcon"), "tools": tools}, ensure_ascii=False)
 
     # --------------------------------------------------------------- books
 
@@ -105,7 +117,7 @@ class Portal:
         return """
 <div style="page-break-after: always; break-after: page; padding: 40px 10px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #0f172a; text-align: left;">
   <div style="width: 84px; height: 84px; margin-bottom: 26px;">{icon}</div>
-  <div style="font-size: 9pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: {accent};">BDS Clinical Vault &middot; {paper}</div>
+  <div style="font-size: 9pt; font-weight: 700; color: {accent};">BDS Clinical Vault &middot; {paper}</div>
   <div style="font-family: 'Newsreader', Georgia, serif; font-size: 32pt; font-weight: 700; line-height: 1.15; margin: 8px 0 6px;">{name}</div>
   <div style="font-size: 13pt; font-weight: 600; color: #334155; margin-bottom: 26px;">Master Notes: {count} topics for the 15-mark university examination</div>
   <div style="font-size: 10.5pt; line-height: 1.6; color: #1e293b; max-width: 620px; margin-bottom: 24px;">{desc}</div>

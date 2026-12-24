@@ -325,7 +325,7 @@
               ${cfg.logoSvg || ''}
             </div>
             <div class="sidebar-brand-text">
-              <div class="sidebar-wordmark">${cfg.name || 'PORTAL PRO'}</div>
+              <div class="sidebar-wordmark">${cfg.name || 'Portal'}</div>
               <div class="sidebar-subtitle">${cfg.subtitle || 'Clinical monograph'}</div>
             </div>
           </div>
@@ -387,7 +387,7 @@
         <!-- 8. Grouped Topic List with Collapsible Categories -->
         <div class="sidebar-topics-wrapper" id="sidebarTopicsContainer" data-testid="sidebar-topics">
           <div class="group-control-bar">
-            <span class="curriculum-heading">CURRICULUM TOPICS</span>
+            <span class="curriculum-heading">Topics</span>
             <button class="accordion-toggle-all" id="btnToggleAllGroups" onclick="CoreEngine.toggleAllGroups()">Collapse all</button>
           </div>
           <div class="sidebar-groups-list" id="sidebarGroupsList" role="tree" aria-label="Topics grouped by category">
@@ -407,7 +407,7 @@
               <span>Report Bug / Feedback</span>
             </button>
           </div>
-          <span class="footer-version">BDS Clinical Vault · v3.0.0</span>
+          <span class="footer-version">BDS Clinical Vault</span>
         </div>
       `;
 
@@ -780,6 +780,31 @@
       return ((this.config && this.config.sources) || []).some(s => s.code);
     },
 
+    // Top of every portal's dashboard: what this is, how far you are, and the study tools
+    dashHeadHtml(o) {
+      const d = this.config.dashboard || {};
+      const pct = o.total ? Math.round((o.completed / o.total) * 100) : 0;
+      const tools = [
+        ['voice', 'voice-walk', 'Voice Walk', 'Listen while you walk', 'togglePlayPauseAudio()'],
+        ['exam', 'exam-simulator', 'Exam Simulator', 'Mark your own answer', 'launchExamSimFromDashboard()'],
+        ['spotters', 'spotters', 'Spotters', 'Name what you see', 'openDiagramSpotterFromDashboard()'],
+        ['flash', 'flashcards', 'Flashcards', 'Quick recall before a viva', 'openFlashcardsFromDashboard()'],
+        ['diagrams', 'schematics', 'Diagrams', 'Labelled, ready to draw', 'openDiagramSpotterFromDashboard()'],
+        ['cheat', 'cheat-sheet', 'Cheat Sheet', 'The night-before revision', o.cheat || 'CoreEngine.config.onOpenCheatSheet()'],
+      ];
+      return `<section class="dash-head">
+          <div class="dash-head-icon" aria-hidden="true">${d.icon || ''}</div>
+          <div class="dash-head-text"><h1>${this.escapeHtml(d.name)}</h1><p>${this.escapeHtml(d.about)}</p></div>
+        </section>
+        <section class="dash-progress" data-testid="progress" aria-label="Your progress">
+          <p><strong>${o.completed} of ${o.total} topics done</strong><span>${o.notes ? `${o.notes} with your notes, ` : ''}${pct}%</span></p>
+          <div class="progress-bar-bg-dash"><div class="progress-bar-fill-dash" style="width: ${pct}%;"></div></div>
+        </section>
+        <section class="dash-tools" data-testid="modules" aria-label="Study tools">${tools.map(([k, id, name, line, fn]) => `
+          <button type="button" class="dash-tool" data-testid="${id}" onclick="${fn}"><span class="dash-tool-icon" aria-hidden="true">${(d.tools || {})[k] || ''}</span><span><strong>${name}</strong><span>${line}</span></span></button>`).join('')}
+        </section>`;
+    },
+
     booksCardHtml() {
       if (!this.config || !this.config.sources || !this.config.sources.length) return '';
       const hint = this.booksHaveCodes()
@@ -1026,9 +1051,9 @@
 
         <div class="topbar-right">
           <!-- 1. Audio Walk -->
-          <button class="topbar-tool-btn audio-walk-btn" data-testid="audio-walkthrough" onclick="CoreEngine.toggleAudioWalk()" title="Continuous Audio Walk">
+          <button class="topbar-tool-btn audio-walk-btn" data-testid="audio-walkthrough" onclick="CoreEngine.toggleAudioWalk()" title="Voice Walk: listen to the topic">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            <span class="btn-text">Audio Walk</span>
+            <span class="btn-text">Voice Walk</span>
           </button>
 
           <!-- 2. Focus Timer with Popover (Synced across all portals and hub) -->
@@ -1750,7 +1775,6 @@ Expected behavior:
             position: fixed;
             inset: 0;
             background: rgba(9, 10, 18, 0.85);
-            backdrop-filter: blur(8px);
             z-index: 999999;
             align-items: center;
             justify-content: center;
@@ -1814,10 +1838,8 @@ Expected behavior:
             color: #5eead4;
           }
           .bds-walk-sub {
-            font-size: 0.75rem;
-            text-transform: uppercase;
+            font-size: 0.78rem;
             color: #94a3b8;
-            letter-spacing: 0.05em;
             margin-top: 2px;
           }
           .bds-reward-actions {

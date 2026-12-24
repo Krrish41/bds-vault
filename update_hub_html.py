@@ -118,7 +118,6 @@ def strip_html(year):
         <section class="progress-strip-container" id="year{year}Strip" data-year="{year}" data-testid="progress-strip-{year}" aria-label="Year {YEARS[year]} progress"{hidden}>
             <div class="progress-strip-inner">
                 <button type="button" class="progress-strip-left" aria-expanded="false" onclick="toggleBreakdown(this)" title="Show progress by subject">
-                    <span class="progress-pulse-dot"></span>
                     <span>Year {YEARS[year]} progress</span>
                     <span class="progress-strip-right" id="yearStats{year}">0 of {year_topics[year]} done, 0%</span>
                 </button>
@@ -130,17 +129,17 @@ def strip_html(year):
 
 # Study tools that every portal has: shown once above the cards. Pressing one lists the year's subjects.
 TOOLS = [
-    ("audio", "Voice Walk", "Listen while you walk", "#0d9488, #0891b2", '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'),
-    ("simulator", "Exam Simulator", "Mark your own 15-mark answer", "#4f46e5, #7c3aed", '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'),
-    ("spotters", "Spotters", "Labelled diagrams to identify", "#b45309, #dc2626", '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.6-4.6M11 8v6M8 11h6"/>'),
-    ("flashcards", "Flashcards", "Quick recall before a viva", "#be185d, #9333ea", '<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/>'),
-    ("notes", "Master Notes", "The whole subject in one PDF", "#0369a1, #1d4ed8", '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+    ("audio", "voice", "Voice Walk", "Listen while you walk"),
+    ("simulator", "exam", "Exam Simulator", "Mark your own answer"),
+    ("spotters", "spotters", "Spotters", "Name what you see"),
+    ("flashcards", "flash", "Flashcards", "Quick recall before a viva"),
+    ("notes", "notes", "Master Notes", "The whole subject in one PDF"),
 ]
 tools_html = "".join(
     f'<button type="button" class="tool-tile" data-tool="{key}" data-testid="tool-{key}" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)">'
-    f'<span class="tool-icon" style="background: linear-gradient(135deg, {grad});"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></span>'
+    f'<span class="tool-icon" aria-hidden="true">{tokens_data["toolIcons"][art].replace("{gid}", "tool_" + key)}</span>'
     f'<span class="tool-text"><strong>{name}</strong><span>{line}</span></span></button>'
-    for key, name, line, grad, path in TOOLS)
+    for key, art, name, line in TOOLS)
 
 cards_html = {y: "".join(card_html(*s) for s in by_year[y]) for y in YEARS}
 
@@ -173,7 +172,7 @@ html_content = f"""<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Free exam notes for Year III and Year IV BDS: nine subjects with 15-mark answers, viva questions, flashcards, labelled diagrams and audio.">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#090a12" id="metaThemeColor">
+    <meta name="theme-color" content="#121514" id="metaThemeColor">
     <title>BDS Clinical Vault: Year III and IV exam notes</title>
     
     <!-- PWA & Device Support -->
@@ -184,7 +183,7 @@ html_content = f"""<!DOCTYPE html>
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         (function() {{
@@ -197,10 +196,10 @@ html_content = f"""<!DOCTYPE html>
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
             }}
-            document.documentElement.style.backgroundColor = saved === 'light' ? '#f8fafc' : '#090a12';
+            document.documentElement.style.backgroundColor = saved === 'light' ? '#f5f7f6' : '#121514';
             document.documentElement.style.colorScheme = saved;
             var metaTheme = document.getElementById('metaThemeColor');
-            if (metaTheme) metaTheme.setAttribute('content', saved === 'light' ? '#f8fafc' : '#090a12');
+            if (metaTheme) metaTheme.setAttribute('content', saved === 'light' ? '#f5f7f6' : '#121514');
         }})();
     </script>
 
@@ -209,19 +208,19 @@ html_content = f"""<!DOCTYPE html>
            1. ECOSYSTEM DESIGN TOKENS (CALIBRATED ACCENT HUES & NEUTRALS)
            ============================================================= */
         :root {{
-            --bg-base: #090a12;
-            --bg-surface: #101322;
-            --bg-surface-elevated: #161a2e;
-            --bg-card: #101322;
-            --bg-card-hover: #15192d;
+            --bg-base: #121514;
+            --bg-surface: #1a1e1d;
+            --bg-surface-elevated: #242a28;
+            --bg-card: #1a1e1d;
+            --bg-card-hover: #202624;
             
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.11);
+            --border-strong: rgba(255, 255, 255, 0.22);
+            --border-subtle: rgba(255, 255, 255, 0.06);
 
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #a3b1c6;
+            --text-primary: #f3f5f4;
+            --text-secondary: #cdd4d1;
+            --text-muted: #a8b2ae;
 
             --accent-emerald: #10b981;
             --accent-amber: #f59e0b;
@@ -235,8 +234,8 @@ html_content = f"""<!DOCTYPE html>
             --tint-strong: rgba(255, 255, 255, 0.09);
 
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
-            --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.75);
+            --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
 
             --radius-sm: 8px;
             --radius-md: 12px;
@@ -245,19 +244,19 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         [data-theme="light"] {{
-            --bg-base: #f8fafc;
+            --bg-base: #f5f7f6;
             --bg-surface: #ffffff;
-            --bg-surface-elevated: #f1f5f9;
+            --bg-surface-elevated: #ebefed;
             --bg-card: #ffffff;
-            --bg-card-hover: #f8fafc;
+            --bg-card-hover: #f5f7f6;
             
-            --border-color: #e2e8f0;
-            --border-strong: #cbd5e1;
-            --border-subtle: #f1f5f9;
+            --border-color: #dce1df;
+            --border-strong: #bfc8c4;
+            --border-subtle: #ebefed;
 
-            --text-primary: #0f172a;
-            --text-secondary: #3f4d63;
-            --text-muted: #52627a;
+            --text-primary: #171c1a;
+            --text-secondary: #3f4946;
+            --text-muted: #58635f;
 
             --vault-ink: #115e59;
             --amber-ink: #92400e;
@@ -332,11 +331,12 @@ html_content = f"""<!DOCTYPE html>
             font-weight: 600;
         }}
         .cinzel-brand {{
-            font-family: 'Cinzel', serif;
-            letter-spacing: 0.04em;
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 600;
+            letter-spacing: 0;
         }}
         .mono-num {{
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-variant-numeric: tabular-nums;
         }}
         .sr-only {{
@@ -412,10 +412,8 @@ html_content = f"""<!DOCTYPE html>
             text-overflow: ellipsis;
         }}
         .brand-sub {{
-            font-size: 0.68rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             font-weight: 600;
             white-space: nowrap;
         }}
@@ -495,7 +493,7 @@ html_content = f"""<!DOCTYPE html>
             right: 0;
             max-height: 440px;
             overflow-y: auto;
-            background: var(--bg-surface-elevated, #101322);
+            background: var(--bg-surface-elevated, #1a1e1d);
             border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.18));
             border-radius: var(--radius-md, 12px);
             padding: 8px;
@@ -545,7 +543,7 @@ html_content = f"""<!DOCTYPE html>
         .mobile-overflow-btn.running .overflow-timer-dot {{
             opacity: 1;
             background: var(--accent-emerald, #10b981);
-            box-shadow: 0 0 8px var(--accent-emerald, #10b981);
+            box-shadow: none;
         }}
 
         /* Mobile Overflow Scrim & Menu */
@@ -555,8 +553,6 @@ html_content = f"""<!DOCTYPE html>
             inset: 0;
             background: rgba(0, 0, 0, 0.55);
             z-index: 1040;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
         }}
         .hub-overflow-scrim.open {{
             display: block;
@@ -564,7 +560,7 @@ html_content = f"""<!DOCTYPE html>
 
         .hub-overflow-menu {{
             display: none;
-            background: var(--bg-surface-elevated, #161a2e);
+            background: var(--bg-surface-elevated, #242a28);
             border: 1px solid var(--border-strong);
             box-shadow: var(--shadow-lg);
             z-index: 1050;
@@ -586,8 +582,6 @@ html_content = f"""<!DOCTYPE html>
         .overflow-menu-title {{
             font-size: 0.80rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
         }}
         .overflow-close-btn {{
@@ -612,13 +606,12 @@ html_content = f"""<!DOCTYPE html>
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
             color: var(--text-muted);
         }}
         .overflow-timer-digits {{
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 1.8rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -642,7 +635,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .overflow-timer-btn.primary {{
             background: var(--accent-emerald, #10b981);
-            color: #090a12;
+            color: #121514;
             border-color: var(--vault-ink);
             flex: 1.4;
         }}
@@ -676,10 +669,8 @@ html_content = f"""<!DOCTYPE html>
             margin-bottom: 6px;
         }}
         .hub-search-group-title {{
-            font-size: 0.70rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
             padding: 6px 10px 4px 10px;
         }}
@@ -705,8 +696,8 @@ html_content = f"""<!DOCTYPE html>
             white-space: nowrap;
         }}
         .hub-search-item-tag {{
-            font-size: 0.68rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             padding: 2px 6px;
             border-radius: 4px;
             background: var(--tint);
@@ -729,10 +720,8 @@ html_content = f"""<!DOCTYPE html>
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             color: var(--text-secondary);
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             cursor: pointer;
             transition: all 0.15s ease;
         }}
@@ -742,7 +731,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .panel-category-chevron {{
             transition: transform 0.2s ease;
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }}
         .panel-category-group.collapsed .panel-category-chevron {{
@@ -794,7 +783,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .timer-nav-pill {{
             padding: 0 10px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
             gap: 6px;
         }}
@@ -811,7 +800,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .timer-nav-pill.running .timer-chip-dot {{
             background: var(--accent-emerald);
-            box-shadow: 0 0 6px var(--accent-emerald);
+            box-shadow: none;
         }}
         .timer-popover-card {{
             display: none;
@@ -830,15 +819,13 @@ html_content = f"""<!DOCTYPE html>
             display: block;
         }}
         .timer-popover-header {{
-            font-size: 0.72rem;
-            text-transform: uppercase;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-muted);
-            letter-spacing: 0.05em;
             margin-bottom: 4px;
         }}
         .timer-popover-digits {{
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 2rem;
             font-weight: 800;
             line-height: 1.1;
@@ -947,7 +934,7 @@ html_content = f"""<!DOCTYPE html>
             height: 8px;
             border-radius: 50%;
             background: var(--accent-emerald);
-            box-shadow: 0 0 6px var(--accent-emerald);
+            box-shadow: none;
         }}
         .progress-strip-track {{
             flex: 1;
@@ -995,7 +982,6 @@ html_content = f"""<!DOCTYPE html>
         .progress-strip-segment:hover,
         .progress-strip-segment:focus-visible {{
             filter: brightness(1.35);
-            transform: translateY(-1px);
             z-index: 5;
         }}
         .progress-strip-segment:focus-visible {{
@@ -1004,7 +990,7 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         .progress-strip-right {{
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-secondary);
@@ -1060,7 +1046,7 @@ html_content = f"""<!DOCTYPE html>
             border-radius: 50%;
             flex-shrink: 0;
             background: var(--accent-emerald);
-            box-shadow: 0 0 8px currentColor;
+            box-shadow: none;
         }}
         .segment-tooltip-title {{
             font-size: 0.85rem;
@@ -1070,8 +1056,8 @@ html_content = f"""<!DOCTYPE html>
             flex: 1;
         }}
         .segment-tooltip-badge {{
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-muted);
             background: var(--tint);
@@ -1087,7 +1073,7 @@ html_content = f"""<!DOCTYPE html>
             font-size: 0.78rem;
         }}
         .segment-tooltip-stats {{
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-weight: 600;
             color: var(--text-secondary);
         }}
@@ -1096,7 +1082,7 @@ html_content = f"""<!DOCTYPE html>
             align-items: center;
             gap: 4px;
             font-weight: 600;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--accent-emerald);
             white-space: nowrap;
         }}
@@ -1130,7 +1116,7 @@ html_content = f"""<!DOCTYPE html>
             align-items: center;
             gap: 6px;
             font-size: 0.78rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
         }}
         .breakdown-dot {{
             width: 7px;
@@ -1163,7 +1149,6 @@ html_content = f"""<!DOCTYPE html>
         }}
         .portal-card:hover {{
             border-color: var(--border-strong);
-            transform: translateY(-2px);
         }}
 
         /* Subtle Corner Watermarks */
@@ -1177,19 +1162,17 @@ html_content = f"""<!DOCTYPE html>
             z-index: 1;
         }}
         .card-paper-tag {{
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: var(--radius-pill);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
             white-space: nowrap;
         }}
         .card-essay-count {{
             display: flex;
             align-items: baseline;
             gap: 4px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
         }}
         .essay-count-num {{
             font-size: 1.35rem;
@@ -1198,10 +1181,9 @@ html_content = f"""<!DOCTYPE html>
             line-height: 1;
         }}
         .essay-count-label {{
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-muted);
-            text-transform: uppercase;
         }}
 
         /* 2. Identity Row */
@@ -1239,11 +1221,9 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-primary);
         }}
         .card-specialty-sub {{
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
         }}
 
         /* 3. Description Clamped to 3 Lines */
@@ -1288,7 +1268,7 @@ html_content = f"""<!DOCTYPE html>
             display: block;
             padding: 6px 9px;
             border-radius: 6px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
@@ -1333,8 +1313,8 @@ html_content = f"""<!DOCTYPE html>
             align-items: center;
             gap: 8px;
             margin-bottom: 14px;
-            font-size: 0.74rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             color: var(--text-muted);
             z-index: 1;
         }}
@@ -1378,7 +1358,6 @@ html_content = f"""<!DOCTYPE html>
             transition: transform 0.15s ease, filter 0.15s ease;
         }}
         .btn-launch:hover {{
-            transform: translateY(-1px);
             filter: brightness(1.08);
         }}
 
@@ -1402,7 +1381,6 @@ html_content = f"""<!DOCTYPE html>
             background: var(--tint-strong);
             color: var(--text-primary);
             border-color: var(--border-strong);
-            transform: translateY(-1px);
         }}
 
         /* Distinct Portal Accents */
@@ -1415,8 +1393,6 @@ html_content = f"""<!DOCTYPE html>
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             z-index: 1090;
         }}
         .topic-panel-scrim.open {{
@@ -1502,11 +1478,10 @@ html_content = f"""<!DOCTYPE html>
             gap: 10px;
         }}
         .panel-paper-badge {{
-            font-size: 0.70rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 2px 7px;
             border-radius: var(--radius-pill);
-            text-transform: uppercase;
         }}
         .panel-title {{
             font-size: 1.05rem;
@@ -1514,8 +1489,8 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-primary);
         }}
         .panel-count {{
-            font-size: 0.74rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             color: var(--text-muted);
         }}
         .panel-close-btn {{
@@ -1603,8 +1578,8 @@ html_content = f"""<!DOCTYPE html>
             border-color: var(--border-subtle);
         }}
         .panel-topic-num {{
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             color: var(--text-muted);
             width: 22px;
             flex-shrink: 0;
@@ -1666,8 +1641,6 @@ html_content = f"""<!DOCTYPE html>
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -1786,8 +1759,8 @@ html_content = f"""<!DOCTYPE html>
             gap: 4px;
         }}
         .rubric-step-num {{
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.70rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--accent-emerald);
         }}
@@ -1797,7 +1770,7 @@ html_content = f"""<!DOCTYPE html>
             color: var(--text-primary);
         }}
         .rubric-step-marks {{
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }}
 
@@ -1883,7 +1856,7 @@ html_content = f"""<!DOCTYPE html>
             flex-wrap: wrap;
         }}
         .footer-badge {{
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 4px;
@@ -1915,10 +1888,8 @@ html_content = f"""<!DOCTYPE html>
             min-width: 0;
         }}
         .footer-col-heading {{
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
             color: var(--text-muted);
             margin: 0;
         }}
@@ -1991,7 +1962,7 @@ html_content = f"""<!DOCTYPE html>
         .footer-action-pill.star-pill:hover {{
             border-color: rgba(251, 191, 36, 0.4);
             color: var(--amber-ink);
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.15);
+            box-shadow: none;
         }}
         .footer-action-pill.star-pill svg {{
             color: var(--amber-ink);
@@ -2000,7 +1971,7 @@ html_content = f"""<!DOCTYPE html>
         .footer-action-pill.feedback-pill:hover {{
             border-color: rgba(99, 102, 241, 0.4);
             color: var(--vault-ink);
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
+            box-shadow: none;
         }}
         .footer-action-pill.feedback-pill svg {{
             color: var(--vault-ink);
@@ -2012,7 +1983,7 @@ html_content = f"""<!DOCTYPE html>
             justify-content: space-between;
             gap: 6px;
             padding: 6px 4px;
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             text-decoration: none;
             flex-wrap: wrap;
@@ -2034,7 +2005,7 @@ html_content = f"""<!DOCTYPE html>
             gap: 8px;
             padding-top: 16px;
             border-top: 1px solid var(--border-color);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             width: 100%;
             box-sizing: border-box;
@@ -2254,7 +2225,7 @@ html_content = f"""<!DOCTYPE html>
 
             /* Minimum 12px text across mobile cards */
             .card-paper-tag, .card-specialty-sub, .feature-chip, .preview-bubble, .essay-count-label {{
-                font-size: 0.75rem; /* 12px */
+                font-size: 0.78rem; /* 12px */
             }}
 
             /* Mobile Footer Adjustments */
@@ -2360,8 +2331,6 @@ html_content = f"""<!DOCTYPE html>
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
             z-index: 2500;
             display: none;
             align-items: center;
@@ -2378,7 +2347,7 @@ html_content = f"""<!DOCTYPE html>
             to {{ opacity: 1; transform: scale(1); }}
         }}
         .bds-feedback-modal-card {{
-            background: var(--bg-surface-elevated, #161a2e);
+            background: var(--bg-surface-elevated, #242a28);
             border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.18));
             border-radius: var(--radius-lg, 16px);
             max-width: 620px;
@@ -2480,14 +2449,12 @@ html_content = f"""<!DOCTYPE html>
             gap: 2px;
         }}
         .bds-contact-label {{
-            font-size: 0.68rem;
-            text-transform: uppercase;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-muted);
-            letter-spacing: 0.05em;
         }}
         .bds-contact-email {{
-            font-family: var(--font-mono, monospace);
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.90rem;
             font-weight: 700;
             color: var(--text-primary);
@@ -2528,7 +2495,7 @@ html_content = f"""<!DOCTYPE html>
         }}
         .bds-btn-pill.primary:hover {{
             background: #4338ca;
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+            box-shadow: none;
         }}
         .year-tabs-wrap {{
             display: flex;
@@ -2583,10 +2550,8 @@ html_content = f"""<!DOCTYPE html>
             flex-wrap: wrap;
         }}
         .bds-template-label {{
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             color: var(--text-muted);
         }}
         .bds-template-box {{
@@ -2594,8 +2559,8 @@ html_content = f"""<!DOCTYPE html>
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 12px 14px;
-            font-family: var(--font-mono, monospace);
-            font-size: 0.75rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             line-height: 1.55;
             color: var(--text-secondary);
             max-height: 220px;
@@ -2619,7 +2584,7 @@ html_content = f"""<!DOCTYPE html>
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }}
         .bds-github-star-hint a {{
@@ -2648,6 +2613,7 @@ html_content = f"""<!DOCTYPE html>
         [hidden] {{ display: none !important; }}
         :focus-visible {{ outline: 2px solid var(--vault-ink); outline-offset: 2px; }}
         .portal-card, .breakdown-row {{ --ink: var(--ink-d); }}
+        [data-theme="light"] .progress-segment-tooltip {{ background: #ffffff; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }}
         [data-theme="light"] .portal-card, [data-theme="light"] .breakdown-row {{ --ink: var(--ink-l); }}
         .brand-logo-tile {{ border: 0; background: none; overflow: hidden; }}
         .brand-logo-tile svg, .footer-brand-logo svg {{ width: 100%; height: 100%; display: block; }}
@@ -2679,25 +2645,23 @@ html_content = f"""<!DOCTYPE html>
         .progress-strip-inner {{ height: auto; min-height: 36px; }}
         .progress-strip-left {{ background: none; border: 0; cursor: pointer; min-height: 36px; padding: 0; text-align: left; }}
         .progress-strip-right {{ margin-left: 8px; }}
-        .progress-strip-segment {{ min-width: 14px; background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 4px; }}
-        .progress-strip-segment:first-child {{ border-radius: 9999px 4px 4px 9999px; }}
-        .progress-strip-segment:last-child {{ border-radius: 4px 9999px 9999px 4px; }}
+        .progress-strip-segment {{ min-width: 14px; background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 9999px; }}
         .progress-strip-segment:hover, .progress-strip-segment:focus-visible {{ filter: none; box-shadow: 0 0 0 2px var(--c); }}
-        .progress-segment-tooltip {{ min-width: 180px; pointer-events: none !important; }}
+        .progress-segment-tooltip {{ min-width: 180px; width: max-content; white-space: nowrap; pointer-events: none !important; }}
         .progress-breakdown-popover {{ flex-wrap: wrap; white-space: normal; max-width: calc(100% - 40px); }}
 
-        .tools-band {{ position: relative; margin-bottom: 24px; padding: 16px 18px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);
-            background: linear-gradient(100deg, rgba(20, 184, 166, 0.13), rgba(99, 102, 241, 0.13) 55%, rgba(217, 70, 239, 0.11)), var(--bg-surface); }}
-        .tools-heading {{ font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; color: var(--text-primary); }}
+        .tools-band {{ position: relative; margin-bottom: 32px; }}
+        .tools-heading {{ font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-primary); }}
+        .tools-sub {{ font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 12px; }}
         .tools-row {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }}
         .tool-tile {{ display: flex; align-items: center; gap: 11px; padding: 11px 12px; min-width: 0; text-align: left; cursor: pointer; border-radius: 12px;
             background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary); transition: transform 0.15s ease, border-color 0.15s ease; }}
         .tool-tile:hover, .tool-tile[aria-expanded="true"] {{ border-color: var(--vault-ink); transform: translateY(-2px); }}
-        .tool-icon {{ flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }}
-        .tool-icon svg {{ width: 20px; height: 20px; }}
+        .tool-icon {{ flex: 0 0 42px; width: 42px; height: 42px; }}
+        .tool-icon svg {{ display: block; width: 100%; height: 100%; }}
         .tool-text {{ display: grid; min-width: 0; line-height: 1.3; }}
         .tool-text strong {{ font-size: 0.9rem; font-weight: 700; }}
-        .tool-text span {{ font-size: 0.76rem; color: var(--text-secondary); }}
+        .tool-text span {{ font-size: 0.78rem; color: var(--text-secondary); }}
         .tool-picker {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }}
         .tool-picker-label {{ font-size: 0.84rem; font-weight: 700; margin-right: 4px; }}
         .tool-choice {{ display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 9999px; font-size: 0.84rem; font-weight: 600;
@@ -2722,17 +2686,68 @@ html_content = f"""<!DOCTYPE html>
         .panel-launch-link {{ display: inline-flex; align-items: center; min-height: 36px; color: var(--vault-ink); }}
         .panel-paper-badge {{ white-space: nowrap; }}
         .panel-header-info {{ flex-wrap: wrap; min-width: 0; }}
+        /* Design rules in force (tools/guides/07_design_rules.md): flat colour, one accent per subject,
+           no glow or blur, sentence case, two typefaces, one left edge for header, page and footer. */
+        .header-solid, .footer-inner, .main-content {{ padding-left: 24px; padding-right: 24px; }}
+        .hero-banner {{ margin: 0 0 24px; padding: 0; }}
+        .hero-title {{ font-size: 2.3rem; line-height: 1.12; letter-spacing: -0.01em; }}
+        .hero-sub {{ font-size: 1.05rem; line-height: 1.5; max-width: 62ch; }}
+        .nav-btn {{ background: none; border-color: transparent; font-weight: 600; box-shadow: none; }}
+        .nav-btn:hover {{ background: var(--tint-strong); border-color: transparent; }}
+        .year-tabs-wrap {{ justify-content: flex-start; margin: 0 0 18px; border-bottom: 1px solid var(--border-color); }}
+        .year-tabs {{ background: none; border: 0; padding: 0; gap: 22px; border-radius: 0; box-shadow: none; }}
+        .year-tab, .year-tab[aria-selected="true"] {{ background: none; border-radius: 0; padding: 8px 2px; font-size: 1.02rem; font-weight: 600; color: var(--text-secondary); border-bottom: 3px solid transparent; margin-bottom: -1px; }}
+        .year-tab:hover {{ color: var(--text-primary); background: none; }}
+        .year-tab[aria-selected="true"] {{ color: var(--text-primary); border-bottom-color: var(--vault-ink); }}
+        .progress-strip-container {{ background: none; border: 0; box-shadow: none; padding: 0; margin-bottom: 30px; }}
+        .progress-strip-container .progress-breakdown-popover {{ left: 0; }}
+        .progress-strip-segment:hover, .progress-strip-segment:focus-visible {{ transform: none; }}
+        .segment-tooltip-dot, .breakdown-dot {{ box-shadow: none; }}
+        .segment-tooltip-stats, .progress-strip-right, .card-essay-count, .card-progress-row {{ font-family: inherit; font-variant-numeric: tabular-nums; }}
+        .tool-tile {{ transition: background-color 0.12s ease, border-color 0.12s ease; padding: 9px 12px 9px 9px; }}
+        .tool-tile:hover {{ background: var(--bg-surface-elevated); border-color: var(--border-strong); transform: none; }}
+        .tool-tile[aria-expanded="true"] {{ border-color: var(--vault-ink); transform: none; }}
+        .portal-card, .portal-card:hover {{ transform: none; box-shadow: none; }}
+        .portal-card:hover, .portal-card:focus-within {{ border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }}
+        .card-header-row {{ margin-bottom: 10px; }}
+        .card-paper-tag {{ background: none; border: 0; padding: 0; border-radius: 0; font-size: 0.84rem; font-weight: 600; letter-spacing: 0; color: var(--ink); }}
+        .card-essay-count, .essay-count-num, .essay-count-label {{ font-size: 0.84rem; font-weight: 500; font-family: inherit; color: var(--text-secondary); letter-spacing: 0; }}
+        .card-logo-box, .card-logo-box svg {{ width: 56px; height: 56px; box-shadow: none; }}
+        .card-logo-box {{ border: 0; background: none; border-radius: 0; }}
+        .card-portal-title {{ font-size: 1.45rem; }}
+        .card-topic-preview-box {{ background: none; border: 0; padding: 0; }}
+        .preview-bubbles-grid {{ gap: 0 16px; border-top: 1px solid var(--border-color); }}
+        .preview-bubble {{ background: none; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; padding: 7px 0; font-size: 0.84rem; text-align: left; color: var(--text-secondary); }}
+        .preview-bubble:hover {{ background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }}
+        .btn-view-all-topics, .btn-view-all-topics:hover {{ background: none; border: 0; padding: 0; justify-content: flex-start; text-align: left; color: var(--ink); font-size: 0.86rem; font-weight: 600; }}
+        .btn-view-all-topics:hover {{ text-decoration: underline; text-underline-offset: 3px; }}
+        .btn-launch {{ box-shadow: none; }}
+        .hub-footer {{ margin-top: 32px; padding-left: 0; padding-right: 0; }}
+        .footer-brand-block {{ border: 0; padding-bottom: 0; }}
+        .footer-inner {{ display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr); gap: 28px 48px; align-items: start; }}
+        .footer-bottom-bar {{ grid-column: 1 / -1; }}
+        .footer-col-heading {{ font-size: 0.95rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0; }}
+        .footer-action-pill {{ background: none; border: 0; padding: 4px 0; min-height: 32px; justify-content: flex-start; }}
+        .footer-action-pill:hover {{ background: none; text-decoration: underline; text-underline-offset: 3px; }}
+        .footer-contact-row {{ justify-content: flex-start; gap: 8px; padding: 4px 0; background: none; border: 0; }}
+        .footer-contact-email {{ font-family: inherit; font-weight: 500; }}
+        @media (max-width: 767px) {{
+            .header-solid, .footer-inner, .main-content {{ padding-left: 16px; padding-right: 16px; }}
+            .hero-title {{ font-size: 1.75rem; }}
+            .hero-sub {{ font-size: 0.98rem; }}
+            .footer-inner {{ grid-template-columns: minmax(0, 1fr); gap: 24px; }}
+            .footer-action-pill {{ min-height: 44px; }}
+        }}
         @media (max-width: 1180px) {{ .tools-row {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
         @media (max-width: 767px) {{
             .brand-wordmark {{ max-width: none; white-space: normal; font-size: 0.88rem; line-height: 1.15; }}
             .progress-strip-left {{ justify-content: flex-start; flex-wrap: nowrap; }}
             .progress-strip-right {{ margin-left: auto; white-space: nowrap; }}
-            .tools-band {{ padding: 14px; }}
             .tools-row {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }}
             .tool-tile {{ padding: 9px 10px; gap: 9px; }}
             .tool-tile:last-child {{ grid-column: 1 / -1; }}
             .tool-icon {{ flex-basis: 34px; width: 34px; height: 34px; }}
-            .tool-text span {{ font-size: 0.75rem; }}
+            .tool-text span {{ font-size: 0.78rem; }}
             .year-tabs {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; }}
             .year-tab {{ min-height: 44px; }}
             .progress-strip-inner {{ gap: 6px; }}
@@ -2752,7 +2767,7 @@ html_content = f"""<!DOCTYPE html>
                 {icon(VAULT, "logoHeader")}
             </div>
             <div class="brand-wordmark-group">
-                <span class="brand-wordmark cinzel-brand">BDS CLINICAL VAULT</span>
+                <span class="brand-wordmark cinzel-brand">BDS Clinical Vault</span>
                 <span class="brand-sub">Year III &amp; IV exam notes</span>
             </div>
         </a>
@@ -2890,7 +2905,8 @@ html_content = f"""<!DOCTYPE html>
 {strip_html(3)}{strip_html(4)}
 
         <section class="tools-band" aria-label="Study tools in every subject" data-testid="tools-band">
-            <h2 class="tools-heading">Five ways to study, in every subject</h2>
+            <h2 class="tools-heading">Study tools</h2>
+            <p class="tools-sub">Every subject has all five. Pick a tool, then a subject.</p>
             <div class="tools-row">{tools_html}</div>
             <div class="tool-picker" id="toolPicker" hidden></div>
         </section>
@@ -3027,14 +3043,9 @@ html_content = f"""<!DOCTYPE html>
                         {icon(VAULT, "logoFooter")}
                     </div>
                     <div class="footer-brand-text">
-                        <span class="footer-brand-title cinzel-brand">BDS CLINICAL VAULT</span>
+                        <span class="footer-brand-title cinzel-brand">BDS Clinical Vault</span>
                         <span class="footer-brand-tagline">Free exam notes for Year III and Year IV BDS</span>
                     </div>
-                </div>
-                <div class="footer-badges-row">
-                    <span class="footer-badge">Year III &amp; IV BDS Syllabus</span>
-                    <span class="footer-badge">Version {hub_version}</span>
-                    <span class="footer-badge">{total_topics:,} topics</span>
                 </div>
             </div>
 
@@ -3042,7 +3053,7 @@ html_content = f"""<!DOCTYPE html>
             <div class="footer-grid">
                 <!-- Col 1: University Clinical Reference -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">Clinical Reference</h3>
+                    <h3 class="footer-col-heading">Reference</h3>
                     <ul class="footer-links-list">
                         <li>
                             <button type="button" class="footer-link-btn" onclick="toggleLabModal('rubric')">
@@ -3067,15 +3078,15 @@ html_content = f"""<!DOCTYPE html>
 
                 <!-- Col 2: Community & Direct Feedback -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">Community &amp; Feedback</h3>
+                    <h3 class="footer-col-heading">Contact</h3>
                     <div class="footer-actions-group">
                         <a href="https://github.com/Krrish41/bds-vault" target="_blank" rel="noopener" class="footer-action-pill star-pill">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            <span>Star BDS Vault on GitHub</span>
+                            <span>Star on GitHub</span>
                         </a>
                         <button type="button" class="footer-action-pill feedback-pill" onclick="openFeedbackModal()">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            <span>Report Bug / Send Feedback</span>
+                            <span>Report a mistake or send feedback</span>
                         </button>
                         <a href="mailto:krrish4173@gmail.com?subject=[BDS%20Vault%20Bug%20Report]" class="footer-contact-row" title="Direct Email Bug Report">
                             <span class="footer-contact-label">Email:</span>
@@ -3087,7 +3098,7 @@ html_content = f"""<!DOCTYPE html>
 
             <!-- Bottom Copyright & Academic Ethics -->
             <div class="footer-bottom-bar">
-                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Free and non-commercial &middot; Study notes, not clinical advice</span>
+                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Free and non-commercial &middot; Study notes, not clinical advice &middot; Version {hub_version}</span>
                 <span class="footer-accreditation">Made by a BDS student for BDS students</span>
             </div>
         </div>
@@ -3517,10 +3528,10 @@ html_content = f"""<!DOCTYPE html>
                     document.body.classList.remove('light');
                 }}
             }}
-            document.documentElement.style.backgroundColor = next === 'light' ? '#f8fafc' : '#090a12';
+            document.documentElement.style.backgroundColor = next === 'light' ? '#f5f7f6' : '#121514';
             document.documentElement.style.colorScheme = next;
             const metaTheme = document.getElementById('metaThemeColor') || document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) metaTheme.setAttribute('content', next === 'light' ? '#f8fafc' : '#090a12');
+            if (metaTheme) metaTheme.setAttribute('content', next === 'light' ? '#f5f7f6' : '#121514');
 
             try {{
                 localStorage.setItem('bds_vault_theme', next);

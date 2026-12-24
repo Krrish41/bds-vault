@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Free exam notes for Year III and Year IV BDS: nine subjects with 15-mark answers, viva questions, flashcards, labelled diagrams and audio.">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#090a12" id="metaThemeColor">
+    <meta name="theme-color" content="#121514" id="metaThemeColor">
     <title>BDS Clinical Vault: Year III and IV exam notes</title>
     
     <!-- PWA & Device Support -->
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4565e1d1">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4565e1d1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=53594c33">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=53594c33">
     
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script>
         (function() {
@@ -29,10 +29,10 @@
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
             }
-            document.documentElement.style.backgroundColor = saved === 'light' ? '#f8fafc' : '#090a12';
+            document.documentElement.style.backgroundColor = saved === 'light' ? '#f5f7f6' : '#121514';
             document.documentElement.style.colorScheme = saved;
             var metaTheme = document.getElementById('metaThemeColor');
-            if (metaTheme) metaTheme.setAttribute('content', saved === 'light' ? '#f8fafc' : '#090a12');
+            if (metaTheme) metaTheme.setAttribute('content', saved === 'light' ? '#f5f7f6' : '#121514');
         })();
     </script>
 
@@ -41,19 +41,19 @@
            1. ECOSYSTEM DESIGN TOKENS (CALIBRATED ACCENT HUES & NEUTRALS)
            ============================================================= */
         :root {
-            --bg-base: #090a12;
-            --bg-surface: #101322;
-            --bg-surface-elevated: #161a2e;
-            --bg-card: #101322;
-            --bg-card-hover: #15192d;
+            --bg-base: #121514;
+            --bg-surface: #1a1e1d;
+            --bg-surface-elevated: #242a28;
+            --bg-card: #1a1e1d;
+            --bg-card-hover: #202624;
             
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.11);
+            --border-strong: rgba(255, 255, 255, 0.22);
+            --border-subtle: rgba(255, 255, 255, 0.06);
 
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #a3b1c6;
+            --text-primary: #f3f5f4;
+            --text-secondary: #cdd4d1;
+            --text-muted: #a8b2ae;
 
             --accent-emerald: #10b981;
             --accent-amber: #f59e0b;
@@ -67,8 +67,8 @@
             --tint-strong: rgba(255, 255, 255, 0.09);
 
             --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-            --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
-            --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.75);
+            --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
 
             --radius-sm: 8px;
             --radius-md: 12px;
@@ -77,19 +77,19 @@
         }
 
         [data-theme="light"] {
-            --bg-base: #f8fafc;
+            --bg-base: #f5f7f6;
             --bg-surface: #ffffff;
-            --bg-surface-elevated: #f1f5f9;
+            --bg-surface-elevated: #ebefed;
             --bg-card: #ffffff;
-            --bg-card-hover: #f8fafc;
+            --bg-card-hover: #f5f7f6;
             
-            --border-color: #e2e8f0;
-            --border-strong: #cbd5e1;
-            --border-subtle: #f1f5f9;
+            --border-color: #dce1df;
+            --border-strong: #bfc8c4;
+            --border-subtle: #ebefed;
 
-            --text-primary: #0f172a;
-            --text-secondary: #3f4d63;
-            --text-muted: #52627a;
+            --text-primary: #171c1a;
+            --text-secondary: #3f4946;
+            --text-muted: #58635f;
 
             --vault-ink: #115e59;
             --amber-ink: #92400e;
@@ -164,11 +164,12 @@
             font-weight: 600;
         }
         .cinzel-brand {
-            font-family: 'Cinzel', serif;
-            letter-spacing: 0.04em;
+            font-family: 'Newsreader', Georgia, serif;
+            font-weight: 600;
+            letter-spacing: 0;
         }
         .mono-num {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-variant-numeric: tabular-nums;
         }
         .sr-only {
@@ -244,10 +245,8 @@
             text-overflow: ellipsis;
         }
         .brand-sub {
-            font-size: 0.68rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             font-weight: 600;
             white-space: nowrap;
         }
@@ -327,7 +326,7 @@
             right: 0;
             max-height: 440px;
             overflow-y: auto;
-            background: var(--bg-surface-elevated, #101322);
+            background: var(--bg-surface-elevated, #1a1e1d);
             border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.18));
             border-radius: var(--radius-md, 12px);
             padding: 8px;
@@ -377,7 +376,7 @@
         .mobile-overflow-btn.running .overflow-timer-dot {
             opacity: 1;
             background: var(--accent-emerald, #10b981);
-            box-shadow: 0 0 8px var(--accent-emerald, #10b981);
+            box-shadow: none;
         }
 
         /* Mobile Overflow Scrim & Menu */
@@ -387,8 +386,6 @@
             inset: 0;
             background: rgba(0, 0, 0, 0.55);
             z-index: 1040;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
         }
         .hub-overflow-scrim.open {
             display: block;
@@ -396,7 +393,7 @@
 
         .hub-overflow-menu {
             display: none;
-            background: var(--bg-surface-elevated, #161a2e);
+            background: var(--bg-surface-elevated, #242a28);
             border: 1px solid var(--border-strong);
             box-shadow: var(--shadow-lg);
             z-index: 1050;
@@ -418,8 +415,6 @@
         .overflow-menu-title {
             font-size: 0.80rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
         }
         .overflow-close-btn {
@@ -444,13 +439,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
             color: var(--text-muted);
         }
         .overflow-timer-digits {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 1.8rem;
             font-weight: 800;
             color: var(--text-primary);
@@ -474,7 +468,7 @@
         }
         .overflow-timer-btn.primary {
             background: var(--accent-emerald, #10b981);
-            color: #090a12;
+            color: #121514;
             border-color: var(--vault-ink);
             flex: 1.4;
         }
@@ -508,10 +502,8 @@
             margin-bottom: 6px;
         }
         .hub-search-group-title {
-            font-size: 0.70rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
             color: var(--text-muted);
             padding: 6px 10px 4px 10px;
         }
@@ -537,8 +529,8 @@
             white-space: nowrap;
         }
         .hub-search-item-tag {
-            font-size: 0.68rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             padding: 2px 6px;
             border-radius: 4px;
             background: var(--tint);
@@ -561,10 +553,8 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             color: var(--text-secondary);
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -574,7 +564,7 @@
         }
         .panel-category-chevron {
             transition: transform 0.2s ease;
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
         .panel-category-group.collapsed .panel-category-chevron {
@@ -626,7 +616,7 @@
         }
         .timer-nav-pill {
             padding: 0 10px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
             gap: 6px;
         }
@@ -643,7 +633,7 @@
         }
         .timer-nav-pill.running .timer-chip-dot {
             background: var(--accent-emerald);
-            box-shadow: 0 0 6px var(--accent-emerald);
+            box-shadow: none;
         }
         .timer-popover-card {
             display: none;
@@ -662,15 +652,13 @@
             display: block;
         }
         .timer-popover-header {
-            font-size: 0.72rem;
-            text-transform: uppercase;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-muted);
-            letter-spacing: 0.05em;
             margin-bottom: 4px;
         }
         .timer-popover-digits {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 2rem;
             font-weight: 800;
             line-height: 1.1;
@@ -779,7 +767,7 @@
             height: 8px;
             border-radius: 50%;
             background: var(--accent-emerald);
-            box-shadow: 0 0 6px var(--accent-emerald);
+            box-shadow: none;
         }
         .progress-strip-track {
             flex: 1;
@@ -827,7 +815,6 @@
         .progress-strip-segment:hover,
         .progress-strip-segment:focus-visible {
             filter: brightness(1.35);
-            transform: translateY(-1px);
             z-index: 5;
         }
         .progress-strip-segment:focus-visible {
@@ -836,7 +823,7 @@
         }
 
         .progress-strip-right {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-secondary);
@@ -892,7 +879,7 @@
             border-radius: 50%;
             flex-shrink: 0;
             background: var(--accent-emerald);
-            box-shadow: 0 0 8px currentColor;
+            box-shadow: none;
         }
         .segment-tooltip-title {
             font-size: 0.85rem;
@@ -902,8 +889,8 @@
             flex: 1;
         }
         .segment-tooltip-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-muted);
             background: var(--tint);
@@ -919,7 +906,7 @@
             font-size: 0.78rem;
         }
         .segment-tooltip-stats {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-weight: 600;
             color: var(--text-secondary);
         }
@@ -928,7 +915,7 @@
             align-items: center;
             gap: 4px;
             font-weight: 600;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--accent-emerald);
             white-space: nowrap;
         }
@@ -962,7 +949,7 @@
             align-items: center;
             gap: 6px;
             font-size: 0.78rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
         }
         .breakdown-dot {
             width: 7px;
@@ -995,7 +982,6 @@
         }
         .portal-card:hover {
             border-color: var(--border-strong);
-            transform: translateY(-2px);
         }
 
         /* Subtle Corner Watermarks */
@@ -1009,19 +995,17 @@
             z-index: 1;
         }
         .card-paper-tag {
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: var(--radius-pill);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
             white-space: nowrap;
         }
         .card-essay-count {
             display: flex;
             align-items: baseline;
             gap: 4px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: inherit; font-variant-numeric: tabular-nums;
         }
         .essay-count-num {
             font-size: 1.35rem;
@@ -1030,10 +1014,9 @@
             line-height: 1;
         }
         .essay-count-label {
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-muted);
-            text-transform: uppercase;
         }
 
         /* 2. Identity Row */
@@ -1071,11 +1054,9 @@
             color: var(--text-primary);
         }
         .card-specialty-sub {
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
         }
 
         /* 3. Description Clamped to 3 Lines */
@@ -1120,7 +1101,7 @@
             display: block;
             padding: 6px 9px;
             border-radius: 6px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
@@ -1165,8 +1146,8 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 14px;
-            font-size: 0.74rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             color: var(--text-muted);
             z-index: 1;
         }
@@ -1210,7 +1191,6 @@
             transition: transform 0.15s ease, filter 0.15s ease;
         }
         .btn-launch:hover {
-            transform: translateY(-1px);
             filter: brightness(1.08);
         }
 
@@ -1234,7 +1214,6 @@
             background: var(--tint-strong);
             color: var(--text-primary);
             border-color: var(--border-strong);
-            transform: translateY(-1px);
         }
 
         /* Distinct Portal Accents */
@@ -1247,8 +1226,6 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             z-index: 1090;
         }
         .topic-panel-scrim.open {
@@ -1334,11 +1311,10 @@
             gap: 10px;
         }
         .panel-paper-badge {
-            font-size: 0.70rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 2px 7px;
             border-radius: var(--radius-pill);
-            text-transform: uppercase;
         }
         .panel-title {
             font-size: 1.05rem;
@@ -1346,8 +1322,8 @@
             color: var(--text-primary);
         }
         .panel-count {
-            font-size: 0.74rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
             color: var(--text-muted);
         }
         .panel-close-btn {
@@ -1435,8 +1411,8 @@
             border-color: var(--border-subtle);
         }
         .panel-topic-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             color: var(--text-muted);
             width: 22px;
             flex-shrink: 0;
@@ -1498,8 +1474,6 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
             z-index: 2000;
             align-items: center;
             justify-content: center;
@@ -1618,8 +1592,8 @@
             gap: 4px;
         }
         .rubric-step-num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.70rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--accent-emerald);
         }
@@ -1629,7 +1603,7 @@
             color: var(--text-primary);
         }
         .rubric-step-marks {
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
@@ -1715,7 +1689,7 @@
             flex-wrap: wrap;
         }
         .footer-badge {
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 600;
             padding: 3px 8px;
             border-radius: 4px;
@@ -1747,10 +1721,8 @@
             min-width: 0;
         }
         .footer-col-heading {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
             color: var(--text-muted);
             margin: 0;
         }
@@ -1823,7 +1795,7 @@
         .footer-action-pill.star-pill:hover {
             border-color: rgba(251, 191, 36, 0.4);
             color: var(--amber-ink);
-            box-shadow: 0 0 12px rgba(251, 191, 36, 0.15);
+            box-shadow: none;
         }
         .footer-action-pill.star-pill svg {
             color: var(--amber-ink);
@@ -1832,7 +1804,7 @@
         .footer-action-pill.feedback-pill:hover {
             border-color: rgba(99, 102, 241, 0.4);
             color: var(--vault-ink);
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
+            box-shadow: none;
         }
         .footer-action-pill.feedback-pill svg {
             color: var(--vault-ink);
@@ -1844,7 +1816,7 @@
             justify-content: space-between;
             gap: 6px;
             padding: 6px 4px;
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             text-decoration: none;
             flex-wrap: wrap;
@@ -1866,7 +1838,7 @@
             gap: 8px;
             padding-top: 16px;
             border-top: 1px solid var(--border-color);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             width: 100%;
             box-sizing: border-box;
@@ -2086,7 +2058,7 @@
 
             /* Minimum 12px text across mobile cards */
             .card-paper-tag, .card-specialty-sub, .feature-chip, .preview-bubble, .essay-count-label {
-                font-size: 0.75rem; /* 12px */
+                font-size: 0.78rem; /* 12px */
             }
 
             /* Mobile Footer Adjustments */
@@ -2192,8 +2164,6 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
             z-index: 2500;
             display: none;
             align-items: center;
@@ -2210,7 +2180,7 @@
             to { opacity: 1; transform: scale(1); }
         }
         .bds-feedback-modal-card {
-            background: var(--bg-surface-elevated, #161a2e);
+            background: var(--bg-surface-elevated, #242a28);
             border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.18));
             border-radius: var(--radius-lg, 16px);
             max-width: 620px;
@@ -2312,14 +2282,12 @@
             gap: 2px;
         }
         .bds-contact-label {
-            font-size: 0.68rem;
-            text-transform: uppercase;
+            font-size: 0.78rem;
             font-weight: 700;
             color: var(--text-muted);
-            letter-spacing: 0.05em;
         }
         .bds-contact-email {
-            font-family: var(--font-mono, monospace);
+            font-family: inherit; font-variant-numeric: tabular-nums;
             font-size: 0.90rem;
             font-weight: 700;
             color: var(--text-primary);
@@ -2360,7 +2328,7 @@
         }
         .bds-btn-pill.primary:hover {
             background: #4338ca;
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+            box-shadow: none;
         }
         .year-tabs-wrap {
             display: flex;
@@ -2415,10 +2383,8 @@
             flex-wrap: wrap;
         }
         .bds-template-label {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
             color: var(--text-muted);
         }
         .bds-template-box {
@@ -2426,8 +2392,8 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 12px 14px;
-            font-family: var(--font-mono, monospace);
-            font-size: 0.75rem;
+            font-family: inherit; font-variant-numeric: tabular-nums;
+            font-size: 0.78rem;
             line-height: 1.55;
             color: var(--text-secondary);
             max-height: 220px;
@@ -2451,7 +2417,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
         .bds-github-star-hint a {
@@ -2480,6 +2446,7 @@
         [hidden] { display: none !important; }
         :focus-visible { outline: 2px solid var(--vault-ink); outline-offset: 2px; }
         .portal-card, .breakdown-row { --ink: var(--ink-d); }
+        [data-theme="light"] .progress-segment-tooltip { background: #ffffff; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); }
         [data-theme="light"] .portal-card, [data-theme="light"] .breakdown-row { --ink: var(--ink-l); }
         .brand-logo-tile { border: 0; background: none; overflow: hidden; }
         .brand-logo-tile svg, .footer-brand-logo svg { width: 100%; height: 100%; display: block; }
@@ -2511,25 +2478,23 @@
         .progress-strip-inner { height: auto; min-height: 36px; }
         .progress-strip-left { background: none; border: 0; cursor: pointer; min-height: 36px; padding: 0; text-align: left; }
         .progress-strip-right { margin-left: 8px; }
-        .progress-strip-segment { min-width: 14px; background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 4px; }
-        .progress-strip-segment:first-child { border-radius: 9999px 4px 4px 9999px; }
-        .progress-strip-segment:last-child { border-radius: 4px 9999px 9999px 4px; }
+        .progress-strip-segment { min-width: 14px; background: color-mix(in srgb, var(--c) 22%, transparent); border-radius: 9999px; }
         .progress-strip-segment:hover, .progress-strip-segment:focus-visible { filter: none; box-shadow: 0 0 0 2px var(--c); }
-        .progress-segment-tooltip { min-width: 180px; pointer-events: none !important; }
+        .progress-segment-tooltip { min-width: 180px; width: max-content; white-space: nowrap; pointer-events: none !important; }
         .progress-breakdown-popover { flex-wrap: wrap; white-space: normal; max-width: calc(100% - 40px); }
 
-        .tools-band { position: relative; margin-bottom: 24px; padding: 16px 18px 18px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);
-            background: linear-gradient(100deg, rgba(20, 184, 166, 0.13), rgba(99, 102, 241, 0.13) 55%, rgba(217, 70, 239, 0.11)), var(--bg-surface); }
-        .tools-heading { font-size: 1.02rem; font-weight: 800; margin-bottom: 12px; color: var(--text-primary); }
+        .tools-band { position: relative; margin-bottom: 32px; }
+        .tools-heading { font-size: 1.15rem; font-weight: 700; margin: 0; color: var(--text-primary); }
+        .tools-sub { font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 12px; }
         .tools-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
         .tool-tile { display: flex; align-items: center; gap: 11px; padding: 11px 12px; min-width: 0; text-align: left; cursor: pointer; border-radius: 12px;
             background: var(--bg-surface); border: 1px solid var(--border-color); color: var(--text-primary); transition: transform 0.15s ease, border-color 0.15s ease; }
         .tool-tile:hover, .tool-tile[aria-expanded="true"] { border-color: var(--vault-ink); transform: translateY(-2px); }
-        .tool-icon { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; }
-        .tool-icon svg { width: 20px; height: 20px; }
+        .tool-icon { flex: 0 0 42px; width: 42px; height: 42px; }
+        .tool-icon svg { display: block; width: 100%; height: 100%; }
         .tool-text { display: grid; min-width: 0; line-height: 1.3; }
         .tool-text strong { font-size: 0.9rem; font-weight: 700; }
-        .tool-text span { font-size: 0.76rem; color: var(--text-secondary); }
+        .tool-text span { font-size: 0.78rem; color: var(--text-secondary); }
         .tool-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
         .tool-picker-label { font-size: 0.84rem; font-weight: 700; margin-right: 4px; }
         .tool-choice { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 9999px; font-size: 0.84rem; font-weight: 600;
@@ -2554,17 +2519,68 @@
         .panel-launch-link { display: inline-flex; align-items: center; min-height: 36px; color: var(--vault-ink); }
         .panel-paper-badge { white-space: nowrap; }
         .panel-header-info { flex-wrap: wrap; min-width: 0; }
+        /* Design rules in force (tools/guides/07_design_rules.md): flat colour, one accent per subject,
+           no glow or blur, sentence case, two typefaces, one left edge for header, page and footer. */
+        .header-solid, .footer-inner, .main-content { padding-left: 24px; padding-right: 24px; }
+        .hero-banner { margin: 0 0 24px; padding: 0; }
+        .hero-title { font-size: 2.3rem; line-height: 1.12; letter-spacing: -0.01em; }
+        .hero-sub { font-size: 1.05rem; line-height: 1.5; max-width: 62ch; }
+        .nav-btn { background: none; border-color: transparent; font-weight: 600; box-shadow: none; }
+        .nav-btn:hover { background: var(--tint-strong); border-color: transparent; }
+        .year-tabs-wrap { justify-content: flex-start; margin: 0 0 18px; border-bottom: 1px solid var(--border-color); }
+        .year-tabs { background: none; border: 0; padding: 0; gap: 22px; border-radius: 0; box-shadow: none; }
+        .year-tab, .year-tab[aria-selected="true"] { background: none; border-radius: 0; padding: 8px 2px; font-size: 1.02rem; font-weight: 600; color: var(--text-secondary); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+        .year-tab:hover { color: var(--text-primary); background: none; }
+        .year-tab[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--vault-ink); }
+        .progress-strip-container { background: none; border: 0; box-shadow: none; padding: 0; margin-bottom: 30px; }
+        .progress-strip-container .progress-breakdown-popover { left: 0; }
+        .progress-strip-segment:hover, .progress-strip-segment:focus-visible { transform: none; }
+        .segment-tooltip-dot, .breakdown-dot { box-shadow: none; }
+        .segment-tooltip-stats, .progress-strip-right, .card-essay-count, .card-progress-row { font-family: inherit; font-variant-numeric: tabular-nums; }
+        .tool-tile { transition: background-color 0.12s ease, border-color 0.12s ease; padding: 9px 12px 9px 9px; }
+        .tool-tile:hover { background: var(--bg-surface-elevated); border-color: var(--border-strong); transform: none; }
+        .tool-tile[aria-expanded="true"] { border-color: var(--vault-ink); transform: none; }
+        .portal-card, .portal-card:hover { transform: none; box-shadow: none; }
+        .portal-card:hover, .portal-card:focus-within { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
+        .card-header-row { margin-bottom: 10px; }
+        .card-paper-tag { background: none; border: 0; padding: 0; border-radius: 0; font-size: 0.84rem; font-weight: 600; letter-spacing: 0; color: var(--ink); }
+        .card-essay-count, .essay-count-num, .essay-count-label { font-size: 0.84rem; font-weight: 500; font-family: inherit; color: var(--text-secondary); letter-spacing: 0; }
+        .card-logo-box, .card-logo-box svg { width: 56px; height: 56px; box-shadow: none; }
+        .card-logo-box { border: 0; background: none; border-radius: 0; }
+        .card-portal-title { font-size: 1.45rem; }
+        .card-topic-preview-box { background: none; border: 0; padding: 0; }
+        .preview-bubbles-grid { gap: 0 16px; border-top: 1px solid var(--border-color); }
+        .preview-bubble { background: none; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; padding: 7px 0; font-size: 0.84rem; text-align: left; color: var(--text-secondary); }
+        .preview-bubble:hover { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+        .btn-view-all-topics, .btn-view-all-topics:hover { background: none; border: 0; padding: 0; justify-content: flex-start; text-align: left; color: var(--ink); font-size: 0.86rem; font-weight: 600; }
+        .btn-view-all-topics:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .btn-launch { box-shadow: none; }
+        .hub-footer { margin-top: 32px; padding-left: 0; padding-right: 0; }
+        .footer-brand-block { border: 0; padding-bottom: 0; }
+        .footer-inner { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr); gap: 28px 48px; align-items: start; }
+        .footer-bottom-bar { grid-column: 1 / -1; }
+        .footer-col-heading { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0; }
+        .footer-action-pill { background: none; border: 0; padding: 4px 0; min-height: 32px; justify-content: flex-start; }
+        .footer-action-pill:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+        .footer-contact-row { justify-content: flex-start; gap: 8px; padding: 4px 0; background: none; border: 0; }
+        .footer-contact-email { font-family: inherit; font-weight: 500; }
+        @media (max-width: 767px) {
+            .header-solid, .footer-inner, .main-content { padding-left: 16px; padding-right: 16px; }
+            .hero-title { font-size: 1.75rem; }
+            .hero-sub { font-size: 0.98rem; }
+            .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .footer-action-pill { min-height: 44px; }
+        }
         @media (max-width: 1180px) { .tools-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 767px) {
             .brand-wordmark { max-width: none; white-space: normal; font-size: 0.88rem; line-height: 1.15; }
             .progress-strip-left { justify-content: flex-start; flex-wrap: nowrap; }
             .progress-strip-right { margin-left: auto; white-space: nowrap; }
-            .tools-band { padding: 14px; }
             .tools-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
             .tool-tile { padding: 9px 10px; gap: 9px; }
             .tool-tile:last-child { grid-column: 1 / -1; }
             .tool-icon { flex-basis: 34px; width: 34px; height: 34px; }
-            .tool-text span { font-size: 0.75rem; }
+            .tool-text span { font-size: 0.78rem; }
             .year-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
             .year-tab { min-height: 44px; }
             .progress-strip-inner { gap: 6px; }
@@ -2581,10 +2597,10 @@
     <header class="header-solid" data-testid="hub-header" id="hubHeader">
         <a href="#" class="brand-link" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="BDS Clinical Vault Home">
             <div class="brand-logo-tile">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoHeader" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#logoHeader)" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2"/><path d="M7 34 H15 L18 27 C16 17 25 13 32 17 C39 13 48 17 46 27 C45 34 43 38 42 44 C41 51 37 51 36 45 C35 39 34 37 32 37 C30 37 29 39 28 45 C27 51 23 51 22 44 M46 34 H57" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#a78bfa" stroke-width="4"/></svg>
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="logoHeader"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#logoHeader)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M20 26 C22 17 31 19 36 19 C46 17 56 20 53 31 C51 39 50 45 48 52 C44 60 41 50 38 45 C34 42 32 55 28 57 C23 57 24 45 22 39 C20 34 19 31 20 26 Z" fill="#e58f7b"/><path d="M37.6 19.1L36.4 16.7L34.9 14.4L33.1 12.5L31.1 10.9L29.0 9.7L26.7 9.0L24.4 8.7L22.2 8.8L20.0 9.2L18.1 10.1L16.4 11.3L14.9 12.7L13.3 14.2L12.1 16.1L11.2 18.4L10.9 20.9L10.9 23.0L11.0 24.8L11.2 26.6L11.5 28.2L11.9 29.8L12.4 31.3L12.9 32.8L13.4 34.1L13.9 35.4L14.4 36.7L14.9 38.0L15.4 39.2L15.8 40.5L16.2 41.7L16.5 43.0L16.8 44.3L17.0 45.9L17.2 47.4L17.6 48.7L18.0 50.0L18.5 51.2L19.1 52.3L19.7 53.3L20.6 54.1L21.6 54.8L22.8 55.0L24.1 54.8L25.1 54.1L25.7 53.2L26.6 52.6L27.4 51.8L28.1 50.7L28.6 49.5L29.0 48.3L29.4 47.2L29.8 46.1L30.1 45.1L30.4 44.1L30.6 43.2L30.9 42.4L31.1 41.6L31.3 41.0L31.4 40.4L31.6 39.9L31.9 39.6L32.3 39.7L32.7 39.9L33.0 40.1L33.1 40.3L33.0 40.4L33.0 40.5L33.1 40.6L33.3 41.0L33.6 41.6L33.9 42.3L34.1 43.2L34.3 44.1L34.6 45.2L34.8 46.3L35.1 47.5L35.4 48.7L35.8 49.9L36.3 51.1L36.9 52.4L37.8 53.4L38.8 54.2L40.0 54.5L41.3 54.4L42.3 53.9L43.0 53.2L43.6 52.5L44.3 52.0L45.0 51.2L45.6 50.4L46.1 49.4L46.6 48.3L47.0 47.2L47.4 45.9L47.7 44.6L48.0 43.3L48.2 41.9L48.4 40.6L48.7 39.3L49.0 38.0L49.5 36.7L49.9 35.5L50.4 34.2L50.9 32.8L51.4 31.5L51.9 30.1L52.4 28.6L52.7 27.0L53.0 25.4L53.2 23.6L53.3 21.7L53.2 19.8L53.0 17.7L52.5 15.9L51.8 14.1L50.9 12.6L49.8 11.4L48.5 10.3L47.0 9.6L45.5 9.1L44.0 8.9L42.5 8.9L41.0 9.1L39.5 9.6L38.1 10.2L36.8 10.9L35.6 11.8L34.5 12.7L35.5 14.3L36.7 13.6L37.9 13.2L39.1 13.0L40.3 12.9L41.4 12.9L42.4 13.0L43.3 13.2L44.2 13.5L45.0 13.9L45.7 14.4L46.3 15.0L46.9 15.6L47.5 16.5L48.0 17.5L48.5 18.7L48.8 20.2L48.9 21.9L49.0 23.5L49.0 24.9L48.8 26.4L48.6 27.7L48.3 29.1L48.0 30.4L47.6 31.7L47.1 32.9L46.6 34.2L46.1 35.5L45.6 36.9L45.2 38.2L44.7 39.7L44.3 41.2L44.0 42.7L43.9 43.9L43.7 45.1L43.4 46.2L43.2 47.2L42.9 48.1L42.7 48.9L42.4 49.7L42.2 50.3L42.0 50.8L41.5 50.9L41.2 50.7L41.2 50.4L41.3 50.1L41.4 50.0L41.3 49.9L41.1 49.6L40.7 49.0L40.3 48.1L39.9 47.2L39.6 46.2L39.4 45.2L39.1 44.2L38.9 43.1L38.6 42.1L38.4 41.0L38.1 40.0L37.8 39.0L37.3 38.0L36.6 37.1L35.6 36.3L34.3 35.9L33.0 35.9L31.9 36.3L31.0 36.9L30.4 37.6L29.7 38.2L29.0 38.8L28.4 39.5L27.9 40.3L27.5 41.1L27.2 42.1L26.8 43.0L26.5 44.0L26.2 45.1L25.9 46.1L25.6 47.2L25.3 48.3L24.9 49.3L24.6 50.2L24.4 51.0L24.2 51.5L23.8 51.3L23.6 51.0L23.8 50.7L23.9 50.5L23.8 50.4L23.6 50.1L23.3 49.7L22.9 49.1L22.5 48.3L22.1 47.3L21.8 46.3L21.5 45.0L21.2 43.7L21.0 42.1L20.7 40.6L20.3 39.1L19.9 37.7L19.4 36.3L18.9 35.0L18.4 33.7L17.9 32.4L17.4 31.1L16.9 29.8L16.5 28.5L16.1 27.1L15.7 25.7L15.5 24.3L15.3 22.7L15.1 21.1L15.1 19.0L15.4 17.3L15.9 15.8L16.6 14.4L17.9 13.5L19.3 13.0L20.8 12.8L22.3 12.7L23.9 12.9L25.5 13.4L27.0 14.0L28.6 14.8L30.2 15.8L31.7 17.1L33.1 18.8L34.4 20.9Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg>
             </div>
             <div class="brand-wordmark-group">
-                <span class="brand-wordmark cinzel-brand">BDS CLINICAL VAULT</span>
+                <span class="brand-wordmark cinzel-brand">BDS Clinical Vault</span>
                 <span class="brand-sub">Year III &amp; IV exam notes</span>
             </div>
         </a>
@@ -2723,29 +2739,28 @@
         <section class="progress-strip-container" id="year3Strip" data-year="3" data-testid="progress-strip-3" aria-label="Year III progress">
             <div class="progress-strip-inner">
                 <button type="button" class="progress-strip-left" aria-expanded="false" onclick="toggleBreakdown(this)" title="Show progress by subject">
-                    <span class="progress-pulse-dot"></span>
                     <span>Year III progress</span>
                     <span class="progress-strip-right" id="yearStats3">0 of 66 done, 0%</span>
                 </button>
-                <div class="progress-strip-track" role="navigation" aria-label="Year III subjects"><a href="https://krrish41.github.io/general-surgery/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="surgery" data-testid="progress-strip-segment-surgery" style="flex: 24 1 0; --c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0f766e; --grad: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%); --btn: #0f766e; --btn-h: #115e59;" aria-label="Surgery Pro, 24 topics. Open portal."><div class="segment-fill" id="stripFill_surgery"></div></a><a href="https://krrish41.github.io/General-Medicine/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="medicine" data-testid="progress-strip-segment-medicine" style="flex: 21 1 0; --c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: linear-gradient(90deg, #4f46e5 0%, #6366f1 50%, #10b981 100%); --btn: #4f46e5; --btn-h: #4338ca;" aria-label="Medicine Pro, 21 topics. Open portal."><div class="segment-fill" id="stripFill_medicine"></div></a><a href="https://krrish41.github.io/Oral-Pathology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="pathology" data-testid="progress-strip-segment-pathology" style="flex: 21 1 0; --c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: linear-gradient(90deg, #c026d3 0%, #d946ef 50%, #10b981 100%); --btn: #6b21a8; --btn-h: #7e22ce;" aria-label="Pathology Pro, 21 topics. Open portal."><div class="segment-fill" id="stripFill_pathology"></div></a></div>
+                <div class="progress-strip-track" role="navigation" aria-label="Year III subjects"><a href="https://krrish41.github.io/general-surgery/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="surgery" data-testid="progress-strip-segment-surgery" style="flex: 24 1 0; --c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0d6a62; --grad: #14b8a6; --btn: #0f766e; --btn-h: #115e59;" aria-label="Surgery Pro, 24 topics. Open portal."><div class="segment-fill" id="stripFill_surgery"></div></a><a href="https://krrish41.github.io/General-Medicine/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="medicine" data-testid="progress-strip-segment-medicine" style="flex: 21 1 0; --c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: #6366f1; --btn: #4f46e5; --btn-h: #4338ca;" aria-label="Medicine Pro, 21 topics. Open portal."><div class="segment-fill" id="stripFill_medicine"></div></a><a href="https://krrish41.github.io/Oral-Pathology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="pathology" data-testid="progress-strip-segment-pathology" style="flex: 21 1 0; --c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: #c084fc; --btn: #6b21a8; --btn-h: #7e22ce;" aria-label="Pathology Pro, 21 topics. Open portal."><div class="segment-fill" id="stripFill_pathology"></div></a></div>
             </div>
-            <div class="progress-breakdown-popover"><div class="breakdown-row" style="--c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0f766e; --grad: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%); --btn: #0f766e; --btn-h: #115e59;"><span class="breakdown-dot"></span><span>Surgery Pro: <strong id="breakdownVal_surgery">0 / 24</strong></span></div><div class="breakdown-row" style="--c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: linear-gradient(90deg, #4f46e5 0%, #6366f1 50%, #10b981 100%); --btn: #4f46e5; --btn-h: #4338ca;"><span class="breakdown-dot"></span><span>Medicine Pro: <strong id="breakdownVal_medicine">0 / 21</strong></span></div><div class="breakdown-row" style="--c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: linear-gradient(90deg, #c026d3 0%, #d946ef 50%, #10b981 100%); --btn: #6b21a8; --btn-h: #7e22ce;"><span class="breakdown-dot"></span><span>Pathology Pro: <strong id="breakdownVal_pathology">0 / 21</strong></span></div></div>
+            <div class="progress-breakdown-popover"><div class="breakdown-row" style="--c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0d6a62; --grad: #14b8a6; --btn: #0f766e; --btn-h: #115e59;"><span class="breakdown-dot"></span><span>Surgery Pro: <strong id="breakdownVal_surgery">0 / 24</strong></span></div><div class="breakdown-row" style="--c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: #6366f1; --btn: #4f46e5; --btn-h: #4338ca;"><span class="breakdown-dot"></span><span>Medicine Pro: <strong id="breakdownVal_medicine">0 / 21</strong></span></div><div class="breakdown-row" style="--c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: #c084fc; --btn: #6b21a8; --btn-h: #7e22ce;"><span class="breakdown-dot"></span><span>Pathology Pro: <strong id="breakdownVal_pathology">0 / 21</strong></span></div></div>
         </section>
         <section class="progress-strip-container" id="year4Strip" data-year="4" data-testid="progress-strip-4" aria-label="Year IV progress" hidden>
             <div class="progress-strip-inner">
                 <button type="button" class="progress-strip-left" aria-expanded="false" onclick="toggleBreakdown(this)" title="Show progress by subject">
-                    <span class="progress-pulse-dot"></span>
                     <span>Year IV progress</span>
                     <span class="progress-strip-right" id="yearStats4">0 of 2590 done, 0%</span>
                 </button>
-                <div class="progress-strip-track" role="navigation" aria-label="Year IV subjects"><a href="https://krrish41.github.io/prosthodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="prosthodontics" data-testid="progress-strip-segment-prosthodontics" style="flex: 266 1 0; --c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: linear-gradient(90deg, #0369a1 0%, #38bdf8 50%, #2dd4bf 100%); --btn: #0369a1; --btn-h: #0284c7;" aria-label="Prosthodontics Pro, 266 topics. Open portal."><div class="segment-fill" id="stripFill_prosthodontics"></div></a><a href="https://krrish41.github.io/oral-surgery/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="omfs" data-testid="progress-strip-segment-omfs" style="flex: 480 1 0; --c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fb7185 100%); --btn: #b45309; --btn-h: #92400e;" aria-label="Oral Surgery Pro, 480 topics. Open portal."><div class="segment-fill" id="stripFill_omfs"></div></a><a href="https://krrish41.github.io/periodontology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="perio" data-testid="progress-strip-segment-perio" style="flex: 308 1 0; --c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: linear-gradient(90deg, #0e7490 0%, #06b6d4 50%, #34d399 100%); --btn: #0e7490; --btn-h: #155e75;" aria-label="Periodontology Pro, 308 topics. Open portal."><div class="segment-fill" id="stripFill_perio"></div></a><a href="https://krrish41.github.io/orthodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="ortho" data-testid="progress-strip-segment-ortho" style="flex: 115 1 0; --c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 50%, #ec4899 100%); --btn: #6d28d9; --btn-h: #5b21b6;" aria-label="Orthodontics Pro, 115 topics. Open portal."><div class="segment-fill" id="stripFill_ortho"></div></a><a href="https://krrish41.github.io/oral-medicine-radiology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="omr" data-testid="progress-strip-segment-omr" style="flex: 971 1 0; --c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #22d3ee 100%); --btn: #1d4ed8; --btn-h: #1e40af;" aria-label="OMR Pro, 971 topics. Open portal."><div class="segment-fill" id="stripFill_omr"></div></a><a href="https://krrish41.github.io/pedodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="pedo" data-testid="progress-strip-segment-pedo" style="flex: 450 1 0; --c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: linear-gradient(90deg, #be123c 0%, #f43f5e 50%, #fbbf24 100%); --btn: #be123c; --btn-h: #9f1239;" aria-label="Pedodontics Pro, 450 topics. Open portal."><div class="segment-fill" id="stripFill_pedo"></div></a></div>
+                <div class="progress-strip-track" role="navigation" aria-label="Year IV subjects"><a href="https://krrish41.github.io/prosthodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="prosthodontics" data-testid="progress-strip-segment-prosthodontics" style="flex: 266 1 0; --c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: #38bdf8; --btn: #0369a1; --btn-h: #0284c7;" aria-label="Prosthodontics Pro, 266 topics. Open portal."><div class="segment-fill" id="stripFill_prosthodontics"></div></a><a href="https://krrish41.github.io/oral-surgery/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="omfs" data-testid="progress-strip-segment-omfs" style="flex: 480 1 0; --c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: #f59e0b; --btn: #b45309; --btn-h: #92400e;" aria-label="Oral Surgery Pro, 480 topics. Open portal."><div class="segment-fill" id="stripFill_omfs"></div></a><a href="https://krrish41.github.io/periodontology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="perio" data-testid="progress-strip-segment-perio" style="flex: 308 1 0; --c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: #06b6d4; --btn: #0e7490; --btn-h: #155e75;" aria-label="Periodontology Pro, 308 topics. Open portal."><div class="segment-fill" id="stripFill_perio"></div></a><a href="https://krrish41.github.io/orthodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="ortho" data-testid="progress-strip-segment-ortho" style="flex: 115 1 0; --c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: #8b5cf6; --btn: #6d28d9; --btn-h: #5b21b6;" aria-label="Orthodontics Pro, 115 topics. Open portal."><div class="segment-fill" id="stripFill_ortho"></div></a><a href="https://krrish41.github.io/oral-medicine-radiology/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="omr" data-testid="progress-strip-segment-omr" style="flex: 971 1 0; --c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: #3b82f6; --btn: #1d4ed8; --btn-h: #1e40af;" aria-label="OMR Pro, 971 topics. Open portal."><div class="segment-fill" id="stripFill_omr"></div></a><a href="https://krrish41.github.io/pedodontics/" target="_blank" rel="noopener" class="progress-strip-segment" data-portal="pedo" data-testid="progress-strip-segment-pedo" style="flex: 450 1 0; --c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: #f43f5e; --btn: #be123c; --btn-h: #9f1239;" aria-label="Pedodontics Pro, 450 topics. Open portal."><div class="segment-fill" id="stripFill_pedo"></div></a></div>
             </div>
-            <div class="progress-breakdown-popover"><div class="breakdown-row" style="--c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: linear-gradient(90deg, #0369a1 0%, #38bdf8 50%, #2dd4bf 100%); --btn: #0369a1; --btn-h: #0284c7;"><span class="breakdown-dot"></span><span>Prosthodontics Pro: <strong id="breakdownVal_prosthodontics">0 / 266</strong></span></div><div class="breakdown-row" style="--c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fb7185 100%); --btn: #b45309; --btn-h: #92400e;"><span class="breakdown-dot"></span><span>Oral Surgery Pro: <strong id="breakdownVal_omfs">0 / 480</strong></span></div><div class="breakdown-row" style="--c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: linear-gradient(90deg, #0e7490 0%, #06b6d4 50%, #34d399 100%); --btn: #0e7490; --btn-h: #155e75;"><span class="breakdown-dot"></span><span>Periodontology Pro: <strong id="breakdownVal_perio">0 / 308</strong></span></div><div class="breakdown-row" style="--c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 50%, #ec4899 100%); --btn: #6d28d9; --btn-h: #5b21b6;"><span class="breakdown-dot"></span><span>Orthodontics Pro: <strong id="breakdownVal_ortho">0 / 115</strong></span></div><div class="breakdown-row" style="--c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #22d3ee 100%); --btn: #1d4ed8; --btn-h: #1e40af;"><span class="breakdown-dot"></span><span>OMR Pro: <strong id="breakdownVal_omr">0 / 971</strong></span></div><div class="breakdown-row" style="--c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: linear-gradient(90deg, #be123c 0%, #f43f5e 50%, #fbbf24 100%); --btn: #be123c; --btn-h: #9f1239;"><span class="breakdown-dot"></span><span>Pedodontics Pro: <strong id="breakdownVal_pedo">0 / 450</strong></span></div></div>
+            <div class="progress-breakdown-popover"><div class="breakdown-row" style="--c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: #38bdf8; --btn: #0369a1; --btn-h: #0284c7;"><span class="breakdown-dot"></span><span>Prosthodontics Pro: <strong id="breakdownVal_prosthodontics">0 / 266</strong></span></div><div class="breakdown-row" style="--c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: #f59e0b; --btn: #b45309; --btn-h: #92400e;"><span class="breakdown-dot"></span><span>Oral Surgery Pro: <strong id="breakdownVal_omfs">0 / 480</strong></span></div><div class="breakdown-row" style="--c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: #06b6d4; --btn: #0e7490; --btn-h: #155e75;"><span class="breakdown-dot"></span><span>Periodontology Pro: <strong id="breakdownVal_perio">0 / 308</strong></span></div><div class="breakdown-row" style="--c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: #8b5cf6; --btn: #6d28d9; --btn-h: #5b21b6;"><span class="breakdown-dot"></span><span>Orthodontics Pro: <strong id="breakdownVal_ortho">0 / 115</strong></span></div><div class="breakdown-row" style="--c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: #3b82f6; --btn: #1d4ed8; --btn-h: #1e40af;"><span class="breakdown-dot"></span><span>OMR Pro: <strong id="breakdownVal_omr">0 / 971</strong></span></div><div class="breakdown-row" style="--c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: #f43f5e; --btn: #be123c; --btn-h: #9f1239;"><span class="breakdown-dot"></span><span>Pedodontics Pro: <strong id="breakdownVal_pedo">0 / 450</strong></span></div></div>
         </section>
 
         <section class="tools-band" aria-label="Study tools in every subject" data-testid="tools-band">
-            <h2 class="tools-heading">Five ways to study, in every subject</h2>
-            <div class="tools-row"><button type="button" class="tool-tile" data-tool="audio" data-testid="tool-audio" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" style="background: linear-gradient(135deg, #0d9488, #0891b2);"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span><span class="tool-text"><strong>Voice Walk</strong><span>Listen while you walk</span></span></button><button type="button" class="tool-tile" data-tool="simulator" data-testid="tool-simulator" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" style="background: linear-gradient(135deg, #4f46e5, #7c3aed);"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span class="tool-text"><strong>Exam Simulator</strong><span>Mark your own 15-mark answer</span></span></button><button type="button" class="tool-tile" data-tool="spotters" data-testid="tool-spotters" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" style="background: linear-gradient(135deg, #b45309, #dc2626);"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.6-4.6M11 8v6M8 11h6"/></svg></span><span class="tool-text"><strong>Spotters</strong><span>Labelled diagrams to identify</span></span></button><button type="button" class="tool-tile" data-tool="flashcards" data-testid="tool-flashcards" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" style="background: linear-gradient(135deg, #be185d, #9333ea);"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/></svg></span><span class="tool-text"><strong>Flashcards</strong><span>Quick recall before a viva</span></span></button><button type="button" class="tool-tile" data-tool="notes" data-testid="tool-notes" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" style="background: linear-gradient(135deg, #0369a1, #1d4ed8);"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="tool-text"><strong>Master Notes</strong><span>The whole subject in one PDF</span></span></button></div>
+            <h2 class="tools-heading">Study tools</h2>
+            <p class="tools-sub">Every subject has all five. Pick a tool, then a subject.</p>
+            <div class="tools-row"><button type="button" class="tool-tile" data-tool="audio" data-testid="tool-audio" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tool_audio"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#tool_audio)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M44 14 C52 19 54 32 48 41 L43 38 C47 31 46 23 41 18 Z" fill="#d5563f"/><path d="M18.7 27.6L18.2 25.1L18.1 23.0L18.1 21.0L18.4 19.1L18.9 17.5L19.5 15.9L20.2 14.4L21.1 13.1L22.2 12.0L23.6 11.3L25.1 10.7L26.6 10.4L28.0 10.3L29.5 10.4L30.9 10.7L32.2 11.2L33.8 12.0L35.0 12.9L36.0 13.9L36.9 14.9L37.5 16.1L38.0 17.4L38.4 18.8L38.6 20.3L38.7 21.9L38.5 23.5L38.3 25.0L37.8 26.6L37.3 28.1L36.6 29.5L35.9 30.8L34.9 32.0L33.9 33.0L33.0 34.1L32.3 35.3L31.7 36.5L31.2 37.7L30.9 39.0L30.7 40.2L30.5 41.5L30.4 42.7L30.2 44.0L30.1 45.2L29.9 46.4L29.7 47.5L29.4 48.7L29.0 49.9L28.5 51.1L28.0 52.2L27.4 53.2L26.6 53.8L25.7 54.0L24.8 54.0L24.1 53.9L23.3 53.7L22.7 53.5L22.1 53.1L21.5 52.7L21.0 52.1L20.4 51.6L19.8 51.0L19.3 50.2L18.9 49.2L18.6 47.9L15.4 48.1L15.3 49.7L15.5 51.3L15.9 52.9L16.5 54.3L17.4 55.6L18.6 56.6L19.9 57.3L21.3 57.8L22.8 58.0L24.2 57.9L25.6 57.5L26.9 56.9L28.1 56.1L29.2 55.2L30.4 54.2L31.5 52.9L32.3 51.4L33.0 50.0L33.5 48.6L33.9 47.2L34.2 45.8L34.4 44.5L34.6 43.2L34.7 42.0L34.9 40.8L35.0 39.7L35.2 38.7L35.4 37.7L35.6 36.8L35.9 35.8L36.4 34.9L37.1 34.0L38.3 32.7L39.5 31.3L40.5 29.7L41.4 28.0L42.1 26.1L42.6 24.2L43.0 22.2L43.1 20.2L43.0 18.1L42.7 16.1L42.0 14.1L41.0 12.2L39.7 10.5L38.1 9.0L36.1 7.8L33.8 6.8L31.7 6.4L29.6 6.3L27.6 6.5L25.7 7.0L23.9 7.8L22.2 8.7L20.7 9.9L19.1 11.1L17.7 12.5L16.4 14.2L15.3 16.1L14.7 18.3L14.3 20.6L14.3 23.1L14.6 25.7L15.3 28.4Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M25.3 26.8L25.2 25.3L25.2 24.0L25.4 22.9L25.7 21.8L26.1 20.9L26.6 20.1L27.2 19.4L28.0 19.1L28.8 18.9L29.5 19.0L30.1 19.2L30.6 19.4L31.0 19.8L31.4 20.2L31.8 20.7L32.1 21.5L32.3 22.1L32.4 22.7L32.3 23.4L32.1 24.1L31.8 24.8L31.3 25.5L30.7 26.2L30.1 27.0L29.4 27.7L28.7 28.6L28.0 29.5L27.4 30.6L26.9 31.8L26.6 33.1L26.5 34.6L26.7 36.1L29.3 35.9L29.3 34.6L29.4 33.5L29.6 32.6L29.9 31.7L30.3 30.9L30.8 30.1L31.3 29.3L31.9 28.5L32.6 27.8L33.2 27.0L33.9 26.3L34.6 25.4L35.2 24.5L35.6 23.4L35.9 22.1L35.9 20.5L35.3 18.9L34.4 17.6L33.3 16.6L32.0 16.0L30.6 15.8L29.3 15.9L28.1 16.3L27.0 16.9L26.0 17.7L24.9 18.5L23.9 19.5L23.2 20.7L22.6 22.1L22.3 23.7L22.3 25.5L22.7 27.2Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></span><span class="tool-text"><strong>Voice Walk</strong><span>Listen while you walk</span></span></button><button type="button" class="tool-tile" data-tool="simulator" data-testid="tool-simulator" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tool_simulator"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#tool_simulator)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M9.0 17.7L16.7 17.5L24.4 17.3L32.0 17.1L39.7 16.8L47.4 16.5L55.0 16.2L55.0 14.8L47.3 15.0L39.6 15.2L32.0 15.4L24.3 15.7L16.6 16.0L9.0 16.3Z" fill="#9db5ab" stroke="#9db5ab" stroke-width=".7" stroke-linejoin="round"/><path d="M9.0 29.7L16.7 29.5L24.4 29.3L32.0 29.1L39.7 28.8L47.4 28.5L55.0 28.2L55.0 26.8L47.3 27.0L39.6 27.2L32.0 27.4L24.3 27.7L16.6 28.0L9.0 28.3Z" fill="#9db5ab" stroke="#9db5ab" stroke-width=".7" stroke-linejoin="round"/><path d="M9.0 41.7L16.7 41.5L24.4 41.3L32.0 41.1L39.7 40.8L47.4 40.5L55.0 40.2L55.0 38.8L47.3 39.0L39.6 39.2L32.0 39.4L24.3 39.7L16.6 40.0L9.0 40.3Z" fill="#9db5ab" stroke="#9db5ab" stroke-width=".7" stroke-linejoin="round"/><path d="M9.0 53.7L16.7 53.5L24.4 53.3L32.0 53.1L39.7 52.8L47.4 52.5L55.0 52.2L55.0 50.8L47.3 51.0L39.6 51.2L32.0 51.4L24.3 51.7L16.6 52.0L9.0 52.3Z" fill="#9db5ab" stroke="#9db5ab" stroke-width=".7" stroke-linejoin="round"/><path d="M11.2 35.1L12.0 36.0L12.6 36.9L13.2 37.8L13.8 38.8L14.4 39.9L15.1 40.9L15.8 41.9L16.5 43.0L17.2 44.1L17.9 45.3L18.5 46.6L19.2 47.8L19.8 49.1L20.4 50.5L21.0 51.9L26.6 53.5L28.9 49.7L30.1 46.5L31.3 43.3L32.7 40.3L34.2 37.3L35.7 34.4L37.4 31.5L39.1 28.8L41.0 26.1L43.0 23.5L45.0 20.9L47.1 18.4L49.4 15.9L51.7 13.6L54.2 11.3L56.8 9.1L55.2 6.9L52.3 8.9L49.5 11.1L46.8 13.3L44.2 15.6L41.7 18.0L39.4 20.5L37.2 23.2L35.1 26.0L33.1 28.8L31.2 31.8L29.5 34.8L27.8 37.9L26.3 41.1L24.8 44.3L23.5 47.7L23.4 50.5L27.9 49.1L27.3 47.6L26.6 46.1L26.0 44.6L25.3 43.2L24.5 41.7L23.8 40.4L23.0 39.0L22.2 37.7L21.3 36.5L20.4 35.2L19.3 34.2L18.2 33.3L17.0 32.4L15.9 31.6L14.8 30.9Z" fill="#d5563f" stroke="#d5563f" stroke-width=".7" stroke-linejoin="round"/></g></svg></span><span class="tool-text"><strong>Exam Simulator</strong><span>Mark your own answer</span></span></button><button type="button" class="tool-tile" data-tool="spotters" data-testid="tool-spotters" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tool_spotters"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#tool_spotters)"><rect width="64" height="64" fill="#f5ecd9"/><circle cx="31" cy="37.5" r="9" fill="#d5563f"/><path d="M6.3 38.9L8.1 36.2L9.9 33.9L11.7 31.8L13.6 30.0L15.5 28.5L17.5 27.3L19.4 26.3L21.3 25.5L23.2 25.0L25.0 24.6L26.8 24.4L28.5 24.3L30.1 24.3L31.6 24.5L33.1 24.7L34.5 25.1L36.3 25.5L38.0 26.0L39.5 26.6L41.1 27.3L42.5 28.0L43.9 28.8L45.3 29.6L46.7 30.5L47.9 31.5L49.2 32.5L50.4 33.6L51.6 34.7L52.8 35.9L54.0 37.1L55.1 38.3L56.1 37.5L54.9 39.6L52.9 41.8L51.1 43.8L49.2 45.6L47.5 47.2L45.6 48.5L43.8 49.5L42.1 50.4L40.4 51.1L38.7 51.7L37.1 52.1L35.5 52.4L33.9 52.6L32.3 52.6L30.7 52.6L29.1 52.5L27.2 52.3L25.4 52.0L23.8 51.6L22.2 51.0L20.7 50.4L19.2 49.7L17.8 48.8L16.5 47.9L15.2 46.9L14.0 45.7L12.8 44.5L11.6 43.2L10.4 41.7L9.3 40.2L8.1 38.5L7.0 36.7L6.3 38.9ZM3.7 37.1L3.0 39.3L4.1 41.1L5.3 42.9L6.6 44.7L7.9 46.3L9.3 47.8L10.7 49.2L12.2 50.5L13.7 51.7L15.4 52.8L17.1 53.7L18.9 54.5L20.7 55.2L22.7 55.7L24.7 56.1L26.8 56.4L28.9 56.5L30.7 56.5L32.5 56.4L34.3 56.2L36.1 55.8L37.9 55.3L39.7 54.7L41.6 53.9L43.4 53.0L45.2 51.8L47.1 50.5L49.0 49.1L50.9 47.5L52.9 45.7L55.0 43.7L57.1 41.4L59.9 38.5L58.6 35.1L57.4 33.8L56.2 32.5L54.9 31.3L53.6 30.0L52.2 28.9L50.8 27.8L49.3 26.7L47.8 25.7L46.2 24.8L44.6 23.9L42.9 23.1L41.1 22.4L39.3 21.8L37.4 21.3L35.5 20.9L33.8 20.6L32.0 20.4L30.2 20.4L28.2 20.5L26.3 20.8L24.3 21.2L22.2 21.9L20.2 22.7L18.1 23.7L16.1 25.0L14.0 26.5L12.0 28.1L9.9 29.9L7.8 32.0L5.7 34.4L3.7 37.1Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><circle cx="31.5" cy="38" r="4" fill="#22302e"/><path d="M34.6 34.4L37.2 30.6L39.7 26.8L42.3 23.0L44.8 19.2L47.4 15.4L49.6 11.6L50.8 12.1L52.4 11.8L54.1 11.6L55.8 11.3L57.4 11.1L59.1 10.9L58.9 9.1L57.2 9.2L55.6 9.3L53.9 9.4L52.2 9.5L50.5 9.6L48.4 10.4L45.6 14.3L43.2 18.1L40.7 22.0L38.3 25.9L35.8 29.7L33.4 33.6Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></span><span class="tool-text"><strong>Spotters</strong><span>Name what you see</span></span></button><button type="button" class="tool-tile" data-tool="flashcards" data-testid="tool-flashcards" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tool_flashcards"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#tool_flashcards)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M20 9 L44 9 L44 44 L20 44 Z" fill="#fbf5e7" transform="rotate(-27 32 70) translate(0 2)"/><path d="M21.6 9.2L24.0 10.5L28.0 10.5L32.0 10.5L36.0 10.5L40.0 10.5L42.4 10.1L42.3 14.8L42.3 20.7L42.3 26.5L42.3 32.3L42.3 38.2L43.0 43.3L40.0 42.5L36.0 42.5L32.0 42.5L28.0 42.5L24.0 42.5L21.7 43.8L21.6 9.2ZM18.4 8.8L18.3 44.2L24.0 45.5L28.0 45.5L32.0 45.5L36.0 45.5L40.0 45.5L45.0 44.7L45.7 38.2L45.7 32.3L45.7 26.5L45.7 20.7L45.7 14.8L45.6 7.9L40.0 7.5L36.0 7.5L32.0 7.5L28.0 7.5L24.0 7.5L18.4 8.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(-27 32 70) translate(0 2)"/><path d="M20 9 L44 9 L44 44 L20 44 Z" fill="#fbf5e7" transform="rotate(24 32 70) translate(0 2)"/><path d="M21.6 9.2L24.0 10.5L28.0 10.5L32.0 10.5L36.0 10.5L40.0 10.5L42.4 10.1L42.3 14.8L42.3 20.7L42.3 26.5L42.3 32.3L42.3 38.2L43.0 43.3L40.0 42.5L36.0 42.5L32.0 42.5L28.0 42.5L24.0 42.5L21.7 43.8L21.6 9.2ZM18.4 8.8L18.3 44.2L24.0 45.5L28.0 45.5L32.0 45.5L36.0 45.5L40.0 45.5L45.0 44.7L45.7 38.2L45.7 32.3L45.7 26.5L45.7 20.7L45.7 14.8L45.6 7.9L40.0 7.5L36.0 7.5L32.0 7.5L28.0 7.5L24.0 7.5L18.4 8.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(24 32 70) translate(0 2)"/><path d="M20 9 L44 9 L44 44 L20 44 Z" fill="#e9917f" transform="rotate(-2 32 70) translate(0 7)"/><path d="M21.6 9.2L24.0 10.5L28.0 10.5L32.0 10.5L36.0 10.5L40.0 10.5L42.4 10.1L42.3 14.8L42.3 20.7L42.3 26.5L42.3 32.3L42.3 38.2L43.0 43.3L40.0 42.5L36.0 42.5L32.0 42.5L28.0 42.5L24.0 42.5L21.7 43.8L21.6 9.2ZM18.4 8.8L18.3 44.2L24.0 45.5L28.0 45.5L32.0 45.5L36.0 45.5L40.0 45.5L45.0 44.7L45.7 38.2L45.7 32.3L45.7 26.5L45.7 20.7L45.7 14.8L45.6 7.9L40.0 7.5L36.0 7.5L32.0 7.5L28.0 7.5L24.0 7.5L18.4 8.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(-2 32 70) translate(0 7)"/><path d="M28.0 25.3L28.3 24.3L28.6 23.6L29.0 23.0L29.6 22.6L30.4 22.5L31.1 22.4L31.8 22.4L32.5 22.6L33.1 22.8L33.6 23.1L34.1 23.5L34.4 23.8L34.7 24.2L34.9 24.7L35.1 25.3L35.0 26.2L35.0 26.6L34.9 27.1L34.7 27.5L34.5 28.0L34.2 28.4L33.9 28.8L33.5 29.2L33.1 29.6L32.7 30.0L32.2 30.4L31.8 30.9L31.4 31.5L31.0 32.1L30.7 32.8L30.5 33.5L30.4 34.3L32.6 34.7L32.7 34.0L32.9 33.5L33.1 33.1L33.3 32.7L33.6 32.3L33.9 31.8L34.2 31.4L34.5 31.0L34.9 30.6L35.3 30.2L35.8 29.8L36.2 29.4L36.7 28.9L37.1 28.3L37.5 27.6L38.0 26.8L38.2 25.4L38.2 24.0L37.9 22.7L37.2 21.6L36.3 20.7L35.2 20.1L34.1 19.7L32.9 19.5L31.7 19.6L30.6 19.8L29.5 20.3L28.6 21.0L27.8 21.7L26.9 22.5L26.3 23.6L26.0 24.7Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><circle cx="31.3" cy="41" r="2.2" fill="#22302e"/></g></svg></span><span class="tool-text"><strong>Flashcards</strong><span>Quick recall before a viva</span></span></button><button type="button" class="tool-tile" data-tool="notes" data-testid="tool-notes" aria-expanded="false" aria-controls="toolPicker" onclick="pickTool(this)"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tool_notes"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#tool_notes)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M34 14 C41 9 50 9 58 12 L58 48 C50 46 41 47 34 52 Z" fill="#e9917f"/><path d="M33.4 14.3L31.8 13.0L30.0 11.9L28.3 10.9L26.5 10.1L24.7 9.5L22.8 9.0L21.0 8.7L19.1 8.5L17.3 8.4L15.4 8.5L13.6 8.7L11.8 9.0L10.1 9.4L8.3 9.9L6.6 10.5L3.8 12.1L3.6 18.6L3.7 24.7L3.8 30.8L3.9 36.9L3.9 42.9L4.0 49.6L8.0 49.9L9.5 49.5L11.0 49.2L12.5 49.0L14.1 48.9L15.7 48.9L17.2 48.9L18.8 49.1L20.3 49.4L21.9 49.8L23.4 50.3L24.9 50.9L26.3 51.6L27.8 52.5L29.2 53.5L32.0 54.8L34.3 52.7L36.0 51.7L37.7 50.9L39.3 50.2L40.9 49.6L42.5 49.2L44.1 48.8L45.7 48.6L47.2 48.5L48.8 48.5L50.3 48.6L51.8 48.8L53.3 49.1L54.8 49.5L56.3 49.9L60.2 49.0L60.4 42.4L60.3 36.3L60.2 30.2L60.1 24.1L60.1 18.1L60.0 11.5L56.9 9.6L55.1 9.1L53.3 8.8L51.5 8.6L49.7 8.5L47.9 8.5L46.2 8.6L44.4 8.8L42.7 9.1L41.0 9.6L39.3 10.2L37.6 10.9L36.0 11.8L34.4 12.8L32.8 13.9L31.3 15.1L33.4 14.3ZM30.6 17.7L32.7 16.9L34.2 15.8L35.7 14.9L37.2 14.1L38.7 13.5L40.2 13.0L41.8 12.6L43.3 12.3L44.8 12.1L46.4 12.0L47.9 12.0L49.5 12.1L51.0 12.3L52.6 12.6L54.2 12.9L55.8 13.4L56.0 12.5L56.1 18.1L56.2 24.2L56.3 30.3L56.4 36.4L56.4 42.4L56.8 48.0L57.5 46.1L55.7 45.6L54.0 45.3L52.3 45.1L50.5 45.0L48.7 45.0L47.0 45.1L45.2 45.4L43.4 45.7L41.7 46.3L39.9 46.9L38.2 47.7L36.5 48.6L34.7 49.6L33.0 50.8L32.0 51.2L31.8 50.0L30.1 48.9L28.3 47.9L26.5 47.1L24.7 46.5L22.9 46.0L21.0 45.6L19.2 45.4L17.4 45.3L15.6 45.3L13.8 45.5L12.1 45.7L10.4 46.1L8.7 46.5L7.1 47.1L8.0 48.4L7.9 42.9L7.8 36.8L7.7 30.7L7.6 24.6L7.6 18.6L7.2 12.9L7.6 13.3L9.2 12.8L10.8 12.4L12.4 12.2L14.0 12.0L15.6 12.0L17.2 12.0L18.8 12.2L20.3 12.4L21.9 12.8L23.4 13.3L24.9 13.9L26.3 14.6L27.8 15.5L29.2 16.5L30.6 17.7Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M30.9 17.0L30.8 22.7L30.7 28.3L30.7 34.0L30.7 39.7L30.8 45.3L30.9 51.0L33.1 51.0L33.2 45.3L33.3 39.7L33.3 34.0L33.3 28.3L33.2 22.7L33.1 17.0Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 22.7L13.0 22.5L13.7 22.4L14.5 22.3L15.3 22.3L16.1 22.3L16.8 22.3L17.6 22.4L18.4 22.4L19.2 22.6L20.0 22.7L20.7 22.9L21.5 23.0L22.3 23.2L23.0 23.4L23.8 23.6L24.6 23.9L25.4 22.1L24.7 21.6L23.9 21.2L23.0 20.9L22.2 20.6L21.3 20.3L20.4 20.1L19.5 20.0L18.6 19.9L17.7 19.9L16.8 19.9L15.9 20.0L15.0 20.2L14.2 20.4L13.3 20.7L12.5 21.0L11.8 21.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 31.7L13.0 31.5L13.7 31.4L14.5 31.3L15.3 31.3L16.1 31.3L16.8 31.3L17.6 31.4L18.4 31.4L19.2 31.6L20.0 31.7L20.7 31.9L21.5 32.0L22.3 32.2L23.0 32.4L23.8 32.6L24.6 32.9L25.4 31.1L24.7 30.6L23.9 30.2L23.0 29.9L22.2 29.6L21.3 29.3L20.4 29.1L19.5 29.0L18.6 28.9L17.7 28.9L16.8 28.9L15.9 29.0L15.0 29.2L14.2 29.4L13.3 29.7L12.5 30.0L11.8 30.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M12.2 40.7L12.8 40.5L13.4 40.4L13.9 40.3L14.5 40.3L15.0 40.3L15.5 40.2L16.0 40.2L16.4 40.2L16.9 40.2L17.4 40.2L17.8 40.3L18.2 40.3L18.6 40.3L19.0 40.3L19.4 40.3L19.7 40.3L20.3 38.5L19.9 38.3L19.4 38.1L18.9 38.0L18.5 37.9L17.9 37.8L17.4 37.8L16.9 37.8L16.3 37.8L15.7 37.9L15.2 38.0L14.6 38.1L14.0 38.3L13.4 38.5L12.9 38.8L12.3 39.1L11.8 39.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></span><span class="tool-text"><strong>Master Notes</strong><span>The whole subject in one PDF</span></span></button></div>
             <div class="tool-picker" id="toolPicker" hidden></div>
         </section>
 
@@ -2755,13 +2770,13 @@
         </div>
 
         <div class="portal-cards-grid" id="year3Grid" role="tabpanel" aria-labelledby="tabYear3" data-testid="year-panel-3">
-            <article class="portal-card" id="surgery" data-testid="hub-card-surgery" style="--c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0f766e; --grad: linear-gradient(90deg, #0f766e 0%, #14b8a6 50%, #38bdf8 100%); --btn: #0f766e; --btn-h: #115e59;">
+            <article class="portal-card" id="surgery" data-testid="hub-card-surgery" style="--c: #14b8a6; --ink-d: #2dd4bf; --ink-l: #0d6a62; --grad: #14b8a6; --btn: #0f766e; --btn-h: #115e59;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Paper I · Surgery</span>
                     <div class="card-essay-count"><span class="essay-count-num">24</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="card_surgery" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#042f2e"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#card_surgery)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/><g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round"><path d="M128 384 L244 268" stroke-width="28"/><line x1="148" y1="336" x2="164" y2="352" stroke="#5eead4" stroke-width="10"/><line x1="172" y1="312" x2="188" y2="328" stroke="#5eead4" stroke-width="10"/><line x1="196" y1="288" x2="212" y2="304" stroke="#5eead4" stroke-width="10"/><path d="M236 276 L252 260" stroke="#f8fafc" stroke-width="34"/><path d="M244 268 L384 128 C416 148 400 200 364 236 C324 276 276 280 244 268 Z" fill="#5eead4" fill-opacity="0.25" stroke="#ffffff" stroke-width="24"/><line x1="272" y1="240" x2="324" y2="188" stroke="#5eead4" stroke-width="12"/></g></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_surgery"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_surgery)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M7.5 54.0L9.5 53.2L11.5 52.9L13.4 52.8L15.3 52.9L17.3 53.2L19.3 53.4L21.4 53.7L23.5 54.1L25.8 54.4L28.1 54.7L30.6 54.8L33.1 54.7L35.6 54.3L38.2 53.7L40.8 52.8L43.4 51.6L42.6 49.4L40.0 50.3L37.6 50.8L35.2 51.0L33.0 50.9L30.8 50.7L28.6 50.5L26.4 50.2L24.2 49.8L22.0 49.5L19.8 49.2L17.5 49.0L15.3 49.1L13.0 49.4L10.8 50.0L8.6 50.9L6.5 52.0Z" fill="#d5563f" stroke="#d5563f" stroke-width=".7" stroke-linejoin="round"/><path d="M3 25.5 L31 25 L31 35 L3 35.5 Z" fill="#e3a72f" transform="translate(-1 -5) rotate(47 32 30)"/><path d="M4.4 26.1L7.7 27.1L12.4 27.0L17.0 26.9L21.7 26.8L26.4 26.8L30.4 26.8L29.1 26.7L29.1 28.3L29.1 30.0L29.1 31.7L29.1 33.3L30.5 33.7L26.3 33.4L21.6 33.5L17.0 33.6L12.3 33.7L7.6 33.7L4.9 34.6L4.4 26.1ZM1.6 24.9L1.1 36.4L7.7 37.1L12.4 37.0L17.0 36.9L21.7 36.8L26.4 36.8L31.5 36.3L32.9 33.3L32.9 31.7L32.9 30.0L32.9 28.3L32.9 26.7L31.6 23.2L26.3 23.4L21.6 23.5L17.0 23.6L12.3 23.7L7.6 23.7L1.6 24.9Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="translate(-1 -5) rotate(47 32 30)"/><path d="M32.6 24.4L34.3 25.5L37.4 25.3L40.6 25.1L43.8 25.0L46.9 24.8L50.0 24.7L51.2 24.9L52.3 25.1L53.2 25.4L54.0 25.7L54.5 26.0L54.8 26.3L54.9 26.5L55.0 26.5L55.1 26.6L55.2 26.8L55.3 27.1L55.3 27.7L55.0 28.3L54.6 29.1L54.0 29.8L53.3 30.7L52.2 31.5L51.0 32.2L49.9 32.7L48.6 33.2L47.4 33.6L46.1 34.0L44.7 34.3L43.4 34.5L42.0 34.6L40.5 34.7L39.1 34.7L37.6 34.7L36.0 34.7L34.4 34.6L32.8 34.4L32.9 35.7L32.6 24.4ZM29.4 23.6L29.1 36.3L32.5 37.9L34.2 38.0L35.9 38.1L37.5 38.1L39.2 38.1L40.8 38.0L42.3 37.8L43.9 37.5L45.4 37.2L46.8 36.8L48.3 36.3L49.7 35.7L51.0 35.0L52.3 34.2L53.5 33.3L54.7 32.3L55.7 31.5L56.6 30.7L57.3 29.9L58.0 29.0L58.5 28.1L58.8 27.2L59.0 26.1L58.8 25.0L58.2 23.9L57.4 23.1L56.5 22.5L55.4 22.1L54.3 21.8L53.0 21.5L51.6 21.4L50.0 21.3L46.7 21.5L43.6 21.7L40.4 21.9L37.2 22.0L34.1 22.2L29.4 23.6Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="translate(-1 -5) rotate(47 32 30)"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Surgery Pro</h2>
                         <span class="card-specialty-sub">Clinical Surgical Oncology &amp; Trauma</span>
@@ -2781,13 +2796,13 @@
                     <a href="https://krrish41.github.io/general-surgery/General_Surgery_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="medicine" data-testid="hub-card-medicine" style="--c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: linear-gradient(90deg, #4f46e5 0%, #6366f1 50%, #10b981 100%); --btn: #4f46e5; --btn-h: #4338ca;">
+            <article class="portal-card" id="medicine" data-testid="hub-card-medicine" style="--c: #6366f1; --ink-d: #a5b4fc; --ink-l: #3730a3; --grad: #6366f1; --btn: #4f46e5; --btn-h: #4338ca;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Paper II · Medicine</span>
                     <div class="card-essay-count"><span class="essay-count-num">21</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="card_medicine" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#card_medicine)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/><g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="26"><circle cx="180" cy="130" r="14" fill="#93c5fd" stroke="none"/><circle cx="332" cy="130" r="14" fill="#93c5fd" stroke="none"/><path d="M180 144 V180 C180 220 220 250 256 250 C292 250 332 220 332 180 V144"/><path d="M256 250 V290 C256 360 190 390 190 340 C190 290 290 300 290 370 C290 410 320 410 336 410"/><circle cx="356" cy="410" r="30" fill="#93c5fd" fill-opacity="0.25" stroke="#ffffff" stroke-width="24"/><circle cx="356" cy="410" r="12" fill="#38bdf8" stroke="none"/></g></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_medicine"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_medicine)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M18 26 C29 20 45 19 53 28 C58 40 51 58 41 59 C27 59 13 49 13 38 C13 32 14 28 18 26 Z" fill="#e58f7b"/><path d="M18.4 22.7L16.6 23.7L15.0 24.9L13.4 26.2L12.1 27.6L11.0 29.2L10.1 31.0L9.5 32.8L9.3 34.8L9.2 36.8L9.5 38.9L10.0 40.9L10.8 42.9L11.9 44.8L13.2 46.6L14.8 48.3L16.5 49.8L17.8 51.0L19.2 52.1L20.7 53.2L22.2 54.3L23.8 55.3L25.3 56.3L26.9 57.1L28.5 57.9L30.2 58.6L31.8 59.1L33.5 59.5L35.2 59.7L36.9 59.7L38.5 59.5L40.1 59.1L41.6 58.3L43.5 57.0L45.3 55.6L47.0 54.1L48.5 52.4L49.9 50.5L51.1 48.4L52.0 46.2L52.8 44.0L53.3 41.6L53.6 39.2L53.7 36.8L53.5 34.4L53.0 32.1L52.3 29.8L51.3 27.6L49.9 25.5L48.7 24.2L47.5 23.2L46.2 22.4L44.9 21.8L43.5 21.4L42.2 21.1L40.9 21.0L39.6 21.1L38.4 21.2L37.2 21.4L36.1 21.7L35.0 22.0L34.0 22.4L33.1 22.8L32.2 23.3L32.4 22.9L32.7 22.5L31.8 21.8L30.7 21.2L29.7 20.8L28.6 20.5L27.6 20.3L26.5 20.3L25.5 20.3L24.5 20.4L23.5 20.6L22.6 20.9L21.7 21.2L20.8 21.5L20.0 21.9L19.2 22.3L18.4 22.7L18.4 22.7ZM19.6 25.3L19.6 25.3L20.4 25.0L21.1 24.7L21.9 24.5L22.6 24.3L23.4 24.2L24.1 24.1L24.8 24.1L25.5 24.2L26.2 24.3L26.8 24.5L27.4 24.7L28.0 25.0L28.6 25.3L29.2 25.7L29.7 26.1L31.6 27.1L33.4 26.0L34.2 25.7L35.1 25.4L35.9 25.2L36.9 25.0L37.8 24.9L38.7 24.9L39.6 24.9L40.5 25.1L41.4 25.3L42.2 25.6L43.0 25.9L43.8 26.4L44.6 27.0L45.4 27.7L46.1 28.5L47.1 30.0L47.9 31.6L48.6 33.3L49.0 35.1L49.3 37.1L49.4 39.0L49.3 41.0L49.0 43.0L48.5 45.0L47.8 47.0L47.0 48.8L46.0 50.6L44.9 52.2L43.6 53.7L42.1 54.9L40.4 55.7L39.2 55.8L38.1 55.9L36.9 55.9L35.7 55.7L34.4 55.4L33.1 55.0L31.8 54.4L30.5 53.8L29.1 53.1L27.7 52.3L26.3 51.4L24.9 50.4L23.5 49.4L22.2 48.4L20.8 47.3L19.5 46.2L18.1 44.9L16.9 43.6L15.9 42.2L15.1 40.8L14.4 39.4L14.0 37.9L13.6 36.4L13.5 34.9L13.5 33.5L13.7 32.1L14.1 30.7L14.7 29.3L15.4 28.0L16.5 26.8L17.9 26.0L19.6 25.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M28.5 21.8L28.4 19.6L28.4 17.6L28.6 15.9L29.0 14.4L29.4 13.1L29.9 11.9L30.5 10.8L31.2 9.9L32.2 9.4L33.3 9.0L34.3 8.9L35.3 8.9L36.3 9.0L37.3 9.2L38.2 9.5L39.0 10.0L39.8 10.5L40.5 11.0L41.1 11.6L41.6 12.2L42.0 12.9L42.4 13.6L42.7 14.4L42.9 15.2L43.1 16.0L43.2 16.9L43.3 17.9L43.4 18.8L43.4 19.8L43.4 20.7L43.4 21.7L43.2 22.7L45.8 23.3L46.2 22.4L46.5 21.3L46.9 20.3L47.2 19.1L47.4 18.0L47.4 16.8L47.3 15.5L47.2 14.3L46.9 13.1L46.5 11.9L46.0 10.7L45.3 9.6L44.5 8.5L43.5 7.6L42.3 6.7L41.0 6.0L39.5 5.5L38.0 5.2L36.5 5.2L35.0 5.3L33.5 5.7L32.2 6.3L30.9 7.1L29.8 8.1L28.5 9.0L27.4 10.2L26.4 11.7L25.7 13.4L25.3 15.3L25.1 17.5L25.1 19.8L25.5 22.2Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M19.5 22.7L19.2 20.5L18.9 18.3L18.6 16.2L18.0 14.0L17.5 11.9L17.0 9.7L14.0 10.3L14.3 12.5L14.6 14.7L14.9 16.8L15.5 19.0L16.0 21.1L16.5 23.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M32.1 25.9L31.9 27.6L31.8 29.3L31.8 30.9L32.0 32.5L32.3 34.0L32.8 35.5L33.4 36.9L34.1 38.2L34.9 39.5L35.7 40.7L36.7 41.9L37.7 43.0L38.8 44.0L40.0 45.0L41.1 45.9L42.3 46.8L43.7 45.2L42.6 44.2L41.7 43.2L40.7 42.1L39.8 41.1L39.0 40.0L38.1 38.9L37.4 37.9L36.7 36.8L36.0 35.6L35.5 34.4L35.1 33.2L34.6 31.9L34.3 30.6L34.0 29.2L33.9 27.7L33.9 26.1Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Medicine Pro</h2>
                         <span class="card-specialty-sub">Internal Medicine &amp; Therapeutics</span>
@@ -2807,13 +2822,13 @@
                     <a href="https://krrish41.github.io/General-Medicine/General_Medicine_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="pathology" data-testid="hub-card-pathology" style="--c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: linear-gradient(90deg, #c026d3 0%, #d946ef 50%, #10b981 100%); --btn: #6b21a8; --btn-h: #7e22ce;">
+            <article class="portal-card" id="pathology" data-testid="hub-card-pathology" style="--c: #c084fc; --ink-d: #d8b4fe; --ink-l: #6b21a8; --grad: #c084fc; --btn: #6b21a8; --btn-h: #7e22ce;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Paper III · Pathology</span>
                     <div class="card-essay-count"><span class="essay-count-num">21</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="card_pathology" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#581c87"/><stop offset="100%" stop-color="#1e102d"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#card_pathology)" stroke="rgba(255,255,255,0.20)" stroke-width="16"/><g fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="24"><path d="M140 420 H372" stroke-width="28"/><path d="M290 420 C290 340 370 330 370 230 C370 170 320 150 280 150"/><path d="M190 310 H310" stroke-width="26" stroke="#c084fc"/><path d="M280 150 L200 230" stroke-width="32" stroke="#ffffff"/><circle cx="196" cy="234" r="16" fill="#c084fc" stroke="#ffffff" stroke-width="18"/></g></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_pathology"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_pathology)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M15 40 L39 38.5 L39.5 44 L15.5 45.5 Z" fill="#d8709a"/><path d="M12.0 57.7L18.9 57.7L25.7 57.7L32.6 57.6L39.4 57.3L46.2 57.0L53.0 56.7L53.0 53.3L46.1 53.3L39.3 53.3L32.4 53.4L25.6 53.7L18.8 54.0L12.0 54.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M37.5 26.7L39.8 27.5L41.6 28.6L43.1 29.9L44.3 31.3L45.2 32.7L46.1 34.2L46.7 35.9L47.1 37.6L47.3 39.5L47.2 41.5L46.9 43.6L46.3 45.7L45.4 47.9L44.1 50.1L42.5 52.2L40.3 54.2L41.7 55.8L44.1 53.9L46.2 51.8L48.1 49.6L49.7 47.3L50.9 44.9L51.7 42.3L52.1 39.7L52.1 37.1L51.7 34.6L51.0 32.1L49.8 29.8L48.1 27.8L46.1 26.2L43.7 24.9L41.2 23.9L38.5 23.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M20.0 10.6L21.9 14.8L23.9 18.9L25.8 23.0L28.2 26.9L30.6 30.8L33.0 34.6L39.0 31.4L37.1 27.2L35.1 23.1L33.2 19.0L30.8 15.1L28.4 11.2L26.0 7.4Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M14.1 46.0L18.4 45.8L22.7 45.7L27.1 45.5L31.4 45.2L35.7 44.8L40.1 44.5L39.9 42.5L35.6 42.7L31.3 42.8L26.9 43.0L22.6 43.3L18.3 43.7L13.9 44.0Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Pathology Pro</h2>
                         <span class="card-specialty-sub">Maxillofacial Pathology &amp; Oncology</span>
@@ -2835,13 +2850,13 @@
             </article>
         </div>
         <div class="portal-cards-grid hidden-panel" id="year4Grid" role="tabpanel" aria-labelledby="tabYear4" data-testid="year-panel-4">
-            <article class="portal-card" id="prosthodontics" data-testid="hub-card-prosthodontics" style="--c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: linear-gradient(90deg, #0369a1 0%, #38bdf8 50%, #2dd4bf 100%); --btn: #0369a1; --btn-h: #0284c7;">
+            <article class="portal-card" id="prosthodontics" data-testid="hub-card-prosthodontics" style="--c: #38bdf8; --ink-d: #7dd3fc; --ink-l: #075985; --grad: #38bdf8; --btn: #0369a1; --btn-h: #0284c7;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · Prosthodontics</span>
                     <div class="card-essay-count"><span class="essay-count-num">266</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#082f49" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/><path d="M16 44 C16 24 24 16 32 16 C40 16 48 24 48 44" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><line x1="12" y1="34" x2="52" y2="34" stroke="#f8fafc" stroke-width="2" stroke-dasharray="3 3"/><circle cx="32" cy="16" r="3.5" fill="#f8fafc"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_prosthodontics"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_prosthodontics)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M21 55 C16 38 20 23 32 23 C44 23 48 38 44 54 C37 46 28 46 21 55 Z" fill="#e58f7b"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(10.5 50) rotate(-6) scale(6 5.6)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(10 37) rotate(3) scale(6 5.8)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(12.4 25.6) rotate(24) scale(5 4.4)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(18.4 16.6) rotate(48) scale(4.6 4.2)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(27 11.4) rotate(74) scale(4.4 4.2)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(37 11) rotate(104) scale(4.4 4.2)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(46 16) rotate(132) scale(4.6 4.2)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(52.4 25) rotate(156) scale(5 4.4)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(55 36.4) rotate(177) scale(6 5.8)"/><path d="M-1 -.75 C-.6 -1.15 .7 -1.1 1 -.7 C1.15 -.1 1.1 .6 .8 .95 C.2 1.15 -.6 1.1 -.95 .8 C-1.15 .2 -1.15 -.4 -1 -.75 Z" fill="#22302e" transform="translate(54.6 49.4) rotate(186) scale(6 5.6)"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Prosthodontics Pro</h2>
                         <span class="card-specialty-sub">Complete, Partial &amp; Implant Prostheses</span>
@@ -2861,13 +2876,13 @@
                     <a href="https://krrish41.github.io/prosthodontics/Prosthodontics_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="omfs" data-testid="hub-card-omfs" style="--c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: linear-gradient(90deg, #b45309 0%, #f59e0b 50%, #fb7185 100%); --btn: #b45309; --btn-h: #92400e;">
+            <article class="portal-card" id="omfs" data-testid="hub-card-omfs" style="--c: #f59e0b; --ink-d: #fbbf24; --ink-l: #92400e; --grad: #f59e0b; --btn: #b45309; --btn-h: #92400e;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · OMFS</span>
                     <div class="card-essay-count"><span class="essay-count-num">480</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#451a03" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="2"/><path d="M18 46 L36 28 L42 18 L46 22 L38 30 L20 48 Z" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 22 H28 M23 17 V27" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/><line x1="34" y1="26" x2="40" y2="32" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_omfs"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_omfs)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M8 34 C18 31 27 32 32 30 L38 46 C31 52 20 52 13 47 C8 43 7 39 8 34 Z" fill="#eeb765"/><path d="M50.6 7.1L49.6 6.8L48.4 6.7L47.3 6.9L46.3 7.3L45.5 7.9L44.8 8.5L44.0 9.1L43.3 9.8L42.8 10.6L42.4 11.6L42.1 12.7L42.0 13.8L42.1 15.0L42.2 16.3L42.6 17.5L43.0 18.2L43.2 18.3L43.2 18.7L43.3 19.0L43.3 18.9L43.4 18.4L43.7 18.2L43.7 18.1L43.5 17.9L43.1 17.5L42.7 17.0L42.2 16.3L41.7 15.5L41.1 14.5L40.6 13.5L40.0 12.4L38.7 10.2L36.0 11.1L35.0 12.0L34.0 12.8L33.2 13.9L32.6 15.1L32.2 16.5L31.9 17.9L31.7 19.4L31.6 20.9L31.5 22.3L31.4 23.8L31.3 25.2L31.1 26.6L31.0 27.8L30.8 28.9L31.2 29.6L30.3 29.4L29.0 29.7L27.6 29.9L26.3 30.0L24.9 30.1L23.4 30.2L22.0 30.2L20.5 30.3L19.0 30.3L17.5 30.4L16.1 30.5L14.6 30.7L13.1 30.9L11.7 31.2L10.3 31.6L8.8 32.6L7.6 33.6L6.9 34.7L6.4 35.9L6.1 37.1L6.0 38.3L6.1 39.6L6.3 40.9L6.7 42.2L7.2 43.4L7.8 44.6L8.6 45.7L9.5 46.8L10.4 47.8L11.5 48.7L12.7 49.6L14.0 50.4L16.3 51.3L18.6 52.1L20.9 52.7L23.2 53.1L25.5 53.4L27.8 53.4L30.0 53.4L32.2 53.1L34.3 52.7L36.4 52.1L38.4 51.4L40.3 50.5L42.1 49.5L43.8 48.4L45.3 47.1L46.9 45.9L48.4 44.2L49.7 42.5L50.8 40.6L51.9 38.6L52.8 36.5L53.6 34.3L54.3 32.1L54.9 29.9L55.4 27.7L55.8 25.5L56.1 23.3L56.3 21.2L56.4 19.1L56.4 17.2L56.3 15.3L56.0 13.7L55.9 13.0L55.8 12.3L55.6 11.6L55.4 11.0L55.2 10.4L54.9 9.9L54.6 9.4L54.2 8.9L53.8 8.5L53.3 8.1L52.8 7.9L52.4 7.6L51.9 7.4L51.4 7.3L50.9 7.2L50.5 7.1L50.6 7.1ZM49.4 10.9L49.5 10.9L49.8 11.0L50.1 11.1L50.3 11.2L50.4 11.4L50.6 11.5L50.7 11.6L50.8 11.7L50.9 11.9L51.1 12.0L51.2 12.2L51.3 12.4L51.4 12.6L51.6 12.9L51.7 13.3L51.9 13.8L52.0 14.3L52.2 15.8L52.4 17.4L52.5 19.1L52.4 21.0L52.3 22.9L52.1 25.0L51.8 27.0L51.4 29.1L51.0 31.2L50.4 33.3L49.7 35.3L48.9 37.2L48.1 39.1L47.2 40.9L46.1 42.6L45.1 44.1L43.9 45.4L42.4 46.4L40.9 47.3L39.2 48.0L37.4 48.7L35.6 49.2L33.7 49.5L31.8 49.8L29.8 49.9L27.8 49.9L25.8 49.7L23.8 49.4L21.8 48.9L19.8 48.3L17.9 47.5L16.0 46.6L15.1 46.0L14.3 45.4L13.5 44.6L12.8 43.9L12.1 43.1L11.6 42.3L11.1 41.4L10.7 40.6L10.4 39.8L10.2 39.0L10.0 38.2L9.9 37.4L9.9 36.7L10.0 35.9L10.2 35.1L10.2 34.4L11.2 34.5L12.4 34.3L13.6 34.1L15.0 34.0L16.3 33.9L17.7 33.8L19.2 33.8L20.6 33.7L22.1 33.7L23.6 33.6L25.1 33.5L26.6 33.3L28.1 33.1L29.6 32.8L31.1 32.4L32.8 31.4L34.1 29.9L34.5 28.5L34.8 27.1L35.0 25.6L35.2 24.1L35.3 22.6L35.4 21.2L35.5 19.8L35.6 18.4L35.8 17.2L36.0 16.1L36.2 15.2L36.4 14.4L36.6 13.7L37.1 13.5L36.3 13.8L36.1 14.2L36.7 15.4L37.3 16.6L37.9 17.7L38.5 18.7L39.2 19.6L39.8 20.4L40.5 21.1L41.3 21.7L42.3 22.1L43.4 22.0L44.4 21.4L45.1 20.8L45.9 20.2L46.4 19.4L47.0 17.8L46.6 16.2L46.3 15.3L46.1 14.5L46.0 13.7L45.9 13.0L45.9 12.4L46.0 11.8L46.0 11.2L46.2 10.7L46.3 10.3L46.7 10.1L47.2 10.1L47.6 10.3L48.1 10.4L48.6 10.6L49.4 10.9Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M8.6 31.5 C9.2 22.5 14.6 22.5 15.0 30.9 L14.2 33.5 L9.4 33.5 Z" fill="#22302e"/><path d="M16.2 30.4 C16.8 21.4 22.2 21.4 22.6 29.799999999999997 L21.799999999999997 32.4 L17.0 32.4 Z" fill="#22302e"/><path d="M24 30 C24.6 21 30 21 30.4 29.4 L29.6 32 L24.8 32 Z" fill="#22302e"/><path d="M26.1 34.8L26.5 35.7L26.9 36.6L27.3 37.5L27.7 38.4L28.1 39.3L28.7 38.7L28.9 38.9L28.1 39.6L27.4 40.4L26.6 41.1L25.9 41.9L24.1 43.4L24.7 46.0L25.4 47.7L26.2 49.4L27.0 51.1L27.8 52.8L28.6 54.6L31.4 53.4L30.9 51.7L30.3 49.9L29.8 48.1L29.2 46.3L28.7 44.5L27.9 43.6L27.6 43.6L28.4 42.9L29.1 42.1L29.9 41.4L30.6 40.6L32.3 39.3L31.9 37.0L31.3 36.3L30.7 35.5L30.1 34.7L29.5 34.0L28.9 33.2Z" fill="#c23b22" stroke="#c23b22" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Oral Surgery Pro</h2>
                         <span class="card-specialty-sub">Exodontia, Trauma &amp; Jaw Surgery</span>
@@ -2887,13 +2902,13 @@
                     <a href="https://krrish41.github.io/oral-surgery/Oral_Surgery_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="perio" data-testid="hub-card-perio" style="--c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: linear-gradient(90deg, #0e7490 0%, #06b6d4 50%, #34d399 100%); --btn: #0e7490; --btn-h: #155e75;">
+            <article class="portal-card" id="perio" data-testid="hub-card-perio" style="--c: #06b6d4; --ink-d: #67e8f9; --ink-l: #155e75; --grad: #06b6d4; --btn: #0e7490; --btn-h: #155e75;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · Periodontology</span>
                     <div class="card-essay-count"><span class="essay-count-num">308</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#083344" stroke="#06b6d4" stroke-opacity="0.45" stroke-width="2"/><path d="M22 18 C22 14 26 14 32 16 C38 14 42 14 42 18 C42 26 40 31 38 36 L36 48 L32 40 L28 48 L26 36 C24 31 22 26 22 18 Z" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linejoin="round"/><path d="M14 33 Q23 27 32 33 Q41 39 50 33" fill="none" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_perio"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_perio)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M2 35 C8 30 11 34 13 38 C18 42 30 42 37 38 C39 35 41 33 44 34 L44 60 L2 60 Z" fill="#e9917f"/><path d="M17.1 21.9L17.0 20.4L17.0 19.2L17.1 18.1L17.3 17.1L17.6 16.2L18.1 15.3L18.6 14.5L19.5 14.1L20.4 13.9L21.4 13.7L22.3 13.7L23.3 13.7L24.3 13.9L25.2 14.1L26.1 14.5L27.1 15.0L27.7 15.2L28.4 15.5L29.2 15.6L29.9 15.7L30.6 15.8L31.3 15.8L32.0 15.7L32.6 15.6L33.3 15.5L34.0 15.3L34.6 15.1L35.2 14.9L35.8 14.6L36.4 14.4L37.0 14.1L37.5 13.9L38.8 13.5L39.9 13.4L41.0 13.4L42.0 13.5L42.9 13.8L43.7 14.1L44.4 14.5L45.1 15.0L45.6 15.6L46.2 16.3L46.6 17.0L47.0 17.9L47.4 18.8L47.6 20.0L47.7 21.3L47.6 22.7L47.4 23.7L47.3 24.7L47.0 25.6L46.8 26.5L46.5 27.4L46.2 28.3L45.9 29.1L45.6 30.0L45.3 30.9L44.9 31.9L44.6 32.9L44.2 33.9L43.9 35.0L43.6 36.1L43.3 37.4L43.1 38.7L42.9 40.1L42.7 41.4L42.5 42.7L42.4 44.0L42.2 45.3L42.0 46.5L41.8 47.6L41.6 48.7L41.4 49.6L41.1 50.4L40.9 51.2L40.7 51.8L40.5 52.3L40.2 52.5L39.8 52.4L39.6 52.1L39.6 51.9L39.7 51.8L39.6 51.6L39.3 51.1L39.0 50.4L38.7 49.5L38.3 48.5L38.0 47.4L37.7 46.2L37.3 45.0L36.8 43.8L36.3 42.7L35.5 41.6L34.4 40.7L33.0 40.1L31.5 40.1L30.2 40.7L29.4 41.5L28.4 42.1L27.6 42.9L27.0 43.9L26.5 44.9L26.1 45.9L25.8 46.9L25.5 48.0L25.2 48.9L24.9 49.7L24.7 50.5L24.5 51.1L24.3 51.6L23.8 51.4L23.5 51.2L23.3 50.9L23.4 50.7L23.3 50.6L23.2 50.4L22.9 50.0L22.7 49.4L22.4 48.6L22.2 47.7L22.0 46.7L21.8 45.5L21.6 44.3L21.5 43.0L21.3 41.7L21.1 40.3L20.9 38.9L20.6 37.6L20.4 36.5L20.2 35.4L20.0 34.3L19.7 33.3L19.5 32.3L19.2 31.3L19.0 30.3L18.7 29.4L18.4 28.5L18.2 27.6L18.0 26.7L17.8 25.7L17.6 24.8L17.4 23.8L17.2 22.9L17.1 21.8L17.1 21.9ZM12.9 22.1L12.9 22.2L13.0 23.4L13.1 24.5L13.3 25.6L13.5 26.6L13.7 27.7L13.9 28.7L14.2 29.6L14.4 30.6L14.7 31.5L15.0 32.5L15.2 33.4L15.5 34.4L15.7 35.3L15.9 36.3L16.2 37.3L16.4 38.4L16.6 39.7L16.9 41.0L17.1 42.3L17.2 43.6L17.4 44.9L17.6 46.1L17.7 47.4L17.9 48.5L18.2 49.7L18.4 50.8L18.8 51.9L19.3 52.9L20.0 53.8L21.0 54.5L22.3 54.9L23.5 54.8L24.8 54.3L25.6 53.5L26.6 52.9L27.4 52.1L28.0 51.1L28.5 50.1L28.9 49.1L29.2 48.1L29.5 47.0L29.8 46.1L30.1 45.3L30.3 44.5L30.5 43.9L30.7 43.4L31.2 43.6L31.5 43.9L31.7 44.1L31.8 44.4L32.0 44.6L32.3 45.1L32.7 45.7L33.1 46.6L33.4 47.6L33.7 48.6L34.1 49.8L34.4 50.9L34.8 52.0L35.2 53.1L35.8 54.2L36.7 55.2L38.0 55.9L39.4 55.9L40.6 55.5L41.5 54.8L42.3 54.1L43.1 53.5L43.8 52.7L44.3 51.8L44.8 50.7L45.2 49.6L45.5 48.4L45.8 47.2L46.0 45.9L46.2 44.6L46.4 43.2L46.6 41.9L46.8 40.6L46.9 39.3L47.1 38.1L47.3 36.9L47.5 35.9L47.7 34.9L48.0 33.9L48.3 33.0L48.6 32.1L48.9 31.2L49.2 30.3L49.6 29.4L49.9 28.5L50.2 27.6L50.6 26.6L50.9 25.6L51.2 24.5L51.4 23.3L51.7 21.5L51.8 19.7L51.6 18.0L51.3 16.4L50.7 14.9L49.9 13.6L49.0 12.4L47.8 11.5L46.6 10.7L45.2 10.1L43.8 9.8L42.3 9.7L40.8 9.8L39.3 10.1L37.9 10.5L36.5 11.1L35.8 11.5L35.3 11.7L34.8 11.8L34.3 11.9L33.8 12.0L33.3 12.1L32.8 12.1L32.4 12.1L31.9 12.1L31.5 12.0L31.0 11.9L30.6 11.8L30.2 11.6L29.8 11.5L29.4 11.3L28.9 11.0L27.6 10.5L26.2 10.2L24.7 10.0L23.3 10.0L21.9 10.2L20.6 10.6L19.4 11.1L18.2 11.9L17.2 12.7L16.1 13.5L15.1 14.5L14.3 15.7L13.6 17.1L13.1 18.6L12.9 20.4L12.9 22.1Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="translate(-6.5 1) scale(.98)"/><path d="M62.9 13.7L61.3 12.5L59.7 11.3L58.1 10.1L56.4 8.9L54.8 7.8L53.0 6.6L51.6 6.3L50.5 6.2L49.4 6.5L48.5 7.0L47.8 7.6L47.0 8.2L46.5 8.9L46.0 9.8L45.7 10.7L45.5 11.6L45.3 12.6L45.2 13.6L45.1 14.7L45.1 15.8L45.1 16.9L45.1 17.9L44.9 23.9L44.8 29.9L44.8 35.9L44.7 41.9L44.6 47.9L44.5 54.0L47.5 54.0L47.8 48.1L48.1 42.1L48.4 36.1L48.8 30.1L49.1 24.1L49.3 18.1L49.3 16.9L49.2 15.8L49.3 14.8L49.3 13.9L49.3 13.1L49.4 12.3L49.5 11.7L49.7 11.1L49.8 10.7L49.9 10.3L50.0 10.1L50.1 10.1L50.3 10.1L50.5 10.2L50.8 10.3L51.0 10.4L52.5 11.4L54.2 12.4L55.9 13.4L57.7 14.3L59.4 15.3L61.1 16.3Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M42.8 28.0L44.2 28.2L45.6 28.3L47.0 28.4L48.5 28.4L49.9 28.4L51.4 28.4L51.4 26.4L50.0 26.2L48.6 26.1L47.2 26.0L45.7 26.0L44.3 26.0L42.8 26.0Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M42.5 35.5L44.0 35.7L45.4 35.8L46.8 36.0L48.3 36.0L49.7 36.0L51.1 36.0L51.3 34.0L49.8 33.8L48.4 33.7L47.0 33.5L45.5 33.5L44.1 33.5L42.7 33.5Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M42.3 43.0L43.8 43.2L45.2 43.3L46.6 43.5L48.1 43.5L49.5 43.5L50.9 43.5L51.1 41.5L49.6 41.3L48.2 41.2L46.8 41.0L45.3 41.0L43.9 41.0L42.5 41.0Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Periodontology Pro</h2>
                         <span class="card-specialty-sub">Periodontium, Pockets &amp; Regeneration</span>
@@ -2913,13 +2928,13 @@
                     <a href="https://krrish41.github.io/periodontology/Periodontology_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="ortho" data-testid="hub-card-ortho" style="--c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: linear-gradient(90deg, #6d28d9 0%, #8b5cf6 50%, #ec4899 100%); --btn: #6d28d9; --btn-h: #5b21b6;">
+            <article class="portal-card" id="ortho" data-testid="hub-card-ortho" style="--c: #8b5cf6; --ink-d: #c4b5fd; --ink-l: #5b21b6; --grad: #8b5cf6; --btn: #6d28d9; --btn-h: #5b21b6;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · Orthodontics</span>
                     <div class="card-essay-count"><span class="essay-count-num">115</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#2e1065" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="2"/><rect x="14" y="22" width="12" height="12" rx="2.5" fill="none" stroke="#8b5cf6" stroke-width="3"/><rect x="38" y="22" width="12" height="12" rx="2.5" fill="none" stroke="#8b5cf6" stroke-width="3"/><line x1="10" y1="28" x2="54" y2="28" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/><path d="M14 44 C22 50 42 50 50 44" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_ortho"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_ortho)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M8 17 C10 11 18 11 20 17 L22 45 C18 49 9 49 5.5 45 Z" fill="#fbf5e7" transform="rotate(9 14 30) translate(-1 1)"/><path d="M9.7 17.2L9.7 16.6L10.0 15.8L10.5 15.1L11.0 14.5L11.8 14.2L12.6 14.1L13.3 14.0L14.0 14.1L14.7 14.3L15.3 14.5L15.9 14.8L16.4 15.2L16.9 15.7L17.4 16.2L17.8 16.8L18.2 17.3L18.5 21.8L18.8 26.5L19.2 31.1L19.5 35.8L19.8 40.5L20.3 44.8L20.6 44.9L19.7 45.3L18.8 45.7L17.8 46.0L16.8 46.2L15.7 46.3L14.6 46.4L13.6 46.4L12.5 46.3L11.5 46.1L10.5 45.8L9.6 45.5L8.8 45.1L8.1 44.7L7.5 44.2L7.2 45.1L9.7 17.2ZM6.3 16.8L3.8 44.9L4.9 47.2L6.0 48.0L7.2 48.5L8.4 49.0L9.6 49.3L10.9 49.5L12.2 49.6L13.6 49.6L14.9 49.5L16.2 49.3L17.4 48.9L18.7 48.5L19.8 48.0L20.9 47.3L21.8 46.5L23.7 45.2L23.5 40.2L23.2 35.5L22.8 30.9L22.5 26.2L22.2 21.5L21.8 16.7L21.3 15.0L20.6 13.8L19.7 12.8L18.7 12.0L17.6 11.4L16.4 11.0L15.2 10.9L14.0 10.9L12.8 11.1L11.7 11.5L10.7 12.1L9.8 12.8L8.9 13.5L8.0 14.3L7.2 15.3L6.3 16.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(9 14 30) translate(-1 1)"/><path d="M26 14 C28 8 37 8 39 14 L41.5 43 C37 47 28 47 24 43 Z" fill="#fbf5e7" transform="rotate(-13 33 28) translate(-.5 -1)"/><path d="M27.7 14.1L27.7 13.6L28.0 12.8L28.5 12.1L29.2 11.5L30.0 11.3L30.8 11.1L31.7 11.1L32.5 11.1L33.3 11.3L34.0 11.5L34.7 11.9L35.3 12.3L35.9 12.7L36.4 13.3L36.8 13.9L37.2 14.3L37.6 19.0L38.0 23.8L38.4 28.7L38.8 33.5L39.3 38.3L39.8 42.9L40.0 42.8L39.1 43.3L38.1 43.7L37.0 44.0L35.9 44.2L34.8 44.3L33.7 44.4L32.6 44.4L31.5 44.3L30.4 44.1L29.3 43.8L28.4 43.5L27.5 43.1L26.7 42.6L26.0 42.1L25.8 43.1L27.7 14.1ZM24.3 13.9L22.2 42.9L23.6 45.3L24.7 46.0L25.9 46.5L27.2 47.0L28.5 47.3L29.8 47.5L31.2 47.6L32.6 47.6L33.9 47.5L35.3 47.3L36.6 47.0L37.8 46.5L39.1 46.0L40.2 45.3L41.2 44.6L43.2 43.1L42.9 38.0L42.5 33.2L42.1 28.3L41.7 23.5L41.2 18.7L40.8 13.7L40.3 12.0L39.5 10.8L38.6 9.8L37.5 9.0L36.3 8.4L35.0 8.0L33.8 7.9L32.5 7.9L31.3 8.1L30.1 8.5L29.0 9.0L28.0 9.7L27.0 10.5L26.1 11.3L25.2 12.3L24.3 13.9Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(-13 33 28) translate(-.5 -1)"/><path d="M46 17 C48 11 55 11 57 17 L59.5 45 C55 49 47 49 43.5 45 Z" fill="#fbf5e7" transform="rotate(7 51 30) translate(1 3)"/><path d="M47.7 17.2L47.7 16.6L48.0 15.8L48.4 15.0L48.9 14.4L49.6 14.2L50.3 14.0L50.9 14.0L51.5 14.1L52.1 14.3L52.6 14.5L53.0 14.8L53.5 15.2L54.0 15.6L54.4 16.2L54.8 16.8L55.2 17.3L55.6 21.8L56.0 26.5L56.4 31.2L56.8 35.8L57.3 40.5L57.8 44.9L58.0 44.9L57.1 45.3L56.1 45.7L55.2 46.0L54.2 46.2L53.1 46.4L52.1 46.4L51.1 46.4L50.1 46.3L49.2 46.1L48.3 45.8L47.5 45.5L46.8 45.1L46.1 44.7L45.5 44.2L45.2 45.1L47.7 17.2ZM44.3 16.8L41.8 44.9L42.9 47.2L43.9 47.9L45.0 48.5L46.2 49.0L47.4 49.3L48.6 49.5L49.9 49.6L51.1 49.6L52.4 49.5L53.6 49.3L54.8 48.9L56.0 48.5L57.2 48.0L58.2 47.3L59.2 46.6L61.2 45.1L60.9 40.2L60.5 35.5L60.1 30.8L59.7 26.2L59.2 21.5L58.8 16.7L58.3 15.1L57.7 13.9L56.9 12.9L55.9 12.1L54.9 11.4L53.8 11.0L52.6 10.9L51.5 10.9L50.4 11.1L49.4 11.5L48.5 12.1L47.7 12.8L46.7 13.5L45.9 14.3L45.1 15.3L44.3 16.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round" transform="rotate(7 51 30) translate(1 3)"/><path d="M1.5 28.1L3.5 27.5L5.3 27.3L7.0 27.5L8.6 27.8L10.3 28.4L12.0 28.9L13.8 29.5L15.7 30.2L17.6 30.8L19.6 31.4L21.8 31.7L24.0 31.8L26.3 31.6L28.5 30.9L30.7 29.7L32.8 28.3L34.6 27.3L36.2 27.0L37.7 27.0L39.2 27.3L40.8 27.7L42.5 28.3L44.3 29.1L46.2 29.9L48.3 30.8L50.4 31.5L52.7 32.1L55.1 32.3L57.5 32.2L60.0 31.5L62.3 30.5L64.6 29.0L63.4 27.0L61.2 28.0L59.2 28.3L57.4 28.2L55.6 27.9L53.9 27.3L52.1 26.7L50.2 25.9L48.3 25.1L46.3 24.2L44.2 23.5L42.1 22.9L39.8 22.5L37.5 22.6L35.3 23.2L33.1 24.3L31.2 25.7L29.2 26.8L27.4 27.2L25.7 27.4L24.1 27.2L22.5 26.9L20.9 26.5L19.1 25.9L17.3 25.3L15.5 24.7L13.5 24.0L11.4 23.5L9.2 23.4L7.0 23.5L4.8 23.9L2.6 24.7L0.5 25.9Z" fill="#7a5fc0" stroke="#7a5fc0" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Orthodontics Pro</h2>
                         <span class="card-specialty-sub">Growth, Cephalometrics &amp; Appliances</span>
@@ -2939,13 +2954,13 @@
                     <a href="https://krrish41.github.io/orthodontics/Orthodontics_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="omr" data-testid="hub-card-omr" style="--c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 50%, #22d3ee 100%); --btn: #1d4ed8; --btn-h: #1e40af;">
+            <article class="portal-card" id="omr" data-testid="hub-card-omr" style="--c: #3b82f6; --ink-d: #93c5fd; --ink-l: #1e40af; --grad: #3b82f6; --btn: #1d4ed8; --btn-h: #1e40af;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · OMR</span>
                     <div class="card-essay-count"><span class="essay-count-num">971</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#172554" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="2"/><path d="M16 24 V16 H24 M40 16 H48 V24 M48 40 V48 H40 M24 48 H16 V40" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="none" stroke="#f8fafc" stroke-width="2.5"/><line x1="32" y1="20" x2="32" y2="44" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="32" x2="44" y2="32" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_omr"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_omr)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M7 32 C18 37 26 32 32 34 C40 37 47 33 57 31 C49 49 40 53 31 52.5 C21 52 13 46 7 32 Z" fill="#e58f7b"/><path d="M6.8 32.6L8.3 30.8L9.9 29.1L11.4 27.5L13.0 25.9L14.5 24.5L16.0 23.1L17.4 21.9L18.9 20.9L20.3 20.1L21.6 19.6L22.9 19.3L24.0 19.3L24.9 19.4L25.7 19.7L26.3 20.1L27.1 20.8L27.4 21.1L28.0 21.6L28.6 22.0L29.3 22.3L29.9 22.6L30.6 22.8L31.4 22.8L32.1 22.7L32.7 22.6L33.4 22.3L34.0 22.0L34.5 21.7L35.1 21.3L35.6 20.8L36.2 20.4L36.7 20.0L37.8 19.4L38.8 19.2L39.8 19.3L40.8 19.4L41.8 19.8L43.0 20.2L44.2 20.8L45.5 21.6L46.8 22.6L48.2 23.7L49.6 24.9L51.2 26.2L52.7 27.5L54.2 29.0L55.7 30.5L57.2 32.1L59.8 29.9L58.4 28.2L57.0 26.4L55.6 24.7L54.2 23.1L52.7 21.5L51.1 20.2L49.5 18.9L47.9 17.9L46.2 17.0L44.6 16.2L42.9 15.8L41.2 15.6L39.5 15.7L37.9 16.2L36.5 17.0L35.3 18.0L34.7 18.5L34.2 18.8L33.8 19.0L33.3 19.1L32.9 19.2L32.6 19.2L32.3 19.1L32.1 19.0L31.9 18.9L31.7 18.8L31.5 18.6L31.3 18.5L31.1 18.3L30.8 18.0L30.5 17.7L29.9 17.2L28.5 16.3L26.9 15.7L25.2 15.6L23.6 15.8L22.0 16.3L20.5 16.9L19.0 17.8L17.5 18.8L16.0 20.0L14.4 21.3L12.8 22.6L11.2 24.2L9.7 25.9L8.2 27.6L6.7 29.5L5.2 31.4Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M4.4 32.9L5.8 35.7L7.2 38.4L8.6 40.8L10.1 43.1L11.6 45.2L13.2 47.0L14.9 48.7L16.7 50.1L18.4 51.4L20.3 52.5L22.1 53.4L24.1 54.1L26.0 54.6L28.0 54.9L30.0 55.1L32.0 55.1L34.2 54.9L36.3 54.6L38.4 54.0L40.3 53.3L42.2 52.3L44.0 51.3L45.7 50.0L47.4 48.7L49.2 47.2L50.9 45.6L52.5 43.7L54.0 41.7L55.5 39.4L56.9 37.0L58.3 34.4L59.7 31.6L57.3 30.4L55.8 33.0L54.4 35.5L52.9 37.8L51.5 39.8L50.0 41.8L48.6 43.5L47.2 45.1L45.7 46.6L44.1 47.8L42.5 48.7L40.8 49.5L39.1 50.1L37.4 50.5L35.7 50.8L33.9 50.9L32.0 50.9L30.3 50.8L28.7 50.5L27.1 50.1L25.6 49.6L24.2 48.9L22.7 48.1L21.3 47.2L19.8 46.1L18.4 44.9L17.0 43.4L15.5 41.8L14.0 40.1L12.4 38.2L10.8 36.1L9.2 33.7L7.6 31.1Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M7.5 33.2L9.4 34.1L11.3 34.7L13.1 35.1L14.9 35.3L16.6 35.4L18.3 35.2L19.9 35.0L21.4 34.7L22.8 34.4L24.2 34.2L25.5 34.0L26.8 34.0L28.0 34.1L29.1 34.3L30.1 34.6L31.4 35.1L33.0 35.7L34.7 36.0L36.3 36.0L37.8 35.9L39.3 35.7L40.8 35.3L42.3 34.9L43.7 34.5L45.2 34.1L46.7 33.7L48.2 33.3L49.8 33.0L51.4 32.7L53.1 32.6L54.9 32.5L56.9 32.6L57.1 30.4L55.1 30.1L53.1 30.0L51.2 30.1L49.4 30.4L47.6 30.7L46.0 31.1L44.5 31.6L43.0 32.0L41.6 32.4L40.2 32.7L38.9 32.9L37.6 33.0L36.4 32.9L35.2 32.7L34.0 32.4L32.6 31.9L31.2 31.3L29.7 31.0L28.1 30.9L26.6 31.0L25.2 31.2L23.7 31.4L22.3 31.7L20.9 31.9L19.4 32.2L18.0 32.3L16.5 32.3L15.1 32.4L13.5 32.3L12.0 32.0L10.3 31.5L8.5 30.8Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="40.5" cy="43" rx="4.6" ry="3.3" fill="#fbf5e7" stroke="#a83a2a" stroke-width="2.2" transform="rotate(-14 40.5 43)"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">OMR Pro</h2>
                         <span class="card-specialty-sub">Oral Diagnosis &amp; Dental Imaging</span>
@@ -2965,13 +2980,13 @@
                     <a href="https://krrish41.github.io/oral-medicine-radiology/Oral_Medicine_and_Radiology_Master_Notes.pdf" target="_blank" rel="noopener" class="btn-pdf" data-testid="portal-pdf" title="Master Notes PDF"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg> PDF</a>
                 </div>
             </article>
-            <article class="portal-card" id="pedo" data-testid="hub-card-pedo" style="--c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: linear-gradient(90deg, #be123c 0%, #f43f5e 50%, #fbbf24 100%); --btn: #be123c; --btn-h: #9f1239;">
+            <article class="portal-card" id="pedo" data-testid="hub-card-pedo" style="--c: #f43f5e; --ink-d: #fda4af; --ink-l: #9f1239; --grad: #f43f5e; --btn: #be123c; --btn-h: #9f1239;">
                 <div class="card-header-row">
                     <span class="card-paper-tag">Year IV · Pedodontics</span>
                     <div class="card-essay-count"><span class="essay-count-num">450</span> <span class="essay-count-label">topics</span></div>
                 </div>
                 <div class="card-identity-row">
-                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#4c0519" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="2"/><path d="M22 25 C22 19 27 18 32 21 C37 18 42 19 42 25 C42 33 39 40 37 47 C36 49 34 49 33 46 L32 41 L31 46 C30 49 28 49 27 47 C25 40 22 33 22 25 Z" fill="none" stroke="#f43f5e" stroke-width="3" stroke-linejoin="round"/><path d="M46 14 V20 M43 17 H49" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+                    <div class="card-logo-box" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="card_pedo"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#card_pedo)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M20 13 C26 9 32 14 38 12 C46 8 54 13 52 22 C50 31 47 41 42 42 C38 42 38 34 34 34 C30 34 30 42 26 41 C21 38 15 21 20 13 Z" fill="#f0a43c"/><path d="M15.1 18.9L15.0 17.3L15.0 15.9L15.2 14.7L15.5 13.6L16.0 12.6L16.6 11.6L17.5 10.9L18.6 10.5L19.7 10.3L20.9 10.1L22.1 10.1L23.3 10.2L24.5 10.5L25.7 10.8L26.8 11.3L28.0 11.9L28.5 12.3L29.3 12.6L30.0 12.8L30.8 13.0L31.6 13.0L32.3 13.0L33.0 12.9L33.7 12.8L34.4 12.6L35.0 12.4L35.7 12.2L36.3 11.9L36.9 11.6L37.5 11.3L38.0 11.0L38.6 10.9L40.0 10.4L41.3 10.2L42.5 10.2L43.6 10.3L44.6 10.6L45.4 10.9L46.2 11.3L46.9 11.9L47.5 12.4L48.0 13.1L48.4 13.8L48.8 14.7L49.1 15.7L49.3 16.9L49.3 18.1L49.1 19.7L48.8 21.2L48.5 22.7L48.1 24.4L47.7 26.0L47.3 27.7L46.8 29.3L46.3 30.9L45.7 32.4L45.2 33.8L44.6 35.1L44.0 36.3L43.4 37.3L42.8 38.2L42.1 38.8L41.4 38.9L40.8 38.8L40.6 38.5L40.5 38.3L40.5 38.1L40.2 37.8L39.9 37.4L39.6 36.7L39.2 35.9L38.8 35.1L38.5 34.1L38.0 33.2L37.6 32.2L37.0 31.2L36.2 30.3L35.2 29.5L33.9 29.1L32.5 29.1L31.3 29.6L30.3 30.3L29.6 31.0L28.7 31.6L28.0 32.4L27.5 33.2L27.0 34.1L26.5 35.0L26.1 35.8L25.8 36.6L25.4 37.3L25.1 37.9L24.9 38.4L24.4 38.5L24.0 38.3L23.8 38.0L23.5 37.7L23.0 37.3L22.4 36.7L21.7 36.0L20.9 35.0L20.2 33.9L19.5 32.6L18.8 31.2L18.2 29.7L17.6 28.1L17.0 26.5L16.5 24.9L16.0 23.3L15.7 21.7L15.4 20.2L15.1 18.7L15.1 18.9ZM10.9 19.1L10.9 19.3L11.1 20.9L11.4 22.6L11.8 24.3L12.2 26.1L12.7 27.9L13.3 29.7L14.0 31.4L14.7 33.1L15.4 34.7L16.3 36.2L17.2 37.6L18.1 38.9L19.2 40.0L20.3 41.0L21.6 41.7L23.2 42.0L24.6 41.7L25.6 41.0L26.4 40.3L27.2 39.7L27.9 39.0L28.5 38.2L29.0 37.3L29.5 36.4L29.9 35.6L30.3 34.8L30.6 34.0L30.9 33.4L31.2 32.8L31.7 32.5L32.1 32.6L32.5 32.9L32.7 33.1L32.8 33.3L32.9 33.5L33.2 33.9L33.6 34.4L33.9 35.1L34.3 35.9L34.7 36.8L35.1 37.7L35.5 38.7L36.0 39.7L36.6 40.6L37.4 41.5L38.5 42.2L39.9 42.5L41.2 42.2L42.5 41.7L43.5 40.8L44.5 40.0L45.6 39.1L46.5 38.0L47.4 36.7L48.2 35.3L48.9 33.7L49.6 32.1L50.2 30.4L50.8 28.7L51.3 27.0L51.8 25.3L52.2 23.6L52.5 21.9L52.9 20.3L53.2 18.6L53.4 16.8L53.4 15.1L53.1 13.4L52.5 11.9L51.8 10.5L50.8 9.3L49.6 8.3L48.3 7.5L46.9 6.9L45.4 6.6L43.8 6.5L42.2 6.6L40.6 6.9L39.0 7.5L37.4 8.1L36.8 8.5L36.3 8.7L35.8 8.9L35.2 9.1L34.7 9.2L34.2 9.3L33.7 9.3L33.3 9.3L32.9 9.3L32.4 9.2L32.1 9.1L31.7 9.0L31.3 8.8L31.0 8.6L30.6 8.4L30.0 8.1L28.5 7.3L26.9 6.8L25.2 6.5L23.5 6.4L21.9 6.5L20.3 6.8L18.8 7.3L17.4 8.0L16.1 8.9L15.0 9.8L13.8 10.8L12.7 12.0L11.8 13.5L11.2 15.2L10.9 17.1L10.9 19.1Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/><path d="M31.3 32.6L30.4 34.1L29.8 35.6L29.6 37.1L29.6 38.6L29.8 40.0L30.4 41.3L31.0 42.4L31.6 43.5L32.2 44.5L32.7 45.4L33.0 46.2L33.3 47.0L33.4 47.7L33.4 48.4L33.1 49.3L32.3 50.4L31.6 51.2L31.0 51.9L30.5 52.8L30.1 53.6L30.0 54.5L30.0 55.4L30.2 56.3L30.6 57.1L31.0 57.8L31.5 58.5L32.0 59.1L32.7 59.7L33.3 60.2L34.0 60.8L34.6 61.3L35.2 61.8L36.8 60.2L36.2 59.6L35.7 59.0L35.2 58.4L34.7 57.8L34.3 57.2L33.9 56.6L33.5 56.1L33.2 55.7L33.0 55.2L32.8 54.8L32.7 54.4L32.6 54.0L32.6 53.5L32.8 53.0L33.1 52.3L33.7 51.6L34.7 50.4L35.5 49.2L36.0 47.9L36.1 46.6L35.8 45.3L35.3 44.1L34.8 43.0L34.2 42.0L33.6 41.0L33.0 40.0L32.6 39.0L32.2 38.1L31.9 37.1L31.9 36.0L32.1 34.8L32.7 33.4Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg></div>
                     <div class="card-title-stack">
                         <h2 class="card-portal-title editorial-heading">Pedodontics Pro</h2>
                         <span class="card-specialty-sub">Child Dentistry &amp; Behaviour Guidance</span>
@@ -3112,17 +3127,12 @@
             <div class="footer-brand-block">
                 <div class="footer-brand-header">
                     <div class="footer-brand-logo" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="logoFooter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#logoFooter)" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="2"/><path d="M7 34 H15 L18 27 C16 17 25 13 32 17 C39 13 48 17 46 27 C45 34 43 38 42 44 C41 51 37 51 36 45 C35 39 34 37 32 37 C30 37 29 39 28 45 C27 51 23 51 22 44 M46 34 H57" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#a78bfa" stroke-width="4"/></svg>
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="logoFooter"><rect width="64" height="64" rx="13"/></clipPath></defs><g clip-path="url(#logoFooter)"><rect width="64" height="64" fill="#f5ecd9"/><path d="M20 26 C22 17 31 19 36 19 C46 17 56 20 53 31 C51 39 50 45 48 52 C44 60 41 50 38 45 C34 42 32 55 28 57 C23 57 24 45 22 39 C20 34 19 31 20 26 Z" fill="#e58f7b"/><path d="M37.6 19.1L36.4 16.7L34.9 14.4L33.1 12.5L31.1 10.9L29.0 9.7L26.7 9.0L24.4 8.7L22.2 8.8L20.0 9.2L18.1 10.1L16.4 11.3L14.9 12.7L13.3 14.2L12.1 16.1L11.2 18.4L10.9 20.9L10.9 23.0L11.0 24.8L11.2 26.6L11.5 28.2L11.9 29.8L12.4 31.3L12.9 32.8L13.4 34.1L13.9 35.4L14.4 36.7L14.9 38.0L15.4 39.2L15.8 40.5L16.2 41.7L16.5 43.0L16.8 44.3L17.0 45.9L17.2 47.4L17.6 48.7L18.0 50.0L18.5 51.2L19.1 52.3L19.7 53.3L20.6 54.1L21.6 54.8L22.8 55.0L24.1 54.8L25.1 54.1L25.7 53.2L26.6 52.6L27.4 51.8L28.1 50.7L28.6 49.5L29.0 48.3L29.4 47.2L29.8 46.1L30.1 45.1L30.4 44.1L30.6 43.2L30.9 42.4L31.1 41.6L31.3 41.0L31.4 40.4L31.6 39.9L31.9 39.6L32.3 39.7L32.7 39.9L33.0 40.1L33.1 40.3L33.0 40.4L33.0 40.5L33.1 40.6L33.3 41.0L33.6 41.6L33.9 42.3L34.1 43.2L34.3 44.1L34.6 45.2L34.8 46.3L35.1 47.5L35.4 48.7L35.8 49.9L36.3 51.1L36.9 52.4L37.8 53.4L38.8 54.2L40.0 54.5L41.3 54.4L42.3 53.9L43.0 53.2L43.6 52.5L44.3 52.0L45.0 51.2L45.6 50.4L46.1 49.4L46.6 48.3L47.0 47.2L47.4 45.9L47.7 44.6L48.0 43.3L48.2 41.9L48.4 40.6L48.7 39.3L49.0 38.0L49.5 36.7L49.9 35.5L50.4 34.2L50.9 32.8L51.4 31.5L51.9 30.1L52.4 28.6L52.7 27.0L53.0 25.4L53.2 23.6L53.3 21.7L53.2 19.8L53.0 17.7L52.5 15.9L51.8 14.1L50.9 12.6L49.8 11.4L48.5 10.3L47.0 9.6L45.5 9.1L44.0 8.9L42.5 8.9L41.0 9.1L39.5 9.6L38.1 10.2L36.8 10.9L35.6 11.8L34.5 12.7L35.5 14.3L36.7 13.6L37.9 13.2L39.1 13.0L40.3 12.9L41.4 12.9L42.4 13.0L43.3 13.2L44.2 13.5L45.0 13.9L45.7 14.4L46.3 15.0L46.9 15.6L47.5 16.5L48.0 17.5L48.5 18.7L48.8 20.2L48.9 21.9L49.0 23.5L49.0 24.9L48.8 26.4L48.6 27.7L48.3 29.1L48.0 30.4L47.6 31.7L47.1 32.9L46.6 34.2L46.1 35.5L45.6 36.9L45.2 38.2L44.7 39.7L44.3 41.2L44.0 42.7L43.9 43.9L43.7 45.1L43.4 46.2L43.2 47.2L42.9 48.1L42.7 48.9L42.4 49.7L42.2 50.3L42.0 50.8L41.5 50.9L41.2 50.7L41.2 50.4L41.3 50.1L41.4 50.0L41.3 49.9L41.1 49.6L40.7 49.0L40.3 48.1L39.9 47.2L39.6 46.2L39.4 45.2L39.1 44.2L38.9 43.1L38.6 42.1L38.4 41.0L38.1 40.0L37.8 39.0L37.3 38.0L36.6 37.1L35.6 36.3L34.3 35.9L33.0 35.9L31.9 36.3L31.0 36.9L30.4 37.6L29.7 38.2L29.0 38.8L28.4 39.5L27.9 40.3L27.5 41.1L27.2 42.1L26.8 43.0L26.5 44.0L26.2 45.1L25.9 46.1L25.6 47.2L25.3 48.3L24.9 49.3L24.6 50.2L24.4 51.0L24.2 51.5L23.8 51.3L23.6 51.0L23.8 50.7L23.9 50.5L23.8 50.4L23.6 50.1L23.3 49.7L22.9 49.1L22.5 48.3L22.1 47.3L21.8 46.3L21.5 45.0L21.2 43.7L21.0 42.1L20.7 40.6L20.3 39.1L19.9 37.7L19.4 36.3L18.9 35.0L18.4 33.7L17.9 32.4L17.4 31.1L16.9 29.8L16.5 28.5L16.1 27.1L15.7 25.7L15.5 24.3L15.3 22.7L15.1 21.1L15.1 19.0L15.4 17.3L15.9 15.8L16.6 14.4L17.9 13.5L19.3 13.0L20.8 12.8L22.3 12.7L23.9 12.9L25.5 13.4L27.0 14.0L28.6 14.8L30.2 15.8L31.7 17.1L33.1 18.8L34.4 20.9Z" fill="#22302e" stroke="#22302e" stroke-width=".7" stroke-linejoin="round"/></g></svg>
                     </div>
                     <div class="footer-brand-text">
-                        <span class="footer-brand-title cinzel-brand">BDS CLINICAL VAULT</span>
+                        <span class="footer-brand-title cinzel-brand">BDS Clinical Vault</span>
                         <span class="footer-brand-tagline">Free exam notes for Year III and Year IV BDS</span>
                     </div>
-                </div>
-                <div class="footer-badges-row">
-                    <span class="footer-badge">Year III &amp; IV BDS Syllabus</span>
-                    <span class="footer-badge">Version 3.0.0</span>
-                    <span class="footer-badge">2,656 topics</span>
                 </div>
             </div>
 
@@ -3130,7 +3140,7 @@
             <div class="footer-grid">
                 <!-- Col 1: University Clinical Reference -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">Clinical Reference</h3>
+                    <h3 class="footer-col-heading">Reference</h3>
                     <ul class="footer-links-list">
                         <li>
                             <button type="button" class="footer-link-btn" onclick="toggleLabModal('rubric')">
@@ -3155,15 +3165,15 @@
 
                 <!-- Col 2: Community & Direct Feedback -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">Community &amp; Feedback</h3>
+                    <h3 class="footer-col-heading">Contact</h3>
                     <div class="footer-actions-group">
                         <a href="https://github.com/Krrish41/bds-vault" target="_blank" rel="noopener" class="footer-action-pill star-pill">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                            <span>Star BDS Vault on GitHub</span>
+                            <span>Star on GitHub</span>
                         </a>
                         <button type="button" class="footer-action-pill feedback-pill" onclick="openFeedbackModal()">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                            <span>Report Bug / Send Feedback</span>
+                            <span>Report a mistake or send feedback</span>
                         </button>
                         <a href="mailto:krrish4173@gmail.com?subject=[BDS%20Vault%20Bug%20Report]" class="footer-contact-row" title="Direct Email Bug Report">
                             <span class="footer-contact-label">Email:</span>
@@ -3175,7 +3185,7 @@
 
             <!-- Bottom Copyright & Academic Ethics -->
             <div class="footer-bottom-bar">
-                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Free and non-commercial &middot; Study notes, not clinical advice</span>
+                <span class="footer-copy">&copy; 2026 BDS Clinical Vault &middot; Free and non-commercial &middot; Study notes, not clinical advice &middot; Version 3.1.0</span>
                 <span class="footer-accreditation">Made by a BDS student for BDS students</span>
             </div>
         </div>
@@ -3605,10 +3615,10 @@
                     document.body.classList.remove('light');
                 }
             }
-            document.documentElement.style.backgroundColor = next === 'light' ? '#f8fafc' : '#090a12';
+            document.documentElement.style.backgroundColor = next === 'light' ? '#f5f7f6' : '#121514';
             document.documentElement.style.colorScheme = next;
             const metaTheme = document.getElementById('metaThemeColor') || document.querySelector('meta[name="theme-color"]');
-            if (metaTheme) metaTheme.setAttribute('content', next === 'light' ? '#f8fafc' : '#090a12');
+            if (metaTheme) metaTheme.setAttribute('content', next === 'light' ? '#f5f7f6' : '#121514');
 
             try {
                 localStorage.setItem('bds_vault_theme', next);
@@ -3932,6 +3942,6 @@
         })();
     </script>
     <script src="hub-topics.js?v=4694f13f64" id="hubTopicsScript" defer></script>
-    <script src="portal-core/core-engine.js?v=3.0.0" defer></script>
+    <script src="portal-core/core-engine.js?v=3.1.0" defer></script>
 </body>
 </html>
