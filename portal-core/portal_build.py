@@ -179,7 +179,7 @@ def _script_json(value):
 
 def fold(text):
     """Letters and digits only, to see whether two texts say the same."""
-    return re.sub(r"\W+", "", html.unescape(re.sub(r"<[^>]+>", "", unmark(str(text))))).lower()
+    return re.sub(r"\W+", "", html.unescape(TAG.sub("", unmark(str(text))))).lower()
 
 
 def in_words(text):
@@ -209,6 +209,24 @@ def svg_signs(svg):
 def _rgb(hex_colour):
     h = hex_colour.lstrip("#")
     return ", ".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
+
+
+TAG = re.compile(r"</?[a-zA-Z][^<>]*>|<!--.*?-->")  # a real tag; "<120/80, ... >180" is text and stays
+TOGETHER = re.compile(r"(?<=[<>=~\u2264\u2265]) (?=\d)|(?<=\b\d\.) (?=[A-Z])|(?<=\d) (?=(?:mg|g|mL|mcg|mm|cm|mmHg|kg|units|years|months|weeks|days|hours|minutes|min)\b)")  # a sign, a number and its unit stay on one line
+LETTERS = dict(zip(map(chr, range(32, 127)), (17, 28, 40, 79, 65, 97, 73, 25, 30, 30, 48, 61, 27, 50, 29, 43, 73, 37, 60, 61, 63, 62, 60, 54, 63, 60, 29, 31, 61, 61, 61, 50, 93, 65, 69, 78, 74, 61, 58, 82, 74, 26, 38, 65, 53, 84, 74, 88, 64, 88, 64, 65, 51, 70, 65, 98, 60, 62, 58, 32, 43, 32, 61, 60, 35, 57, 67, 60, 67, 62, 39, 66, 57, 23, 23, 55, 23, 91, 57, 66, 67, 67, 34, 51, 39, 57, 52, 80, 49, 54, 45, 32, 30, 32, 61)))  # widths of Plus Jakarta Sans in hundredths of its size
+
+
+def fit(text, room, size, bold=1):
+    """The text in lines that are no wider than the room, measured with the letters of the font."""
+    lines, now = [""], 0
+    for word in TOGETHER.sub("\u00a0", text).split(" "):
+        width = sum(LETTERS.get(c, 28 if c == "\u00a0" else 62) for c in word) * size * bold / 100
+        if lines[-1] and now + 0.28 * size + width > room:
+            lines.append("")
+            now = 0
+        now += width + (0.28 * size if lines[-1] else 0)
+        lines[-1] += (" " if lines[-1] else "") + word
+    return lines
 
 
 class Portal:
@@ -272,20 +290,33 @@ class Portal:
 <p>Read on a phone or laptop: {link(t["liveUrl"])}<br>All subjects and their PDFs, BDS Clinical Vault: {link(self.tokens["portals"]["vault"]["liveUrl"])}<br>The notes are free. If they help you, leave a star: {link(VAULT_REPO)}</p></section>"""
 
     def topic_map_svg(self, title, points):
-        """One-page answer map for a topic that has no hand-drawn diagram: its own key points, one box each."""
+        """One-page answer map for a topic that has no hand-drawn diagram: its own key points, one box each.
+        Every box has a heading, the words before the first colon of its point ("Meningitis: an acute ..."). A point without one stops the build."""
         accent = self.t["accentInkDark"]
-        points = [re.sub(r"[*`]+", "", re.sub(r"<[^>]+>", "", str(p))).strip() for p in points if str(p).strip()][:8]
-        cols, width, gap, pad, line = 2, 372, 16, 14, 17
-        rows, boxes = [], []
+        points = [re.sub(r"[*`]+", "", TAG.sub("", str(p))).strip() for p in points if str(p).strip()][:8]
+        if not points:
+            return ""
+        gap, pad, line = 16, 14, 17
+        rows = []
         for i, p in enumerate(points):
             head, sep, rest = p.partition(":")
-            if not sep or len(head) > 46:
-                head, rest = "", p
-            boxes.append((i + 1, textwrap.wrap(head, 40), textwrap.wrap(rest.strip(), 49)))
-        for i in range(0, len(boxes), cols):
-            pair = boxes[i:i + cols]
-            rows.append((pair, max(len(h) + len(b) for _, h, b in pair) * line + pad * 2 + 6))
-        head_lines = textwrap.wrap(title, 62)
+            if len(head) > 64 and head.endswith(")"):  # a long name with an explanation in brackets: the brackets go into the text
+                head, _, more = head.partition(" (")
+                rest = "(" + more + rest
+            if not sep or not rest.strip() or len(head) > 80:
+                sys.exit(f"STOPPED: key point {i + 1} of '{title}' has no heading for its box in the drawing. Write it as 'Heading: text' (heading up to 80 letters): {p[:90]}")
+            rest = re.sub(r"^\s*([a-z])(?=[a-z]*[\s,-])", lambda m: m[1].upper(), rest).strip()
+            if all(f" {n}. " in " " + rest for n in (1, 2)):  # a numbered list: every number on its own line
+                rest = re.sub(r"[,;]?\s+(?:and |or )?(?=[1-9]\. )", "\n", rest)
+            alone = i % 2 == 0 and i == len(points) - 1  # the last box of an odd number is as wide as the drawing
+            wide = 760 if alone else 372
+            box = (i + 1, fit(head, wide - 54, 13.5, 1.05), [l for part in rest.split("\n") for l in fit(part, wide - 54, 12)], wide)
+            rows.append([box]) if i % 2 == 0 else rows[-1].append(box)
+        rows = [(pair, max(len(h) + len(b) for _, h, b, _ in pair) * line + pad * 2 + 6) for pair in rows]
+        letters = 62
+        while letters > 24 and len(textwrap.wrap(title, letters - 1)) == len(textwrap.wrap(title, 62)):
+            letters -= 1  # two lines of about the same length, no single word left over
+        head_lines = textwrap.wrap(title, letters)
         y = 30 + len(head_lines) * 24
         height = y + sum(h + gap for _, h in rows) + 8
         esc = html.escape
@@ -294,11 +325,8 @@ class Portal:
         for i, l in enumerate(head_lines):
             out.append('<text x="400" y="%d" fill="%s" font-size="18" font-weight="700" text-anchor="middle">%s</text>' % (32 + i * 24, accent, esc(l)))
         for pair, h in rows:
-            for c, (n, hd, body) in enumerate(pair):
-                w = width if len(pair) == 2 else width * 2 + gap
-                x = 20 + c * (width + gap)
-                if len(pair) == 1:
-                    body = textwrap.wrap(" ".join(body), 104)
+            for c, (n, hd, body, w) in enumerate(pair):
+                x = 20 + c * (372 + gap)
                 out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="10" fill="#111c33" stroke="%s" stroke-opacity="0.55"/>' % (x, y, w, h, accent))
                 out.append('<circle cx="%d" cy="%d" r="11" fill="%s"/><text x="%d" y="%d" fill="#0b1120" font-size="12" font-weight="800" text-anchor="middle">%d</text>' % (x + 20, y + 21, accent, x + 20, y + 25, n))
                 ty = y + pad + 12
@@ -591,7 +619,7 @@ class Portal:
               analogies=None, flashcards=None, presets=None, diagram=None, speech=(), spotters=(), footer=None):
         """Write everything this portal publishes.
 
-        chapters    the topics in order: id, title, category, sections [{title, content}], and optionally clinical_pearl, key_points, comparisons,
+        chapters    the topics in order: id, title, category, sections [{title, content}], and optionally clinical_pearl, key_points (each "Heading: text"), comparisons,
                     must_draw, viva_questions, flashcards, analogy, pictures [{title, svg or src}], tags, essay_prompt
         subject     the subject's name in the footer of the PDF
         rubric      the marking scheme of a 15-mark answer
