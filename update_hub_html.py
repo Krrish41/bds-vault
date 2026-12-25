@@ -106,7 +106,7 @@ PAGE = """<!DOCTYPE html>
             <section class="quick"><h2>Quick reference</h2><div class="lines"><button type="button" data-do="lab" data-testid="lab-values"><span>Lab values and the limits for treatment</span></button><button type="button" data-do="marks" data-testid="marking-schemes"><span>How the 15 marks of an answer are given</span></button></div></section>
         </div>
     </main>
-    <footer class="hub-end">Free, and made by a BDS student. Study notes, not advice for treating a patient.</footer>
+    <footer class="hub-end">Free study notes, not advice for treating a patient.</footer>
     <template id="labText"><table class="lab"><thead><tr><th>Test</th><th>Normal</th><th>Safe for treatment</th><th>Beyond that</th></tr></thead><tbody>@@LAB@@</tbody></table></template>
     <script>window.HUB_SUBJECTS = @@SUBJECTS@@;</script>
     <script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".subject h3 a, .go-on"}, "eagerness": "moderate"}]}</script>

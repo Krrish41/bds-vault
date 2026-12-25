@@ -6,7 +6,7 @@ Exam notes for Third and Final Year BDS: **2,656 topics in 9 subjects**, each wr
 
 **[Open the vault](https://krrish41.github.io/bds-vault/)**
 
-If it helps you, please **star this repository**. It helps other students find it.
+If it helps you, please **star this repository**. It helps students find it.
 
 ## Subjects
 
