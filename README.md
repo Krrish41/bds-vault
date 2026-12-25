@@ -22,9 +22,9 @@ If it helps you, please **star this repository**. It helps other students find i
 | IV | **Oral Medicine and Radiology Pro** | 971 | [Open](https://krrish41.github.io/oral-medicine-radiology/) | [Download](https://krrish41.github.io/oral-medicine-radiology/Oral_Medicine_and_Radiology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/oral-medicine-radiology) |
 | IV | **Pedodontics Pro** | 450 | [Open](https://krrish41.github.io/pedodontics/) | [Download](https://krrish41.github.io/pedodontics/Pedodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/pedodontics) |
 
-- **[General Surgery Pro](https://krrish41.github.io/general-surgery/)**: Surgical anatomy, wound healing, shock resuscitation, Parkland burns formula, cervical triangles, and thyroid oncology monographs.
-- **[General Medicine Pro](https://krrish41.github.io/General-Medicine/)**: Internal medicine diagnostics: modified Duke criteria for IE, Jones criteria, viral hepatitis, diabetic ketoacidosis, and chairside pharmacotherapy.
-- **[Oral Pathology Pro](https://krrish41.github.io/Oral-Pathology/)**: Microscopic H&E criteria, Vickers-Gorlin sign, Broders grading for OSCC, odontogenic cysts (OKC/KCOT), ameloblastoma variants, and caries histopathology.
+- **[General Surgery Pro](https://krrish41.github.io/general-surgery/)**: Shock and bleeding, infections, wound healing, neck swellings, the thyroid, facial trauma, sutures, drains, grafts and anaesthesia.
+- **[General Medicine Pro](https://krrish41.github.io/General-Medicine/)**: Hepatitis and cirrhosis, heart disease, endocarditis, diabetes, leukaemias, kidney disease, infections, facial palsy and emergencies.
+- **[Oral Pathology Pro](https://krrish41.github.io/Oral-Pathology/)**: Odontogenic tumours and cysts, salivary gland disease, potentially malignant disorders and cancer, caries, infections, bone disease and forensic odontology.
 - **[Prosthodontics Pro](https://krrish41.github.io/prosthodontics/)**: Complete denture impressions and jaw relations, Kennedy classification and RPD design, crown and bridge preparation, implants, and maxillofacial prostheses.
 - **[Oral and Maxillofacial Surgery Pro](https://krrish41.github.io/oral-surgery/)**: Local and general anaesthesia, exodontia and impactions, space infections, jaw fractures, TMJ ankylosis, orthognathic surgery, and medical emergencies.
 - **[Periodontology Pro](https://krrish41.github.io/periodontology/)**: Gingiva and periodontium in health, plaque and calculus, pocket and bone loss patterns, indices, scaling and root planing, flap surgery, and regeneration.
@@ -34,11 +34,11 @@ If it helps you, please **star this repository**. It helps other students find i
 
 ## What you can do
 
-- **Pick a year.** Year III has 3 subjects and 66 topics; Year IV has 6 subjects and 2,590 topics. Progress is counted for each year on its own.
-- **Search every topic** of all 9 subjects from one box (Ctrl + K).
-- **Study tools for every subject:** Voice Walk, Exam Simulator, Spotters, Flashcards and Master Notes.
-- **Quick Reference:** the marking scheme of each subject, chairside cutoffs and normal laboratory values.
-- Your progress stays in your browser. There is no account.
+- **Pick a year.** Year III has 3 subjects and 66 topics; Year IV has 6 subjects and 2,590 topics. A progress line shows how far you are in each subject.
+- **Search every topic** of all 9 subjects from one box (press `/`).
+- **Study tools for every subject:** Voice Walk, Exam, Spotters, Flashcards, Diagrams and the cheat sheet.
+- **Quick reference:** laboratory values with the limits for treatment, and how the 15 marks are given in each subject.
+- Your progress stays in your browser. There is no account. You can save it to a file and bring it back on another device.
 
 These are study notes, not clinical guidance. Check every drug dose in a current formulary before using it on a patient.
 
@@ -52,7 +52,8 @@ portal-core/core-shell.css       the look of every portal
 portal-core/core-engine.js       theme, timer, voice, search and page routing
 portal-core/portal_build.py      building blocks shared by the portal build scripts
 portal-core/*.woff2              the two site fonts (SIL Open Font License, see FONT-LICENSES.md)
-update_hub_html.py               builds index.html, hub-topics.js and favicon.svg
+update_hub_html.py               builds index.html, hub-topics.js, sw.js and favicon.svg
+hub.css, hub.js                  the look and the workings of the hub page
 topics.snapshot.json             the topic list of all subjects
 ```
 

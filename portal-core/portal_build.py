@@ -1,36 +1,148 @@
 # -*- coding: utf-8 -*-
-"""Shared build helpers for every BDS Clinical Vault portal.
+"""Builds every BDS Clinical Vault portal.
 
-Edited only in bds-vault/portal-core and copied to each portal by the sync
-script, like the other portal-core files. Everything that must look the same
-on every portal (icon, accent colours, book list, PDF cover) comes from here
-and from design-tokens.json, so it cannot drift from site to site.
+Edited only in bds-vault/portal-core and copied to each portal by the sync script, like the other
+portal-core files. A portal's own build_master_suite.py holds only that subject's facts and calls
+Portal.build(), which writes index.html, data/, topics.json, sw.js, the Markdown edition and the PDF.
+
+    topic_content.py   sorts a topic into answer, questions, viva points, drawing; marks book references
+    markup.py          Markdown to HTML
+    print_notes.py     the Markdown edition and the pages of the PDF
+    core-shell.css, core-engine.js    the frame: side panel, top bar, search, player, timer
+    portal-app.css, portal-app.js     the pages inside it
 """
 
-import re
-import textwrap
 import glob
 import hashlib
 import html
+import importlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
+import zlib
 from urllib.parse import quote
+
+import print_notes
+from markup import block, inline, plain, signs, table
+from topic_content import Citations, sort_sections, unmark
 
 VAULT_REPO = "https://github.com/Krrish41/bds-vault"
 CORE_DIR = os.path.dirname(os.path.abspath(__file__))
 CHUNK_SIZE = 12
 
-# Fields the dashboard, sidebar and router need before a topic is opened.
-LIGHT_FIELDS = ("id", "slug", "title", "category", "badge", "readMinutes",
-                "readingTime", "reading_time", "tags", "source")
+# Fields the dashboard, side panel and router need before a topic is opened.
+LIGHT_FIELDS = ("id", "slug", "title", "category", "readMinutes", "tags")
 
-STAR_PATH = ("12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 "
-             "5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2")
+PAGE_FILES = ("core-shell.css", "portal-app.css", "core-engine.js", "diagrams.js", "portal-app.js")
 
+_FILLED = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">%s</svg>'
+_LINE = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+ICONS = {
+    "play": _FILLED % '<polygon points="6 4 20 12 6 20 6 4"/>',
+    "prev_track": _LINE % (16, 16, "2.3", '<polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/>'),
+    "next_track": _LINE % (16, 16, "2.3", '<polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/>'),
+    "close": _LINE % (20, 20, "2", '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+}
+
+
+# index.html. @@NAME@@ is filled in by Portal.page().
+PAGE = """<!DOCTYPE html>
+<html lang="en"@@HTML_DATA@@>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>@@NAME@@ | BDS Clinical Vault</title>
+    <meta name="description" content="@@ABOUT@@">
+    <link rel="canonical" href="@@URL@@">
+    <meta property="og:title" content="@@NAME@@ | BDS Clinical Vault">
+    <meta property="og:description" content="@@ABOUT@@">
+    <meta property="og:image" content="@@URL@@icon-512.png">
+    <meta property="og:url" content="@@URL@@">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=@@ICON_V@@">
+    <link rel="alternate icon" href="favicon.ico?v=@@ICON_V@@">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=@@ICON_V@@">
+    <link rel="manifest" href="manifest.json?v=@@ICON_V@@">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="@@NAME@@">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#121514" id="metaThemeColor">
+    <script>
+    // The saved theme and reading options, before anything is drawn
+    (function () {
+        var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var light = (get('bds.theme') || get('bds.@@KEY@@.theme') || get('@@STORE@@_theme')) === 'light';
+        var root = document.documentElement, theme = light ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        root.classList.add(theme);
+        root.style.colorScheme = theme;
+        root.style.setProperty('--read', get('bds.read.size') || '1');
+        if (get('bds.read.pages') === '0') root.classList.add('no-cites');
+    })();
+    </script>
+    <link rel="stylesheet" href="portal-core/core-shell.css?v=@@CORE_V@@">
+    <link rel="stylesheet" href="portal-core/portal-app.css?v=@@CORE_V@@">
+    @@ACCENT@@
+    <link rel="preload" href="portal-core/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="portal-core/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="dark is-dashboard">
+    <a class="skip-link" href="#mainContent">Skip to the notes</a>
+    <aside class="portal-sidebar" id="sidebar" data-testid="sidebar"></aside>
+    <div class="main-column" id="mainView">
+        <header class="portal-topbar" id="portalTopBar" data-testid="topbar"></header>
+        <main class="content-area" id="mainContent" tabindex="-1">
+            <noscript><p>These notes need JavaScript. You can also <a href="@@PDF@@">download them as a PDF</a>.</p></noscript>
+        </main>
+        @@PLAYER@@
+    </div>
+    <script>
+    const CHAPTERS = @@CHAPTERS@@;
+    const PORTAL = @@PORTAL@@;
+    </script>
+    <script src="portal-core/core-engine.js?v=@@CORE_V@@"></script>
+    <script src="portal-core/diagrams.js?v=@@CORE_V@@"></script>
+    <script src="portal-core/portal-app.js?v=@@CORE_V@@"></script>
+</body>
+</html>
+"""
+
+# sw.js. Keeps opened topics readable without a connection. The page is always asked from the network first,
+# so nobody is left on an old version; files with ?v= in their address never change and are kept.
+SERVICE_WORKER = """// Written by portal-core/portal_build.py. Do not edit here.
+const KEEP = 'bds.@@KEY@@';
+const OLD = /^(?:surgery|medicine-pro|pathology-pro|omr_pro|omfs_pro|ortho_pro|pedo_pro|perio_pro|prosthodontics_pro)/;
+
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(names => Promise.all(names.filter(n => OLD.test(n)).map(n => caches.delete(n)))).then(() => self.clients.claim())
+));
+
+const save = (request, answer) => {
+  if (answer && answer.ok) { const copy = answer.clone(); caches.open(KEEP).then(c => c.put(request, copy)).catch(() => {}); }
+  return answer;
+};
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url), home = new URL(self.registration.scope);
+  if (e.request.method !== 'GET' || !url.href.startsWith(home.href) || /\\.(pdf|md)$/.test(url.pathname)) return;
+  if (e.request.mode === 'navigate') {
+    const page = new Request(home.href);
+    const fresh = fetch(e.request).then(a => save(page, a));
+    const late = new Promise((_, no) => setTimeout(no, 5000));
+    e.respondWith(Promise.race([fresh, late]).catch(() => caches.match(page).then(kept => kept || fresh)));
+    return;
+  }
+  if (url.search.startsWith('?v=') || /\\.(woff2|png|jpe?g|webp|svg)$/.test(url.pathname)) {
+    e.respondWith(caches.match(e.request).then(kept => kept || fetch(e.request).then(a => save(e.request, a))));
+  }
+});
+"""
 
 def load_tokens():
     with open(os.path.join(CORE_DIR, "design-tokens.json"), "r", encoding="utf-8") as f:
@@ -47,6 +159,55 @@ def icon_svg(token, gid="portalIcon", size=None):
     return svg
 
 
+def load_topics(files):
+    """The topics of the named content files, in order. Each file holds one list called CHAPTERS."""
+    return [topic for name in files for topic in importlib.import_module("content." + name).CHAPTERS]
+
+
+def title_of(title):
+    """The title without its chapter number."""
+    return re.sub(r"^(Chapter\s*\d+[:.]*|\d+[\.:\s]+)", "", title, flags=re.IGNORECASE).strip()
+
+
+def slug_of(title):
+    """The topic's name in its address. Links and saved places use it, so this rule never changes. A topic that gets a new title keeps its old one in "address"."""
+    return re.sub(r"[^a-zA-Z0-9]+", "-", title_of(title)).strip("-").lower()
+
+
+def _script_json(value):
+    """JSON that is safe inside a <script> element."""
+    return json.dumps(value, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def fold(text):
+    """Letters and digits only, to see whether two texts say the same."""
+    return re.sub(r"\W+", "", html.unescape(re.sub(r"<[^>]+>", "", unmark(str(text))))).lower()
+
+
+def in_words(text):
+    """Short facts are written "a | b | c" in the content; on the page they are a list in a sentence."""
+    parts = [p.strip() for p in text.split(" | ")]
+    return ("; " if any(re.search(r"[,:;]", p) for p in parts) else ", ").join(parts)
+
+
+def viva_of(ch, cards):
+    """[(question, answer)]. A question is written "What ...? (Answer: ...)"; two subjects keep the answer on the flashcard with the same question."""
+    by_question = {fold(c["q"]): c["a"] for c in cards}
+    out = []
+    for item in ch.get("viva_questions") or []:
+        m = re.match(r"^([\s\S]*?)\s*\(Answer:\s*([\s\S]*?)\)?\s*\.?\s*$", item.strip(), re.I)
+        m = m or re.match(r"^([^?]{8,}\?)\s+(\S[\s\S]*)$", item.strip())
+        q, a = (m.group(1).strip(), m.group(2).strip()) if m else (item.strip(), "")
+        a = a or by_question.get(fold(q), "")
+        out.append((q, a[:1].upper() + a[1:]))
+    return out
+
+
+def svg_signs(svg):
+    """Typed arrows and powers in the labels of a drawing as real signs."""
+    return re.sub(r">([^<>]+)<", lambda m: ">%s<" % signs(m.group(1).replace(" -&gt; ", " -> ").replace("&gt;=", ">=").replace("&lt;=", "<=")), svg)
+
+
 def _rgb(hex_colour):
     h = hex_colour.lstrip("#")
     return ", ".join(str(int(h[i:i + 2], 16)) for i in (0, 2, 4))
@@ -60,6 +221,7 @@ class Portal:
         self.base_dir = base_dir
         self.tokens = load_tokens()
         self.t = self.tokens["portals"][key]
+        self.cites = Citations([s["code"] for s in self.t.get("sources", [])])
 
     # ---------------------------------------------------------------- icon
 
@@ -78,76 +240,37 @@ class Portal:
     def accent_style(self):
         """Text-safe accent colours for both themes. Placed after the page's own CSS."""
         t = self.t
-        rgb = _rgb(t["accentPrimary"])
-        shared = ("--accent-light: rgba({0}, 0.12); --accent-glow: rgba({0}, 0.18); "
-                  "--border-accent: rgba({0}, 0.32); --accent-rgb: {0}; "
-                  "--accent-strong: {1}; --progress-gradient: {2}; --accent-btn-bg: {3}; "
-                  "--accent-btn-hover: {4}; --accent-btn-border: {5};").format(
-                      rgb, t["accentPrimary"], t["progressGradient"], t["accentBtnBg"], t["accentBtnHover"], t["accentBtnBorder"])
-        neutral = {"bg-base": ("bg-base",), "bg-surface": ("bg-surface", "bg-card", "bg-glass"), "bg-elevated": ("bg-card-hover", "bg-surface-elevated"),
+        shared = "--accent-light: rgba(%s, 0.12); --accent-strong: %s; --accent-btn-bg: %s; --accent-btn-hover: %s;" % (_rgb(t["accentPrimary"]), t["accentPrimary"], t["accentBtnBg"], t["accentBtnHover"])
+        neutral = {"bg-base": ("bg-base",), "bg-surface": ("bg-surface",), "bg-elevated": ("bg-surface-elevated",),
                    "bg-surface-2": ("bg-surface-2",), "border-color": ("border-color",), "border-strong": ("border-strong",),
                    "text-primary": ("text-primary",), "text-secondary": ("text-secondary",), "text-muted": ("text-muted",)}
 
         def surfaces(values):
             return " ".join("--%s: %s;" % (name, values[k]) for k, names in neutral.items() for name in names)
 
-        dark = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkDark"], shared) + " " + surfaces(self.tokens["neutrals"])
-        light = "--accent-primary: {0}; --accent-text: {0}; --border-active: {0}; {1}".format(t["accentInkLight"], shared) + " " + surfaces(self.tokens["neutralsLight"])
+        dark = "--accent-primary: {0}; {1}".format(t["accentInkDark"], shared) + " " + surfaces(self.tokens["neutrals"])
+        light = "--accent-primary: {0}; {1}".format(t["accentInkLight"], shared) + " " + surfaces(self.tokens["neutralsLight"])
         return ('<style id="portalAccent">html, html[data-theme="dark"], html[data-theme="dark"] body {{ {0} }} '
                 'html[data-theme="light"], html[data-theme="light"] body {{ {1} }}</style>').format(dark, light)
 
-    def dashboard_json(self):
+    def dashboard(self):
         """What the shared dashboard header shows: name, description, icon and the study-tool icons."""
         tools = {k: v.replace("{gid}", "tool_" + k) for k, v in self.tokens["toolIcons"].items()}
-        return json.dumps({"name": self.t["name"], "about": self.t["description"], "icon": self.icon("heroIcon"), "barIcon": self.icon("barIcon"),
-                           "hubIcon": icon_svg(self.tokens["portals"]["vault"], "hubIcon"), "tools": tools}, ensure_ascii=False)
-
-    # --------------------------------------------------------------- books
-
-    def sources_json(self):
-        return json.dumps(self.t.get("sources", []), ensure_ascii=False)
+        return {"name": self.t["name"], "about": self.t["description"], "icon": self.icon("heroIcon"), "barIcon": self.icon("barIcon"),
+                           "hubIcon": icon_svg(self.tokens["portals"]["vault"], "hubIcon"), "tools": tools}
 
     # ----------------------------------------------------------- PDF cover
 
     def print_cover(self, topic_count):
-        """Cover page of the Master Notes PDF: icon, books with their codes, star link."""
-        t = self.t
-        accent = t["accentInkLight"]
-        rows = []
-        for s in t.get("sources", []):
-            code = ("<strong>%s</strong> " % html.escape(s["code"])) if s["code"] else ""
-            by = (" <span style='color:#475569'>(%s)</span>" % html.escape(s["authors"])) if s["authors"] else ""
-            pages = ("<br><span style='color:#475569; font-size:8.5pt'>%s</span>" % html.escape(s["pages"])) if s["pages"] else ""
-            rows.append("<li style='margin-bottom:6px'>%s%s%s%s</li>" % (code, html.escape(s["title"]), by, pages))
-        return """
-<div style="page-break-after: always; break-after: page; padding: 40px 10px 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #0f172a; text-align: left;">
-  <div style="width: 84px; height: 84px; margin-bottom: 26px;">{icon}</div>
-  <div style="font-size: 9pt; font-weight: 700; color: {accent};">BDS Clinical Vault &middot; {paper}</div>
-  <div style="font-family: 'Newsreader', Georgia, serif; font-size: 32pt; font-weight: 700; line-height: 1.15; margin: 8px 0 6px;">{name}</div>
-  <div style="font-size: 13pt; font-weight: 600; color: #334155; margin-bottom: 26px;">Master Notes: {count} topics for the 15-mark university examination</div>
-  <div style="font-size: 10.5pt; line-height: 1.6; color: #1e293b; max-width: 620px; margin-bottom: 24px;">{desc}</div>
-  <div style="font-size: 10pt; font-weight: 700; margin-bottom: 8px;">Books behind these notes</div>
-  <ul style="font-size: 10pt; line-height: 1.5; padding-left: 18px; margin: 0 0 28px; max-width: 640px;">{rows}</ul>
-  {star}
-  <div style="font-size: 9.5pt; color: #475569; margin-top: 16px;">Live site: <a href="{live}" style="color: {accent};">{live}</a></div>
-</div>
-""".format(icon=self.icon("coverIcon"), accent=accent, paper=html.escape(t["paper"]), name=html.escape(t["name"]),
-           count=topic_count, desc=html.escape(t["description"]), rows="".join(rows), star=self.star_box(), live=t["liveUrl"])
-
-    def star_box(self):
-        """Link to the GitHub repository, used on the first and last page of the PDF."""
-        return """<div style="border: 1.5px solid {accent}; border-radius: 10px; padding: 12px 16px; max-width: 640px; page-break-inside: avoid; break-inside: avoid;">
-    <a href="{repo}" style="color: {accent}; font-weight: 700; font-size: 11pt; text-decoration: none;"><svg width="15" height="15" viewBox="0 0 24 24" fill="{accent}" stroke="{accent}" stroke-width="2" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 6px;"><polygon points="{star}"/></svg>Star BDS Clinical Vault on GitHub</a>
-    <div style="font-size: 9pt; color: #334155; margin-top: 4px;">These notes are free. If they help you, a star helps other students find them: <a href="{repo}" style="color: {accent};">{repo}</a></div>
-  </div>""".format(accent=self.t["accentInkLight"], repo=VAULT_REPO, star=STAR_PATH)
-
-    def print_closing(self):
-        return """
-<div style="page-break-before: always; break-before: page; padding-top: 60px; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #0f172a;">
-  <div style="font-family: 'Newsreader', Georgia, serif; font-size: 20pt; font-weight: 700; margin-bottom: 14px;">End of {name} Master Notes</div>
-  {star}
-</div>
-""".format(name=html.escape(self.t["name"]), star=self.star_box())
+        """First page of the PDF: icon, name, what is inside, the books with their codes, where the notes live."""
+        t, esc = self.t, html.escape
+        books = "".join("<li>%s%s%s%s</li>" % (
+            "<strong>%s</strong> " % esc(s["code"]) if s["code"] else "", esc(s["title"]), ", " + esc(s["authors"]) if s["authors"] else "",
+            "<br><small>%s</small>" % esc(s["pages"]) if s["pages"] else "") for s in t.get("sources", []))
+        return f"""<section class="cover">{self.icon("coverIcon")}
+<h1>{esc(t["name"].removesuffix(" Pro"))}</h1><p class="year">{esc(t["paper"])}, {topic_count} topics</p><p>{esc(t["description"])}</p>
+<h2>Books behind these notes</h2><ul>{books}</ul>
+<p>BDS Clinical Vault. Read on a phone or laptop: <a href="{t["liveUrl"]}">{t["liveUrl"].split("//")[1].rstrip("/")}</a><br>The notes are free. If they help you, leave a star: <a href="{VAULT_REPO}">{VAULT_REPO.split("//")[1]}</a></p></section>"""
 
     def topic_map_svg(self, title, points):
         """One-page answer map for a topic that has no hand-drawn diagram: its own key points, one box each."""
@@ -190,60 +313,7 @@ class Portal:
         out.append("</svg>")
         return "".join(out)
 
-    @staticmethod
-    def inline(text):
-        """Bold and italic marks of the content files as HTML, for the printed notes. Code first, so marks inside it stay as written."""
-        codes = []
-        out = re.sub(r"`[^`]+`", lambda m: f"\ue000{codes.append(m.group(0)) or len(codes) - 1}\ue001", str(text))
-        out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out)
-        out = re.sub(r"(?<![*\w])\*([^*\s][^*]*?)\*(?![*\w])", r"<em>\1</em>", out)
-        return re.sub("\ue000(\\d+)\ue001", lambda m: f"<code>{codes[int(m.group(1))][1:-1]}</code>", out)
-
-    @staticmethod
-    def box_text(code):
-        """A text box drawn with lines: bold marks become HTML, and the cell keeps its width so the lines still meet."""
-        def cell(part, last):
-            marks = part.count("**")
-            part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part).replace("**", "")
-            return part + ("" if last or not marks else " " * (2 * marks - (part[-1:] != " ")))
-        rows = [line.split("\u2502") for line in code.split("\n")]
-        return "\n".join("\u2502".join(cell(c, i == len(r) - 1) for i, c in enumerate(r)) for r in rows)
-
-    def print_section(self, text, parse, clean):
-        """One section of the printed notes. `parse` is the portal's own formatter; this corrects what it gets wrong:
-        spacing inside text boxes, boxes wider than the page, #### headings, and leftover text marks."""
-        boxes = [m.strip("\n").rstrip() for m in re.findall(r"```(?:[a-zA-Z0-9_\-]+)?\n?([\s\S]*?)```", text)]
-        out = parse(text)
-        found = re.findall(r"<pre[^>]*><code>[\s\S]*?</code></pre>", out)
-        assert len(found) == len(boxes), f"{len(boxes)} boxes in the text, {len(found)} printed"
-        for i, old in enumerate(found):
-            out = out.replace(old, f"\ue002{i}\ue003", 1)
-        out = re.sub(r'<p class="content-para">#{4,6} (.*?)</p>', r'<h4 class="sub-heading">\1</h4>', out)
-        out = re.sub(r"`([^`<\n]+)`", r"<code>\1</code>", out)
-        out = re.sub(r"\*\*([^*<\n]+?)\*\*", r"<strong>\1</strong>", out)
-        out = re.sub(r"\*\*(:?</h\d>)", r"\1", out)
-        for i, old in enumerate(found):
-            lines = [clean(l) if "$" in l or "\\" in l else l for l in boxes[i].split("\n")]
-            size = min(8, round(8 * 94 / max(map(len, lines)), 1))
-            body = self.box_text("\n".join(lines).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
-            start = re.match(r"<pre[^>]*>", old).group(0).replace("overflow-x: auto", "overflow: visible").replace("font-size: 8pt", f"font-size: {size:g}pt")
-            out = out.replace(f"\ue002{i}\ue003", f'{start}<code style="padding: 0; background: none; font-size: inherit;">{body}</code></pre>')
-        return out
-
-    @staticmethod
-    def summary(text, limit=220):
-        """The first lines of a section for its card: no tables, headings or flow charts, and no mark cut in half."""
-        text = re.sub(r"```.*?(```|\Z)", " ", text, flags=re.S)
-        lines = [l.strip() for l in text.split("\n") if l.strip() and not l.strip().startswith(("|", "#"))]
-        out = " ".join(lines)
-        if len(out) > limit:
-            out = out[:limit].rsplit(" ", 1)[0]
-            while " " in out and (out.count("`") % 2 or re.sub(r"`[^`]*`", "", out).count("**") % 2):
-                out = out.rsplit(" ", 1)[0]
-            out = re.sub(r"[\s(*:;,]+$", "", out) + "..."
-        return out if len(out) > 3 else "Shown as a table or flow chart in the full answer."
-
-    def player_html(self, icons):
+    def player_html(self):
         """The Voice Walk player. It is the last part of the notes column, so it never covers the notes."""
         chevron = '<svg viewBox="0 0 24 24" width="{0}" height="{0}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
         def pick(kind, label, value, choices):
@@ -255,14 +325,17 @@ class Portal:
         voice = pick("voice", "Voice", "auto", [("auto", "Auto")])
         return f"""<section id="masterAudioDock" class="player hidden" aria-label="Voice Walk player">
             <div class="player-inner">
-                <button class="player-title" onclick="openAudioSectionModal()" title="Choose what to listen to">
-                    <span class="player-section"><strong id="audioDockTrackTitle">15-Mark Answer</strong>{chevron.format(16)}</span>
-                    <span class="player-topic" id="audioDockChapterTitle"></span>
-                </button>
+                <div class="player-pick player-part" data-pick="part">
+                    <button type="button" class="player-title" onclick="voiceList()" aria-haspopup="listbox" aria-expanded="false" title="Choose what to listen to">
+                        <span class="player-section"><strong id="audioDockTrackTitle">The answer</strong>{chevron.format(16)}</span>
+                        <span class="player-topic" id="audioDockChapterTitle"></span>
+                    </button>
+                    <div class="player-menu" hidden></div>
+                </div>
                 <div class="player-buttons">
-                    <button class="player-btn player-skip" onclick="prevAudioTrack()" title="Previous topic" aria-label="Previous topic">{icons["prev_track"]}</button>
-                    <button class="player-btn player-play" onclick="togglePlayPauseAudio()" id="audioDockPlayPauseBtn" aria-label="Play">{icons["play"]}</button>
-                    <button class="player-btn player-skip" onclick="nextAudioTrack()" title="Next topic" aria-label="Next topic">{icons["next_track"]}</button>
+                    <button class="player-btn player-skip" onclick="prevAudioTrack()" title="Previous topic" aria-label="Previous topic">{ICONS["prev_track"]}</button>
+                    <button class="player-btn player-play" onclick="togglePlayPauseAudio()" id="audioDockPlayPauseBtn" aria-label="Play">{ICONS["play"]}</button>
+                    <button class="player-btn player-skip" onclick="nextAudioTrack()" title="Next topic" aria-label="Next topic">{ICONS["next_track"]}</button>
                 </div>
                 <div class="player-progress">
                     <span id="audioCurrentTime">0:00</span>
@@ -274,7 +347,7 @@ class Portal:
                     {voice}
                     <div class="player-window">
                         <button class="player-btn player-size" onclick="CoreEngine.togglePlayerSize()" title="Make the player smaller" aria-label="Make the player smaller">{chevron.format(20)}</button>
-                        <button class="player-btn" onclick="closeAudioDock()" title="Stop and close" aria-label="Stop and close">{icons["close"]}</button>
+                        <button class="player-btn" onclick="closeAudioDock()" title="Stop and close" aria-label="Stop and close">{ICONS["close"]}</button>
                     </div>
                 </div>
             </div>
@@ -294,7 +367,7 @@ class Portal:
     # -------------------------------------------------------- split loading
 
     def split_chapters(self, chapters):
-        """Write the full topics to data/topics-NN.js in small files and return (light_json, files_json).
+        """Write the full topics to data/topics-NN.js in small files and return (light topics, list of files).
 
         The page starts with only titles and categories; CoreEngine loads the
         file a topic lives in when that topic is opened.
@@ -305,7 +378,7 @@ class Portal:
         for ch in light:  # tags that only repeat the topic's own fields are rebuilt by the search
             if set(ch.get("tags") or []) <= {ch.get("category"), ch.get("slug"), ch.get("id"), self.key}:
                 ch.pop("tags", None)
-        files, written = [], set()
+        files, written, size = [], set(), 0
         for n, start in enumerate(range(0, len(chapters), CHUNK_SIZE)):
             part = {start + i: {k: v for k, v in ch.items() if k not in LIGHT_FIELDS}
                     for i, ch in enumerate(chapters[start:start + CHUNK_SIZE])}
@@ -314,20 +387,203 @@ class Portal:
             with open(os.path.join(data_dir, name), "w", encoding="utf-8", newline="\n") as f:
                 f.write(body)
             written.add(name)
+            size += len(zlib.compress(body.encode("utf-8")))
             files.append("data/%s?v=%s" % (name, hashlib.sha256(body.encode("utf-8")).hexdigest()[:10]))
         for old in glob.glob(os.path.join(data_dir, "topics-*.js")):
             if os.path.basename(old) not in written:
                 os.remove(old)
-        return (json.dumps(light, ensure_ascii=False).replace("</", "<\\/"),
-                json.dumps({"size": CHUNK_SIZE, "files": files}))
+        pictures = sorted({p["src"] for ch in chapters for p in ch.get("pictures") or [] if p.get("src")})
+        size += sum(os.path.getsize(os.path.join(self.base_dir, p)) for p in pictures)
+        return light, {"size": CHUNK_SIZE, "files": files, "pictures": pictures, "bytes": size}
 
     def core_version(self):
         """Short hash of the shared files, so browsers never mix old and new ones."""
         h = hashlib.sha256()
-        for name in ("core-shell.css", "core-engine.js"):
+        for name in PAGE_FILES:
             with open(os.path.join(CORE_DIR, name), "rb") as f:
                 h.update(f.read())
         return h.hexdigest()[:10]
+
+    # --------------------------------------------------------------- build
+
+    def sort(self, ch):
+        """One topic of the content files, sorted: every text once, still as Markdown, book references marked."""
+        f = self.facts
+        title, key = title_of(ch["title"]), ch["id"]
+        mark = self.cites.mark
+        cards = [(c["q"], c["a"]) for c in ch.get("flashcards") or f["flashcards"].get(key) or []]
+        viva = viva_of(ch, [{"q": q, "a": a} for q, a in cards])
+        if not viva:
+            viva = cards
+        # a deck that only repeats the viva questions is not stored twice
+        asked = {fold(q) for q, _ in viva}
+        if sum(fold(q) in asked for q, _ in cards) >= 0.8 * len(cards):
+            cards = []
+        parts = sort_sections(ch["sections"], ch.get("must_draw") or "")
+        # the pearl and key points are left out where a viva question already says the same
+        said = fold(" ".join(q + " " + a for q, a in viva))
+        new = lambda text: bool(text) and fold(text)[:60] not in said
+        pearl = ch.get("clinical_pearl") or ""
+        points = [p for p in ch.get("key_points") or [] if new(p) and fold(p) != fold(pearl)]
+        simple = ch.get("analogy") or f["analogies"].get(key) or {}
+        if fold(simple.get("analogy") or "") == fold(pearl):
+            simple = {}
+        types = f["presets"].get(key)
+        questions = parts["questions"]
+        out = {
+            "id": key, "slug": ch.get("address") or slug_of(ch["title"]), "title": ch["title"], "category": ch["category"], "tags": ch.get("tags") or [],
+            "lead": mark(pearl) if new(pearl) else "",
+            "ask": ch.get("essay_prompt") or "",
+            "sections": [{"title": s["title"], "content": mark(s["content"])} for s in parts["answer"]],
+            "tables": [{"title": t["title"], "headers": [str(h) for h in t["headers"]], "rows": [[mark(str(c)) for c in r] for r in t["rows"]]}
+                       for t in ch.get("comparisons") or []],
+            "questions": {k: ([mark(q) for q in v] if isinstance(v, list) else mark(v)) for k, v in questions.items() if v} if questions else None,
+            "simple": {"title": "" if re.match(r"clinical intuition|surgical intuition|pathological intuition", simple.get("title") or "", re.I) else simple.get("title") or "",
+                       "text": mark(simple["analogy"])} if simple.get("analogy") else None,
+            "points": [mark(p) for p in points],
+            "types": {"title": types["title"], "types": [{"name": t["name"], "badge": t.get("badge") or "", "fact": mark(t.get("hemodynamics") or ""), "text": mark(t["summary"])}
+                                                         for t in types["types"]]} if types else None,
+            "draw": mark(parts["draw"]), "quick": mark(parts["quick"]),
+            "viva": [(mark(q), mark(a)) for q, a in viva], "cards": [(mark(q), mark(a)) for q, a in cards],
+        }
+        if ch.get("pictures"):
+            out["pictures"] = ch["pictures"]
+        elif f["diagram"]:
+            drawn = f["diagram"](key, title) or ""
+            drawings = [re.sub(r"\s*\n\s*", " ", x) for x in re.findall(r"<svg[\s\S]*?</svg>", drawn)]
+            if len(drawings) > 1:
+                out["pictures"] = [{"title": f"{title}, drawing {n}", "svg": x} for n, x in enumerate(drawings, 1)]
+            else:
+                out["svg"] = drawings[0] if drawings else self.topic_map_svg(title, ch.get("key_points") or [])
+                out["map"] = not drawings
+        words = " ".join([unmark(s["content"]) for s in out["sections"]] + [str(c) for t in out["tables"] for r in t["rows"] for c in r])
+        out["readMinutes"] = max(2, round(len(words.split()) / 180))
+        return out
+
+    @staticmethod
+    def finish(t):
+        """The sorted topic as the page reads it: HTML, and only the parts it has."""
+        pair = lambda x: {"q": inline(x[0]), "a": inline(x[1])}
+        out = {k: t[k] for k in LIGHT_FIELDS if t.get(k)}
+        made = {
+            "lead": inline(t["lead"]), "ask": inline(t["ask"]),
+            "sections": [{"title": inline(s["title"]), "html": block(s["content"])} for s in t["sections"]],
+            "tables": [{"title": inline(x["title"]), "html": table(x["headers"], x["rows"])} for x in t["tables"]],
+            "questions": {k: ([inline(q) for q in v] if isinstance(v, list) else inline(v)) for k, v in (t["questions"] or {}).items()},
+            "simple": t["simple"] and {"title": inline(t["simple"]["title"]), "html": block(t["simple"]["text"])},
+            "points": [inline(p) for p in t["points"]],
+            "types": t["types"] and {"title": inline(t["types"]["title"]),
+                                     "types": [{"name": inline(x["name"]), "badge": inline(in_words(x["badge"])), "fact": inline(in_words(x["fact"])), "html": block(x["text"])} for x in t["types"]["types"]]},
+            "draw": block(t["draw"]), "quick": block(t["quick"]), "viva": [pair(v) for v in t["viva"]], "cards": [pair(c) for c in t["cards"]],
+            "pictures": [{**p, "svg": svg_signs(p["svg"])} if p.get("svg") else p for p in t.get("pictures") or []], "svg": svg_signs(t.get("svg") or ""), "map": t.get("map"),
+        }
+        out.update({k: v for k, v in made.items() if v})
+        return out
+
+    def scheme(self, rubric):
+        """The marking scheme with its marks as numbers. They must add up to 15."""
+        out = [{"part": re.sub(r"^\d+\.\s*", "", r["section"]), "marks": float(re.match(r"[\d.]+", r["weight"]).group()), "look": r["criteria"]} for r in rubric]
+        total = sum(r["marks"] for r in out)
+        if total != 15:
+            sys.exit(f"The marking scheme adds up to {total:g} marks, not 15.")
+        return out
+
+    def write(self, name, content):
+        path = os.path.join(self.base_dir, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+
+    def page(self, topics, spotters):
+        """index.html."""
+        f, t = self.facts, self.t
+        light, store = self.split_chapters(topics)
+        extra = {}
+        if spotters:
+            body = "window.BDS_SPOTTERS = %s;\n" % _script_json([{k: inline(self.cites.mark(v)) for k, v in s.items() if v} for s in spotters])
+            self.write("data/spotters.js", body)
+            extra = {"file": "data/spotters.js?v=" + hashlib.sha256(body.encode("utf-8")).hexdigest()[:10], "count": len(spotters)}
+        portal = {
+            "key": self.key, "storeKey": f["store_key"], "name": f["name"], "logo": self.icon("sideIcon"),
+            "hubUrl": self.tokens["portals"]["vault"]["liveUrl"] + "#" + self.key, "pdfUrl": t["pdfName"], "searchPlaceholder": f["search"],
+            "speech": f["speech"], "scheme": self.scheme(f["rubric"]), "spotters": extra, "sheet": f["sheet"],
+            "sources": t.get("sources", []), "store": store, "dashboard": self.dashboard(),
+        }
+        fill = {
+            "HTML_DATA": " data-films" if t.get("films") else "", "ICON_V": self.icon_version(), "CORE_V": self.core_version(), "NAME": html.escape(f["name"]),
+            "ABOUT": html.escape(t["description"], quote=True), "URL": t["liveUrl"], "KEY": self.key, "STORE": f["store_key"], "ACCENT": self.accent_style(),
+            "PLAYER": self.player_html(), "PDF": t["pdfName"], "CHAPTERS": _script_json(light), "PORTAL": _script_json(portal),
+        }
+        return re.sub(r"@@([A-Z_]+)@@", lambda m: fill[m.group(1)], PAGE)
+
+    def registry(self, topics):
+        """topics.json: the list the hub's search and topic counts read."""
+        rows = []
+        for n, ch in enumerate(topics, 1):
+            sheet = "cheat sheet" in ch["title"].lower()
+            rows.append({
+                "id": ch["slug"], "title": ch["title"], "category": ch["category"], "readMinutes": ch["readMinutes"], "readingTime": f"{ch['readMinutes']} min read",
+                "portal": self.key, "portalName": self.t["name"], "paper": self.t["paper"], "chapter": n, "type": "cheat-sheet" if sheet else "essay",
+                "url": f"{self.t['liveUrl']}#/topic/{ch['slug']}", "order": n, "tags": ch.get("tags") or [],
+            })
+        return rows
+
+    def topics(self, chapters, *, analogies=None, flashcards=None, presets=None, diagram=None):
+        """The sorted topics. Also used by tools/scripts/chapter_pdfs.py for the chapter PDFs."""
+        self.facts = {**getattr(self, "facts", {}), "analogies": analogies or {}, "flashcards": flashcards or {}, "presets": presets or {}, "diagram": diagram}
+        ids = {ch["id"] for ch in chapters}
+        lost = [f"{name}: {k}" for name in ("analogies", "flashcards", "presets") for k in self.facts[name] if k not in ids]
+        if lost:
+            sys.exit("Written for a topic that does not exist (wrong id?), so nobody would see it: " + ", ".join(lost[:12]))
+        out = [self.sort(ch) for ch in chapters]
+        twice = [s for s in {t["slug"] for t in out} if sum(t["slug"] == s for t in out) > 1]
+        if twice:
+            sys.exit("Two topics have the same address: " + ", ".join(twice))
+        for t in out:
+            if re.search(r"\\[a-zA-Z]{2,}|\$[^$\n]*[\\^_][^$\n]*\$", json.dumps(t["sections"], ensure_ascii=False).replace("\\n", " ").replace('\\"', "").replace("\\\\|", "")):
+                sys.exit("Formula marks (LaTeX) in the text of: " + t["title"])
+        return out
+
+    def build(self, chapters, subject, rubric, *, name=None, store_key=None, search="Search topics and notes",
+              analogies=None, flashcards=None, presets=None, diagram=None, speech=(), spotters=(), footer=None):
+        """Write everything this portal publishes.
+
+        chapters    the topics in order: id, title, category, sections [{title, content}], and optionally clinical_pearl, key_points, comparisons,
+                    must_draw, viva_questions, flashcards, analogy, pictures [{title, svg or src}], tags, essay_prompt
+        subject     the subject's name in the footer of the PDF
+        rubric      the marking scheme of a 15-mark answer
+        analogies, flashcards, presets  extra content by topic id; diagram(id, title) returns an SVG
+        speech      [short form, words to read aloud instead]
+        spotters    [{title, clue, diagnosis, viva_pearl}] for the Spotters page
+        store_key   first part of the reader's saved notes and progress; never change it for a published portal
+        """
+        t = self.t
+        sheet = next((i for i, ch in enumerate(chapters) if "cheat_sheet" in ch["id"]), len(chapters) - 1)
+        self.facts = {"rubric": rubric, "name": name or t["name"], "store_key": store_key or self.key, "search": search, "speech": list(speech), "sheet": sheet}
+        sorted_topics = self.topics(chapters, analogies=analogies, flashcards=flashcards, presets=presets, diagram=diagram)
+        spots = [{"title": s["title"], "clue": s["clue"], "answer": s["diagnosis"], "note": s.get("viva_pearl")} for s in spotters]
+        topics = [self.finish(x) for x in sorted_topics]
+        base = t["pdfName"][:-4]
+        self.write(base + ".md", print_notes.markdown(self, sorted_topics))
+        self.write("index.html", self.page(topics, spots))
+        self.write("topics.json", json.dumps(self.registry(topics), indent=1, ensure_ascii=False) + "\n")
+        self.write("sw.js", SERVICE_WORKER.replace("@@KEY@@", self.key))
+        size = lambda n: os.path.getsize(os.path.join(self.base_dir, n)) / 1024
+        print(f"{len(topics)} topics, page {size('index.html'):.0f} KB, {len(spots)} spotters.")
+        if os.environ.get("VAULT_SKIP_PDF"):
+            print("PDF skipped (VAULT_SKIP_PDF is set).")
+            return
+        work = tempfile.mkdtemp(prefix="vault_pdf_")
+        try:
+            page, raw = os.path.join(work, "notes.html"), os.path.join(work, "raw.pdf")
+            with open(page, "w", encoding="utf-8") as f:
+                f.write(print_notes.print_html(self, topics))
+            compile_pdf(page, raw)
+            pages = print_notes.finish_pdf(raw, os.path.join(work, "final.pdf"), topics, footer or f"BDS Clinical Vault: {subject}")
+            shutil.move(os.path.join(work, "final.pdf"), os.path.join(self.base_dir, t["pdfName"]))
+            print(f"{t['pdfName']}: {pages} pages, {size(t['pdfName']) / 1024:.1f} MB")
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
 
 
 BROWSERS = (
@@ -337,29 +593,21 @@ BROWSERS = (
 )
 
 
-def compile_pdf(html_path, pdf_path, timeout=300):
-    """Print html_path to pdf_path. The old PDF is replaced only by a complete new one; a failure stops the build."""
-    if os.environ.get("VAULT_SKIP_PDF"):
-        print("PDF skipped (VAULT_SKIP_PDF is set).")
-        return
+def compile_pdf(html_path, pdf_path, timeout=600):
+    """Print html_path to pdf_path with Edge or Chrome. A failure stops the build and leaves the old PDF as it was."""
     browser = next((b for b in BROWSERS if os.path.exists(b)), None)
     if not browser:
         sys.exit("PDF FAILED: neither Edge nor Chrome was found.")
-    work = tempfile.mkdtemp(prefix="vault_pdf_")
+    work = tempfile.mkdtemp(prefix="vault_print_")
+    problem = ""
     try:
-        problem = ""
         for attempt in (1, 2):
             out = os.path.join(work, f"notes{attempt}.pdf")
-            cmd = [
-                browser, "--headless", "--disable-gpu", "--no-first-run",
-                f"--user-data-dir={os.path.join(work, f'profile{attempt}')}",
-                "--run-all-compositor-stages-before-draw", "--no-pdf-header-footer",
-                f"--print-to-pdf={out}",
-                "file:///" + quote(os.path.abspath(html_path).replace(os.sep, "/"), safe="/:"),
-            ]
+            cmd = [browser, "--headless", "--disable-gpu", "--no-first-run", f"--user-data-dir={os.path.join(work, f'profile{attempt}')}", "--allow-file-access-from-files",
+                   "--run-all-compositor-stages-before-draw", "--no-pdf-header-footer", "--disable-pdf-tagging", "--generate-pdf-document-outline=false",
+                   f"--print-to-pdf={out}", "file:///" + quote(os.path.abspath(html_path).replace(os.sep, "/"), safe="/:")]
             try:
-                res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
-                problem = res.stderr.decode("utf-8", "ignore").strip()[-600:]
+                problem = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout).stderr.decode("utf-8", "ignore").strip()[-600:]
             except subprocess.TimeoutExpired:
                 problem = f"no result after {timeout} seconds"
             if os.path.exists(out):
@@ -368,8 +616,7 @@ def compile_pdf(html_path, pdf_path, timeout=300):
                     complete = b"%%EOF" in f.read()
                 if complete:
                     shutil.move(out, pdf_path)
-                    print(f"PDF written: {os.path.basename(pdf_path)} ({os.path.getsize(pdf_path) / 1048576:.2f} MB)")
                     return
-        sys.exit(f"PDF FAILED, the old file was kept: {os.path.basename(pdf_path)}. {problem}")
+        sys.exit(f"PDF FAILED, the old file was kept. {problem}")
     finally:
         shutil.rmtree(work, ignore_errors=True)
