@@ -28,7 +28,7 @@
 
   const ICON = {
     close: '<path d="M18 6 6 18M6 6l12 12"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', panel: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
-    left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    left: '<path d="m15 18-6-6 6-6"/>', down: '<path d="m6 9 6 6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     phones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
     clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2h5"/>', moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
@@ -46,11 +46,15 @@
     .bds-dialog[open] { display: flex; flex-direction: column; animation: bdsIn 0.16s ease-out; }
     .bds-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
     @keyframes bdsIn { from { opacity: 0; transform: translateY(8px); } }
-    .bds-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; padding: 14px 10px 10px 20px; }
+    .bds-dialog-top { position: relative; z-index: 1; flex: none; background: inherit; border-bottom: 1px solid transparent; transition: box-shadow 0.16s ease, border-color 0.16s ease; }
+    .bds-dialog.scrolled .bds-dialog-top { border-color: var(--border-strong); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34); }
+    html[data-theme="light"] .bds-dialog.scrolled .bds-dialog-top { box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1); }
+    .bds-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 8px 20px; }
+    .bds-dialog-pick:not(:empty) { padding: 0 20px 14px; }
     .bds-dialog-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
     .bds-dialog-head button { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; color: var(--text-secondary); background: none; border: 0; border-radius: 8px; cursor: pointer; }
     .bds-dialog-head button:hover { color: var(--text-primary); }
-    .bds-dialog-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 20px; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
+    .bds-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 20px 20px; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
     .bds-dialog-body p { margin: 0 0 14px; }
     .bds-dialog-body a { color: var(--accent-primary, var(--text-primary)); }
     .bds-dialog-body pre { margin: 0 0 14px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.86rem; background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 8px; }
@@ -63,7 +67,7 @@
     .bds-walk { font-size: 2.2rem; font-weight: 700; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; }
     #bdsToasts { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; z-index: 300; display: grid; gap: 8px; width: max-content; max-width: min(420px, calc(100vw - 32px)); transform: translateX(-50%); pointer-events: none; }
     .bds-toast { padding: 12px 16px; font-size: 0.92rem; line-height: 1.4; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: bdsIn 0.16s ease-out; }
-    @media (prefers-reduced-motion: reduce) { .bds-dialog[open], .bds-toast { animation: none; } }`;
+    @media (prefers-reduced-motion: reduce) { .bds-dialog[open], .bds-toast { animation: none; } .bds-dialog-top { transition: none; } }`;
 
   function addStyle() {
     if (byId('bdsStyle')) return;
@@ -73,8 +77,9 @@
     document.head.prepend(el);
   }
 
-  /* A dialog is made once and filled each time. The browser keeps the focus inside it, closes it on Escape and gives the focus back. */
-  function dialog(id, title, html) {
+  /* A dialog is made once and filled each time. The browser keeps the focus inside it, closes it on Escape and gives the focus back.
+     The title, and what is in "top" (a list to choose from), stay in place while the rest scrolls under them. */
+  function dialog(id, title, html, top) {
     addStyle();
     let box = byId(id);
     if (!box) {
@@ -82,14 +87,18 @@
       box.id = id;
       box.className = 'bds-dialog';
       box.setAttribute('aria-labelledby', id + 'Title');
-      box.innerHTML = `<div class="bds-dialog-head"><h2 id="${id}Title"></h2><button type="button" aria-label="Close">${icon('close', 20)}</button></div><div class="bds-dialog-body"></div>`;
+      box.innerHTML = `<div class="bds-dialog-top"><div class="bds-dialog-head"><h2 id="${id}Title"></h2><button type="button" aria-label="Close">${icon('close', 20)}</button></div><div class="bds-dialog-pick"></div></div><div class="bds-dialog-body"></div>`;
+      const body = box.lastElementChild;
+      body.addEventListener('scroll', () => box.classList.toggle('scrolled', body.scrollTop > 1), { passive: true });
       box.querySelector('button').onclick = () => box.close();
       box.addEventListener('click', e => { if (e.target === box) box.close(); });
       document.body.append(box);
     }
     box.querySelector('h2').textContent = title;
-    box.querySelector('.bds-dialog-body').innerHTML = html;
+    box.querySelector('.bds-dialog-pick').innerHTML = top || '';
+    box.lastElementChild.innerHTML = html;
     if (!box.open) box.showModal();
+    box.lastElementChild.scrollTop = 0;
     return box;
   }
 
@@ -255,7 +264,7 @@ What it should be (with the book and page, if it is a correction):
 
   const CoreEngine = {
     config: null, topics: [], current: -1,
-    store, esc, icon, dialog, ask, copy, saveFile, showToast,
+    store, esc, icon, dialog, ask, copy, choice, saveFile, showToast,
 
     /* The page starts with titles only. A topic's text comes with the file it lives in, when it is first needed. */
     addTopics(part) {
@@ -633,7 +642,9 @@ What it should be (with the book and page, if it is a correction):
     booksHtml() {
       return '<ul class="books">' + this.config.sources.map(s => `<li>${s.code ? `<b>${esc(s.code)}</b>` : ''}<span><strong>${esc(s.title)}</strong>${s.authors ? `<span>${esc(s.authors)}</span>` : ''}${s.pages ? `<small>${esc(s.pages)}</small>` : ''}</span></li>`).join('') + '</ul>';
     },
-    booksHint() { return this.config.sources.some(s => s.code) ? 'The letters beside a fact name the book, and the number is its page, so you can open it and check.' : 'The standard textbooks for this paper.'; },
+    /* Older notes name no book beside a fact, so nothing is promised there. */
+    citesBooks() { return this.topics.some(t => (t.books || []).length); },
+    booksHint() { return this.citesBooks() ? 'The letters beside a fact name the book, and the number is its page, so you can open it and check.' : 'The standard textbooks for this paper.'; },
     openBooks() { this.pop(); dialog('bdsBooks', 'Books behind these notes', `<p>${this.booksHint()}</p>${this.booksHtml()}`); },
 
     /* ============================== 7. Voice Walk player controls ============================== */
@@ -710,7 +721,96 @@ What it should be (with the book and page, if it is a correction):
     }
   };
 
-  /* ============================== 8. Keyboard and start ============================== */
+  /* ============================== 8. A list to choose from ============================== */
+
+  /* Used instead of the browser's own list, which cannot be styled and covers half the page.
+     groups: [{name, options: [[value, label]]}]. The chosen value is in dataset.value of the box with this id, and a new choice sends "change". */
+  function choice(id, label, groups, value) {
+    const all = groups.flatMap(g => g.options), now = all.find(o => o[0] === value) || all[0];
+    const option = ([v, name]) => `<button type="button" role="option" tabindex="-1" data-value="${esc(v)}" aria-selected="${v === now[0]}">${esc(name)}</button>`;
+    const rows = groups.map(g => g.name ? `<div role="group" aria-label="${esc(g.name)}"><p aria-hidden="true">${esc(g.name)}</p>${g.options.map(option).join('')}</div>` : g.options.map(option).join('')).join('');
+    return `<div class="choice" id="${id}" data-value="${esc(now[0])}" data-label="${esc(label)}"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}: ${esc(now[1])}"><span>${esc(now[1])}</span>${icon('down', 16)}</button><div class="choice-list" role="listbox" aria-label="${esc(label)}" hidden>${rows}</div></div>`;
+  }
+
+  let choosing = null, typed = '', typedAt = 0;
+  function closeChoice(focusBack) {
+    if (!choosing) return;
+    const { button, list } = choosing;
+    choosing = null;
+    list.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    if (focusBack) button.focus({ preventScroll: true });
+  }
+  /* The list hangs on the window, so no card or dialog cuts it off. It opens upwards when there is more room above. */
+  function openChoice(box) {
+    closeChoice();
+    const button = box.firstElementChild, list = box.lastElementChild, at = button.getBoundingClientRect(), gap = 6, edge = 10;
+    list.hidden = false;
+    list.style.maxHeight = 'none';
+    const wish = Math.min(list.offsetHeight, 480), below = window.innerHeight - at.bottom - gap - edge, bar = !box.closest('dialog') && document.querySelector('.portal-topbar'), above = at.top - gap - (bar ? bar.getBoundingClientRect().bottom + 4 : edge), up = below < wish && above > below;
+    let height = Math.min(wish, up ? above : below);
+    /* A list that goes on ends in the middle of a name, so it shows that there is more. */
+    if (list.scrollHeight > height + 4) height = Math.max(...[...list.querySelectorAll('[role="option"]')].map(o => o.offsetTop + o.offsetHeight / 2).filter(y => y <= height), Math.min(height, 100));
+    const page = document.documentElement.clientWidth, wide = Math.max(at.width, Math.min(300, page - 2 * edge));
+    Object.assign(list.style, { maxHeight: height + 'px', width: wide + 'px', left: Math.min(at.left, page - edge - wide) + 'px', top: (up ? at.top - gap - height : at.bottom + gap) + 'px' });
+    button.setAttribute('aria-expanded', 'true');
+    choosing = { box, button, list, top: at.top };
+    const on = list.querySelector('[aria-selected="true"]');
+    list.scrollTop = on.offsetTop - (height - on.offsetHeight) / 2;
+    on.focus({ preventScroll: true });
+  }
+  function choose(option) {
+    const { box, button, list } = choosing;
+    list.querySelectorAll('[role="option"]').forEach(o => o.setAttribute('aria-selected', String(o === option)));
+    button.firstElementChild.textContent = option.textContent;
+    button.setAttribute('aria-label', `${box.dataset.label}: ${option.textContent}`);
+    const news = box.dataset.value !== option.dataset.value;
+    box.dataset.value = option.dataset.value;
+    closeChoice(true);
+    if (news) box.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.addEventListener('click', e => {
+    const box = e.target.closest('.choice'), option = e.target.closest('.choice-list [role="option"]');
+    if (option) choose(option);
+    else if (box && e.target.closest('button')) { if (choosing && choosing.box === box) closeChoice(true); else openChoice(box); }
+    else if (!e.target.closest('.choice-list')) closeChoice();
+  });
+  const moved = e => { if (choosing && !choosing.list.contains(e.target) && Math.abs(choosing.button.getBoundingClientRect().top - choosing.top) > 4) closeChoice(); };
+  window.addEventListener('scroll', moved, { capture: true, passive: true });
+  window.addEventListener('resize', () => closeChoice());
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (choosing && !choosing.box.isConnected) choosing = null;
+    if (!choosing) {
+      const button = e.target.closest && e.target.closest('.choice > button');
+      if (!button || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      openChoice(button.parentElement);
+    } else {
+      const all = [...choosing.list.querySelectorAll('[role="option"]')], at = all.indexOf(document.activeElement);
+      const now = Date.now(), typing = typed && now - typedAt < 700, go = n => all[Math.max(0, Math.min(all.length - 1, n))].focus();
+      if (e.key === 'Escape') closeChoice(true);
+      else if (e.key === 'Tab') return closeChoice(true);
+      else if (e.key === 'Enter' || (e.key === ' ' && !typing)) return;
+      else if (e.key === 'ArrowDown') go(at + 1);
+      else if (e.key === 'ArrowUp') go(at - 1);
+      else if (e.key === 'PageDown') go(at + 7);
+      else if (e.key === 'PageUp') go(at - 7);
+      else if (e.key === 'Home') go(0);
+      else if (e.key === 'End') go(all.length - 1);
+      else if (e.key.length === 1) {
+        /* Letters jump to the name that begins with them; the same letter again goes to the next one. */
+        const key = e.key.toLowerCase();
+        typed = !typing || typed === key ? key : typed + key;
+        typedAt = now;
+        const from = typed.length === 1 ? at + 1 : at, next = [...all.slice(from), ...all.slice(0, from)].find(o => o.textContent.toLowerCase().startsWith(typed));
+        if (next) next.focus();
+      } else return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
+  /* ============================== 9. Keyboard and start ============================== */
 
   document.addEventListener('click', e => {
     const opener = e.target.closest('[data-pop]');
@@ -730,7 +830,7 @@ What it should be (with the book and page, if it is a correction):
       CoreEngine.drawer(false);
       return;
     }
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
+    if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
     if (e.key === '/') { e.preventDefault(); CoreEngine.openSearch(); }
     if (e.key === '[' || e.key === ']') { const a = byId(e.key === '[' ? 'topicPrev' : 'topicNext'); if (!a.hidden) a.click(); }
   });

@@ -114,9 +114,9 @@
   const openLab = () => E.dialog('hubLab', 'Lab values', el('labText').innerHTML);
   function openMarks() {
     const first = keys.find(k => SUBJECTS[k].year === year);
-    const box = E.dialog('hubMarks', 'How 15 marks are given', `<select aria-label="Subject">${keys.map(k => `<option value="${k}"${k === first ? ' selected' : ''}>${esc(SUBJECTS[k].name)}</option>`).join('')}</select><ul class="scheme"></ul>`);
-    const pick = box.querySelector('select'), show = () => { box.querySelector('ul').innerHTML = SUBJECTS[pick.value].scheme.map(p => `<li><span><strong>${esc(p.part)}</strong>${esc(p.look)}</span><b>${esc(p.marks).toLowerCase()}</b></li>`).join(''); };
-    pick.onchange = show;
+    const box = E.dialog('hubMarks', 'How 15 marks are given', '<ul class="scheme"></ul>', E.choice('marksOf', 'Subject', [3, 4].map(y => ({ name: `Year ${y === 3 ? 'III' : 'IV'}`, options: keys.filter(k => SUBJECTS[k].year === y).map(k => [k, SUBJECTS[k].name]) })), first));
+    const pick = el('marksOf'), show = () => { box.querySelector('ul').innerHTML = SUBJECTS[pick.dataset.value].scheme.map(p => `<li><span><strong>${esc(p.part)}</strong>${esc(p.look)}</span><b>${esc(p.marks).toLowerCase()}</b></li>`).join(''); };
+    pick.addEventListener('change', show);
     show();
   }
 

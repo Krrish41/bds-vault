@@ -106,7 +106,6 @@ PAGE = """<!DOCTYPE html>
             <section class="quick"><h2>Quick reference</h2><div class="lines"><button type="button" data-do="lab" data-testid="lab-values"><span>Lab values and the limits for treatment</span></button><button type="button" data-do="marks" data-testid="marking-schemes"><span>How the 15 marks of an answer are given</span></button></div></section>
         </div>
     </main>
-    <footer class="hub-end">Free study notes, not advice for treating a patient.</footer>
     <template id="labText"><table class="lab"><thead><tr><th>Test</th><th>Normal</th><th>Safe for treatment</th><th>Beyond that</th></tr></thead><tbody>@@LAB@@</tbody></table></template>
     <script>window.HUB_SUBJECTS = @@SUBJECTS@@;</script>
     <script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".subject h3 a, .go-on"}, "eagerness": "moderate"}]}</script>
@@ -164,7 +163,7 @@ def main():
 
     facts = {k: {"name": plain_name(t), "year": t["year"], "url": t["liveUrl"], "total": len(topics[k]), "store": t.get("storeKey", k), "scheme": t["markingScheme"]} for k, t in subjects}
     grids = "".join(f'<div class="grid" id="grid{y}" role="tabpanel" aria-labelledby="year{y}" data-testid="year-panel-{y}">' + "".join(card(k, t, len(topics[k])) for k, t in subjects if t["year"] == y) + "</div>" for y in YEARS)
-    lab = "".join(f'<tr><td>{esc(a)}</td><td data-of="Normal">{esc(b)}</td><td data-of="Safe for treatment">{esc(c)}</td><td data-of="Beyond that">{esc(d)}</td></tr>' for a, b, c, d in LAB)
+    lab = "".join(f'<tr><td>{esc(a)}</td><td data-of="Normal">{esc(b)}</td><td data-of="Safe">{esc(c)}</td><td data-of="Beyond">{esc(d)}</td></tr>' for a, b, c, d in LAB)
     ours = "".join(read(*p) for p in (("hub.css",), ("hub.js",), ("portal-core", "core-shell.css"), ("portal-core", "core-engine.js")))
     fill = {
         "ABOUT": f"Free exam notes for BDS Year III and Year IV: {total:,} topics in {WORDS[len(subjects)]} subjects, with 15-mark answers, viva questions, flashcards, labelled diagrams and audio.",

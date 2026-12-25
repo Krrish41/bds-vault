@@ -265,10 +265,11 @@ class Portal:
         books = "".join("<li>%s%s%s%s</li>" % (
             "<strong>%s</strong> " % esc(s["code"]) if s["code"] else "", esc(s["title"]), ", " + esc(s["authors"]) if s["authors"] else "",
             "<br><small>%s</small>" % esc(s["pages"]) if s["pages"] else "") for s in t.get("sources", []))
+        link = lambda url: '<a href="%s">%s</a>' % (url, url.split("//")[1].rstrip("/"))
         return f"""<section class="cover">{self.icon("coverIcon")}
 <h1>{esc(t["name"].removesuffix(" Pro"))}</h1><p class="year">{esc(t["paper"])}, {topic_count} topics</p><p>{esc(t["description"])}</p>
 <h2>Books behind these notes</h2><ul>{books}</ul>
-<p>BDS Clinical Vault. Read on a phone or laptop: <a href="{t["liveUrl"]}">{t["liveUrl"].split("//")[1].rstrip("/")}</a><br>The notes are free. If they help you, leave a star: <a href="{VAULT_REPO}">{VAULT_REPO.split("//")[1]}</a></p></section>"""
+<p>Read on a phone or laptop: {link(t["liveUrl"])}<br>All subjects and their PDFs, BDS Clinical Vault: {link(self.tokens["portals"]["vault"]["liveUrl"])}<br>The notes are free. If they help you, leave a star: {link(VAULT_REPO)}</p></section>"""
 
     def topic_map_svg(self, title, points):
         """One-page answer map for a topic that has no hand-drawn diagram: its own key points, one box each."""
@@ -352,8 +353,9 @@ class Portal:
         </section>"""
 
     def markdown_header(self):
-        """Book key and star link for the Markdown edition."""
-        lines = ["**[Star BDS Clinical Vault on GitHub](%s)** if these notes help you.\n" % VAULT_REPO,
+        """Links and book key for the Markdown edition."""
+        lines = ["All subjects and their PDFs: [BDS Clinical Vault](%s)\n" % self.tokens["portals"]["vault"]["liveUrl"],
+                 "**[Star BDS Clinical Vault on GitHub](%s)** if these notes help you.\n" % VAULT_REPO,
                  "**Books behind these notes**\n"]
         for s in self.t.get("sources", []):
             code = "**%s** = " % s["code"] if s["code"] else ""
@@ -383,6 +385,8 @@ class Portal:
         for short, ch in zip(light, chapters):
             text = json.dumps(ch, ensure_ascii=False).replace("\\n", " ")
             short["books"] = [n for n, code in codes if code.search(text)]
+            if not any(p.get("svg") and not p.get("map") for p in ch.get("pictures") or [ch]):
+                short["unlabelled"] = 1  # no drawing with labels to hide, so Spotters does not offer it
         files, written, size = [], set(), 0
         for n, start in enumerate(range(0, len(chapters), CHUNK_SIZE)):
             part = {start + i: {k: v for k, v in ch.items() if k not in LIGHT_FIELDS}

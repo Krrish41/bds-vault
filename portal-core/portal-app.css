@@ -150,7 +150,8 @@ h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.4; }
 
 .drawing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s); }
 .paper { overflow: hidden; border: 1px solid var(--border-color); border-radius: 14px; cursor: zoom-in; }
-.paper svg { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+/* Some drawings carry a width limit and margins of their own. Here the frame decides, or the zoom buttons would move the frame alone. */
+.paper svg, .zoom-paper svg { display: block; width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; border-radius: 0 !important; }
 .picture img { display: block; width: 100%; height: auto; }
 .drawing figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .drawing figcaption .small { margin-left: 4px; }
@@ -169,7 +170,6 @@ html:has(.zoom[open]) { overflow: hidden; }
 .zoom-view { display: flex; min-width: 0; overflow: auto; background: var(--bg-base); cursor: grab; touch-action: pan-x pan-y; overscroll-behavior: contain; outline-offset: -2px; user-select: none; }
 .zoom-view.moving { cursor: grabbing; }
 .zoom-paper { flex: none; margin: auto; }
-.zoom-paper svg { display: block; width: 100%; height: auto; border-radius: 0 !important; }
 .zoom-paper img { -webkit-user-drag: none; }
 .zoom footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border-color); }
 .zoom-size { display: flex; }
@@ -180,7 +180,9 @@ html:has(.zoom[open]) { overflow: hidden; }
 
 .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px var(--s); padding: 4px 0 var(--s); }
 .thumb { display: grid; align-content: start; gap: 6px; font-size: 0.86rem; line-height: 1.4; color: var(--text-secondary); border-radius: 10px; content-visibility: auto; contain-intrinsic-size: auto 180px; }
-.thumb .paper { display: block; aspect-ratio: 3 / 2; border-radius: 10px; pointer-events: none; }
+/* The whole drawing in the middle of its tile; the tile takes the colour of the drawing (diagramsPage), so no empty part shows. */
+.thumb .paper { display: block; aspect-ratio: 3 / 2; padding: 6px; border-radius: 10px; pointer-events: none; }
+.thumb .paper svg { height: 100% !important; }
 .thumb .picture, .thumb .picture img { height: 100%; object-fit: cover; }
 .thumb:hover { color: var(--accent-primary); }
 .thumb:hover .paper { border-color: var(--accent-primary); }
@@ -256,7 +258,8 @@ html:has(.zoom[open]) { overflow: hidden; }
 .note-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); }
 .pick { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.9rem; color: var(--text-secondary); }
 .pick.grow { flex: 1; }
-.pick select, .pick input { min-width: 0; width: 100%; max-width: 420px; height: 44px; padding: 0 12px; color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 8px; }
+.pick .choice { width: 300px; }
+.pick input { min-width: 0; width: 100%; max-width: 420px; height: 44px; padding: 0 12px; color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 8px; }
 .pick > span:not(.hide) { flex: none; }
 .books { display: grid; gap: var(--s); list-style: none; }
 .books li { display: flex; gap: var(--s); font-size: 0.92rem; line-height: 1.5; }
@@ -342,7 +345,8 @@ html:has(.zoom[open]) { overflow: hidden; }
   .attempts summary small { flex-basis: 100%; margin-left: 17px; text-align: left; }
   .deck-hint { display: none; }
   .zoom footer .small { flex-basis: 100%; }
-  .pick { flex: 1 1 100%; }
+  .pick { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 8px; }
+  .pick > span:not(.hide), .pick .choice { flex: 1 1 100%; }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
   .contents-head .tools { width: 100%; margin-left: -4px; }
   .word { min-height: 44px; padding: 0 12px; }

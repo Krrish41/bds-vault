@@ -39,7 +39,7 @@ html[data-theme="light"] {
   --shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
   color-scheme: light;
 }
-html[data-theme="light"] .pop, html[data-theme="light"] .player-menu { background: #fff; }
+html[data-theme="light"] .pop, html[data-theme="light"] .player-menu, html[data-theme="light"] .choice-list { background: #fff; }
 
 /* ------------------------------ 2. Base ------------------------------ */
 
@@ -117,7 +117,10 @@ body.is-dashboard .panel-progress > * { display: none; }
 html[data-theme="light"] .theme-btn .sun { display: block; }
 
 .pop-wrap { position: relative; }
-.pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 70; min-width: 230px; padding: 6px; background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); }
+/* Every menu and list of choices has this one look: the menus in the bar, Aa, the lists on the practice pages and in dialogs, and the player's. */
+.pop, .choice-list, .player-menu { padding: 6px; background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); animation: menuIn 0.12s ease-out; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(4px); } }
+.pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 70; min-width: 230px; }
 .pop > a, .pop > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; font-size: 0.92rem; font-weight: 500; color: var(--text-primary); text-decoration: none; border-radius: 8px; }
 .pop > a:hover, .pop > button:hover { background: var(--tint-2); }
 .timer-pop { width: 262px; padding: 18px; text-align: center; }
@@ -136,7 +139,24 @@ html[data-theme="light"] .theme-btn .sun { display: block; }
 .btn.quiet { padding: 0 10px; background: none; border-color: transparent; color: var(--text-secondary); }
 .btn.quiet:hover { background: var(--tint-2); color: var(--text-primary); }
 .btn.quiet.on { color: var(--accent-primary); }
-.btn[disabled] { opacity: 0.45; cursor: default; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+
+/* A list to choose from, used instead of the browser's own (CoreEngine.choice). It hangs on the window and scrolls inside itself. */
+.choice { width: 100%; min-width: 0; }
+.choice > button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 44px; padding: 0 12px; font-size: 0.92rem; text-align: left; color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 8px; }
+.choice > button:hover { border-color: var(--text-muted); }
+.choice > button[aria-expanded="true"] { border-color: var(--accent-primary); }
+.choice > button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choice > button svg { flex: none; color: var(--text-muted); transition: transform 0.12s ease; }
+.choice > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.choice-list { position: fixed; z-index: 90; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.choice-list[hidden] { display: none; }
+.choice-list p { margin: 0; padding: 12px 12px 4px; font-size: 0.8rem; font-weight: 600; line-height: 1.35; color: var(--text-muted); }
+.choice-list [role="option"], .player-menu [role="option"] { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; font-size: 0.92rem; font-weight: 500; line-height: 1.35; text-align: left; color: var(--text-primary); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.choice-list [role="option"]:hover, .player .player-menu [role="option"]:hover { background: var(--tint-2); }
+.choice-list [role="option"]:focus-visible { outline-offset: -2px; }
+.choice-list [aria-selected="true"] { font-weight: 600; color: var(--accent-primary); }
+.choice-list [aria-selected="true"]::after { flex: none; }
 
 /* ------------------------------ 5. Voice Walk player ------------------------------ */
 
@@ -181,13 +201,11 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
 .player button.player-pill:hover { border-color: var(--border-strong); }
 .player button.player-pill[aria-expanded="true"] { background: var(--accent-light); border-color: var(--accent-primary); color: var(--accent-primary); }
 .player-pill[aria-expanded="true"] svg { color: inherit; transform: none; }
-.player-menu { position: absolute; bottom: calc(100% + 10px); z-index: 2; width: 172px; padding: 6px; background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow); }
+.player-menu { position: absolute; bottom: calc(100% + 10px); z-index: 2; width: 172px; }
 .player-menu[hidden] { display: none; }
 .player-speed .player-menu { left: 0; }
 .player-voice .player-menu { right: 0; }
 .player-menu p { margin: 0; padding: 6px 12px 4px; font-size: 0.8rem; color: var(--text-secondary); }
-.player-menu [role="option"] { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 0 12px; border-radius: 10px; font-size: 0.92rem; text-align: left; font-variant-numeric: tabular-nums; }
-.player-menu [role="option"]:hover { background: var(--bg-surface-2); }
 .player-part .player-menu { left: 0; width: min(320px, 100cqw - 28px); max-height: min(440px, 62dvh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .player-part [role="listbox"] + p { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border-color); }
 .player-part .player-menu [role="option"] { position: relative; gap: 12px; padding: 8px 34px 8px 12px; line-height: 1.35; }
@@ -195,9 +213,10 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
 .player-part [role="option"] small { flex: none; font-size: 0.82rem; font-weight: 400; color: var(--text-secondary); }
 .player-part [role="option"][aria-selected="true"]::after { position: absolute; top: 50%; right: 14px; margin: -8px 0 0; }
 .player-then { position: sticky; bottom: -6px; margin: 6px -6px -6px; padding: 6px; background: var(--bg-surface-elevated); border-top: 1px solid var(--border-color); }
-.player-then button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 42px; padding: 0 12px; font-size: 0.92rem; text-align: left; border-radius: 10px; }
+.player-then button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0 12px; font-size: 0.92rem; font-weight: 500; text-align: left; border-radius: 8px; }
+.player .player-then button:hover { background: var(--tint-2); }
 .player .player-menu [role="option"][aria-selected="true"] { color: var(--accent-primary); font-weight: 600; }
-.player-menu [aria-selected="true"]::after { content: ""; width: 6px; height: 11px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.player-menu [aria-selected="true"]::after, .choice-list [aria-selected="true"]::after { content: ""; width: 6px; height: 11px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .player-window { grid-area: window; justify-self: end; display: flex; margin-right: -8px; }
 @container (max-width: 679.98px) {
   .player button.player-pill { padding: 0 10px; gap: 4px; font-size: 0.84rem; }

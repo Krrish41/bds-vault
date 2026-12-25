@@ -1,8 +1,8 @@
 /**
  * Diagrams, on the page and in the PDF.
  *   1. BdsDiagram.light(svg)                       a drawing made for a dark page, on white paper
- *   2. BdsDiagram.hide(drawing, tell)              covers the labels; a tap uncovers one
- *   3. BdsDiagram.open(title, make, canHide, link) the full screen view with zoom
+ *   2. BdsDiagram.hide(drawing, tell, only)        covers the labels; a tap uncovers one
+ *   3. BdsDiagram.open(title, make, canHide, link, labels) the full screen view with zoom
  * print_notes.py loads this file too, for part 1.
  */
 
@@ -104,6 +104,8 @@ const BdsDiagram = {};
           if (now !== fill.c) change.push([el, 'fill', css(now)]);
           else if (name === 'text') change.push([el, 'fill', css(fill.c)]);
         }
+        /* a rim in the colour of the paper, which keeps lines out of the words */
+        if (stroke && stroke.a > 0.5 && parseFloat(st.strokeWidth) > 1) change.push([el, 'stroke', css(behind(mx, my))]);
         return;
       }
       const [, sat, light] = fill ? hsl(fill.c) : [0, 0, 1];
@@ -137,6 +139,13 @@ const BdsDiagram = {};
     return true;
   }
   BdsDiagram.light = lightDiagram;
+
+  /* The colour a drawing stands on, for the tile around it. */
+  BdsDiagram.ground = function (svg) {
+    const own = rgb(getComputedStyle(svg).backgroundColor), first = svg.querySelector('rect'), view = svg.viewBox.baseVal;
+    const c = own && own.a > 0.5 ? own : first && first.getBBox().width > view.width * 0.9 && rgb(getComputedStyle(first).fill);
+    return c && c.a > 0.5 ? css(c.c) : '';
+  };
 })();
 
 /* ------------------------------ 2. Hidden labels ------------------------------ */
@@ -144,17 +153,21 @@ const BdsDiagram = {};
 (function () {
   'use strict';
 
-  /* The labels of a drawing: lines that belong together are one label. The title, numbers and single letters stay visible. */
-  function labelsOf(svg) {
+  /* The labels of a drawing: lines that belong together are one label. The title, numbers and single letters stay visible.
+     same: labels that were found before, as lists of the numbers of their words. Letters differ a little in width from size to size, so a second look could group them otherwise. */
+  function labelsOf(svg, same) {
     const top = svg.getScreenCTM();
     if (!top) return [];
     const root = top.inverse(), view = svg.viewBox.baseVal, W = view.width || 800, H = view.height || 400;
-    const words = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && !t.closest('defs, marker, clipPath, mask, pattern')).map(t => {
+    const words = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim() && !t.closest('defs, marker, clipPath, mask, pattern')).map((t, n) => {
       const b = t.getBBox(), m = root.multiply(t.getScreenCTM());
       const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
       const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
-      return { text: t.textContent.trim(), x: Math.min(...xs), y: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) };
+      return { n, text: t.textContent.trim(), x: Math.min(...xs), y: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) };
     }).filter(t => t.r - t.x > 1);
+    const join = (g, t) => Object.assign(g, { x: Math.min(g.x, t.x), y: Math.min(g.y, t.y), r: Math.max(g.r, t.r), b: Math.max(g.b, t.b), text: g.text + ' ' + t.text, words: g.words.concat(t.n) });
+    const alone = t => ({ x: t.x, y: t.y, r: t.r, b: t.b, size: t.b - t.y, text: t.text, words: [t.n] });
+    if (same) return same.map(of => words.filter(t => of.includes(t.n)).reduce((g, t) => g ? join(g, t) : alone(t), null)).filter(Boolean);
     const high = t => t.b - t.y;
     const head = words.filter(t => t.y < H * 0.2 && t.r - t.x > W * 0.2).sort((a, b) => high(b) - high(a) || a.y - b.y)[0];
     const isHead = t => head && Math.abs(high(t) - high(head)) < 1 && t.y < H * 0.25 && Math.abs(t.y - head.y) < high(head) * 2.2 && Math.abs((t.x + t.r) - (head.x + head.r)) < 8;
@@ -165,14 +178,13 @@ const BdsDiagram = {};
         const lined = Math.abs(t.x - g.x) < 5 || Math.abs((t.x + t.r) - (g.x + g.r)) < 10 || Math.abs(t.r - g.r) < 5;
         return lined && gap > -size * 0.6 && gap < size * 0.55;
       });
-      if (near) Object.assign(near, { x: Math.min(near.x, t.x), r: Math.max(near.r, t.r), b: Math.max(near.b, t.b), text: near.text + ' ' + t.text });
-      else groups.push({ x: t.x, y: t.y, r: t.r, b: t.b, size: high(t), text: t.text });
+      if (near) join(near, t); else groups.push(alone(t));
     });
     return groups;
   }
 
-  /* Covers every label. A tap, Enter or Space uncovers one. tell(how many are left, the label just shown) */
-  BdsDiagram.hide = function (drawing, tell) {
+  /* Covers every label, or only the labels in "only" (see covered). A tap, Enter or Space uncovers one. tell(how many are left, the label just shown) */
+  BdsDiagram.hide = function (drawing, tell, only) {
     const covers = [], open = (cover, text) => {
       cover.remove();
       covers.splice(covers.indexOf(cover), 1);
@@ -187,21 +199,25 @@ const BdsDiagram = {};
       cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const next = covers[covers.indexOf(cover) + 1] || covers[0]; open(cover, text); if (next && next !== cover) next.focus(); } });
       covers.push(cover);
     };
-    labelsOf(drawing).forEach(g => {
+    labelsOf(drawing, only).forEach(g => {
       const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       Object.entries({ x: g.x - 4, y: g.y - 1, width: g.r - g.x + 8, height: g.b - g.y + 2, rx: 4 }).forEach(([k, v]) => r.setAttribute(k, v));
       if (drawing.dataset.light) r.classList.add('on-white');
+      r.dataset.words = g.words.join(' ');
       drawing.append(r);
       ready(r, g.text);
     });
     tell(covers.length, '');
     return covers.length;
   };
+  /* The labels that are still covered, each as the numbers of its words. */
+  BdsDiagram.covered = drawing => [...drawing.querySelectorAll('.cover')].map(c => c.dataset.words.split(' ').map(Number));
 
   /* ------------------------------ 3. Full screen view with zoom ------------------------------ */
 
   /* Zooming changes the width of the drawing, so lines and words stay sharp, and moving about is the browser's own scrolling. */
-  BdsDiagram.open = function (title, make, canHide, link) {
+  /* labels: { left: the labels hidden on the page (see covered), or null; closed(left): the same when the view closes }. What is hidden stays hidden. */
+  BdsDiagram.open = function (title, make, canHide, link, labels) {
     const box = document.createElement('dialog'), touch = window.matchMedia('(pointer: coarse)').matches;
     box.className = 'zoom';
     box.id = 'zoomView';
@@ -215,9 +231,9 @@ const BdsDiagram = {};
     document.body.append(box);
     box.showModal();
     const view = box.querySelector('.zoom-view'), paper = box.querySelector('.zoom-paper'), say = box.querySelector('[role=status]'), button = n => box.querySelector(`[data-do=${n}]`);
-    let natural = 800, ratio = 0.6, width = 0;
+    let natural = 800, ratio = 0.6, width = 0, fitted = 0;
 
-    const draw = hidden => {
+    const draw = (hidden, only) => {
       paper.replaceChildren(make());
       const d = paper.firstElementChild;
       if (d.tagName.toLowerCase() === 'svg') {
@@ -230,26 +246,37 @@ const BdsDiagram = {};
         const size = () => { if (img.naturalWidth) { const first = ratio === 0.6; natural = img.naturalWidth; ratio = img.naturalHeight / img.naturalWidth; if (first) begin(); } };
         if (img.complete) size(); else img.onload = size;
       }
-      if (hidden) BdsDiagram.hide(d, (left, text) => { say.textContent = (text ? text + '. ' : '') + (left ? `${left} hidden.` : 'All labels shown.'); });
+      if (hidden) BdsDiagram.hide(d, (left, text) => { say.textContent = (text ? text + '. ' : '') + (left ? `${left} hidden.` : 'All labels shown.'); }, only);
     };
 
     const whole = () => Math.min(view.clientWidth, view.clientHeight / ratio);
-    const start = () => Math.max(whole(), Math.min(natural, view.clientHeight / ratio));
+    const least = () => whole() * 0.5, most = () => Math.max(natural, whole()) * 6;
+    /* A button with nothing left to do turns grey. It keeps the focus, so the keys go on working. */
+    const mark = () => Object.entries({ out: width <= least() + 1, fit: Math.abs(width - whole()) < 1, in: width >= most() - 1 }).forEach(([n, off]) => button(n).setAttribute('aria-disabled', String(off)));
+    const isWhole = () => Math.abs(width - fitted) < 2;  // it was whole when the view last had its size
     /* Keeps the point (x, y) of the view over the same place of the drawing. */
     const zoom = (to, x, y, fx, fy) => {
       const old = paper.getBoundingClientRect(), at = view.getBoundingClientRect();
       if (x === undefined) { x = view.clientWidth / 2; y = view.clientHeight / 2; }
       if (fx === undefined) { fx = (at.left + x - old.left) / old.width; fy = (at.top + y - old.top) / old.height; }
-      width = Math.max(Math.min(whole(), natural) * 0.9, Math.min(Math.max(natural, whole()) * 6, to));
+      width = Math.max(least(), Math.min(most(), to));
       paper.style.width = width + 'px';
       const now = paper.getBoundingClientRect();
       view.scrollLeft += now.left + fx * now.width - at.left - x;
       view.scrollTop += now.top + fy * now.height - at.top - y;
+      mark();
     };
-    const fit = () => { zoom(whole()); view.scrollTo(0, 0); };
-    const begin = () => { zoom(start()); view.scrollTo(0, 0); };
+    /* It opens whole, on a phone too: a drawing that starts cut off looks broken. */
+    const begin = () => { fitted = whole(); zoom(fitted); view.scrollTo(0, 0); }, fit = begin;
 
-    draw(false);
+    const press = on => {
+      button('hide').setAttribute('aria-pressed', String(on));
+      button('hide').classList.toggle('on', on);
+      button('hide').textContent = on ? 'Show all labels' : 'Hide labels';
+    };
+    const kept = canHide && labels && labels.left;
+    if (kept) press(true);
+    draw(!!kept, kept);
     begin();
     view.focus();
     button('in').onclick = () => zoom(width * 1.4);
@@ -258,9 +285,7 @@ const BdsDiagram = {};
     button('close').onclick = () => close();
     if (canHide) button('hide').onclick = () => {
       const on = button('hide').getAttribute('aria-pressed') !== 'true';
-      button('hide').setAttribute('aria-pressed', String(on));
-      button('hide').classList.toggle('on', on);
-      button('hide').textContent = on ? 'Show all labels' : 'Hide labels';
+      press(on);
       say.textContent = '';
       draw(on);
     };
@@ -314,17 +339,17 @@ const BdsDiagram = {};
       if (moved || e.target.closest('.cover') || pinch) { tap = null; return; }
       if (tap && e.timeStamp - tap.t < 320 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 30) {
         const at = view.getBoundingClientRect();
-        zoom(width > start() * 1.3 ? start() : start() * 2.2, e.clientX - at.left, e.clientY - at.top);
+        zoom(width > whole() * 1.3 ? whole() : Math.max(whole() * 2.2, Math.min(natural, whole() * 3)), e.clientX - at.left, e.clientY - at.top);
         tap = null;
       } else tap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
     });
-    const turned = () => { if (width < whole() * 1.02 || width < start()) begin(); };
+    const turned = () => { if (isWhole() || width < whole()) begin(); else mark(); };
     window.addEventListener('resize', turned);
 
     /* The Back button of a phone closes the view, not the page. */
     history.pushState({ ...history.state, zoom: true }, '');
     let gone = false;
-    const clear = () => { if (gone) return false; gone = true; window.removeEventListener('popstate', back); window.removeEventListener('resize', turned); if (box.open) box.close(); box.remove(); return true; };
+    const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); window.removeEventListener('resize', turned); if (box.open) box.close(); box.remove(); return true; };
     const back = () => clear();
     window.addEventListener('popstate', back);
     const close = then => {

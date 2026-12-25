@@ -131,7 +131,8 @@ function topicPage(i, wanted) {
   });
 }
 
-const booksOf = t => t.books.length ? `<span><button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="The names of these books">${t.books.map(n => esc(PORTAL.sources[n].code.split(' ')[0])).join(', ')}</button></span>` : '';
+/* The books this topic quotes. Notes that quote none still lead to the books of the subject. */
+const booksOf = t => PORTAL.sources.length ? `<span><button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="The names of these books">${t.books.map(n => esc(PORTAL.sources[n].code.split(' ')[0])).join(', ') || 'Books'}</button></span>` : '';
 const doneButton = () => { const done = E.isDone(topicAt); return `<button type="button" class="btn done-btn${done ? ' on' : ''}" aria-pressed="${done}" onclick="CoreEngine.toggleDone(topicAt)">${done ? 'Done' : 'Mark as done'}</button>`; };
 
 function drawTabs(t) {
@@ -218,7 +219,7 @@ function tidyTables(box) { box.querySelectorAll('.table').forEach(b => { b.tabIn
 const SIZES = [['0.92', 'Small'], ['1', 'Normal'], ['1.13', 'Large'], ['1.27', 'Largest']];
 const readingMenu = () => `<div class="pop-wrap"><button type="button" class="btn" data-pop="readPop" aria-expanded="false" aria-label="Reading options" title="Reading options">Aa</button>
   <div class="pop read-pop" id="readPop" hidden><p>Text size</p><div class="sizes" role="group" aria-label="Text size">${SIZES.map(([v, word], n) => `<button type="button" data-size="${v}" aria-label="${word}" style="font-size:${0.85 + n * 0.15}rem">A</button>`).join('')}</div>
-  ${PORTAL.sources.some(s => s.code) ? '<button type="button" role="switch" id="pagesSwitch">Show book pages<i></i></button>' : ''}<button type="button" onclick="CoreEngine.pop(); window.print()">Print this page</button></div></div>`;
+  ${E.citesBooks() ? '<button type="button" role="switch" id="pagesSwitch">Show book pages<i></i></button>' : ''}<button type="button" onclick="CoreEngine.pop(); window.print()">Print this page</button></div></div>`;
 function readingButtons() {
   const root = document.documentElement, mark = () => {
     const size = store.get('bds.read.size') || '1';
@@ -329,25 +330,26 @@ function figure(t, n, title) {
   box.className = 'drawing';
   box.innerHTML = `${title ? `<h2>${title}</h2>` : ''}<div class="paper"></div><figcaption><button type="button" class="btn" data-do="zoom">Zoom</button>${canHide ? '<button type="button" class="btn" data-do="hide" aria-pressed="false">Hide labels</button>' : ''}<span class="small" role="status"></span></figcaption>`;
   const paper = box.querySelector('.paper'), hide = box.querySelector('[data-do=hide]'), say = box.querySelector('[role=status]');
-  const draw = () => {
+  const hidden = () => hide && hide.getAttribute('aria-pressed') === 'true';
+  const draw = only => {
     paper.innerHTML = drawingHtml(t, n);
     if (isLight() && canHide) BdsDiagram.light(paper.firstElementChild);
-    if (hide && hide.getAttribute('aria-pressed') === 'true') cover();
+    if (hidden()) BdsDiagram.hide(paper.firstElementChild, left => { say.textContent = left ? `${many(left, 'label')} hidden. Say it, then tap it.` : 'All labels shown.'; }, only);
   };
-  const cover = () => BdsDiagram.hide(paper.firstElementChild, left => { say.textContent = left ? `${many(left, 'label')} hidden. Say it, then tap it.` : 'All labels shown.'; });
-  if (hide) hide.onclick = () => {
-    const on = hide.getAttribute('aria-pressed') !== 'true';
+  const setHidden = (on, only) => {
     hide.setAttribute('aria-pressed', String(on));
     hide.classList.toggle('on', on);
     hide.textContent = on ? 'Show all labels' : 'Hide labels';
     say.textContent = '';
-    draw();
+    draw(only);
   };
-  const zoom = () => BdsDiagram.open(it.title, () => { const d = document.createElement('div'); d.innerHTML = drawingHtml(t, n); return d.firstElementChild; }, canHide);
+  if (hide) hide.onclick = () => setHidden(!hidden());
+  const zoom = () => BdsDiagram.open(it.title, () => { const d = document.createElement('div'); d.innerHTML = drawingHtml(t, n); return d.firstElementChild; }, canHide, '',
+    hide && { left: hidden() ? BdsDiagram.covered(paper) : null, closed: left => { if (left || hidden()) setHidden(!!left, left); } });
   box.querySelector('[data-do=zoom]').onclick = zoom;
   paper.onclick = e => { if (!e.target.closest('.cover')) zoom(); };
-  box.draw = draw;
-  box.hideLabels = () => hide && hide.getAttribute('aria-pressed') !== 'true' && hide.click();
+  box.draw = () => draw();
+  box.hideLabels = () => hide && !hidden() && hide.click();
   return box;
 }
 
@@ -710,10 +712,8 @@ function drawContents(slug) {
 /* ============================== 12. Whole-subject pages ============================== */
 
 const head = (title, words) => `<header class="page-head"><h1>${title}</h1>${words ? `<p>${words}</p>` : ''}</header>`;
-const groupSelect = (id, all) => `<label class="pick"><span>Topics from</span><select id="${id}">${all ? `<option value="">${all}</option>` : ''}${E.parts().map(p => {
-  const options = p.cats.map(c => `<option value="${c.slug}">${esc(c.name)}</option>`).join('');
-  return p.name ? `<optgroup label="${esc(p.name)}">${options}</optgroup>` : options;
-}).join('')}</select></label>`;
+/* The groups that have something for this page: a group that leads to nothing is not offered. */
+const groupChoice = (id, now, use, all) => `<div class="pick"><span>Topics from</span>${E.choice(id, 'Topics from', (all ? [{ options: [['', all]] }] : []).concat(E.parts().map(p => ({ name: p.name, options: p.cats.filter(c => c.items.some(use)).map(c => [c.slug, c.name]) })).filter(p => p.options.length)), now)}</div>`;
 const itemsOf = slug => slug ? E.parts().flatMap(p => p.cats).find(c => c.slug === slug).items : topics.map((_, i) => i);
 const slugNow = () => E.slug(topics[E.nextTopic().index].category);
 
@@ -725,11 +725,10 @@ function cardsPage() {
   const due = dueCards(), saved = cardsSaved(), seen = Object.values(saved).reduce((n, of) => n + Object.keys(of).length, 0);
   page().innerHTML = `<div class="page">${head('Flashcards', seen ? `${many(seen, 'card')} seen so far, ${due} due today.` : 'Known cards come back after 1, 3, 7 and 21 days, so you repeat them just before you would forget.')}<div class="stack" id="deckBox">
     ${due ? '<section class="sheet"><h2>Due today</h2><p>Repeat these first.</p><p class="tools"><button type="button" class="btn primary" id="dueGo"></button></p></section>' : ''}
-    <section class="sheet"><h2>A new set</h2><p>Twenty cards from one group of topics.</p><div class="tools">${groupSelect('cardsFrom')}<button type="button" class="btn${due ? '' : ' primary'}" id="cardsGo">Start</button></div></section></div></div>`;
+    <section class="sheet"><h2>A new set</h2><p>Twenty cards from one group of topics.</p><div class="tools">${groupChoice('cardsFrom', slugNow(), () => true)}<button type="button" class="btn${due ? '' : ' primary'}" id="cardsGo">Start</button></div></section></div></div>`;
   const box = el('deckBox');
-  el('cardsFrom').value = slugNow();
   el('cardsGo').onclick = () => {
-    const items = itemsOf(el('cardsFrom').value);
+    const items = itemsOf(el('cardsFrom').dataset.value);
     when(items, box, () => { const cards = sorted(shuffled(items.flatMap(deckOf))).slice(0, 20); if (cards.length) return showDeck(box, cards, cardsPage); cardsPage(); showToast('There are no flashcards in this group yet. Choose another one.'); });
   };
   if (due) {
@@ -764,12 +763,11 @@ function spottersPage() {
   const count = PORTAL.spotters.count || 0;
   page().innerHTML = `<div class="page">${head('Spotters', 'Say what it is before you look.')}<div class="stack" id="deckBox">
     ${count ? `<section class="sheet"><h2>From a clue</h2><p>${count} descriptions of what lies on the table. Twenty at a time.</p><p class="tools"><button type="button" class="btn primary" id="spotGo">Start</button></p></section>` : ''}
-    <section class="sheet"><h2>From a diagram</h2><p>A drawing with its labels hidden. Name each part, then tap it.</p><div class="tools">${groupSelect('spotFrom')}<button type="button" class="btn${count ? '' : ' primary'}" id="drawGo">Start</button></div></section></div></div>`;
+    <section class="sheet"><h2>From a diagram</h2><p>A drawing with its labels hidden. Name each part, then tap it.</p><div class="tools">${groupChoice('spotFrom', slugNow(), i => !topics[i].unlabelled)}<button type="button" class="btn${count ? '' : ' primary'}" id="drawGo">Start</button></div></section></div></div>`;
   const box = el('deckBox'), at = here;
   if (count) el('spotGo').onclick = () => { box.innerHTML = loading; loadSpotters().then(cards => { if (at === here) showDeck(box, sorted(shuffled(cards)).slice(0, 20), spottersPage); }).catch(() => { spottersPage(); showToast('The cards did not load. Check the connection.'); }); };
-  el('spotFrom').value = slugNow();
   el('drawGo').onclick = () => {
-    const items = itemsOf(el('spotFrom').value);
+    const items = itemsOf(el('spotFrom').dataset.value);
     when(items, box, () => {
       const all = shuffled(items.flatMap(i => { const t = topics[i]; return drawingsOf(t).map((p, n) => p.svg && !p.map ? [i, n] : null).filter(Boolean); }));
       let n = 0;
@@ -797,11 +795,11 @@ function examPage() {
   const mean = list.length ? Math.round(list.reduce((n, x) => n + x[1].total / (x[1].outOf || FULL), 0) / list.length * FULL * 2) / 2 : 0, weak = list.length > 1 && weakest(list.map(x => x[1]));
   page().innerHTML = `<div class="page">${head('Exam', 'One 15-mark question, 25 minutes, then you mark it with the same scheme an examiner uses.')}<div class="stack" id="examBox">
     ${open >= 0 && work ? `<section class="sheet"><h2>An answer is waiting</h2><p>${esc(topics[open].title)}</p><p class="tools"><a class="btn primary" href="${E.link(open, 'exam')}">Go on</a></p></section>` : ''}
-    <section class="sheet"><h2>Draw a question</h2><div class="tools">${groupSelect('examFrom', 'All topics')}<button type="button" class="btn primary" id="examGo">Draw a question</button></div></section>
+    <section class="sheet"><h2>Draw a question</h2><div class="tools">${groupChoice('examFrom', '', i => i !== PORTAL.sheet, 'All topics')}<button type="button" class="btn primary" id="examGo">Draw a question</button></div></section>
     ${list.length ? `<section class="sheet"><h2>Your attempts</h2><p>${many(list.length, 'attempt')}, ${mean} of ${FULL} on average, ${gradeOf(mean, FULL).toLowerCase()}.${weak ? ` Weakest part so far: ${esc(weak.part.toLowerCase())}.` : ''}</p>${attemptsHtml(list.slice(0, 30))}</section>` : ''}</div></div>`;
   const box = el('examBox');
   el('examGo').onclick = () => {
-    const items = itemsOf(el('examFrom').value).filter(i => i !== PORTAL.sheet), i = items[Math.floor(Math.random() * items.length)];
+    const items = itemsOf(el('examFrom').dataset.value).filter(i => i !== PORTAL.sheet), i = items[Math.floor(Math.random() * items.length)];
     when([i], box, () => { const q = questionsFor(topics[i]); showExam(box, i, q[Math.floor(Math.random() * q.length)], examPage); box.insertAdjacentHTML('afterbegin', `<p class="deck-line"><span>${esc(topics[i].category)}</span><button type="button" class="link" onclick="examPage()">Draw another</button></p>`); });
   };
   land();
@@ -817,7 +815,9 @@ function diagramsPage() {
     seen.unobserve(e.target);
     const [i, n] = e.target.dataset.at.split('.').map(Number), paper = e.target.querySelector('.paper');
     paper.innerHTML = drawingHtml(topics[i], n);
-    if (isLight() && drawingsOf(topics[i])[n].svg) BdsDiagram.light(paper.firstElementChild);
+    if (!drawingsOf(topics[i])[n].svg) return;
+    if (isLight()) BdsDiagram.light(paper.firstElementChild);
+    paper.style.background = BdsDiagram.ground(paper.firstElementChild);
   }), { rootMargin: '400px 0px' });
   running.add(() => seen.disconnect());
   el('gallery').addEventListener('toggle', e => {

@@ -256,7 +256,11 @@ def finish_pdf(raw, final, topics, footer):
         label = str(number + 1)
         page.insert_text((w - 46 - pymupdf.get_text_length(label, "helv", 7.6), h - 26), label, fontname="helv", fontsize=7.6, color=grey)
     if any(page.get_images() for page in doc):  # slow, and takes 4 MB of memory a page: only for books with photographs
+        ramps = {page.xref: doc.xref_get_key(page.xref, "Resources/Pattern") for page in doc}
         doc.rewrite_images(dpi_threshold=260, dpi_target=220, quality=82)
+        for xref, (kind, value) in ramps.items():  # the line above loses colour ramps; put them back
+            if kind != "null" and doc.xref_get_key(xref, "Resources/Pattern")[0] == "null":
+                doc.xref_set_key(xref, "Resources/Pattern", value)
     doc.save(final, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
     pages = doc.page_count
     doc.close()
