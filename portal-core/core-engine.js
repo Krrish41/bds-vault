@@ -320,25 +320,28 @@ What it should be (with the book and page, if it is a correction):
     config: null, topics: [], current: -1,
     store, esc, icon, dialog, ask, copy, choice, saveFile, showToast, fold, holds, nearest, wordsIn, findField,
 
-    /* The page starts with titles only. A topic's text comes with the file it lives in, when it is first needed. */
+    /* The page starts with titles only. A topic's text comes with the file it lives in, when it is first needed,
+       and the code for drawings (diagrams.js) with the first topic. */
     addTopics(part) {
       Object.keys(part).forEach(i => Object.assign(this.topics[i], part[i], { ready: true }));
     },
 
-    loadFile(n) {
-      const files = this.config.store.files, open = this._files || (this._files = {});
-      return open[n] || (open[n] = new Promise((done, failed) => {
+    loadFile(src) {
+      const open = this._files || (this._files = {});
+      return open[src] || (open[src] = new Promise((done, failed) => {
         const el = document.createElement('script');
-        el.src = files[n];
+        el.src = src;
         el.onload = done;
-        el.onerror = () => { delete open[n]; el.remove(); failed(new Error('not loaded')); };
+        el.onerror = () => { delete open[src]; el.remove(); failed(new Error('not loaded')); };
         document.head.append(el);
       }));
     },
 
-    /* Resolves when the topics with these numbers are here. */
+    /* Whether these topics can be shown now, and a promise that resolves when they can. */
+    has(indexes) { return typeof BdsDiagram !== 'undefined' && indexes.every(i => this.topics[i].ready); },
     need(indexes) {
-      const files = [...new Set(indexes.filter(i => !this.topics[i].ready).map(i => Math.floor(i / this.config.store.size)))];
+      const from = this.config.store, files = [...new Set(indexes.filter(i => !this.topics[i].ready).map(i => from.files[Math.floor(i / from.size)]))];
+      if (!this.has([])) files.unshift(from.drawing);
       const next = () => files.length ? this.loadFile(files.shift()).then(next) : null;
       return Promise.all([next(), next(), next(), next()]);
     },

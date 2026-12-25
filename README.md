@@ -48,8 +48,10 @@ This repository holds the hub and the shared design of all ten sites.
 
 ```text
 portal-core/design-tokens.json   names, colours, icons, books and marking schemes of every subject
-portal-core/core-shell.css       the look of every portal
-portal-core/core-engine.js       theme, timer, voice, search and page routing
+portal-core/*.css                the look of every portal
+portal-core/core-engine.js       side panel, search, lists, theme, timer and page addresses
+portal-core/portal-app.js        the pages: a topic and its tabs, flashcards, exam, spotters, Voice Walk
+portal-core/diagrams.js          light and dark drawings, zoom, hidden labels
 portal-core/portal_build.py      building blocks shared by the portal build scripts
 portal-core/*.woff2              the two site fonts (SIL Open Font License, see FONT-LICENSES.md)
 update_hub_html.py               builds index.html, hub-topics.js, sw.js and favicon.svg

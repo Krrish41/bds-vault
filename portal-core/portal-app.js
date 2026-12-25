@@ -85,7 +85,7 @@ const loading = '<div class="wait" role="status"><i></i><i></i><i></i><span clas
 /* Calls draw() when the topics are here, unless the reader has moved on. */
 function when(indexes, box, draw) {
   const at = here;
-  if (indexes.every(i => topics[i].ready)) return draw();
+  if (E.has(indexes)) return draw();
   box.innerHTML = loading;
   E.need(indexes).then(() => { if (at === here) draw(); }).catch(() => {
     if (at !== here) return;
@@ -1352,14 +1352,18 @@ function voiceButtons() {
 
 const KEEP = 'bds.' + PORTAL.key;
 const canKeep = 'serviceWorker' in navigator && window.isSecureContext && window.location.protocol !== 'file:' && 'caches' in window;
-const pageFiles = () => [...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href).filter(u => u.includes('portal-core/'));
-const allFiles = () => [...new Set([window.location.pathname, ...pageFiles(), ...['jakarta', 'jakarta-ext', 'newsreader-600'].map(f => `portal-core/${f}.woff2`), ...PORTAL.store.files, ...(PORTAL.spotters.file ? [PORTAL.spotters.file] : []), ...PORTAL.store.pictures].map(u => new URL(u, document.baseURI).href))];
+const addresses = list => [...new Set(list.map(u => new URL(u, document.baseURI).href))];
+/* What the page needs to show the topics opened so far, and everything the subject has. */
+const ownFiles = () => addresses(['./', ...[...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href), PORTAL.store.drawing, 'portal-core/jakarta.woff2', 'portal-core/newsreader-600.woff2']);
+const allFiles = () => addresses([...ownFiles(), 'portal-core/jakarta-ext.woff2', ...PORTAL.store.files, ...(PORTAL.spotters.file ? [PORTAL.spotters.file] : []), ...PORTAL.store.pictures]);
 
-/* Old copies of files that have a newer version are thrown away. */
-function sweepCache() {
+/* After every start. The first visit loads the page before sw.js is in charge, and an update brings new files: what the page needs is kept
+   at once, so that opened topics can be read again without a connection. Old copies of files that have a newer version are thrown away. */
+function keepPage() {
   caches.open(KEEP).then(async c => {
-    const now = new Set(allFiles()), names = new Set([...now].map(u => u.split('?')[0]));
-    (await c.keys()).forEach(r => { if (r.url.includes('?v=') && names.has(r.url.split('?')[0]) && !now.has(r.url)) c.delete(r); });
+    const have = (await c.keys()).map(r => r.url), now = new Set(allFiles()), names = new Set([...now].map(u => u.split('?')[0]));
+    have.filter(u => u.includes('?v=') && names.has(u.split('?')[0]) && !now.has(u)).forEach(u => c.delete(u));
+    await Promise.all(ownFiles().filter(u => !have.includes(u)).map(u => c.add(u)));
   }).catch(() => {});
 }
 
@@ -1417,4 +1421,4 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 window.addEventListener('beforeunload', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); });
 openAddress(true);
 
-if (canKeep) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(sweepCache).catch(() => {}));
+if (canKeep) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(keepPage).catch(() => {}));

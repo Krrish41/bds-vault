@@ -85,7 +85,6 @@ PAGE = """<!DOCTYPE html>
     })();
     </script>
     <script defer src="portal-core/core-engine.js?v=@@CORE_V@@"></script>
-    <script defer src="portal-core/diagrams.js?v=@@CORE_V@@"></script>
     <script defer src="portal-core/portal-app.js?v=@@CORE_V@@"></script>
     <link rel="stylesheet" href="portal-core/core-shell.css?v=@@CORE_V@@">
     <link rel="stylesheet" href="portal-core/portal-app.css?v=@@CORE_V@@">
@@ -568,6 +567,7 @@ class Portal:
         """index.html."""
         f, t = self.facts, self.t
         light, store = self.split_chapters(topics)
+        store["drawing"] = "portal-core/diagrams.js?v=" + self.core_version()  # comes with the first topic; the start page does without it
         extra = {}
         if spotters:
             body = "window.BDS_SPOTTERS = %s;\n" % _script_json([{k: v if k == "at" else inline(self.cites.mark(v)) for k, v in s.items() if v} for s in spotters])
