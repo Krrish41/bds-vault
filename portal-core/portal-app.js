@@ -48,10 +48,11 @@ const PAGES = {
   contents: slug => dashboard(slug),
   topic: (slug, params) => {
     const i = topics.findIndex((t, n) => t.slug === slug || t.id.toLowerCase() === slug || slug === `chap${n + 1}` || slug === String(n + 1));
+    if (i === PORTAL.sheet) askedOn('sheet', params);
     if (i < 0) notFound(slug); else topicPage(i, params.get('tab'));
   },
-  simulator: () => examPage(), spotters: () => spottersPage(), flashcards: () => cardsPage(), diagrams: () => diagramsPage(), 'my-notes': () => notesPage(),
-  cheatsheet: () => { history.replaceState(null, '', E.link(PORTAL.sheet)); topicPage(PORTAL.sheet); },
+  simulator: (_, params) => examPage(params), spotters: (_, params) => spottersPage(params), flashcards: (_, params) => cardsPage(params), diagrams: (_, params) => diagramsPage(params), 'my-notes': () => notesPage(),
+  cheatsheet: (_, params) => { const q = params.toString(); history.replaceState(null, '', E.link(PORTAL.sheet) + (q ? '?' + q : '')); askedOn('sheet', params); topicPage(PORTAL.sheet); },
   audio: () => { history.replaceState(null, '', '#/'); dashboard(); voiceWalk(); },
   notes: () => { dashboard(); window.location.href = PORTAL.pdfUrl; }
 };
@@ -59,6 +60,7 @@ const PAGES = {
 function openAddress(first) {
   const [path, query] = window.location.hash.replace(/^#\/?/, '').split('?');
   const [name, slug] = path.split('/');
+  if (history.state && history.state.inside) history.back();   // a set of cards that was open is over; its place in the history goes too
   here++;
   topicAt = -1;
   leavePage();
@@ -235,10 +237,10 @@ function readingButtons() {
 /* After a search: the tab that holds the words, and the words marked in it. */
 function tabWith(t, words) {
   const parts = { master: [t.lead, t.sections, t.tables], viva: [t.viva, t.quick], layman: [t.simple, t.points], types: [t.types], diagrams: [t.draw], quiz: [t.cards] };
-  const count = name => { const text = JSON.stringify(parts[name]).replace(/<[^>]+>/g, ' ').toLowerCase(); return words.filter(w => text.includes(w)).length; };
+  const count = name => { const text = E.fold(JSON.stringify(parts[name] || '').replace(/<[^>]+>/g, ' ')); return words.filter(w => text.includes(w)).length; };
   return Object.keys(parts).map(n => [count(n), n]).reduce((best, x) => x[0] > best[0] ? x : best)[1];
 }
-function showWords(words) {
+function showWords(words, stay) {
   if (!window.Highlight || !CSS.highlights) return;
   const found = [], rx = E.pattern(words), walk = document.createTreeWalker(el('tabPage'), NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) for (const m of walk.currentNode.data.matchAll(rx)) {
@@ -250,6 +252,7 @@ function showWords(words) {
   if (!found.length) return;
   CSS.highlights.set('found', new Highlight(...found));
   running.add(() => CSS.highlights.delete('found'));
+  if (stay) return;
   const fold = found[0].startContainer.parentElement.closest('details');
   if (fold) fold.open = true;
   const top = found[0].getBoundingClientRect().top;
@@ -271,11 +274,12 @@ TAB.master = (t, box) => {
   const parts = t.sections.concat(t.tables || []);
   box.innerHTML = `<article class="sheet answer">
     ${t.ask ? `<p class="lead"><b>Question:</b> ${t.ask}</p>` : ''}${t.lead ? `<p class="lead"><b>Key point:</b> ${t.lead}</p>` : ''}
-    ${parts.length > 3 ? `<details class="fold"><summary>Sections in this answer (${parts.length})</summary><ol class="jump">${parts.map((s, n) => `<li><button type="button" data-part="${n}">${s.title}</button></li>`).join('')}</ol></details>` : ''}
+    ${parts.length > 3 && topicAt !== PORTAL.sheet ? `<details class="fold"><summary>Sections in this answer (${parts.length})</summary><ol class="jump">${parts.map((s, n) => `<li><button type="button" data-part="${n}">${s.title}</button></li>`).join('')}</ol></details>` : ''}
     ${answerHtml(t)}
     ${t.questions && askedCount(t.questions) ? `<details class="fold"><summary>Likely exam questions (${askedCount(t.questions)})</summary><div class="prose">${questionsHtml(t.questions)}</div></details>` : ''}
   </article>`;
   box.querySelectorAll('[data-part]').forEach(b => { b.onclick = () => { const to = el('part' + b.dataset.part); to.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); to.querySelector('h2').tabIndex = -1; to.querySelector('h2').focus({ preventScroll: true }); }; });
+  if (topicAt === PORTAL.sheet) sheetSearch(box, t);
 };
 
 /* ============================== 5. Tabs: simple, types ============================== */
@@ -322,7 +326,6 @@ function drawingHtml(t, n) {
   const mark = `d${++drawn}-`;
   return p.svg.replace(/\bid="([^"]+)"/g, `id="${mark}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${mark}$1)`).replace(/href="#([^"]+)"/g, `href="#${mark}$1"`);
 }
-const isLight = () => document.documentElement.dataset.theme === 'light';
 
 /* One drawing with its buttons. */
 function figure(t, n, title) {
@@ -333,7 +336,7 @@ function figure(t, n, title) {
   const hidden = () => hide && hide.getAttribute('aria-pressed') === 'true';
   const draw = only => {
     paper.innerHTML = drawingHtml(t, n);
-    if (isLight() && canHide) BdsDiagram.light(paper.firstElementChild);
+    if (canHide) BdsDiagram.suit(paper.firstElementChild);
     if (hidden()) BdsDiagram.hide(paper.firstElementChild, left => { say.textContent = left ? `${many(left, 'label')} hidden. Say it, then tap it.` : 'All labels shown.'; }, only);
   };
   const setHidden = (on, only) => {
@@ -487,6 +490,8 @@ function showDeck(box, cards, again) {
     box.querySelector('.front').inert = turned;
     box.querySelector('[data-do=turn]').hidden = turned;
     box.querySelectorAll('[data-do=no], [data-do=yes]').forEach(b => { b.hidden = !turned; });
+    const c = list[at];
+    if (turned && c.at && c.at.length && !box.querySelector('.deck-line a')) box.querySelector('.deck-line').insertAdjacentHTML('beforeend', `<a href="${E.link(c.at[0])}">${esc(topics[c.at[0]].title)}</a>`);
     if (turned) box.querySelector('[data-do=yes]').focus({ preventScroll: true });
   };
   const next = ok => {
@@ -712,140 +717,439 @@ function drawContents(slug) {
 /* ============================== 12. Whole-subject pages ============================== */
 
 const head = (title, words) => `<header class="page-head"><h1>${title}</h1>${words ? `<p>${words}</p>` : ''}</header>`;
+/* What was searched for and chosen on each page. It also stands in the address, so that Refresh, Back and a sent link bring the same page. */
+const asked = {};
+const askedOn = (name, params) => { if (params) asked[name] = Object.fromEntries(params); return asked[name] || (asked[name] = {}); };
+
 /* The groups that have something for this page: a group that leads to nothing is not offered. */
-const groupChoice = (id, now, use, all) => `<div class="pick"><span>Topics from</span>${E.choice(id, 'Topics from', (all ? [{ options: [['', all]] }] : []).concat(E.parts().map(p => ({ name: p.name, options: p.cats.filter(c => c.items.some(use)).map(c => [c.slug, c.name]) })).filter(p => p.options.length)), now)}</div>`;
-const itemsOf = slug => slug ? E.parts().flatMap(p => p.cats).find(c => c.slug === slug).items : topics.map((_, i) => i);
+const allCats = () => E.parts().flatMap(p => p.cats);
+const groupsFor = use => [{ options: [['all', 'All topics']] }].concat(E.parts().map(p => {
+  const of = p.cats.filter(c => c.items.some(use)).map(c => [c.slug, c.name]);
+  return { name: p.name, options: p.name && of.length > 1 ? [['part:' + E.slug(p.name), 'All of ' + p.name], ...of] : of };
+}).filter(p => p.options.length));
+const itemsOf = from => {
+  const part = E.parts().find(p => p.name && 'part:' + E.slug(p.name) === from), cat = allCats().find(c => c.slug === from);
+  return part ? part.cats.flatMap(c => c.items) : cat ? cat.items : topics.map((_, i) => i);
+};
 const slugNow = () => E.slug(topics[E.nextTopic().index].category);
 
-const dueCards = () => { const now = today(); return Object.values(cardsSaved()).reduce((n, of) => n + Object.values(of).filter(c => c[1] <= now).length, 0); };
+/* On a slow or metered connection the whole subject is loaded only when the reader says so. */
+const thrifty = () => { const c = navigator.connection; return !!c && (c.saveData || /2g|3g/.test(c.effectiveType || '')); };
+const size = bytes => bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
 
-/* Flashcards for the whole subject: the ones due today, or a new set. */
-function cardsPage() {
+/* The search of a page: a field, the list of groups, the filter words, and one line that says what fits.
+   name    key in "asked"            hint    words in the field              noun    what is counted, "topic" if left out
+   use     which topics can be used  start   group at first, until something is typed or chosen
+   groups  other names for the list than the groups of topics; false for no list
+   only    [[key, word, test(hit)]]  words behind the field that narrow the results
+   inside  topic number -> [text]: what is searched besides the title, once it is here; "what" is its name
+   fit     (words, from) -> hits, when the hits are not topics; known: words that exist there
+   draw    (hits, words, chosen): shows them. chosen: something was typed or picked
+   A hit is {i: topic number, whole: the title holds the words, found: the text that does}. */
+function finder(box, o) {
+  const s = asked[o.name], at = here, only = o.only || [], noun = o.noun || 'topic', use = o.use || (() => true);
+  const fit = o.fit || topicsThatFit;
+  const from = () => s.from || (s.q || s.only || !o.start || !itemsOf(o.start).some(use) ? 'all' : o.start), chosen = () => !!(s.q || s.only || s.from);
+  if (!only.some(x => x[0] === s.only)) delete s.only;
+  /* data-none: words that fit nothing yet in the whole subject; a phone does not show them */
+  box.classList.add('finder');
+  box.innerHTML = `<div class="finder-top">${E.findField('findWords', o.hint, s.q)}${o.groups === false ? '' : '<div class="finder-from"></div>'}</div>
+    ${only.length ? `<div class="finder-only" role="group" aria-label="Which ones">${[['', 'All']].concat(only).map(([k, w]) => `<button type="button" class="word" data-only="${k}"${k && !fit([], 'all').some(only.find(x => x[0] === k)[2]) ? ' data-none' : ''}>${w} <small></small></button>`).join('')}</div>` : ''}
+    <p class="finder-line" role="status"></p>`;
+  const field = box.querySelector('input'), list = box.querySelector('.finder-from'), line = box.querySelector('.finder-line');
+  let hits = [], typing = 0, reading = 0, failed = false;
+
+  /* how many fit stands on the filter words; the line below them is only seen when it has more to say */
+  function topicsThatFit(words, group) {
+    const named = [], inGroup = [], inside = [];
+    itemsOf(group).filter(use).forEach(i => {
+      const t = topics[i], head = words.length ? E.headOf(t) : '';
+      if (!words.length || E.holds(t._title || (t._title = E.fold(t.title)), words)) return named.push({ i, whole: true });
+      if (E.holds(head, words)) return inGroup.push({ i, whole: true });
+      const found = o.inside && t.ready && o.inside(i).find(x => E.holds(head + ' ' + lowOf(x), words));
+      if (found) inside.push({ i, found });
+    });
+    return named.concat(inGroup, inside);
+  }
+  const mustRead = () => o.inside && s.q && s.q.trim().length > 2 && topics.some((t, i) => use(i) && !t.ready);
+
+  const keep = () => {
+    const [path] = window.location.hash.split('?'), query = new URLSearchParams(Object.entries(s).filter(([k, v]) => v && k !== 'tab')).toString();
+    history.replaceState(history.state, '', path + (query ? '?' + query : ''));
+  };
+  const show = () => {
+    const words = E.words(s.q || ''), all = fit(words, from()), test = (only.find(x => x[0] === s.only) || [])[2];
+    hits = test ? all.filter(test) : all;
+    if (list && list.dataset.now !== from()) {
+      list.dataset.now = from();
+      list.innerHTML = E.choice('findFrom', o.groups ? 'Section' : 'Topics from', o.groups || groupsFor(use), from());
+    }
+    box.querySelectorAll('[data-only]').forEach(b => {
+      const on = b.dataset.only === (s.only || ''), word = only.find(x => x[0] === b.dataset.only), n = word ? all.filter(word[2]).length : all.length;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.disabled = !n && !on && !!word;
+      b.querySelector('small').textContent = n.toLocaleString('en');
+    });
+    const wait = mustRead(), slow = wait && (thrifty() || failed);
+    line.classList.toggle('unseen', !!hits.length && !wait && !(o.says && chosen()));
+    if (hits.length) line.textContent = (chosen() ? `${many(hits.length, noun)} ${hits.length === 1 ? 'fits' : 'fit'}` : many(hits.length, noun)) + (wait && !slow ? `, reading the ${o.what}…` : '');
+    else if (wait && !slow) line.textContent = `Reading the ${o.what}…`;
+    else {
+      const other = !s.q ? '' : o.known ? E.nearest(s.q, o.known) : E.meant(s.q), wider = from() !== 'all' || s.only ? fit(words, 'all').length : 0;
+      line.innerHTML = `Nothing fits. ${other ? `Did you mean <span class="whole"><button type="button" class="link" data-do="meant">${esc(other)}</button>?</span>` : ''} ${wider ? `<button type="button" class="link" data-do="wider">Look everywhere (${wider})</button>` : ''}`;
+      on('meant', () => { s.q = field.value = other; changed(); field.focus(); });
+      on('wider', () => { s.from = 'all'; delete s.only; changed(); });
+    }
+    if (slow) {
+      line.insertAdjacentHTML('beforeend', ` ${failed ? 'The rest did not load.' : ''} <button type="button" class="link" data-do="read">${failed ? 'Try again' : `Also search inside the ${o.what} (${size(PORTAL.store.bytes)})`}</button>`);
+      on('read', () => read());
+    }
+    if (o.says && hits.length) line.textContent = o.says(hits, chosen());
+    o.draw(hits, words, chosen());
+    if (wait && !slow) { clearTimeout(reading); reading = setTimeout(read, 350); }
+  };
+  const on = (name, fn) => { const b = line.querySelector(`[data-do=${name}]`); if (b) b.onclick = fn; };
+  const read = () => {
+    failed = false;
+    line.textContent = `Reading the ${o.what}…`;
+    E.need(topics.map((_, i) => i)).catch(() => { failed = true; }).then(() => { if (at === here && box.isConnected) show(); });
+  };
+  const changed = () => { box.querySelector('.find-field button').hidden = !field.value; keep(); show(); };
+  field.oninput = () => { clearTimeout(typing); typing = setTimeout(() => { s.q = field.value.trim(); failed = false; changed(); }, 140); };
+  box.querySelector('.find-field button').onclick = () => { field.value = s.q = ''; changed(); field.focus(); };
+  box.addEventListener('change', e => { if (e.target.id === 'findFrom') { s.from = e.target.dataset.value; list.dataset.now = s.from; changed(); } });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-only]'); if (b) { s.only = b.dataset.only; if (!s.only) delete s.only; changed(); } });
+  /* The arrow keys go from the field into the results and back. Enter puts the keyboard of a phone away. */
+  const home = box.parentElement;
+  home.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target === field && e.key === 'Escape' && field.value) { e.stopPropagation(); return box.querySelector('.find-field button').click(); }
+    if (e.target === field && e.key === 'Enter') return field.blur();
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || e.target !== field && !e.target.matches('.hit')) return;
+    const all = [field, ...home.querySelectorAll('.hit')], to = all[all.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (to) { e.preventDefault(); to.focus(); }
+  });
+  show();
+  return { hits: () => hits, words: () => E.words(s.q || '') };
+}
+const FOLDED = new Map();
+const lowOf = text => { let low = FOLDED.get(text); if (low === undefined) FOLDED.set(text, low = E.fold(text)); return low; };
+
+/* The topics that fit, each a button. state(hit): a few words under the title. */
+function hitList(box, hits, words, state, open) {
+  const few = hits.length <= 14 ? hits : hits.slice(0, 12);
+  const row = (h, n) => `<button type="button" class="hit" data-n="${n}"><span>${E.markWords(topics[h.i].title, words)}</span><small>${[E.markWords(topics[h.i].category, words), state(h)].filter(Boolean).join(', ')}</small>${h.found ? `<small>${E.around(h.found, words)}</small>` : ''}</button>`;
+  box.innerHTML = few.map(row).join('') + (few.length < hits.length ? `<button type="button" class="btn quiet" data-do="all">Show all ${hits.length}</button>` : '');
+  box.onclick = e => {
+    const b = e.target.closest('.hit');
+    if (b) open(hits[+b.dataset.n]);
+    else if (e.target.closest('[data-do=all]')) { box.innerHTML = hits.map(row).join(''); box.children[few.length].focus({ preventScroll: true }); }
+  };
+}
+
+/* Something opened inside a page, such as a set of cards or an exam: the Back button returns to the page, with the search as it was. */
+function goInside(page) {
+  if (!(history.state && history.state.inside)) history.pushState({ inside: true }, '');
+  const back = () => { if (!(history.state && history.state.inside)) { leavePage(); here++; page(); } };
+  window.addEventListener('popstate', back);
+  running.add(() => window.removeEventListener('popstate', back));
+  window.scrollTo(0, 0);
+}
+const goBack = () => history.back();
+
+const dueCards = () => { const now = today(); return Object.values(cardsSaved()).reduce((n, of) => n + Object.values(of).filter(c => c[1] <= now).length, 0); };
+const HOW_MANY = [['10', '10 cards'], ['20', '20 cards'], ['40', '40 cards'], ['all', 'All of them']];
+const howMany = s => `<div class="how-many">${E.choice('howMany', 'How many cards', [{ options: HOW_MANY }], HOW_MANY.some(x => x[0] === s.n) ? s.n : '20')}</div>`;
+const cut = (cards, s) => { const n = el('howMany').dataset.value; if (n === '20') delete s.n; else s.n = n; return n === 'all' ? Infinity : +n; };
+
+/* Flashcards for the whole subject: the ones due today, or a set from what is searched for. */
+function cardsPage(params) {
+  const s = askedOn('flashcards', params), due = dueCards(), saved = cardsSaved(), seen = Object.values(saved).reduce((n, of) => n + Object.keys(of).length, 0);
   E.showPage(-1, 'Flashcards');
-  const due = dueCards(), saved = cardsSaved(), seen = Object.values(saved).reduce((n, of) => n + Object.keys(of).length, 0);
   page().innerHTML = `<div class="page">${head('Flashcards', seen ? `${many(seen, 'card')} seen so far, ${due} due today.` : 'Known cards come back after 1, 3, 7 and 21 days, so you repeat them just before you would forget.')}<div class="stack" id="deckBox">
     ${due ? '<section class="sheet"><h2>Due today</h2><p>Repeat these first.</p><p class="tools"><button type="button" class="btn primary" id="dueGo"></button></p></section>' : ''}
-    <section class="sheet"><h2>A new set</h2><p>Twenty cards from one group of topics.</p><div class="tools">${groupChoice('cardsFrom', slugNow(), () => true)}<button type="button" class="btn${due ? '' : ' primary'}" id="cardsGo">Start</button></div></section></div></div>`;
-  const box = el('deckBox');
-  el('cardsGo').onclick = () => {
-    const items = itemsOf(el('cardsFrom').dataset.value);
-    when(items, box, () => { const cards = sorted(shuffled(items.flatMap(deckOf))).slice(0, 20); if (cards.length) return showDeck(box, cards, cardsPage); cardsPage(); showToast('There are no flashcards in this group yet. Choose another one.'); });
+    <section class="sheet"><h2>A new set</h2><div></div><div class="tools"><button type="button" class="btn${due ? '' : ' primary'}" id="cardsGo">Start</button>${howMany(s)}</div><div class="hits"></div></section></div></div>`;
+  const box = el('deckBox'), sheet = box.lastElementChild, list = sheet.querySelector('.hits'), of = i => saved[topics[i].id] || {};
+  const keep = c => { const k = (saved[c.of] || {})[c.name]; return s.only === 'new' ? !k : s.only === 'missed' ? !!k && !k[0] : true; };
+  const missed = i => Object.values(of(i)).filter(c => !c[0]).length, text = c => c.text || (c.text = E.plain(`${c.q} ${c.a}`));
+  const cardsIn = (h, words) => deckOf(h.i).filter(c => keep(c) && (h.whole || E.holds(E.headOf(topics[h.i]) + ' ' + lowOf(text(c)), words)));
+
+  /* A set of twenty does not need the whole subject: topics are added until there is enough to choose from. */
+  const start = hits => {
+    const words = find.words(), most = cut(0, s), wait = hits.length > 40 ? shuffled(hits) : [...hits], cards = [];
+    goInside(cardsPage);
+    const more = () => {
+      if (wait.length && cards.length < most * 3) {
+        const part = wait.splice(0, most === Infinity || hits.length <= 40 ? wait.length : 10);
+        return when(part.map(h => h.i), box, () => { cards.push(...part.flatMap(h => cardsIn(h, words))); more(); });
+      }
+      if (cards.length) return showDeck(box, sorted(shuffled(cards)).slice(0, most), goBack);
+      goBack();
+      showToast('There are no such cards here. Choose something else.');
+    };
+    more();
   };
+  const find = finder(sheet.children[1], {
+    name: 'flashcards', hint: 'Find cards', what: 'cards', start: slugNow(), use: i => i !== PORTAL.sheet || !topics[i].ready || deckOf(i).length > 0,
+    only: [['new', 'New', h => !topics[h.i].ready || deckOf(h.i).some(c => !of(h.i)[c.name])], ['missed', 'Missed', h => missed(h.i) > 0], ['done', 'Topics done', h => E.isDone(h.i)]],
+    inside: i => deckOf(i).map(text),
+    draw: (hits, words, chosen) => {
+      el('cardsGo').disabled = !hits.length;
+      const state = h => { const n = topics[h.i].ready ? cardsIn(h, words).length : 0, m = missed(h.i); return [n && many(n, 'card'), m && `${m} missed`].filter(Boolean).join(', '); };
+      if (chosen) hitList(list, hits, words, state, h => start([h])); else list.innerHTML = '';
+    }
+  });
+  el('cardsGo').onclick = () => start(find.hits());
   if (due) {
     el('dueGo').textContent = `Start (${due})`;
     el('dueGo').onclick = () => {
-      const now = today(), late = topics.map((t, i) => i).filter(i => Object.values(saved[topics[i].id] || {}).some(c => c[1] <= now));
+      const now = today(), late = topics.map((t, i) => i).filter(i => Object.values(of(i)).some(c => c[1] <= now));
       const spots = Object.values(saved['~spotters'] || {}).some(c => c[1] <= now);
+      goInside(cardsPage);
       when(late, box, () => (spots ? loadSpotters() : Promise.resolve([])).then(more => {
         const cards = late.flatMap(deckOf).concat(more).filter(c => ((saved[c.of] || {})[c.name] || [0, now + 1])[1] <= now);
-        if (cards.length) showDeck(box, shuffled(cards), cardsPage); else { box.innerHTML = '<section class="sheet"><p>The cards that were due are no longer in the notes.</p></section>'; }
+        if (cards.length) showDeck(box, shuffled(cards), goBack); else { box.innerHTML = '<section class="sheet"><p>The cards that were due are no longer in the notes.</p></section>'; }
       }));
     };
   }
   land();
 }
 
-/* Clue cards for spotters */
+/* Clue cards for spotters. "at": the topics that quote the same page, found by the build. */
 let spotCards = null;
 function loadSpotters() {
   if (spotCards || !PORTAL.spotters.file) return Promise.resolve(spotCards || []);
   return new Promise((done, failed) => {
     const s = document.createElement('script');
     s.src = PORTAL.spotters.file;
-    s.onload = () => { spotCards = window.BDS_SPOTTERS.map(x => ({ q: x.clue, a: `<b>${x.answer}</b>${x.note ? `<span>${x.note}</span>` : ''}`, of: '~spotters', name: nameOf(x.clue), topic: -1 })); done(spotCards); };
+    s.onload = () => { spotCards = window.BDS_SPOTTERS.map(x => ({ q: x.clue, a: `<b>${x.answer}</b>${x.note ? `<span>${x.note}</span>` : ''}`, of: '~spotters', name: nameOf(x.clue), topic: -1, at: x.at || [], text: E.plain(`${x.clue} ${x.answer} ${x.note || ''}`) })); done(spotCards); };
     s.onerror = () => { s.remove(); failed(); };
     document.head.append(s);
   });
 }
 
-function spottersPage() {
+/* Two kinds: clues to read, and drawings with their labels hidden. */
+const wordsInDrawings = i => { const t = topics[i]; return t._drawn || (t._drawn = drawingsOf(t).map(p => E.plain(`${p.title || ''} ${((p.svg || '').match(/<text[\s\S]*?<\/text>/g) || []).join(' ')}`))); };
+const hasLabels = i => !topics[i].unlabelled;
+function spottersPage(params) {
+  const s = askedOn('spotters', params), count = PORTAL.spotters.count || 0, clues = count > 0 && s.kind !== 'drawings', drawings = topics.filter((_, i) => hasLabels(i)).length;
   E.showPage(-1, 'Spotters');
-  const count = PORTAL.spotters.count || 0;
+  const kind = (key, word, n) => `<button type="button" aria-pressed="${clues === (key === 'clues')}" data-kind="${key}">${word} <small>${n}</small></button>`;
   page().innerHTML = `<div class="page">${head('Spotters', 'Say what it is before you look.')}<div class="stack" id="deckBox">
-    ${count ? `<section class="sheet"><h2>From a clue</h2><p>${count} descriptions of what lies on the table. Twenty at a time.</p><p class="tools"><button type="button" class="btn primary" id="spotGo">Start</button></p></section>` : ''}
-    <section class="sheet"><h2>From a diagram</h2><p>A drawing with its labels hidden. Name each part, then tap it.</p><div class="tools">${groupChoice('spotFrom', slugNow(), i => !topics[i].unlabelled)}<button type="button" class="btn${count ? '' : ' primary'}" id="drawGo">Start</button></div></section></div></div>`;
-  const box = el('deckBox'), at = here;
-  if (count) el('spotGo').onclick = () => { box.innerHTML = loading; loadSpotters().then(cards => { if (at === here) showDeck(box, sorted(shuffled(cards)).slice(0, 20), spottersPage); }).catch(() => { spottersPage(); showToast('The cards did not load. Check the connection.'); }); };
-  el('drawGo').onclick = () => {
-    const items = itemsOf(el('spotFrom').dataset.value);
-    when(items, box, () => {
-      const all = shuffled(items.flatMap(i => { const t = topics[i]; return drawingsOf(t).map((p, n) => p.svg && !p.map ? [i, n] : null).filter(Boolean); }));
-      let n = 0;
-      const show = () => {
-        if (!all.length) { box.innerHTML = '<section class="sheet"><p>These topics have no drawing with labels. Choose another group.</p><p class="tools"><button type="button" class="btn" onclick="spottersPage()">Back</button></p></section>'; return; }
-        const [i, k] = all[n % all.length], fig = figure(topics[i], k, '');
-        box.innerHTML = `<p class="deck-line"><span>${n % all.length + 1} of ${all.length}</span><a href="${E.link(i, 'diagrams')}">${esc(topics[i].title)}</a></p>`;
-        box.append(fig);
-        box.insertAdjacentHTML('beforeend', '<p class="tools"><button type="button" class="btn primary" data-do="next">Next drawing</button><button type="button" class="btn quiet" onclick="spottersPage()">Choose another group</button></p>');
-        fig.draw();
-        fig.hideLabels();
-        box.querySelector('[data-do=next]').onclick = () => { n++; show(); window.scrollTo(0, 0); };
-      };
-      show();
-    });
-  };
+    ${count && drawings ? `<div class="kinds" role="group" aria-label="Kind of spotter">${kind('clues', 'Clues', count)}${kind('drawings', 'Drawings', drawings)}</div>` : ''}
+    <section class="sheet"><h2>${clues ? 'From a clue' : 'From a drawing'}</h2><p>${clues ? 'A description of what lies on the table.' : 'The labels are hidden. Name each part, then tap it.'}</p><div></div><div class="tools"><button type="button" class="btn primary" id="${clues ? 'spotGo' : 'drawGo'}">Start</button>${clues ? howMany(s) : ''}</div><div class="hits"></div></section></div></div>`;
+  const box = el('deckBox'), sheet = box.lastElementChild, bar = sheet.children[2];
+  box.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; asked.spotters = { ...(s.q && { q: s.q }), ...(b.dataset.kind === 'drawings' && { kind: 'drawings' }) }; history.replaceState(history.state, '', '#/spotters?' + new URLSearchParams(asked.spotters)); here++; leavePage(); spottersPage(); document.querySelector(`[data-kind=${b.dataset.kind}]`).focus(); }; });
+  if (clues) clueSearch(box, bar, s); else drawingSearch(box, bar, s, sheet.querySelector('.hits'));
   land();
 }
 
-/* An exam question from anywhere in the subject, and how the attempts so far went. */
-function examPage() {
+/* Clues: only their number is shown. A list would give the answers away. */
+function clueSearch(box, bar, s) {
+  const at = here, saved = cardsSaved()['~spotters'] || {};
+  el('spotGo').disabled = true;
+  bar.innerHTML = '<p class="finder-line" role="status">Reading the clues…</p>';
+  loadSpotters().then(cards => {
+    if (at !== here) return;
+    const placed = new Set(cards.flatMap(c => c.at));
+    const find = finder(bar, {
+      name: 'spotters', hint: 'Find a spotter', noun: 'clue', use: i => placed.has(i), groups: placed.size ? undefined : false, known: E.wordsIn(cards.map(c => c.text)),
+      only: [['new', 'New', c => !saved[c.name]], ['missed', 'Missed', c => saved[c.name] && !saved[c.name][0]]].concat(placed.size ? [['done', 'Topics done', c => c.at.some(i => E.isDone(i))]] : []),
+      fit: (words, from) => { const of = from === 'all' ? null : new Set(itemsOf(from)); return cards.filter(c => (!of || c.at.some(i => of.has(i))) && E.holds(lowOf(c.text), words)); },
+      draw: hits => { el('spotGo').disabled = !hits.length; }
+    });
+    el('spotGo').onclick = () => { const set = sorted(shuffled(find.hits())).slice(0, cut(0, s)); goInside(spottersPage); showDeck(box, set, goBack); };
+  }).catch(() => {
+    if (at !== here) return;
+    bar.innerHTML = '<p class="finder-line">The clues did not load. Check the connection. <button type="button" class="link">Try again</button></p>';
+    bar.querySelector('button').onclick = () => clueSearch(box, bar, s);
+  });
+}
+
+/* Drawings: one after the other in any order, or those of one topic. Only the next topic is loaded, not all of them. */
+function drawingSearch(box, bar, s, list) {
+  const start = (hits, words) => {
+    const order = shuffled(hits);
+    let n = -1, left = [];
+    goInside(spottersPage);
+    const next = () => {
+      if (!left.length) {
+        const h = order[++n % order.length], i = h.i;
+        return when([i], box, () => {
+          const own = drawingsOf(topics[i]).map((p, k) => p.svg && !p.map ? k : -1).filter(k => k >= 0), fits = h.whole ? own : own.filter(k => E.holds(E.headOf(topics[i]) + ' ' + lowOf(wordsInDrawings(i)[k]), words));
+          left = (fits.length ? fits : own).map(k => [i, k]);
+          if (!left.length) { order.splice(n % order.length, 1); n--; if (order.length) return next(); box.innerHTML = '<section class="sheet"><p>There is no drawing with labels here.</p></section>'; return; }
+          next();
+        });
+      }
+      const [i, k] = left.shift(), fig = figure(topics[i], k, ''), last = order.length === 1 && !left.length;
+      box.innerHTML = `<p class="deck-line"><span>${order.length > 1 ? `Topic ${n % order.length + 1} of ${order.length}` : 'One topic'}</span><a href="${E.link(i, 'diagrams')}">${esc(topics[i].title)}</a></p>`;
+      box.append(fig);
+      box.insertAdjacentHTML('beforeend', `<p class="tools">${last ? '' : '<button type="button" class="btn primary" data-do="next">Next drawing</button>'}<button type="button" class="btn quiet" data-do="back">Choose others</button></p>`);
+      fig.draw();
+      fig.hideLabels();
+      if (!last) box.querySelector('[data-do=next]').onclick = () => { next(); window.scrollTo(0, 0); };
+      box.querySelector('[data-do=back]').onclick = goBack;
+      const after = order[(n + 1) % order.length].i;
+      if (!topics[after].ready) E.need([after]).catch(() => {});
+    };
+    next();
+  };
+  const find = finder(bar, {
+    name: 'spotters', hint: 'Find a drawing', what: 'drawings', start: slugNow(), use: hasLabels, inside: wordsInDrawings,
+    only: [['done', 'Topics done', h => E.isDone(h.i)], ['open', 'To do', h => !E.isDone(h.i)]],
+    draw: (hits, words, chosen) => { el('drawGo').disabled = !hits.length; if (chosen) hitList(list, hits, words, () => '', h => start([h], words)); else list.innerHTML = ''; }
+  });
+  el('drawGo').onclick = () => start(find.hits(), find.words());
+}
+
+/* An exam question from anywhere in the subject, or on a topic of the reader's choice, and how the attempts so far went. */
+function examPage(params) {
+  askedOn('simulator', params);
   E.showPage(-1, 'Exam');
-  const list = topics.flatMap((t, i) => (attempts()[t.id] || []).map(a => [i, a])).sort((a, b) => b[1].timestamp.localeCompare(a[1].timestamp));
+  const tried = attempts(), list = topics.flatMap((t, i) => (tried[t.id] || []).map(a => [i, a])).sort((a, b) => b[1].timestamp.localeCompare(a[1].timestamp));
   const work = store.json(mine('exam'), null), open = work && topics.findIndex(t => t.id === work.id);
   const mean = list.length ? Math.round(list.reduce((n, x) => n + x[1].total / (x[1].outOf || FULL), 0) / list.length * FULL * 2) / 2 : 0, weak = list.length > 1 && weakest(list.map(x => x[1]));
   page().innerHTML = `<div class="page">${head('Exam', 'One 15-mark question, 25 minutes, then you mark it with the same scheme an examiner uses.')}<div class="stack" id="examBox">
     ${open >= 0 && work ? `<section class="sheet"><h2>An answer is waiting</h2><p>${esc(topics[open].title)}</p><p class="tools"><a class="btn primary" href="${E.link(open, 'exam')}">Go on</a></p></section>` : ''}
-    <section class="sheet"><h2>Draw a question</h2><div class="tools">${groupChoice('examFrom', '', i => i !== PORTAL.sheet, 'All topics')}<button type="button" class="btn primary" id="examGo">Draw a question</button></div></section>
+    <section class="sheet" id="examFind"><h2>Draw a question</h2><div></div><p class="tools"><button type="button" class="btn primary" id="examGo"></button></p><div class="hits"></div></section>
     ${list.length ? `<section class="sheet"><h2>Your attempts</h2><p>${many(list.length, 'attempt')}, ${mean} of ${FULL} on average, ${gradeOf(mean, FULL).toLowerCase()}.${weak ? ` Weakest part so far: ${esc(weak.part.toLowerCase())}.` : ''}</p>${attemptsHtml(list.slice(0, 30))}</section>` : ''}</div></div>`;
-  const box = el('examBox');
-  el('examGo').onclick = () => {
-    const items = itemsOf(el('examFrom').dataset.value).filter(i => i !== PORTAL.sheet), i = items[Math.floor(Math.random() * items.length)];
-    when([i], box, () => { const q = questionsFor(topics[i]); showExam(box, i, q[Math.floor(Math.random() * q.length)], examPage); box.insertAdjacentHTML('afterbegin', `<p class="deck-line"><span>${esc(topics[i].category)}</span><button type="button" class="link" onclick="examPage()">Draw another</button></p>`); });
+  const box = el('examBox'), sheet = el('examFind'), last = i => (tried[topics[i].id] || [])[0], share = a => a.total / (a.outOf || FULL), any = of => of[Math.floor(Math.random() * of.length)];
+  const run = (h, hits) => {
+    goInside(examPage);
+    when([h.i], box, () => {
+      const all = questionsFor(topics[h.i]);
+      showExam(box, h.i, all.find(q => h.found && E.plain(q) === h.found) || any(all), goBack);
+      box.insertAdjacentHTML('afterbegin', `<p class="deck-line"><span>${esc(topics[h.i].category)}</span>${hits.length > 1 ? '<button type="button" class="link">Draw another</button>' : ''}</p>`);
+      const again = box.querySelector('.deck-line button');
+      if (again) again.onclick = () => run(any(hits.filter(x => x.i !== h.i)), hits);
+    });
   };
+  const find = finder(sheet.children[1], {
+    name: 'simulator', hint: 'Find an exam topic', what: 'questions', use: i => i !== PORTAL.sheet, inside: i => topics[i]._asks || (topics[i]._asks = questionsFor(topics[i]).map(E.plain)),
+    only: [['new', 'Not tried', h => !last(h.i)], ['low', 'Low marks', h => last(h.i) && share(last(h.i)) < 0.6], ['done', 'Topics done', h => E.isDone(h.i)]],
+    draw: (hits, words, chosen) => {
+      el('examGo').disabled = !hits.length;
+      el('examGo').textContent = chosen && hits.length > 1 ? 'Draw one of these' : 'Draw a question';
+      const state = h => { const a = last(h.i); return a ? `last time ${a.total} of ${a.outOf || FULL}` : ''; };
+      if (chosen) hitList(sheet.querySelector('.hits'), hits, words, state, h => run(h, hits)); else sheet.querySelector('.hits').innerHTML = '';
+    }
+  });
+  el('examGo').onclick = () => run(any(find.hits()), find.hits());
   land();
 }
 
-/* All drawings, small, by group. A group is loaded when it is opened. */
-function diagramsPage() {
+/* All drawings, small. By group, or those that fit the search; 24 topics at a time, and only those are loaded. */
+function diagramsPage(params) {
+  askedOn('diagrams', params);
   E.showPage(-1, 'Diagrams');
-  const now = slugNow();
-  page().innerHTML = `<div class="page">${head('Diagrams', 'Tap a drawing to see it large.')}<div id="gallery">${E.parts().map(p => (p.name ? `<h2 class="part-name">${esc(p.name)}</h2>` : '') + `<div class="cats">${p.cats.map(c => `<details class="cat plain" data-slug="${c.slug}"><summary><span>${esc(c.name)}</span><small>${c.items.length}</small></summary><div></div></details>`).join('')}</div>`).join('')}</div></div>`;
+  page().innerHTML = `<div class="page">${head('Diagrams', 'Tap a drawing to see it large.')}<div></div><div id="gallery"></div></div>`;
+  const box = el('gallery');
   const seen = new IntersectionObserver(list => list.forEach(e => {
     if (!e.isIntersecting) return;
     seen.unobserve(e.target);
     const [i, n] = e.target.dataset.at.split('.').map(Number), paper = e.target.querySelector('.paper');
     paper.innerHTML = drawingHtml(topics[i], n);
     if (!drawingsOf(topics[i])[n].svg) return;
-    if (isLight()) BdsDiagram.light(paper.firstElementChild);
+    BdsDiagram.suit(paper.firstElementChild);
     paper.style.background = BdsDiagram.ground(paper.firstElementChild);
   }), { rootMargin: '400px 0px' });
   running.add(() => seen.disconnect());
-  el('gallery').addEventListener('toggle', e => {
-    const group = e.target, box = group.lastElementChild;
-    if (!group.matches('.cat') || !group.open || box.firstChild) return;
-    const items = itemsOf(group.dataset.slug);
-    when(items, box, () => {
-      box.innerHTML = `<div class="thumbs">${items.flatMap(i => drawingsOf(topics[i]).map((p, n) => `<button type="button" class="thumb" data-at="${i}.${n}"><span class="paper"></span><span>${esc(p.title)}</span></button>`)).join('')}</div>`;
-      box.querySelectorAll('.thumb').forEach(b => {
-        seen.observe(b);
-        const [i, n] = b.dataset.at.split('.').map(Number), t = topics[i];
-        b.onclick = () => BdsDiagram.open(drawingsOf(t)[n].title, () => { const d = document.createElement('div'); d.innerHTML = drawingHtml(t, n); return d.firstElementChild; }, !drawingsOf(t)[n].src, E.link(i));
+
+  const grid = (into, hits, words) => {
+    into.innerHTML = '<div class="thumbs"></div><div class="tools"></div>';
+    const [thumbs, foot] = into.children;
+    let next = 0;
+    const more = then => {
+      const part = hits.slice(next, next + 24);
+      next += part.length;
+      when(part.map(h => h.i), foot, () => {
+        const from = thumbs.children.length;
+        thumbs.insertAdjacentHTML('beforeend', part.flatMap(h => drawingsOf(topics[h.i]).map((p, n) => h.whole || E.holds(E.headOf(topics[h.i]) + ' ' + lowOf(wordsInDrawings(h.i)[n]), words) ? `<button type="button" class="thumb" data-at="${h.i}.${n}"><span class="paper"></span><span>${E.markWords(p.title, words)}</span></button>` : '')).join(''));
+        [...thumbs.children].slice(from).forEach(b => { seen.observe(b); b.onclick = () => large(b); });
+        foot.innerHTML = next < hits.length ? `<button type="button" class="btn">Show more, ${hits.length - next} left</button>` : '';
+        if (foot.firstChild) foot.firstChild.onclick = () => { more(() => { const b = thumbs.children[from + 24] || thumbs.lastElementChild; if (b) b.focus({ preventScroll: true }); }); };
+        if (then) then();
       });
-    });
+    };
+    /* The large view leafs through the same drawings. */
+    const spec = b => { const [i, n] = b.dataset.at.split('.').map(Number), t = topics[i], p = drawingsOf(t)[n]; return { title: p.title, make: () => { const d = document.createElement('div'); d.innerHTML = drawingHtml(t, n); return d.firstElementChild; }, canHide: !p.src, link: E.link(i) }; };
+    const large = b => {
+      let at = [...thumbs.children].indexOf(b);
+      const first = spec(b), can = step => at + step >= 0 && (at + step < thumbs.children.length || next < hits.length);
+      BdsDiagram.open(first.title, first.make, first.canHide, first.link, null, {
+        can,
+        go: (step, show) => { if (!can(step)) return; const to = () => { if (!thumbs.children[at + step]) return; at += step; show(spec(thumbs.children[at])); }; if (thumbs.children[at + step]) to(); else more(to); },
+        closed: () => { const now = thumbs.children[at]; if (now && now !== b) { now.scrollIntoView({ block: 'center' }); now.focus({ preventScroll: true }); } }
+      });
+    };
+    more();
+  };
+  const byGroup = () => {
+    box.innerHTML = E.parts().map(p => (p.name ? `<h2 class="part-name">${esc(p.name)}</h2>` : '') + `<div class="cats">${p.cats.map(c => `<details class="cat plain" data-slug="${c.slug}"><summary><span>${esc(c.name)}</span><small>${c.items.length}</small></summary><div></div></details>`).join('')}</div>`).join('');
+    const now = box.querySelector(`[data-slug="${slugNow()}"]`);
+    if (now) now.open = true;
+  };
+  box.addEventListener('toggle', e => {
+    const group = e.target, inner = group.lastElementChild;
+    if (group.matches('.cat') && group.open && !inner.firstChild) grid(inner, itemsOf(group.dataset.slug).map(i => ({ i, whole: true })), []);
   }, true);
-  const first = document.querySelector(`#gallery [data-slug="${now}"]`);
-  if (first) first.open = true;
+  finder(box.previousElementSibling, {
+    name: 'diagrams', hint: 'Find a diagram', what: 'drawings', inside: wordsInDrawings,
+    only: [['done', 'Topics done', h => E.isDone(h.i)], ['open', 'To do', h => !E.isDone(h.i)]],
+    draw: (hits, words, chosen) => { if (chosen) grid(box, hits, words); else byGroup(); }
+  });
   land();
+}
+
+/* The cheat sheet: only the rows and lines that hold the words, or one section. */
+function sheetSearch(box, t) {
+  const article = box.querySelector('.answer'), parts = [...article.querySelectorAll('section[id^=part]')], bar = document.createElement('div');
+  if (!parts.length) return;
+  const units = parts.flatMap((section, n) => {
+    const title = E.fold(section.querySelector('h2').textContent);
+    let under = '';
+    return [...section.querySelectorAll('h3, h4, tbody tr, li, p, pre')].filter(x => !x.parentElement.closest('td, th') && !(x.matches('p') && x.closest('li'))).map(x => {
+      if (x.matches('h3, h4')) { under = E.fold(x.textContent); return null; }
+      return { el: x, n, low: E.fold(x.textContent), over: `${title} ${under}` };
+    }).filter(Boolean);
+  });
+  article.before(bar);
+  finder(bar, {
+    name: 'sheet', hint: 'Find in the cheat sheet', noun: 'line', known: E.wordsIn(units.map(u => u.el.textContent)),
+    groups: [{ options: [['all', 'Whole sheet']].concat(parts.map((p, n) => [String(n + 1), p.querySelector('h2').textContent])) }],
+    fit: (words, from) => units.filter(u => (from === 'all' || String(u.n + 1) === from) && (E.holds(u.low, words) || E.holds(u.over, words))),
+    says: (hits, chosen) => !chosen ? many(parts.length, 'section') : `${many(hits.length, 'line')} ${hits.length === 1 ? 'fits' : 'fit'}, in ${many(new Set(hits.map(u => u.n)).size, 'section')}`,
+    draw: (hits, words, chosen) => {
+      const on = new Set(hits);
+      units.forEach(u => { u.el.hidden = !on.has(u); });
+      article.querySelectorAll('section[id^=part] .table, section[id^=part] ul, section[id^=part] ol').forEach(x => { x.hidden = !!x.querySelector('tbody tr, li') && !x.querySelector('tbody tr:not([hidden]), li:not([hidden])'); });
+      parts.forEach((p, n) => {
+        p.hidden = !hits.some(u => u.n === n);
+        p.classList.toggle('first', chosen && !p.hidden && !parts.slice(0, n).some(x => !x.hidden));
+        let heading = null;
+        const inner = [...p.querySelectorAll('h3, h4, tbody tr, li, p, pre')];
+        inner.filter(x => x.matches('h3, h4')).forEach(h => { h.hidden = chosen; });
+        inner.forEach(x => { if (x.matches('h3, h4')) heading = x; else if (heading && !x.hidden) heading.hidden = false; });
+      });
+      article.querySelectorAll(':scope > .lead, :scope > .fold').forEach(x => { x.hidden = chosen; });
+      if (window.CSS && CSS.highlights) CSS.highlights.delete('found');
+      if (words.length) showWords(words, true);
+    }
+  });
 }
 
 function notesPage() {
   E.showPage(-1, 'Your notes');
   const list = topics.map((t, i) => i).filter(i => E.hasNote(i)), text = i => store.get(NOTE + topics[i].id);
   page().innerHTML = `<div class="page">${head('Your notes', list.length ? `${many(list.length, 'topic')} with notes. They are kept only in this browser on this device.` : 'Nothing yet. Open a topic and choose Notes to write your first one.')}
-    ${list.length ? `<div class="tools"><label class="pick grow"><span class="hide">Search your notes</span><input type="search" id="noteSearch" placeholder="Search your notes"></label><button type="button" class="btn" id="noteFile">Save all as a file</button></div>` : '<p><a class="btn primary" href="#/">All topics</a></p>'}
-    <div class="stack" id="noteList">${list.map(i => `<section class="sheet" data-i="${i}"><h2><a href="${E.link(i, 'notes')}">${esc(topics[i].title)}</a></h2><p class="note-text">${esc(text(i))}</p></section>`).join('')}</div></div>`;
+    ${list.length ? `<div class="tools">${E.findField('noteSearch', 'Search your notes')}<button type="button" class="btn" id="noteFile">Save all as a file</button></div>` : '<p><a class="btn primary" href="#/">All topics</a></p>'}
+    <p id="noNotes" role="status" hidden>No note has these words.</p><div class="stack" id="noteList">${list.map(i => `<section class="sheet" data-i="${i}"><h2><a href="${E.link(i, 'notes')}">${esc(topics[i].title)}</a></h2><p class="note-text">${esc(text(i))}</p></section>`).join('')}</div></div>`;
   if (list.length) {
-    el('noteSearch').oninput = e => { const words = E.words(e.target.value); document.querySelectorAll('#noteList > section').forEach(s => { const all = s.textContent.toLowerCase(); s.hidden = !words.every(w => all.includes(w)); }); };
+    const field = el('noteSearch'), clear = field.nextElementSibling;
+    field.oninput = () => { const words = E.words(field.value); clear.hidden = !field.value; let n = 0; document.querySelectorAll('#noteList > section').forEach(s => { s.hidden = !E.holds(E.fold(s.textContent), words); n += !s.hidden; }); el('noNotes').hidden = n > 0; };
+    clear.onclick = () => { field.value = ''; field.oninput(); field.focus(); };
     el('noteFile').onclick = () => E.saveFile(`${PORTAL.key}-notes.txt`, `${PORTAL.name}: your notes\n\n` + list.map(i => `${i + 1}. ${topics[i].title}\n\n${text(i).trim()}\n`).join('\n\n'));
   }
   land();
@@ -1095,7 +1399,7 @@ function onDone(i, done) {
 
 function onThemeChange() {
   document.querySelectorAll('.drawing').forEach(f => f.draw());
-  document.querySelectorAll('.thumb .paper svg').forEach(s => { const b = s.closest('.thumb'), [i, n] = b.dataset.at.split('.').map(Number); s.parentElement.innerHTML = drawingHtml(topics[i], n); if (isLight()) BdsDiagram.light(b.querySelector('svg')); });
+  document.querySelectorAll('.thumb .paper svg').forEach(s => { const b = s.closest('.thumb'), [i, n] = b.dataset.at.split('.').map(Number); const paper = s.parentElement; paper.innerHTML = drawingHtml(topics[i], n); BdsDiagram.suit(paper.firstElementChild); paper.style.background = BdsDiagram.ground(paper.firstElementChild); });
 }
 
 E.init({ portalKey: PORTAL.key, storeKey: PORTAL.storeKey, name: PORTAL.name, logo: PORTAL.logo, hubUrl: PORTAL.hubUrl, pdfUrl: PORTAL.pdfUrl, sources: PORTAL.sources,

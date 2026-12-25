@@ -15,8 +15,6 @@
 #tabPage { outline: none; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .small { font-size: 0.85rem; line-height: 1.5; color: var(--text-muted); }
-.link { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
-.link:hover { color: var(--accent-primary); text-decoration-color: currentColor; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 h1, .sheet > h2, .answer h2, .types > h2, .drawing > h2, .contents h2, .dash-books h2, .dash-offline h2, .deck-end h2 { font-family: var(--font-title); font-weight: 600; color: var(--text-primary); }
 h1 { font-size: 2.05rem; line-height: 1.18; letter-spacing: -0.005em; text-wrap: balance; }
@@ -87,7 +85,7 @@ h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.4; }
 
 .answer { gap: var(--gap); }
 .answer > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s); padding-top: var(--gap); border-top: 1px solid var(--border-color); scroll-margin-top: calc(var(--bar-h) + 58px); }
-.answer > section:first-child { padding-top: 0; border-top: 0; }
+.answer > section:first-child, .answer > section.first { padding-top: 0; border-top: 0; }
 .answer h2 { outline: none; }
 .lead { max-width: 72ch; font-size: calc(1.08rem * var(--read)); line-height: 1.6; color: var(--text-primary); }
 .lead b:first-child { font-weight: 700; }
@@ -207,6 +205,7 @@ html:has(.zoom[open]) { overflow: hidden; }
 
 .deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s); }
 .deck-line { display: flex; justify-content: space-between; gap: var(--s); font-size: 0.9rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.deck-line > span { flex: none; }
 .deck-line a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
 .card { width: 100%; perspective: 1400px; touch-action: pan-y; user-select: none; border-radius: 14px; }
 .card-in { display: grid; min-height: 280px; transform-style: preserve-3d; transition: transform 0.32s ease; }
@@ -256,11 +255,27 @@ html:has(.zoom[open]) { overflow: hidden; }
 .notes textarea::placeholder { color: var(--text-muted); opacity: 1; }
 .notes-line { display: flex; justify-content: space-between; min-height: 1.4em; font-size: 0.86rem; color: var(--text-muted); max-width: none !important; }
 .note-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-secondary); }
-.pick { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.9rem; color: var(--text-secondary); }
-.pick.grow { flex: 1; }
-.pick .choice { width: 300px; }
-.pick input { min-width: 0; width: 100%; max-width: 420px; height: 44px; padding: 0 12px; color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 8px; }
-.pick > span:not(.hide) { flex: none; }
+/* The search of a page: field, list of groups, filter words, what fits (finder() in portal-app.js) */
+.finder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.finder-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 8px; }
+.finder-top > .find-field:only-child { grid-column: 1 / -1; }
+.finder-only { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -4px; }
+.finder-line { max-width: none; font-size: 0.94rem; color: var(--text-secondary); }
+.finder-line.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hits { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hits:empty { display: none; }
+.hit { display: grid; gap: 2px; padding: 11px 4px; margin: 0 -4px; text-align: left; border-top: 1px solid var(--border-color); content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.hit:hover { background: var(--tint); }
+.hit > span { font-weight: 600; line-height: 1.4; }
+.hit > small { font-size: 0.86rem; line-height: 1.45; color: var(--text-muted); overflow-wrap: anywhere; }
+.hits > .btn { justify-self: start; margin-top: 8px; }
+.how-many { width: 150px; }
+.kinds { display: inline-flex; justify-self: start; padding: 3px; gap: 3px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 10px; }
+.kinds button { min-height: 40px; padding: 0 16px; font-size: 0.94rem; font-weight: 600; color: var(--text-secondary); border-radius: 7px; }
+.kinds button:hover { color: var(--text-primary); }
+.kinds button[aria-pressed="true"] { background: var(--accent-light); color: var(--accent-primary); }
+.kinds small { margin-left: 2px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.answer section[hidden], .answer [hidden] { display: none; }
 .books { display: grid; gap: var(--s); list-style: none; }
 .books li { display: flex; gap: var(--s); font-size: 0.92rem; line-height: 1.5; }
 .books b { flex: none; min-width: 46px; font-weight: 700; color: var(--accent-primary); }
@@ -345,16 +360,19 @@ html:has(.zoom[open]) { overflow: hidden; }
   .attempts summary small { flex-basis: 100%; margin-left: 17px; text-align: left; }
   .deck-hint { display: none; }
   .zoom footer .small { flex-basis: 100%; }
-  .pick { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 8px; }
-  .pick > span:not(.hide), .pick .choice { flex: 1 1 100%; }
+  .finder-only [data-none]:not([aria-pressed="true"]) { display: none; }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
+  .finder-top { grid-template-columns: minmax(0, 1fr); }
+  .kinds { display: flex; justify-self: stretch; }
+  .kinds button { flex: 1; min-height: 44px; }
+  #cardsGo, #spotGo, #drawGo, #examGo { flex: 1; }
   .contents-head .tools { width: 100%; margin-left: -4px; }
   .word { min-height: 44px; padding: 0 12px; }
 }
 @media (pointer: coarse) { .topic-cat { margin-top: -10px; padding: 10px 0; } .topic-line .link { padding: 8px 0; } .to-top { width: 44px; } }
 
 @media print {
-  .tabs, .topic-tools, .topic-end, .tools, .fold:not([open]), .qa-tools, .drawing figcaption, .deck-hint { display: none !important; }
+  .tabs, .topic-tools, .topic-end, .tools, .fold:not([open]), .finder, .qa-tools, .drawing figcaption, .deck-hint { display: none !important; }
   .page { max-width: none; }
   .sheet, .qa-list, .cats { padding: 0; border: 0; background: none; }
   .answer > section { break-inside: auto; }

@@ -60,7 +60,7 @@
   /* ------------------------------ search ------------------------------ */
 
   const field = el('search');
-  let topics = null, all = '';
+  let topics = null, all = '', known = null;
 
   function withTopics(then) {
     if (topics) return then();
@@ -68,7 +68,7 @@
     file.src = document.body.dataset.topics;
     file.onload = () => {
       topics = keys.flatMap(key => (window.HUB_TOPICS[key] || { t: [] }).t.map(([title, slug, cat]) => ({ key, title, slug, group: window.HUB_TOPICS[key].c[cat] })));
-      topics.forEach(t => { t.text = `${t.title} ${t.group} ${SUBJECTS[t.key].name}`.toLowerCase(); t.low = t.title.toLowerCase(); });
+      topics.forEach(t => { t.text = E.fold(`${t.title} ${t.group} ${SUBJECTS[t.key].name}`); t.low = E.fold(t.title); });
       then();
     };
     file.onerror = () => { el('foundCount').textContent = 'The topic list did not load. Check the connection and try again.'; };
@@ -82,9 +82,14 @@
     el('found').hidden = !on;
     if (!on) return;
     withTopics(() => {
-      const hits = topics.filter(t => words.every(w => t.text.includes(w))), title = t => words.every(w => t.low.includes(w));
+      const hits = topics.filter(t => E.holds(t.text, words)), title = t => E.holds(t.low, words);
       hits.sort((a, b) => title(b) - title(a));
       el('foundCount').textContent = hits.length ? `${hits.length === 1 ? '1 topic' : hits.length + ' topics'} found` : 'Nothing found. Try one word, or a shorter one.';
+      const other = hits.length ? '' : E.nearest(field.value, known || (known = E.wordsIn(topics.map(t => t.title + ' ' + t.group))));
+      if (other) {
+        el('foundCount').innerHTML = `Nothing found. Did you mean <span class="whole"><button type="button" class="link" id="meant">${esc(other)}</button>?</span>`;
+        el('meant').onclick = () => { field.value = other; search(); field.focus(); };
+      }
       el('foundList').innerHTML = keys.map(key => {
         const of = hits.filter(t => t.key === key), few = all === key || of.length < 8 ? of : of.slice(0, 6);
         if (!of.length) return '';

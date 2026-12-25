@@ -132,7 +132,7 @@ img, svg, table { max-width: 100%; }
 .table { margin: 0; }
 
 figure { margin: 4mm auto; max-width: 165mm; break-inside: avoid; text-align: center; }
-figure svg { width: 100% !important; height: auto; max-height: 205mm; border-radius: 0 !important; }
+figure svg { width: 100% !important; height: auto; max-height: 205mm; margin: 0 !important; border: 0 !important; border-radius: 0 !important; }
 figure .frame { border: .6pt solid #cfd6d3; border-radius: 2mm; overflow: hidden; line-height: 0; }
 figure img { max-width: 100%; max-height: 150mm; }
 figcaption { font-size: 8.4pt; color: #58635f; margin-top: 1.4mm; line-height: 1.4; }
@@ -199,11 +199,12 @@ def print_html(portal, topics):
             out.append('<h2 class="part">Quick viva points</h2><div class="quick">' + t["quick"] + "</div>")
         out.append("</article>")
 
-    # Diagrams are drawn for the dark page: the website's own light mode puts them on white paper.
+    # Paper is white: every drawing in its light version, with the website's own code.
     with open(os.path.join(CORE_DIR, "diagrams.js"), encoding="utf-8") as f:
         light = f.read()
     out.append("<script>" + light + """
-document.querySelectorAll('figure svg').forEach(s => BdsDiagram.light(s));
+document.documentElement.dataset.theme = 'light';
+document.querySelectorAll('figure svg').forEach(s => BdsDiagram.suit(s));
 document.querySelectorAll('table').forEach(t => {
   const room = t.closest('.table').clientWidth;
   for (let size = 8.4; t.offsetWidth > room + 1 && size >= 5.6; size -= .4) { t.style.fontSize = size + 'pt'; t.classList.add('tight'); }

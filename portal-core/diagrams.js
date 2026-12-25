@@ -1,12 +1,13 @@
 /**
  * Diagrams, on the page and in the PDF.
- *   1. BdsDiagram.light(svg)                       a drawing made for a dark page, on white paper
+ *   1. BdsDiagram.suit(svg)                        the version for the theme: light(svg) or dark(svg)
  *   2. BdsDiagram.hide(drawing, tell, only)        covers the labels; a tap uncovers one
- *   3. BdsDiagram.open(title, make, canHide, link, labels) the full screen view with zoom
+ *   3. BdsDiagram.open(title, make, canHide, link, labels, others) the full screen view with zoom
  * print_notes.py loads this file too, for part 1.
+ * data-keep="" on a shape in content/*.py: it keeps its colour in both versions (a drawn bone with words on it, a black stain).
  */
 
-/* ------------------------------ 1. Light version ------------------------------ */
+/* ------------------------------ 1. Light and dark version ------------------------------ */
 
 /* Light version of a diagram that was drawn on a dark panel. Used by the page in light mode and by the printed notes.
 
@@ -51,10 +52,52 @@ const BdsDiagram = {};
     const [h, s, l] = hsl(c);
     if (lum(under) > 0.18) {
       for (let x = Math.min(l, 0.6); x > 0.08; x -= 0.04) { const t = toRgb(h, s, x); if (contrast(t, under) >= need) return t; }
-      return INK;
+      return [INK, WHITE].find(x => contrast(x, under) >= 4.6) || (lum(under) > 0.18 ? [0, 0, 0] : WHITE);
     }
     for (let x = Math.max(l, 0.5); x < 1; x += 0.04) { const t = toRgb(h, s, x); if (contrast(t, under) >= need) return t; }
     return WHITE;
+  }
+
+  /* What lies where in a drawing: shapes cover each other in drawing order. */
+  function surface(svg, ground) {
+    const root = svg.getScreenCTM().inverse(), painted = [];
+    const area = el => {
+      const b = el.getBBox(), m = root.multiply(el.getScreenCTM());
+      const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    };
+    const inside = (s, x, y) => {
+      if (!s.el || !s.el.isPointInFill) return true;
+      const m = root.multiply(s.el.getScreenCTM()).inverse(), q = svg.createSVGPoint();
+      q.x = m.a * x + m.c * y + m.e; q.y = m.b * x + m.d * y + m.f;
+      try { return s.line ? s.el.isPointInStroke(q) : s.el.isPointInFill(q); } catch (e) { return !s.line; }
+    };
+    const behind = (x, y) => { let c = ground; painted.forEach(s => { if (x >= s.r[0] && x <= s.r[2] && y >= s.r[1] && y <= s.r[3] && inside(s, x, y)) c = mix(s.c, s.a, c); }); return c; };
+    /* points along a line, in the measure of the whole drawing */
+    const along = el => {
+      const m = root.multiply(el.getScreenCTM()), long = el.getTotalLength();
+      return [0.06, 0.2, 0.35, 0.5, 0.65, 0.8, 0.94].map(k => { const p = el.getPointAtLength(long * k); return [m.a * p.x + m.c * p.y + m.e, m.b * p.x + m.d * p.y + m.f]; });
+    };
+    /* what lies behind a word: seen at 21 points, the first in the middle */
+    const under = r => [0.5, 0.25, 0.75].flatMap(q => [0.5, 0.02, 0.18, 0.34, 0.66, 0.82, 0.98].map(k => behind(r[0] + (r[2] - r[0]) * k, r[1] + (r[3] - r[1]) * q)));
+    return { painted, area, behind, along, under };
+  }
+
+  /* A word in the colour `now` on everything in `under`. If a part of it stands on something else, it gets a tone that goes with all of it, or else a rim in
+     the colour of `main`, which it stands on most. */
+  function setWord(el, st, now, under, main, change) {
+    const hard = c => under.filter(u => contrast(c, u) < 4.5).length;
+    const own = rgb(st.stroke), rim = own && own.a > 0.5 && parseFloat(st.strokeWidth) > 1, seen = +st.opacity * +st.fillOpacity;
+    let tone = null;
+    if (!rim && hard(now) > 1) {
+      const [h, s, l] = hsl(now);
+      for (let x = 0.06; x < 1; x += 0.03) { const t = toRgb(h, s, x); if (!hard(t) && (!tone || Math.abs(x - l) < Math.abs(hsl(tone)[2] - l))) tone = t; }
+    }
+    change.push([el, 'fill', css(tone || now)]);
+    if (seen < 1 && contrast(mix(tone || now, seen, main), main) < 4.5) change.push([el, 'opacity', '1'], [el, 'fill-opacity', '1']);
+    if (rim) change.push([el, 'stroke', css(main)]);
+    else if (!tone && hard(now) > 1 && el.tagName === 'text') change.push([el, 'stroke', css(main)], [el, 'stroke-width', Math.max(2.6, parseFloat(st.fontSize) * 0.3) + 'px'], [el, 'paint-order', 'stroke'], [el, 'stroke-linejoin', 'round']);
   }
 
   function lightDiagram(svg) {
@@ -75,22 +118,7 @@ const BdsDiagram = {};
     svg.querySelectorAll('rect').forEach(r => { const f = rgb(getComputedStyle(r).fill), k = r.getAttribute('width') + 'x' + r.getAttribute('height'); if (f && f.a > 0.5 && +getComputedStyle(r).fillOpacity > 0.5 && hsl(f.c)[2] > 0.3) (sizes[k] = sizes[k] || new Set()).add(css(f.c)); });
     let hole = false;
 
-    const root = svg.getScreenCTM().inverse(), painted = [];
-    const area = el => {
-      const b = el.getBBox(), m = root.multiply(el.getScreenCTM());
-      const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
-      const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
-      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    };
-    const inside = (s, x, y) => {
-      if (!s.el || !s.el.isPointInFill) return true;
-      const m = root.multiply(s.el.getScreenCTM()).inverse(), q = svg.createSVGPoint();
-      q.x = m.a * x + m.c * y + m.e; q.y = m.b * x + m.d * y + m.f;
-      try { return s.el.isPointInFill(q); } catch (e) { return true; }
-    };
-    /* the colour behind a point: shapes cover each other in drawing order */
-    const behind = (x, y) => { let c = WHITE; painted.forEach(s => { if (x >= s.r[0] && x <= s.r[2] && y >= s.r[1] && y <= s.r[3] && inside(s, x, y)) c = mix(s.c, s.a, c); }); return c; };
-    const change = [];
+    const { painted, area, behind, under } = surface(svg, WHITE), change = [];
     svg.querySelectorAll('rect, circle, ellipse, path, polygon, polyline, line, text, tspan').forEach(el => {
       if (el.closest('defs, marker, clipPath, mask, pattern')) return;
       const st = getComputedStyle(el), fill = rgb(st.fill), stroke = rgb(st.stroke), name = el.tagName;
@@ -99,37 +127,37 @@ const BdsDiagram = {};
       try { r = area(el); } catch (e) { return; }
       const mx = (r[0] + r[2]) / 2, my = (r[1] + r[3]) / 2;
       if (name === 'text' || name === 'tspan') {
-        if (fill && (name === 'tspan' ? el.hasAttribute('fill') || el.style.fill : true)) {
-          const now = readable(fill.c, behind(mx, my), 5.5, true);
-          if (now !== fill.c) change.push([el, 'fill', css(now)]);
-          else if (name === 'text') change.push([el, 'fill', css(fill.c)]);
-        }
-        /* a rim in the colour of the paper, which keeps lines out of the words */
-        if (stroke && stroke.a > 0.5 && parseFloat(st.strokeWidth) > 1) change.push([el, 'stroke', css(behind(mx, my))]);
+        if (fill && (name === 'tspan' ? el.hasAttribute('fill') || el.style.fill : true)) { const all = under(r); setWord(el, st, readable(fill.c, all[0], 5.5, true), all, all[0], change); }
         return;
       }
       const [, sat, light] = fill ? hsl(fill.c) : [0, 0, 1];
       const w = r[2] - r[0], h = r[3] - r[1];
-      const panel = name === 'rect' && fa > 0.5 && light < 0.3 && sat > 0.12 && w > W * 0.1 && h > 16 && (sizes[el.getAttribute('width') + 'x' + el.getAttribute('height')] || { size: 0 }).size < 2;
+      const keep = el.hasAttribute('data-keep'), panel = !keep && name === 'rect' && fa > 0.5 && light < 0.3 && sat > 0.12 && w > W * 0.1 && h > 16 && (sizes[el.getAttribute('width') + 'x' + el.getAttribute('height')] || { size: 0 }).size < 2;
       if (panel) {
         const whole = w > W * 0.97 && h > H * 0.9;
         const paper = whole ? WHITE : toRgb(hsl(fill.c)[0], Math.min(sat, 0.45), 0.965);
         change.push([el, 'fill', css(paper)]);
         painted.push({ r, c: paper, a: 1 });
         papers.push(fill.c);
-      } else if (fa > 0.5 && light < 0.3 && name !== 'rect' && (isPaper(fill.c) || stroke && stroke.a > 0.3 && hsl(stroke.c)[2] > 0.45 && nearPaper(fill.c))) {
+      } else if (!keep && fa > 0.5 && light < 0.3 && name !== 'rect' && (isPaper(fill.c) || stroke && stroke.a > 0.3 && hsl(stroke.c)[2] > 0.45 && nearPaper(fill.c))) {
         hole = true;
         change.push([el, 'fill', '#fff']);
         painted.push({ r, el, c: WHITE, a: 1 });
       } else if (fa > 0.02 && name !== 'line' && name !== 'polyline') {
         painted.push({ r, el, c: fill.c, a: Math.min(1, fa) });
-        /* white shapes would vanish on white paper */
-        if (light > 0.86 && fa > 0.5 && !(stroke && stroke.a * +st.strokeOpacity > 0.3 && parseFloat(st.strokeWidth) > 0)) change.push([el, 'stroke', '#94a3b8'], [el, 'stroke-width', '1']);
+        /* white and pale shapes would vanish on white paper */
+        if (!(stroke && stroke.a * +st.strokeOpacity > 0.3 && parseFloat(st.strokeWidth) > 0)) {
+          const paper = behind(r[0] - 1.5, my), top = mix(fill.c, Math.min(1, fa), paper);
+          if (light > 0.86 && fa > 0.5) change.push([el, 'stroke', '#94a3b8'], [el, 'stroke-width', '1']);
+          else if (contrast(top, paper) < 1.4 && contrast(fill.c, base.c) * fa > 1.2) change.push([el, 'stroke', css(readable(fill.c, paper, 2.2))], [el, 'stroke-width', '1'], [el, 'stroke-opacity', '1']);
+        }
       }
       if (stroke && parseFloat(st.strokeWidth) > 0) {
         const around = behind(name === 'line' ? mx : r[0] - 1, name === 'line' ? my : my);
-        const now = readable(stroke.c, around, panel ? 1.5 : 2.6);
+        const now = readable(stroke.c, around, panel ? 1.8 : 2.6), sa = stroke.a * +st.strokeOpacity * op;
         if (now !== stroke.c) change.push([el, 'stroke', css(now)]);
+        /* a see-through line that could be seen on dark must be seen on white */
+        if (sa < 0.95 && contrast(mix(stroke.c, sa, base.c), base.c) > 1.7 && contrast(mix(now, sa, around), around) < 1.6) change.push([el, 'stroke-opacity', String(Math.min(1, sa + 0.4))]);
       }
     });
     if (films && hole) return false;
@@ -139,6 +167,138 @@ const BdsDiagram = {};
     return true;
   }
   BdsDiagram.light = lightDiagram;
+
+  /* Dark version of a drawing that was made on white paper: the same, the other way round. The paper and the boxes behind words turn dark, each in
+     its own tint. Things keep their colour (a tooth is white, gum is pink, bone is cream). Words and lines turn light where they stand on dark. */
+  const NIGHT = [15, 23, 42], PALE = [226, 232, 240], GREY = [160, 174, 194];
+  /* the tints used for boxes and paper; cream, skin, gum, enamel yellow and the warm grey of bone are things and are not among them */
+  const isTint = c => c[1] >= 235 || c[1] >= 226 && c[2] >= 226 && c[2] >= c[0];
+  /* a rectangle with only such a name in it is the thing itself, not a box with words */
+  const THING = /^(alveolar |basal |cortical |cancellous |compact |exposed |attached |free )*(bone|tooth|teeth|root|crown|enamel|dentine?|cementum|pulp|gingiva|gum|mucosa|muscle|skin|tongue|sinus|nerve|artery|vein|graft|implant|abutment|flap|last molar|(1st|2nd|3rd) (pm|molar|premolar)|pm ?\d|m\d)\b.{0,14}$/i;
+  const least = (c, under) => Math.min(...under.map(u => contrast(c, u)));
+
+  function darkDiagram(svg) {
+    if (!svg || svg.dataset.dark) return false;
+    const box = svg.viewBox.baseVal, W = box && box.width || 800, H = box && box.height || 400;
+    const first = svg.querySelector('rect'), own = rgb(getComputedStyle(svg).backgroundColor);
+    const base = own && own.a > 0.5 ? own : first && rgb(getComputedStyle(first).fill);
+    if (!base || hsl(base.c)[2] < 0.8) return false;
+    const { painted, area, behind, along, under: ground } = surface(svg, NIGHT), change = [];
+    const shapes = [...svg.querySelectorAll('rect, circle, ellipse, path, polygon, polyline, line, text, tspan')].filter(el => !el.closest('defs, marker, clipPath, mask, pattern'));
+    const words = shapes.filter(el => el.tagName === 'text' && el.textContent.trim()).map(el => ({ r: area(el), say: el.textContent.trim() }));
+    const wordsIn = r => words.filter(w => { const x = (w.r[0] + w.r[2]) / 2, y = (w.r[1] + w.r[3]) / 2; return x > r[0] && x < r[2] && y > r[1] && y < r[3]; }).map(w => w.say);
+    /* the dark tint of a box: a stronger one for a stronger tint, slate for white and grey */
+    const night = (c, more) => { const [h, s, l] = hsl(c); return s < 0.02 || l > 0.985 ? toRgb(0.603, 0.32, 0.172 + more) : toRgb(h, Math.min(s, 0.42), 0.175 + Math.max(0, 0.92 - l) * 0.8 + more); };
+    const onPaper = c => Math.abs(c[0] - base.c[0]) + Math.abs(c[1] - base.c[1]) + Math.abs(c[2] - base.c[2]) < 6;
+
+    /* a colour for words or a line that can be seen on everything it crosses; null if there is none */
+    const both = (c, under, need) => {
+      const [h, s] = hsl(c);
+      let best = null, by = need;
+      for (let l = 0.3; l < 0.8; l += 0.04) { const t = toRgb(h, s, l), k = least(t, under); if (k > by) { by = k; best = t; } }
+      return best;
+    };
+    const lineOn = (c, under) => {
+      /* a faint line on white paper stays a faint line */
+      if (contrast(c, base.c) < 1.9 && under.every(u => lum(u) < 0.06)) return [71, 85, 105];
+      if (least(c, under) >= 3) return c;
+      const dark = under.filter(u => lum(u) < 0.18);
+      return dark.length === under.length ? readable(c, under[0], 3.4) : dark.length ? both(c, under, 1.9) || GREY : c;
+    };
+
+    shapes.forEach(el => {
+      const st = getComputedStyle(el), fill = rgb(st.fill), stroke = rgb(st.stroke), name = el.tagName, op = +st.opacity;
+      const fa = fill && name !== 'line' ? fill.a * +st.fillOpacity * op : 0, sw = stroke && stroke.a * +st.strokeOpacity > 0.05 ? parseFloat(st.strokeWidth) : 0;
+      let r;
+      try { r = area(el); } catch (e) { return; }
+      if (name === 'text' || name === 'tspan') {
+        if (!fill || name === 'tspan' && !(el.hasAttribute('fill') || el.style.fill)) return;
+        const under = ground(r);
+        const dark = under.filter(u => lum(u) < 0.18), onDark = dark.length * 2 >= under.length, [, sat, light] = hsl(fill.c);
+        const main = onDark ? dark[dark.length >> 1] : under.find(u => lum(u) >= 0.18);
+        const now = onDark && sat < 0.5 && light < 0.62 ? (light > 0.38 ? GREY : PALE) : readable(fill.c, main, 5.5);
+        setWord(el, st, now, under, main, change);
+        return;
+      }
+      const w = r[2] - r[0], h = r[3] - r[1], mx = (r[0] + r[2]) / 2, my = (r[1] + r[3]) / 2;
+      const whole = name === 'rect' && fa > 0.5 && w > W * 0.96 && h > H * 0.9;
+      const said = name === 'rect' && fa > 0.02 && !whole ? wordsIn(r) : [], light = fa > 0.02 ? hsl(fill.c)[2] : 0;
+      /* data-keep in content/*.py: a drawn tooth or bone with several words on it */
+      const thing = el.hasAttribute('data-keep') || said.length === 1 && (THING.test(said[0]) || said[0].length === 1 && lum(fill.c) > 0.97) && !el.getAttribute('rx');
+      const edge = sw > 0 && fill && contrast(stroke.c, fill.c) > 1.9;
+      const panel = whole || !thing && fa > 0.5 && (name === 'rect' ? said.length && light > 0.76 || isTint(fill.c) && w > W * 0.3 && !edge : onPaper(fill.c) && !edge);
+      const veil = !panel && name === 'rect' && fa > 0.02 && fa <= 0.5 && light > 0.76 && (said.length || w > W * 0.2);
+      let inner = null;
+      if (panel) {
+        inner = whole || name !== 'rect' ? NIGHT : night(fill.c, 0);
+        change.push([el, 'fill', css(inner)]);
+        painted.push({ r, el: name === 'rect' ? null : el, c: inner, a: 1 });
+      } else if (veil) {
+        change.push([el, 'fill', css(inner = night(fill.c, 0.12))]);
+        painted.push({ r, c: inner, a: fa });
+      } else if (fa > 0.02 && name !== 'polyline') {
+        const under = behind(mx, my), small = w < 22 && h < 22;
+        inner = fill.c;
+        if (fa > 0.5 && contrast(fill.c, under) < 2.4 && lum(under) < 0.18) {
+          /* arrowheads and dots turn light with their lines; a larger dark thing keeps its colour and gets an outline */
+          if (small) change.push([el, 'fill', css(inner = readable(fill.c, under, 3.4))]);
+          else if (!sw) change.push([el, 'stroke', css(GREY)], [el, 'stroke-width', '1.2']);
+        }
+        painted.push({ r, el, c: inner, a: Math.min(1, fa) });
+      }
+      if (sw > 0) {
+        const shut = fa > 0.5 && name !== 'polyline', wide = c => { if (sw > 5 && !shut) painted.push({ r: [r[0] - sw, r[1] - sw, r[2] + sw, r[3] + sw], el, c, a: Math.min(1, stroke.a * +st.strokeOpacity * op), line: true }); };
+        /* the edge of something light is seen by its colour; everything else must be seen by its line */
+        if (shut && !panel && lum(inner) > 0.18) return;
+        let under;
+        if (panel) under = [inner];
+        else if (shut) under = [behind(r[0] - 2, my), inner];
+        else { try { under = along(el).map(p => behind(p[0], p[1])); } catch (e) { under = [behind(mx, my)]; } }
+        const now = panel && !whole && contrast(stroke.c, base.c) >= 1.9 ? readable(stroke.c, inner, 2.6) : lineOn(stroke.c, under);
+        if (now !== stroke.c) change.push([el, 'stroke', css(now)]);
+        wide(now);
+      }
+    });
+    svg.querySelectorAll('marker *').forEach(el => {
+      const st = getComputedStyle(el), fill = rgb(st.fill), stroke = rgb(st.stroke);
+      if (fill && fill.a) change.push([el, 'fill', css(readable(fill.c, NIGHT, 3.6))]);
+      if (stroke && stroke.a) change.push([el, 'stroke', css(readable(stroke.c, NIGHT, 3.6))]);
+    });
+    change.forEach(([el, prop, value]) => el.style.setProperty(prop, value));
+    svg.style.background = css(NIGHT);
+    svg.dataset.dark = '1';
+    return true;
+  }
+  BdsDiagram.dark = darkDiagram;
+
+  /* A drawing that is shown as it was made: only words that are hard to read are corrected. */
+  function asMade(svg) {
+    if (!svg || svg.dataset.light || svg.dataset.dark || svg.dataset.made) return;
+    svg.dataset.made = '1';
+    const first = svg.querySelector('rect'), own = rgb(getComputedStyle(svg).backgroundColor), base = own && own.a > 0.5 ? own : first && rgb(getComputedStyle(first).fill);
+    const { painted, area, under } = surface(svg, base ? base.c : NIGHT), change = [];
+    svg.querySelectorAll('rect, circle, ellipse, path, polygon, polyline, line, text, tspan').forEach(el => {
+      if (el.closest('defs, marker, clipPath, mask, pattern')) return;
+      const st = getComputedStyle(el), fill = rgb(st.fill), stroke = rgb(st.stroke), op = +st.opacity, name = el.tagName, fa = fill && name !== 'line' ? fill.a * +st.fillOpacity * op : 0;
+      let r;
+      try { r = area(el); } catch (e) { return; }
+      if (name === 'text' || name === 'tspan') {
+        if (!fill || name === 'tspan' && !(el.hasAttribute('fill') || el.style.fill)) return;
+        const all = under(r), seen = op * +st.fillOpacity, weak = u => contrast(mix(fill.c, seen, u), u) < 4.5;
+        if (stroke && stroke.a > 0.5 && parseFloat(st.strokeWidth) > 1 || all.filter(weak).length < 2) return;
+        /* the ground it stands on most */
+        const main = all.slice().sort((a, b) => lum(a) - lum(b))[10];
+        setWord(el, st, contrast(fill.c, main) < 4.5 ? readable(fill.c, main, 5) : fill.c, all, main, change);
+        return;
+      }
+      if (fa > 0.02) painted.push({ r, el, c: fill.c, a: Math.min(1, fa) });
+      const sw = stroke ? parseFloat(st.strokeWidth) : 0, sa = stroke ? stroke.a * +st.strokeOpacity * op : 0;
+      if (sw > 5 && sa > 0.05) painted.push({ r: [r[0] - sw, r[1] - sw, r[2] + sw, r[3] + sw], el, c: stroke.c, a: Math.min(1, sa), line: true });
+    });
+    change.forEach(([el, prop, value]) => el.style.setProperty(prop, value));
+  }
+  /* The version for the theme that is on. */
+  BdsDiagram.suit = svg => { const turned = document.documentElement.dataset.theme === 'light' ? lightDiagram(svg) : darkDiagram(svg); if (!turned) asMade(svg); return turned; };
 
   /* The colour a drawing stands on, for the tile around it. */
   BdsDiagram.ground = function (svg) {
@@ -217,7 +377,8 @@ const BdsDiagram = {};
 
   /* Zooming changes the width of the drawing, so lines and words stay sharp, and moving about is the browser's own scrolling. */
   /* labels: { left: the labels hidden on the page (see covered), or null; closed(left): the same when the view closes }. What is hidden stays hidden. */
-  BdsDiagram.open = function (title, make, canHide, link, labels) {
+  /* others: { can(step), go(step, show(drawing)), closed() }: the drawings before and after this one, for the buttons Previous and Next. */
+  BdsDiagram.open = function (title, make, canHide, link, labels, others) {
     const box = document.createElement('dialog'), touch = window.matchMedia('(pointer: coarse)').matches;
     box.className = 'zoom';
     box.id = 'zoomView';
@@ -225,13 +386,13 @@ const BdsDiagram = {};
     box.innerHTML = `<header><strong></strong><button type="button" class="btn" data-do="close">Close</button></header>
       <div class="zoom-view" tabindex="0" aria-label="The drawing. Arrow keys move it, plus and minus zoom."><div class="zoom-paper"></div></div>
       <footer><span class="zoom-size" role="group" aria-label="Zoom"><button type="button" class="btn" data-do="out" aria-label="Smaller">−</button><button type="button" class="btn" data-do="fit">Fit</button><button type="button" class="btn" data-do="in" aria-label="Larger">+</button></span>
-        ${canHide ? '<button type="button" class="btn" data-do="hide" aria-pressed="false">Hide labels</button>' : ''}${link ? '<button type="button" class="btn" data-do="topic">Open the topic</button>' : ''}
+        ${others ? '<span class="zoom-size" role="group" aria-label="Other drawings"><button type="button" class="btn" data-do="before">Previous</button><button type="button" class="btn" data-do="after">Next</button></span>' : ''}${canHide || others ? '<button type="button" class="btn" data-do="hide" aria-pressed="false">Hide labels</button>' : ''}${link ? '<button type="button" class="btn" data-do="topic">Open the topic</button>' : ''}
         <span class="small" role="status">${touch ? 'Drag to move. Pinch or double tap to zoom.' : 'Drag to move. Ctrl and the wheel zoom.'}</span></footer>`;
     box.querySelector('strong').textContent = title;
     document.body.append(box);
     box.showModal();
     const view = box.querySelector('.zoom-view'), paper = box.querySelector('.zoom-paper'), say = box.querySelector('[role=status]'), button = n => box.querySelector(`[data-do=${n}]`);
-    let natural = 800, ratio = 0.6, width = 0, fitted = 0;
+    let natural = 800, ratio = 0.6, width = 0, fitted = 0, gone = false;
 
     const draw = (hidden, only) => {
       paper.replaceChildren(make());
@@ -239,7 +400,7 @@ const BdsDiagram = {};
       if (d.tagName.toLowerCase() === 'svg') {
         const v = d.viewBox.baseVal;
         if (v && v.width) { natural = v.width; ratio = v.height / v.width; }
-        if (document.documentElement.dataset.theme === 'light') BdsDiagram.light(d);
+        BdsDiagram.suit(d);
       } else {
         const img = d.querySelector('img');
         img.loading = 'eager';
@@ -283,7 +444,30 @@ const BdsDiagram = {};
     button('out').onclick = () => zoom(width / 1.4);
     button('fit').onclick = fit;
     button('close').onclick = () => close();
-    if (canHide) button('hide').onclick = () => {
+    if (others) {
+      const ends = () => { button('before').setAttribute('aria-disabled', String(!others.can(-1))); button('after').setAttribute('aria-disabled', String(!others.can(1))); };
+      const turn = step => others.go(step, next => {
+        if (gone) return;
+        ({ title, make, canHide, link } = next);
+        box.setAttribute('aria-label', title);
+        box.querySelector('strong').textContent = title;
+        const on = canHide && button('hide').getAttribute('aria-pressed') === 'true';
+        button('hide').hidden = !canHide;
+        press(on);
+        say.textContent = '';
+        natural = 800;
+        ratio = 0.6;
+        draw(on);
+        begin();
+        ends();
+      });
+      button('hide').hidden = !canHide;
+      button('before').onclick = () => turn(-1);
+      button('after').onclick = () => turn(1);
+      box.addEventListener('keydown', e => { if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && isWhole()) { e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1); } });
+      ends();
+    }
+    if (canHide || others) button('hide').onclick = () => {
       const on = button('hide').getAttribute('aria-pressed') !== 'true';
       press(on);
       say.textContent = '';
@@ -348,8 +532,7 @@ const BdsDiagram = {};
 
     /* The Back button of a phone closes the view, not the page. */
     history.pushState({ ...history.state, zoom: true }, '');
-    let gone = false;
-    const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); window.removeEventListener('resize', turned); if (box.open) box.close(); box.remove(); return true; };
+    const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); window.removeEventListener('resize', turned); if (box.open) box.close(); box.remove(); if (others) others.closed(); return true; };
     const back = () => clear();
     window.addEventListener('popstate', back);
     const close = then => {

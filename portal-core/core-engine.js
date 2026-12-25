@@ -5,7 +5,8 @@
  *   1. Small helpers and storage     5. Topics: files, done marks, search
  *   2. Dialogs and short messages    6. Side panel and top bar
  *   3. Feedback                      7. Voice Walk player controls
- *   4. Focus timer                   8. Keyboard and start
+ *   4. Focus timer                   8. A list to choose from
+ *                                    9. Keyboard and start
  */
 (function (window) {
   'use strict';
@@ -36,6 +37,59 @@
   };
   const icon = (name, size, width) => line(ICON[name], size, width);
   const DOTS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
+
+  /* ------------------------------ words of a search ------------------------------ */
+
+  /* One form for every spelling, for the notes and for what is typed: anaesthesia and anesthesia, tumour and tumor, sterilise and sterilize,
+     fibre and fiber, x-ray and xray, with or without accents. Only used to compare, never shown. */
+  const fold = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2010-\u2012\u2019'-]/g, '').replace(/[ao]e/g, 'e').replace(/our/g, 'or')
+    .replace(/([iy])z/g, '$1s').replace(/\b(cent|fib|calib)(?:re|er)/g, '$1r').replace(/sulph/g, 'sulf').replace(/gray/g, 'grey').replace(/mould/g, 'mold');
+  /* Without its ending, so that impaction finds impacted, biopsies finds biopsy and cysts finds cyst. Short words keep theirs. */
+  const stem = word => { const m = /^(.{4,}t)(?:i|io|ions?)$/.exec(word) || /^(.{2,}ss|.{4,}is)e[sd]?$/.exec(word) || /^(.{5,})(?:ed|ing|ies|y)$/.exec(word) || /^(.{3,}[^siu])s$/.exec(word); return m && !/ie$/.test(m[1]) ? m[1] : word; };
+  /* The words typed, in that form. The last one may be half a word: "tumou" is on its way to tumour. */
+  const wordsOf = query => fold(query).replace(/ou$/, 'o').replace(/\b(cent|fib|calib)e$/, '$1').split(/[\s,;:()/]+/).filter(Boolean).map(stem);
+  const holds = (folded, words) => words.every(w => folded.includes(w));
+
+  /* The same words in the text as it is written there, whatever the spelling. */
+  const LETTER = { a: '[aàáâä]', c: '[cç]', e: '(?:[ao]?e|[éèêë])', i: '[iíï]', n: '[nñ]', o: '[oóôöø]', u: '[uúûü]' };
+  const letters = word => [...word].map((c, k, all) => c === 'o' && all[k + 1] === 'r' ? '[oö]u?' : c === 's' && /[iy]/.test(all[k - 1] || '') ? '[sz]' : LETTER[c] || c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join("['\u2019\u2010-\u2012-]?");
+  const spelled = word => { const m = /^(cent|fib|calib)r(.*)$/.exec(word), w = m ? `${letters(m[1])}(?:re|er|r)${letters(m[2])}` : letters(word); return word.length < 4 ? w : `${w}(?:(?:ions?|ed|ing|ies|es|y|s)(?![a-z]))?`; };
+
+  /* The nearest word that exists, for a slip of the finger. "known" is a set of words. Up to two letters may differ, one in short words. */
+  function far(a, b, most) {
+    if (Math.abs(a.length - b.length) > most) return most + 1;
+    let before = [], last = Array.from({ length: b.length + 1 }, (_, k) => k);
+    for (let i = 1; i <= a.length; i++) {
+      const now = [i];
+      for (let k = 1; k <= b.length; k++) {
+        now[k] = Math.min(last[k] + 1, now[k - 1] + 1, last[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1));
+        if (i > 1 && k > 1 && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1]) now[k] = Math.min(now[k], before[k - 2] + 1);
+      }
+      if (Math.min(...now) > most) return most + 1;
+      before = last;
+      last = now;
+    }
+    return last[b.length];
+  }
+  function nearest(query, known) {
+    let changed = false;
+    const list = [...known].map(w => [w, fold(w)]), out = query.toLowerCase().split(/\s+/).filter(Boolean).map(typed => {
+      const word = fold(typed), most = word.length < 4 ? 0 : word.length < 6 ? 1 : 2;
+      if (!most || list.some(([, f]) => f.includes(word))) return typed;
+      let best = null, by = most + 0.9;
+      list.forEach(([w, f]) => {
+        const whole = far(word, f, most), start = f.length > word.length ? far(word, f.slice(0, word.length), most) + 0.5 : 99, d = Math.min(whole, start) + (f[0] === word[0] ? 0 : 0.4);
+        if (d < by) { by = d; best = w; }
+      });
+      if (best) changed = true;
+      return best || typed;
+    });
+    return changed ? out.join(' ') : '';
+  }
+  const wordsIn = texts => new Set(texts.flatMap(t => t.toLowerCase().match(/[\p{L}]{4,}/gu) || []));
+
+  /* The field to type in, the same on every page. */
+  const findField = (id, hint, value) => `<div class="find-field">${icon('search', 18)}<input type="search"${id ? ` id="${id}"` : ''} placeholder="${esc(hint)}" aria-label="${esc(hint)}" value="${esc(value || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" aria-label="Clear the search"${value ? '' : ' hidden'}>${icon('close', 16)}</button></div>`;
 
   /* ============================== 2. Dialogs and short messages ============================== */
 
@@ -264,7 +318,7 @@ What it should be (with the book and page, if it is a correction):
 
   const CoreEngine = {
     config: null, topics: [], current: -1,
-    store, esc, icon, dialog, ask, copy, choice, saveFile, showToast,
+    store, esc, icon, dialog, ask, copy, choice, saveFile, showToast, fold, holds, nearest, wordsIn, findField,
 
     /* The page starts with titles only. A topic's text comes with the file it lives in, when it is first needed. */
     addTopics(part) {
@@ -351,8 +405,8 @@ What it should be (with the book and page, if it is a correction):
     },
     noteMark() { return `<span class="has-note" role="img" aria-label="Has your notes">${icon('note', 13)}</span>`; },
 
-    words(query) { return query.toLowerCase().split(/\s+/).filter(Boolean); },
-    pattern(words) { return new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'); },
+    words: wordsOf,
+    pattern(words) { return new RegExp('(' + words.map(spelled).join('|') + ')', 'gi'); },
     markWords(text, words) {
       if (!words || !words.length) return esc(text);
       return text.split(this.pattern(words)).map((part, k) => k % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
@@ -364,25 +418,30 @@ What it should be (with the book and page, if it is a correction):
         const parts = [];
         const walk = v => { if (typeof v === 'string') parts.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
         ['lead', 'ask', 'sections', 'tables', 'simple', 'points', 'types', 'draw', 'quick', 'viva', 'cards', 'questions'].forEach(k => walk(t[k]));
-        t._text = parts.join(' ').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+        t._text = this.plain(parts.join(' '));
+        t._low = fold(t._text);
       }
       return t._text || '';
     },
+    plain(html) { return html.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' '); },
+    headOf(t) { return t._head || (t._head = fold(t.title + ' ' + t.category + ' ' + (t.tags || []).join(' '))); },
+    /* The line of text around the words, with the words marked. */
+    around(text, words) {
+      const m = new RegExp(words.map(spelled).join('\\W+'), 'i').exec(text) || this.pattern(words).exec(text), at = m ? m.index : 0;
+      const from = at < 40 ? 0 : text.indexOf(' ', at - 40) + 1;
+      return (from ? '… ' : '') + this.markWords(from + 110 < text.length ? text.slice(from, from + 110).replace(/\s\S*$/, '') : text.slice(from), words) + (from + 110 < text.length ? ' …' : '');
+    },
+    /* "Did you mean": the same query with words that are in the titles. */
+    meant(query) { return nearest(query, this._known || (this._known = wordsIn(this.topics.map(t => t.title + ' ' + t.category)))); },
 
     /* [{i, found}]: all topics that hold every word. "found" is the line of text around the first one, when the title does not hold them all. */
     search(words) {
       const out = [];
       this.topics.forEach((t, i) => {
-        const head = (t.title + ' ' + t.category + ' ' + (t.tags || []).join(' ')).toLowerCase();
-        if (words.every(w => head.includes(w))) return out.push({ i });
+        const head = this.headOf(t);
+        if (holds(head, words)) return out.push({ i });
         const text = this.textOf(t);
-        if (!text) return;
-        const low = text.toLowerCase();
-        if (!words.every(w => low.includes(w) || head.includes(w))) return;
-        let at = low.indexOf(words.join(' '));
-        if (at < 0) at = Math.max(0, ...words.map(w => low.indexOf(w)).filter(n => n >= 0).slice(0, 1));
-        const from = at < 40 ? 0 : text.indexOf(' ', at - 40) + 1;
-        out.push({ i, found: (from ? '… ' : '') + this.markWords(text.slice(from, from + 110).replace(/\s\S*$/, ''), words) + ' …' });
+        if (text && words.every(w => t._low.includes(w) || head.includes(w))) out.push({ i, found: this.around(text, words) });
       });
       return out;
     },
@@ -481,7 +540,9 @@ What it should be (with the book and page, if it is a correction):
       count.textContent = (hits.length === 1 ? '1 topic' : `${hits.length} topics`) + (deep ? ', reading the notes…' : hits.length > shown.length ? ', the first 150 are shown' : '');
       const by = new Map(shown.map(h => [h.i, h.found]));
       byId('topicList').innerHTML = this.parts().flatMap(p => p.cats).map(c => ({ c, items: c.items.filter(i => by.has(i)) })).filter(x => x.items.length)
-        .map(({ c, items }) => `<p class="part-name">${esc(c.key)}</p>${items.map(i => this.rowHtml(i, words, by.get(i))).join('')}`).join('') || '<p class="part-name">Nothing found. Try one word, or a shorter one.</p>';
+        .map(({ c, items }) => `<p class="part-name">${esc(c.key)}</p>${items.map(i => this.rowHtml(i, words, by.get(i))).join('')}`).join('') || `<p class="part-name">Nothing found. ${this.meantHtml(query) || 'Try one word, or a shorter one.'}</p>`;
+      const other = byId('topicList').querySelector('[data-meant]');
+      if (other) other.onclick = () => { byId('search').value = other.textContent; this.runSearch(); byId('search').focus(); };
       byId('panelTopics').scrollTop = 0;
       if (deep) {
         clearTimeout(this._deep);
@@ -489,6 +550,7 @@ What it should be (with the book and page, if it is a correction):
           .catch(() => { count.textContent = `${hits.length} titles. The notes could not be searched without a connection.`; }), 350);
       }
     },
+    meantHtml(query) { const other = this.meant(query); return other && `Did you mean <span class="whole"><button type="button" class="link" data-meant>${esc(other)}</button>?</span>`; },
     /* The words being searched for, so that the topic page can show where they are. */
     searchWords() { return this._searching ? this.words(byId('search').value) : []; },
 
@@ -724,12 +786,22 @@ What it should be (with the book and page, if it is a correction):
   /* ============================== 8. A list to choose from ============================== */
 
   /* Used instead of the browser's own list, which cannot be styled and covers half the page.
-     groups: [{name, options: [[value, label]]}]. The chosen value is in dataset.value of the box with this id, and a new choice sends "change". */
+     groups: [{name, options: [[value, label]]}]. The chosen value is in dataset.value of the box with this id, and a new choice sends "change".
+     A list of more than ten names has a field to search it. */
   function choice(id, label, groups, value) {
     const all = groups.flatMap(g => g.options), now = all.find(o => o[0] === value) || all[0];
     const option = ([v, name]) => `<button type="button" role="option" tabindex="-1" data-value="${esc(v)}" aria-selected="${v === now[0]}">${esc(name)}</button>`;
     const rows = groups.map(g => g.name ? `<div role="group" aria-label="${esc(g.name)}"><p aria-hidden="true">${esc(g.name)}</p>${g.options.map(option).join('')}</div>` : g.options.map(option).join('')).join('');
-    return `<div class="choice" id="${id}" data-value="${esc(now[0])}" data-label="${esc(label)}"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}: ${esc(now[1])}"><span>${esc(now[1])}</span>${icon('down', 16)}</button><div class="choice-list" role="listbox" aria-label="${esc(label)}" hidden>${rows}</div></div>`;
+    return `<div class="choice" id="${id}" data-value="${esc(now[0])}" data-label="${esc(label)}"><button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(label)}: ${esc(now[1])}"><span>${esc(now[1])}</span>${icon('down', 16)}</button><div class="choice-list" hidden>${all.length > 10 ? findField('', 'Search this list') : ''}<div role="listbox" aria-label="${esc(label)}">${rows}</div><p class="choice-none" hidden>Nothing found.</p></div></div>`;
+  }
+  const optionsIn = list => [...list.querySelectorAll('[role="option"]')].filter(o => !o.hidden);
+  function searchChoice(list, query) {
+    const words = wordsOf(query);
+    list.querySelectorAll('[role="option"]').forEach(o => { const group = o.closest('[role="group"]'); o.hidden = !holds(fold(o.textContent + ' ' + (group ? group.getAttribute('aria-label') : '')), words); });
+    list.querySelectorAll('[role="group"]').forEach(g => { g.hidden = !optionsIn(g).length; });
+    list.querySelector('.choice-none').hidden = !!optionsIn(list).length;
+    list.querySelector('.find-field button').hidden = !query;
+    list.scrollTop = 0;
   }
 
   let choosing = null, typed = '', typedAt = 0;
@@ -744,15 +816,16 @@ What it should be (with the book and page, if it is a correction):
   /* The list hangs on the window, so no card or dialog cuts it off. It opens upwards when there is more room above. */
   function openChoice(box) {
     closeChoice();
-    const button = box.firstElementChild, list = box.lastElementChild, at = button.getBoundingClientRect(), gap = 6, edge = 10;
+    const button = box.firstElementChild, list = box.lastElementChild, at = button.getBoundingClientRect(), gap = 6, edge = 10, field = list.querySelector('input');
     list.hidden = false;
+    if (field && field.value) { field.value = ''; searchChoice(list, ''); }
     list.style.maxHeight = 'none';
     const wish = Math.min(list.offsetHeight, 480), below = window.innerHeight - at.bottom - gap - edge, bar = !box.closest('dialog') && document.querySelector('.portal-topbar'), above = at.top - gap - (bar ? bar.getBoundingClientRect().bottom + 4 : edge), up = below < wish && above > below;
     let height = Math.min(wish, up ? above : below);
     /* A list that goes on ends in the middle of a name, so it shows that there is more. */
     if (list.scrollHeight > height + 4) height = Math.max(...[...list.querySelectorAll('[role="option"]')].map(o => o.offsetTop + o.offsetHeight / 2).filter(y => y <= height), Math.min(height, 100));
     const page = document.documentElement.clientWidth, wide = Math.max(at.width, Math.min(300, page - 2 * edge));
-    Object.assign(list.style, { maxHeight: height + 'px', width: wide + 'px', left: Math.min(at.left, page - edge - wide) + 'px', top: (up ? at.top - gap - height : at.bottom + gap) + 'px' });
+    Object.assign(list.style, { maxHeight: height + 'px', width: wide + 'px', left: Math.min(at.left, page - edge - wide) + 'px', top: up ? 'auto' : at.bottom + gap + 'px', bottom: up ? window.innerHeight - at.top + gap + 'px' : 'auto' });
     button.setAttribute('aria-expanded', 'true');
     choosing = { box, button, list, top: at.top };
     const on = list.querySelector('[aria-selected="true"]');
@@ -772,12 +845,21 @@ What it should be (with the book and page, if it is a correction):
   document.addEventListener('click', e => {
     const box = e.target.closest('.choice'), option = e.target.closest('.choice-list [role="option"]');
     if (option) choose(option);
+    else if (e.target.closest('.choice-list .find-field button')) { const field = choosing.list.querySelector('input'); field.value = ''; searchChoice(choosing.list, ''); field.focus(); }
     else if (box && e.target.closest('button')) { if (choosing && choosing.box === box) closeChoice(true); else openChoice(box); }
     else if (!e.target.closest('.choice-list')) closeChoice();
   });
-  const moved = e => { if (choosing && !choosing.list.contains(e.target) && Math.abs(choosing.button.getBoundingClientRect().top - choosing.top) > 4) closeChoice(); };
+  const typingIn = () => choosing && document.activeElement === choosing.list.querySelector('input');
+  document.addEventListener('input', e => { if (typingIn() && choosing.list.contains(e.target)) searchChoice(choosing.list, e.target.value); });
+  document.addEventListener('change', e => { if (e.target.closest('.choice-list')) e.stopPropagation(); }, true);  // the field is not the choice
+  /* On a phone the keyboard covers the lower half: while somebody types, the list stands at the top. */
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
+    const v = window.visualViewport;
+    if (typingIn() && v.height < window.innerHeight * 0.8) Object.assign(choosing.list.style, { top: v.offsetTop + 10 + 'px', bottom: 'auto', maxHeight: v.height - 20 + 'px' });
+  });
+  const moved = e => { if (choosing && !typingIn() && !choosing.list.contains(e.target) && Math.abs(choosing.button.getBoundingClientRect().top - choosing.top) > 4) closeChoice(); };
   window.addEventListener('scroll', moved, { capture: true, passive: true });
-  window.addEventListener('resize', () => closeChoice());
+  window.addEventListener('resize', () => { if (!typingIn()) closeChoice(); });
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (choosing && !choosing.box.isConnected) choosing = null;
@@ -786,17 +868,26 @@ What it should be (with the book and page, if it is a correction):
       if (!button || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
       openChoice(button.parentElement);
     } else {
-      const all = [...choosing.list.querySelectorAll('[role="option"]')], at = all.indexOf(document.activeElement);
+      const all = optionsIn(choosing.list), at = all.indexOf(document.activeElement), field = choosing.list.querySelector('input');
+      if (typingIn()) {
+        if (e.key === 'ArrowDown' && all.length) all[0].focus();
+        else if (e.key === 'Enter') { if (all.length) choose(all[0]); }
+        else if (e.key === 'Escape' || e.key === 'Tab') { closeChoice(true); if (e.key === 'Tab') return; }
+        else return;
+        e.preventDefault();
+        return e.stopPropagation();
+      }
       const now = Date.now(), typing = typed && now - typedAt < 700, go = n => all[Math.max(0, Math.min(all.length - 1, n))].focus();
       if (e.key === 'Escape') closeChoice(true);
       else if (e.key === 'Tab') return closeChoice(true);
       else if (e.key === 'Enter' || (e.key === ' ' && !typing)) return;
       else if (e.key === 'ArrowDown') go(at + 1);
-      else if (e.key === 'ArrowUp') go(at - 1);
+      else if (e.key === 'ArrowUp') { if (!at && field) field.focus(); else go(at - 1); }
       else if (e.key === 'PageDown') go(at + 7);
       else if (e.key === 'PageUp') go(at - 7);
       else if (e.key === 'Home') go(0);
       else if (e.key === 'End') go(all.length - 1);
+      else if (e.key.length === 1 && field && e.key !== ' ') return field.focus();  // the letter lands in the field
       else if (e.key.length === 1) {
         /* Letters jump to the name that begins with them; the same letter again goes to the next one. */
         const key = e.key.toLowerCase();
@@ -820,6 +911,12 @@ What it should be (with the book and page, if it is a correction):
     const tick = e.target.closest('.tick');
     if (tick) CoreEngine.toggleDone(+tick.closest('.row').dataset.i);
   });
+
+  /* Paper is white: a page printed from dark mode is printed in its light version, words and drawings. */
+  let printing = false;
+  const dress = theme => { CoreEngine.setTheme(theme); if (CoreEngine.config) CoreEngine.config.onThemeChange(theme); };
+  window.addEventListener('beforeprint', () => { if (document.documentElement.dataset.theme !== 'light') { printing = true; dress('light'); } });
+  window.addEventListener('afterprint', () => { if (printing) { printing = false; dress('dark'); } });
 
   window.addEventListener('keydown', e => {
     if (!CoreEngine.config || e.ctrlKey || e.metaKey || e.altKey) return;

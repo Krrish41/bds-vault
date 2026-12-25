@@ -29,7 +29,7 @@ from urllib.parse import quote
 
 import print_notes
 from markup import block, inline, plain, signs, table
-from topic_content import Citations, sort_sections, unmark
+from topic_content import CITE_OFF, CITE_ON, Citations, sort_sections, unmark
 
 VAULT_REPO = "https://github.com/Krrish41/bds-vault"
 CORE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -489,6 +489,39 @@ class Portal:
         out.update({k: v for k, v in made.items() if v})
         return out
 
+    def place_clues(self, topics, spots, sheet):
+        """Gives each spotter clue "at": the numbers of the topics it belongs to. They quote the same page of the same book; the one that
+        shares most words with the answer comes first. A clue without a page gets none and is found by its words only."""
+        codes = [s["code"].split(" ")[0] for s in self.t.get("sources", []) if s["code"]]
+        if not codes:
+            return
+        quote = re.compile("%s(.*?)%s" % (CITE_ON, CITE_OFF), re.S)
+        piece = re.compile(r"\b(%s)\b|\bp\.?\s?(\d+)(?:\s*[-\u2013]\s*p?(\d+))?" % "|".join(map(re.escape, codes)))
+
+        def pages(text):
+            out = set()
+            for q in quote.findall(text):
+                code = codes[0]
+                for m in piece.finditer(q):
+                    if m.group(1):
+                        code = m.group(1)
+                    else:
+                        a, b = int(m.group(2)), int(m.group(3) or m.group(2))
+                        out.update((code, n) for n in range(a, b + 1 if a <= b < a + 12 else a + 1))
+            return out
+
+        def words(text):
+            return set(re.findall(r"[a-z]{5,}", unmark(text).lower()))
+        texts = [json.dumps(t, ensure_ascii=False) for t in topics]
+        known = [(set() if i == sheet else pages(x)) for i, x in enumerate(texts)]
+        said, titles = [words(x) for x in texts], [words(t["title"]) for t in topics]
+        for s in spots:
+            full = " ".join(self.cites.mark(s[k]) for k in ("answer", "note", "clue") if s.get(k))
+            here, own = pages(full), words(s["answer"])
+            rank = sorted(((len(here & p), 3 * len(own & titles[i]) + len(own & said[i]), -i) for i, p in enumerate(known) if here & p), reverse=True)
+            if rank:
+                s["at"] = [-r[2] for r in rank if r[0] == rank[0][0] and r[1] >= rank[0][1] - 1][:3]
+
     def scheme(self, rubric):
         """The marking scheme with its marks as numbers. They must add up to 15."""
         out = [{"part": re.sub(r"^\d+\.\s*", "", r["section"]), "marks": float(re.match(r"[\d.]+", r["weight"]).group()), "look": r["criteria"]} for r in rubric]
@@ -509,7 +542,7 @@ class Portal:
         light, store = self.split_chapters(topics)
         extra = {}
         if spotters:
-            body = "window.BDS_SPOTTERS = %s;\n" % _script_json([{k: inline(self.cites.mark(v)) for k, v in s.items() if v} for s in spotters])
+            body = "window.BDS_SPOTTERS = %s;\n" % _script_json([{k: v if k == "at" else inline(self.cites.mark(v)) for k, v in s.items() if v} for s in spotters])
             self.write("data/spotters.js", body)
             extra = {"file": "data/spotters.js?v=" + hashlib.sha256(body.encode("utf-8")).hexdigest()[:10], "count": len(spotters)}
         portal = {
@@ -571,6 +604,7 @@ class Portal:
         self.facts = {"rubric": rubric, "store_key": store_key or self.key, "speech": list(speech), "sheet": sheet}
         sorted_topics = self.topics(chapters, analogies=analogies, flashcards=flashcards, presets=presets, diagram=diagram)
         spots = [{"title": s["title"], "clue": s["clue"], "answer": s["diagnosis"], "note": s.get("viva_pearl")} for s in spotters]
+        self.place_clues(sorted_topics, spots, sheet)
         topics = [self.finish(x) for x in sorted_topics]
         base = t["pdfName"][:-4]
         self.write(base + ".md", print_notes.markdown(self, sorted_topics))
