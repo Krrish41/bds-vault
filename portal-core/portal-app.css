@@ -277,11 +277,10 @@ html:has(.zoom[open]) { overflow: hidden; }
 .kinds small { margin-left: 2px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .answer section[hidden], .answer [hidden] { display: none; }
 .books { display: grid; gap: var(--s); list-style: none; }
-.books li { display: flex; gap: var(--s); font-size: 0.92rem; line-height: 1.5; }
-.books b { flex: none; min-width: 46px; font-weight: 700; color: var(--accent-primary); }
-.books li > span { min-width: 0; }
+.books li { font-size: 0.92rem; line-height: 1.5; }
+.books b { font-weight: 700; color: var(--accent-primary); white-space: nowrap; }
 .books strong { font-weight: 600; color: var(--text-primary); }
-.books span span, .books small { display: block; font-size: 0.86rem; color: var(--text-muted); }
+.books span, .books small { display: block; font-size: 0.86rem; color: var(--text-muted); }
 
 /* ------------------------------ 11. Dashboard ------------------------------ */
 

@@ -12,25 +12,25 @@ If it helps you, please **star this repository**. It helps students find it.
 
 | Year | Subject | Topics | Website | Notes (PDF) | Repository |
 | :--- | :--- | ---: | :--- | :--- | :--- |
-| III | **General Surgery Pro** | 24 | [Open](https://krrish41.github.io/general-surgery/) | [Download](https://krrish41.github.io/general-surgery/General_Surgery_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/general-surgery) |
-| III | **General Medicine Pro** | 21 | [Open](https://krrish41.github.io/General-Medicine/) | [Download](https://krrish41.github.io/General-Medicine/General_Medicine_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/General-Medicine) |
-| III | **Oral Pathology Pro** | 21 | [Open](https://krrish41.github.io/Oral-Pathology/) | [Download](https://krrish41.github.io/Oral-Pathology/Oral_Pathology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/Oral-Pathology) |
-| IV | **Prosthodontics Pro** | 266 | [Open](https://krrish41.github.io/prosthodontics/) | [Download](https://krrish41.github.io/prosthodontics/Prosthodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/prosthodontics) |
-| IV | **Oral and Maxillofacial Surgery Pro** | 480 | [Open](https://krrish41.github.io/oral-surgery/) | [Download](https://krrish41.github.io/oral-surgery/Oral_Surgery_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/oral-surgery) |
-| IV | **Periodontology Pro** | 308 | [Open](https://krrish41.github.io/periodontology/) | [Download](https://krrish41.github.io/periodontology/Periodontology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/periodontology) |
-| IV | **Orthodontics Pro** | 115 | [Open](https://krrish41.github.io/orthodontics/) | [Download](https://krrish41.github.io/orthodontics/Orthodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/orthodontics) |
-| IV | **Oral Medicine and Radiology Pro** | 971 | [Open](https://krrish41.github.io/oral-medicine-radiology/) | [Download](https://krrish41.github.io/oral-medicine-radiology/Oral_Medicine_and_Radiology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/oral-medicine-radiology) |
-| IV | **Pedodontics Pro** | 450 | [Open](https://krrish41.github.io/pedodontics/) | [Download](https://krrish41.github.io/pedodontics/Pedodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/pedodontics) |
+| III | **General Surgery** | 24 | [Open](https://krrish41.github.io/general-surgery/) | [Download](https://krrish41.github.io/general-surgery/General_Surgery_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/general-surgery) |
+| III | **General Medicine** | 21 | [Open](https://krrish41.github.io/General-Medicine/) | [Download](https://krrish41.github.io/General-Medicine/General_Medicine_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/General-Medicine) |
+| III | **Oral Pathology** | 21 | [Open](https://krrish41.github.io/Oral-Pathology/) | [Download](https://krrish41.github.io/Oral-Pathology/Oral_Pathology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/Oral-Pathology) |
+| IV | **Prosthodontics** | 266 | [Open](https://krrish41.github.io/prosthodontics/) | [Download](https://krrish41.github.io/prosthodontics/Prosthodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/prosthodontics) |
+| IV | **Oral and Maxillofacial Surgery** | 480 | [Open](https://krrish41.github.io/oral-surgery/) | [Download](https://krrish41.github.io/oral-surgery/Oral_Surgery_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/oral-surgery) |
+| IV | **Periodontology** | 308 | [Open](https://krrish41.github.io/periodontology/) | [Download](https://krrish41.github.io/periodontology/Periodontology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/periodontology) |
+| IV | **Orthodontics** | 115 | [Open](https://krrish41.github.io/orthodontics/) | [Download](https://krrish41.github.io/orthodontics/Orthodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/orthodontics) |
+| IV | **Oral Medicine and Radiology** | 971 | [Open](https://krrish41.github.io/oral-medicine-radiology/) | [Download](https://krrish41.github.io/oral-medicine-radiology/Oral_Medicine_and_Radiology_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/oral-medicine-radiology) |
+| IV | **Pedodontics** | 450 | [Open](https://krrish41.github.io/pedodontics/) | [Download](https://krrish41.github.io/pedodontics/Pedodontics_Master_Notes.pdf) | [GitHub](https://github.com/Krrish41/pedodontics) |
 
-- **[General Surgery Pro](https://krrish41.github.io/general-surgery/)**: Shock and bleeding, infections, wound healing, neck swellings, the thyroid, facial trauma, sutures, drains, grafts and anaesthesia.
-- **[General Medicine Pro](https://krrish41.github.io/General-Medicine/)**: Hepatitis and cirrhosis, heart disease, endocarditis, diabetes, leukaemias, kidney disease, infections, facial palsy and emergencies.
-- **[Oral Pathology Pro](https://krrish41.github.io/Oral-Pathology/)**: Odontogenic tumours and cysts, salivary gland disease, potentially malignant disorders and cancer, caries, infections, bone disease and forensic odontology.
-- **[Prosthodontics Pro](https://krrish41.github.io/prosthodontics/)**: Complete denture impressions and jaw relations, Kennedy classification and RPD design, crown and bridge preparation, implants, and maxillofacial prostheses.
-- **[Oral and Maxillofacial Surgery Pro](https://krrish41.github.io/oral-surgery/)**: Local and general anaesthesia, exodontia and impactions, space infections, jaw fractures, TMJ ankylosis, orthognathic surgery, and medical emergencies.
-- **[Periodontology Pro](https://krrish41.github.io/periodontology/)**: Gingiva and periodontium in health, plaque and calculus, pocket and bone loss patterns, indices, scaling and root planing, flap surgery, and regeneration.
-- **[Orthodontics Pro](https://krrish41.github.io/orthodontics/)**: Growth and development, Angle's classification, cephalometric analysis, anchorage and tooth movement, and removable, functional, and fixed appliances.
-- **[Oral Medicine and Radiology Pro](https://krrish41.github.io/oral-medicine-radiology/)**: Case history, ulcers and white lesions, orofacial pain, salivary gland and systemic disease, radiation physics, projections, and radiographic interpretation.
-- **[Pedodontics Pro](https://krrish41.github.io/pedodontics/)**: Behaviour management, eruption and growth, caries prevention and fluorides, pulp therapy in primary and young teeth, space maintainers, and dental trauma.
+- **[General Surgery](https://krrish41.github.io/general-surgery/)**: Shock and bleeding, infections, wound healing, neck swellings, the thyroid, facial trauma, sutures, drains, grafts and anaesthesia.
+- **[General Medicine](https://krrish41.github.io/General-Medicine/)**: Hepatitis and cirrhosis, heart disease, endocarditis, diabetes, leukaemias, kidney disease, infections, facial palsy and emergencies.
+- **[Oral Pathology](https://krrish41.github.io/Oral-Pathology/)**: Odontogenic tumours and cysts, salivary gland disease, potentially malignant disorders and cancer, caries, infections, bone disease and forensic odontology.
+- **[Prosthodontics](https://krrish41.github.io/prosthodontics/)**: Complete denture impressions and jaw relations, Kennedy classification and RPD design, crown and bridge preparation, implants, and maxillofacial prostheses.
+- **[Oral and Maxillofacial Surgery](https://krrish41.github.io/oral-surgery/)**: Local and general anaesthesia, exodontia and impactions, space infections, jaw fractures, TMJ ankylosis, orthognathic surgery, and medical emergencies.
+- **[Periodontology](https://krrish41.github.io/periodontology/)**: Gingiva and periodontium in health, plaque and calculus, pocket and bone loss patterns, indices, scaling and root planing, flap surgery, and regeneration.
+- **[Orthodontics](https://krrish41.github.io/orthodontics/)**: Growth and development, Angle's classification, cephalometric analysis, anchorage and tooth movement, and removable, functional, and fixed appliances.
+- **[Oral Medicine and Radiology](https://krrish41.github.io/oral-medicine-radiology/)**: Case history, ulcers and white lesions, orofacial pain, salivary gland and systemic disease, radiation physics, projections, and radiographic interpretation.
+- **[Pedodontics](https://krrish41.github.io/pedodontics/)**: Behaviour management, eruption and growth, caries prevention and fluorides, pulp therapy in primary and young teeth, space maintainers, and dental trauma.
 
 ## What you can do
 

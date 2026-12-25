@@ -135,14 +135,10 @@ def line_icon(name, size=18):
             % (' class="%s"' % name if name in ("moon", "sun") else "", size, size, shape))
 
 
-def plain_name(token):
-    return token["name"].removesuffix(" Pro")
-
-
 def card(key, token, total):
     return (f'<article class="subject" id="{key}" data-testid="hub-card-{key}" style="--ink-d: {token["accentInkDark"]}; --ink-l: {token["accentInkLight"]}">{portal_build.icon_svg(token, "card_" + key)}'
-            f'<h3><a href="{token["liveUrl"]}" data-testid="launch-portal">{esc(plain_name(token))}</a></h3><p>{esc(token["description"])}</p>'
-            f'<footer><span class="how-far">{total} topics</span><div class="bar" hidden><i></i></div><a href="{token["liveUrl"]}{token["pdfName"]}" target="_blank" rel="noopener" data-testid="portal-pdf" aria-label="{esc(plain_name(token))}: all notes as a PDF">PDF</a></footer></article>')
+            f'<h3><a href="{token["liveUrl"]}" data-testid="launch-portal">{esc(token["name"])}</a></h3><p>{esc(token["description"])}</p>'
+            f'<footer><span class="how-far">{total} topics</span><div class="bar" hidden><i></i></div><a href="{token["liveUrl"]}{token["pdfName"]}" target="_blank" rel="noopener" data-testid="portal-pdf" aria-label="{esc(token["name"])}: all notes as a PDF">PDF</a></footer></article>')
 
 
 def main():
@@ -161,7 +157,7 @@ def main():
     list_js = "window.HUB_TOPICS=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n"
     write("hub-topics.js", list_js)
 
-    facts = {k: {"name": plain_name(t), "year": t["year"], "url": t["liveUrl"], "total": len(topics[k]), "store": t.get("storeKey", k), "scheme": t["markingScheme"]} for k, t in subjects}
+    facts = {k: {"name": t["name"], "year": t["year"], "url": t["liveUrl"], "total": len(topics[k]), "store": t.get("storeKey", k), "scheme": t["markingScheme"]} for k, t in subjects}
     grids = "".join(f'<div class="grid" id="grid{y}" role="tabpanel" aria-labelledby="year{y}" data-testid="year-panel-{y}">' + "".join(card(k, t, len(topics[k])) for k, t in subjects if t["year"] == y) + "</div>" for y in YEARS)
     lab = "".join(f'<tr><td>{esc(a)}</td><td data-of="Normal">{esc(b)}</td><td data-of="Safe">{esc(c)}</td><td data-of="Beyond">{esc(d)}</td></tr>' for a, b, c, d in LAB)
     ours = "".join(read(*p) for p in (("hub.css",), ("hub.js",), ("portal-core", "core-shell.css"), ("portal-core", "core-engine.js")))

@@ -118,7 +118,7 @@ function topicPage(i, wanted) {
   E.showPage(i);
   page().innerHTML = `<div class="page topic">
     <header class="topic-head"><a class="topic-cat" href="#/contents/${E.slug(t.category)}">${icon('left', 16)}${esc(t.category)}</a><h1>${esc(t.title)}</h1>
-      <div class="topic-line"><p><span>Topic ${i + 1} of ${total}</span><span>${t.readMinutes} min</span>${booksOf(t)}</p><div class="topic-tools">${doneButton()}${readingMenu()}</div></div></header>
+      <div class="topic-line"><p><span>Topic ${i + 1} of ${total}</span><span>${t.readMinutes} min</span>${BOOKS}</p><div class="topic-tools">${doneButton()}${readingMenu()}</div></div></header>
     <div class="tabs" id="tabs"></div><div id="tabPage" role="tabpanel" tabindex="-1"></div></div>`;
   readingButtons();
   when([i], el('tabPage'), () => {
@@ -133,8 +133,8 @@ function topicPage(i, wanted) {
   });
 }
 
-/* The books this topic quotes. Notes that quote none still lead to the books of the subject. */
-const booksOf = t => PORTAL.sources.length ? `<span><button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="The names of these books">${t.books.map(n => esc(PORTAL.sources[n].code.split(' ')[0])).join(', ') || 'Books'}</button></span>` : '';
+/* The same word in every subject; it opens the list of books, each with its full name first and its short name after it. */
+const BOOKS = PORTAL.sources.length ? '<span><button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()">Books</button></span>' : '';
 const doneButton = () => { const done = E.isDone(topicAt); return `<button type="button" class="btn done-btn${done ? ' on' : ''}" aria-pressed="${done}" onclick="CoreEngine.toggleDone(topicAt)">${done ? 'Done' : 'Mark as done'}</button>`; };
 
 function drawTabs(t) {

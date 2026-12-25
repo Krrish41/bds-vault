@@ -702,11 +702,11 @@ What it should be (with the book and page, if it is a correction):
     },
 
     booksHtml() {
-      return '<ul class="books">' + this.config.sources.map(s => `<li>${s.code ? `<b>${esc(s.code)}</b>` : ''}<span><strong>${esc(s.title)}</strong>${s.authors ? `<span>${esc(s.authors)}</span>` : ''}${s.pages ? `<small>${esc(s.pages)}</small>` : ''}</span></li>`).join('') + '</ul>';
+      return '<ul class="books">' + this.config.sources.map(s => `<li><strong>${esc(s.title)}</strong>${s.code ? ` <b>${esc(s.code)}</b>` : ''}${s.authors ? `<span>${esc(s.authors)}</span>` : ''}${s.pages ? `<small>${esc(s.pages)}</small>` : ''}</li>`).join('') + '</ul>';
     },
     /* Older notes name no book beside a fact, so nothing is promised there. */
-    citesBooks() { return this.topics.some(t => (t.books || []).length); },
-    booksHint() { return this.citesBooks() ? 'The letters beside a fact name the book, and the number is its page, so you can open it and check.' : 'The standard textbooks for this paper.'; },
+    citesBooks() { return !!this.config.store.cites; },
+    booksHint() { return this.citesBooks() ? 'In the notes a book is named by the letters after its title here. The number beside them is the page, so you can open it and check.' : 'The standard books and notes for this paper.'; },
     openBooks() { this.pop(); dialog('bdsBooks', 'Books behind these notes', `<p>${this.booksHint()}</p>${this.booksHtml()}`); },
 
     /* ============================== 7. Voice Walk player controls ============================== */

@@ -210,6 +210,8 @@ document.querySelectorAll('table').forEach(t => {
   for (let size = 8.4; t.offsetWidth > room + 1 && size >= 5.6; size -= .4) { t.style.fontSize = size + 'pt'; t.classList.add('tight'); }
   if (t.offsetHeight < 380) t.classList.add('keep');
 });
+// one thing wider than the paper makes the browser print the whole book smaller
+document.querySelectorAll('pre').forEach(p => { for (let size = 7.4; p.scrollWidth > p.clientWidth && size >= 5; size -= .2) p.style.fontSize = size + 'pt'; });
 </script></body></html>""")
     return "\n".join(out)
 

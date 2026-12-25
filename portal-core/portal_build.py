@@ -260,14 +260,14 @@ class Portal:
     # ----------------------------------------------------------- PDF cover
 
     def print_cover(self, topic_count):
-        """First page of the PDF: icon, name, what is inside, the books with their codes, where the notes live."""
+        """First page of the PDF: icon, name, what is inside, the books with their short names, where the notes live."""
         t, esc = self.t, html.escape
-        books = "".join("<li>%s%s%s%s</li>" % (
-            "<strong>%s</strong> " % esc(s["code"]) if s["code"] else "", esc(s["title"]), ", " + esc(s["authors"]) if s["authors"] else "",
+        books = "".join("<li><strong>%s</strong>%s%s%s</li>" % (
+            esc(s["title"]), " (%s)" % esc(s["code"]) if s["code"] else "", ", " + esc(s["authors"]) if s["authors"] else "",
             "<br><small>%s</small>" % esc(s["pages"]) if s["pages"] else "") for s in t.get("sources", []))
         link = lambda url: '<a href="%s">%s</a>' % (url, url.split("//")[1].rstrip("/"))
         return f"""<section class="cover">{self.icon("coverIcon")}
-<h1>{esc(t["name"].removesuffix(" Pro"))}</h1><p class="year">{esc(t["paper"])}, {topic_count} topics</p><p>{esc(t["description"])}</p>
+<h1>{esc(t["name"])}</h1><p class="year">{esc(t["paper"])}, {topic_count} topics</p><p>{esc(t["description"])}</p>
 <h2>Books behind these notes</h2><ul>{books}</ul>
 <p>Read on a phone or laptop: {link(t["liveUrl"])}<br>All subjects and their PDFs, BDS Clinical Vault: {link(self.tokens["portals"]["vault"]["liveUrl"])}<br>The notes are free. If they help you, leave a star: {link(VAULT_REPO)}</p></section>"""
 
@@ -358,10 +358,10 @@ class Portal:
                  "**[Star BDS Clinical Vault on GitHub](%s)** if these notes help you.\n" % VAULT_REPO,
                  "**Books behind these notes**\n"]
         for s in self.t.get("sources", []):
-            code = "**%s** = " % s["code"] if s["code"] else ""
-            by = " (%s)" % s["authors"] if s["authors"] else ""
+            code = " (%s)" % s["code"] if s["code"] else ""
+            by = ", %s" % s["authors"] if s["authors"] else ""
             pages = ". %s" % s["pages"] if s["pages"] else ""
-            lines.append("- %s%s%s%s" % (code, s["title"], by, pages))
+            lines.append("- **%s**%s%s%s" % (s["title"], code, by, pages))
         return "\n".join(lines) + "\n"
 
     # -------------------------------------------------------- split loading
@@ -380,11 +380,7 @@ class Portal:
                 ch.pop("tags", None)
             if ch["slug"] == re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", ch["title"].lower())):  # CoreEngine.slug() gives the same
                 del ch["slug"]
-        # the books a topic quotes, as numbers in the list of sources, so the line under its title is complete at once
-        codes = [(n, re.compile(r"\b%s\b" % re.escape(s["code"].split(" ")[0]))) for n, s in enumerate(self.t.get("sources", [])) if s["code"]]
         for short, ch in zip(light, chapters):
-            text = json.dumps(ch, ensure_ascii=False).replace("\\n", " ")
-            short["books"] = [n for n, code in codes if code.search(text)]
             if not any(p.get("svg") and not p.get("map") for p in ch.get("pictures") or [ch]):
                 short["unlabelled"] = 1  # no drawing with labels to hide, so Spotters does not offer it
         files, written, size = [], set(), 0
@@ -403,7 +399,12 @@ class Portal:
                 os.remove(old)
         pictures = sorted({p["src"] for ch in chapters for p in ch.get("pictures") or [] if p.get("src")})
         size += sum(os.path.getsize(os.path.join(self.base_dir, p)) for p in pictures)
-        return light, {"size": CHUNK_SIZE, "files": files, "pictures": pictures, "bytes": size}
+        return light, {"size": CHUNK_SIZE, "files": files, "pictures": pictures, "bytes": size, "cites": self.cites_pages(chapters)}
+
+    def cites_pages(self, chapters):
+        """True if the notes name books and pages beside their facts; then the page explains the letters and offers to hide them."""
+        codes = "|".join(re.escape(s["code"].split(" ")[0]) for s in self.t.get("sources", []) if s["code"])
+        return bool(codes) and any(re.search(r"\b(%s)\b" % codes, json.dumps(ch, ensure_ascii=False).replace("\\n", " ")) for ch in chapters)
 
     def core_version(self):
         """Short hash of the shared files, so browsers never mix old and new ones."""

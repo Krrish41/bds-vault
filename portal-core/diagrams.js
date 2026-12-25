@@ -4,23 +4,25 @@
  *   2. BdsDiagram.hide(drawing, tell, only)        covers the labels; a tap uncovers one
  *   3. BdsDiagram.open(title, make, canHide, link, labels, others) the full screen view with zoom
  * print_notes.py loads this file too, for part 1.
- * data-keep="" on a shape in content/*.py: it keeps its colour in both versions (a drawn bone with words on it, a black stain).
+ * In content/*.py, on a shape: data-keep="" keeps its colour in both versions (a drawn bone with words on it, a black stain);
+ * data-tint="" gives a dark shape a pale tint of its own colour in the light version, where the rules would leave it dark;
+ * data-paper="" says that a shape or a line is the paper itself, laid over a part that is gone (a lost tooth, a split), although it lies on a thing.
  */
 
 /* ------------------------------ 1. Light and dark version ------------------------------ */
 
 /* Light version of a diagram that was drawn on a dark panel. Used by the page in light mode and by the printed notes.
 
-   Only the paper changes: the background and the panels behind the drawing. Shapes keep their colours, because in
-   these drawings a colour can carry meaning (black is radiolucent). A drawing that talks about films or density is
-   left exactly as it is, and so is any drawing of a radiology subject (html data-films) that has a hole in the
-   colour of the paper: there it can stand for a lesion. Text and lines are darkened only where they would be hard to read on the new paper. */
+   Every drawing gets one; none is left out. The paper changes: the background, the panels, and every shape that is drawn in the
+   colour of the paper (a tooth in outline, the paper laid over a part that is gone). Things keep their colours, because a colour
+   can carry meaning. A dark shape ON a thing (a hole in bone) is a lesion in a drawing about films (html data-films, or its words
+   say so) and stays dark; in other drawings it is a tooth or a gap and turns white. Where that guess is wrong, data-keep="" on the
+   shape in content/*.py keeps its colour. Text and lines are darkened only where they would be hard to read on the new paper. */
 const BdsDiagram = {};
 
 (function () {
   'use strict';
-  const FILM = /radioluc|radiopa|lucen|opaque|opacit|densit|exposed film|on the film/i;
-  const FILM_SUBJECT = /radio|x-?ray|film|densit|lucen|opaque|opacit|shadow|expos|sialogra|tomogra|\bCT\b|CBCT|\bMRI\b|\bOPG\b|contrast|penumbra|cephal/i;
+  const FILM = /radioluc|radiopa|lucen|opaque|opacit|densit|(hyper|hypo|iso)dense|radiograph:|exposed film|on the film/i;
   const INK = [15, 23, 42], WHITE = [255, 255, 255];
 
   function rgb(value) {
@@ -73,7 +75,9 @@ const BdsDiagram = {};
       q.x = m.a * x + m.c * y + m.e; q.y = m.b * x + m.d * y + m.f;
       try { return s.line ? s.el.isPointInStroke(q) : s.el.isPointInFill(q); } catch (e) { return !s.line; }
     };
-    const behind = (x, y) => { let c = ground; painted.forEach(s => { if (x >= s.r[0] && x <= s.r[2] && y >= s.r[1] && y <= s.r[3] && inside(s, x, y)) c = mix(s.c, s.a, c); }); return c; };
+    /* the colour at a point; whether a thing (a shape that keeps its colour) lies there on top; and the paper below everything see-through */
+    const at = (x, y) => { let c = ground, thing = false, paper = ground; painted.forEach(s => { if (x >= s.r[0] && x <= s.r[2] && y >= s.r[1] && y <= s.r[3] && inside(s, x, y)) { c = mix(s.c, s.a, c); if (s.a > 0.5) thing = !!s.thing; if (s.a > 0.5 && !thing) paper = c; } }); return { c, thing, paper }; };
+    const behind = (x, y) => at(x, y).c;
     /* points along a line, in the measure of the whole drawing */
     const along = el => {
       const m = root.multiply(el.getScreenCTM()), long = el.getTotalLength();
@@ -81,7 +85,7 @@ const BdsDiagram = {};
     };
     /* what lies behind a word: seen at 21 points, the first in the middle */
     const under = r => [0.5, 0.25, 0.75].flatMap(q => [0.5, 0.02, 0.18, 0.34, 0.66, 0.82, 0.98].map(k => behind(r[0] + (r[2] - r[0]) * k, r[1] + (r[3] - r[1]) * q)));
-    return { painted, area, behind, along, under };
+    return { painted, area, at, behind, along, under };
   }
 
   /* A word in the colour `now` on everything in `under`. If a part of it stands on something else, it gets a tone that goes with all of it, or else a rim in
@@ -105,24 +109,34 @@ const BdsDiagram = {};
     const box = svg.viewBox.baseVal, W = box && box.width || 800, H = box && box.height || 400;
     const first = svg.querySelector('rect'), own = rgb(getComputedStyle(svg).backgroundColor);
     const base = own && own.a > 0.5 ? own : first && rgb(getComputedStyle(first).fill);
-    if (!base || hsl(base.c)[2] > 0.3 ) return false;
-    const films = document.documentElement.hasAttribute('data-films');
-    /* boxes of words cannot show a film; drawings, and rows of grey boxes, can */
-    const drawn = svg.querySelector('path, polygon, ellipse, image') || [...svg.querySelectorAll('rect')].filter(r => { const f = rgb(getComputedStyle(r).fill); return f && f.a > 0.5 && hsl(f.c)[1] < 0.08; }).length > 2;
-    if (drawn && (films ? FILM_SUBJECT : FILM).test(svg.textContent)) return false;
-    const papers = [base.c], isPaper = c => papers.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) + Math.abs(p[2] - c[2]) < 14);
+    if (!base || hsl(base.c)[2] > 0.3) return false;
+    const words = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()), said = words.map(t => t.textContent).join(' ');
+    const film = document.documentElement.hasAttribute('data-films') || FILM.test(said);
+    /* "Dark slot: mortise": a drawing that names something dark keeps the dark shapes that lie on things */
+    const holes = film || /\b(dark|black)\b/i.test(said);
+    const bones = {}, papers = [base.c], isPaper = c => papers.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) + Math.abs(p[2] - c[2]) < 14);
     /* an outlined shape in nearly the same navy is a line drawing on the paper, not a dark object */
     const nearPaper = c => c[2] > c[0] && papers.some(p => Math.abs(p[0] - c[0]) + Math.abs(p[1] - c[1]) + Math.abs(p[2] - c[2]) < 64);
-    /* boxes of one size in several bright colours are colour samples: a dark one among them is a sample too */
+    /* in a drawing about films, boxes of one size in several bright colours are samples: a dark one among them is a sample too */
     const sizes = {};
     svg.querySelectorAll('rect').forEach(r => { const f = rgb(getComputedStyle(r).fill), k = r.getAttribute('width') + 'x' + r.getAttribute('height'); if (f && f.a > 0.5 && +getComputedStyle(r).fillOpacity > 0.5 && hsl(f.c)[2] > 0.3) (sizes[k] = sizes[k] || new Set()).add(css(f.c)); });
-    let hole = false;
 
-    const { painted, area, behind, under } = surface(svg, WHITE), change = [];
+    const { painted, area, at: look, behind, along, under } = surface(svg, WHITE), change = [];
+    /* where a shape stands: how much of its edge is on things (bone, a tooth), the colour of the paper around the rest, and all the colours it crosses */
+    const place = el => {
+      let p = [];
+      try { p = along(el).map(q => look(q[0], q[1])); } catch (e) { /* no length */ }
+      const free = p.filter(q => !q.thing);
+      return { thing: p.length ? 1 - free.length / p.length : 0, paper: free.length ? free[free.length >> 1].paper : WHITE, over: free.length ? free[free.length >> 1].c : WHITE, on: p.map(q => q.c) };
+    };
+    /* a ring with a number or a letter in it */
+    const middle = t => { try { const r = area(t); return [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]; } catch (e) { return [-1, -1]; } };
+    const marks = words.filter(t => /^\S{1,3}$/.test(t.textContent.trim())).map(middle), wordIn = r => words.some(t => { const m = middle(t); return m[0] > r[0] && m[0] < r[2] && m[1] > r[1] && m[1] < r[3]; });
+    const marker = r => r[2] - r[0] < 46 && r[3] - r[1] < 46 && marks.some(m => m[0] > r[0] && m[0] < r[2] && m[1] > r[1] && m[1] < r[3]);
     svg.querySelectorAll('rect, circle, ellipse, path, polygon, polyline, line, text, tspan').forEach(el => {
       if (el.closest('defs, marker, clipPath, mask, pattern')) return;
       const st = getComputedStyle(el), fill = rgb(st.fill), stroke = rgb(st.stroke), name = el.tagName;
-      const op = +st.opacity, fa = fill ? fill.a * +st.fillOpacity * op : 0;
+      const op = +st.opacity, fa = fill && !(name === 'path' && !el.closest('[fill]')) ? fill.a * +st.fillOpacity * op : 0;  // a path without any fill is a line
       let r;
       try { r = area(el); } catch (e) { return; }
       const mx = (r[0] + r[2]) / 2, my = (r[1] + r[3]) / 2;
@@ -132,19 +146,37 @@ const BdsDiagram = {};
       }
       const [, sat, light] = fill ? hsl(fill.c) : [0, 0, 1];
       const w = r[2] - r[0], h = r[3] - r[1];
-      const keep = el.hasAttribute('data-keep'), panel = !keep && name === 'rect' && fa > 0.5 && light < 0.3 && sat > 0.12 && w > W * 0.1 && h > 16 && (sizes[el.getAttribute('width') + 'x' + el.getAttribute('height')] || { size: 0 }).size < 2;
+      const sw = stroke ? parseFloat(st.strokeWidth) : 0, edged = sw > 0 && stroke.a * +st.strokeOpacity > 0.3 && contrast(stroke.c, base.c) > 2.6, faint = c => contrast(c, base.c) < 1.9;
+      /* blacker than the paper: meant black (air on a CT, a pigment); outside radiology a black box is a panel */
+      const kept = el.hasAttribute('data-keep'), keep = kept || (holes || name !== 'rect') && lum(fill ? fill.c : WHITE) < lum(base.c) * 0.6 && !marker(r);
+      const sample = film && name === 'rect' && !(edged && fill && isPaper(fill.c)) && (sizes[el.getAttribute('width') + 'x' + el.getAttribute('height')] || { size: 0 }).size > 1;
+      const asked = el.hasAttribute('data-tint'), panel = !asked && !keep && !sample && name === 'rect' && fa > 0.5 && light < 0.3 && sat > 0.12 && w > W * 0.095 && h > 16;
+      /* a dark veil that could hardly be seen on the dark paper is a tint of it. So is an outlined shape in dark slate, violet, blue or green (a tooth, a cast, a plate): it gets
+         its own pale tint. Dark red and brown are things (blood, a mouth, caries), unless it is a box with words. In a drawing about films dark slate is bone and stays. */
+      const cold = fill && hsl(fill.c)[0] > 0.3 && hsl(fill.c)[0] < 0.86, solid = asked || fa >= 0.95 && edged && light < 0.45 && sat > (film ? 0.3 : 0.12) && (cold || !film && wordIn(r));
+      const tint = asked || !keep && !panel && !sample && fa > 0.05 && (solid || fa < 0.95 && light < 0.3) && contrast(mix(fill.c, fa, base.c), base.c) < (solid && !film ? 2.7 : 1.5);
+      let turned = panel && WHITE, spot;
       if (panel) {
         const whole = w > W * 0.97 && h > H * 0.9;
-        const paper = whole ? WHITE : toRgb(hsl(fill.c)[0], Math.min(sat, 0.45), 0.965);
+        /* a box that has neither an edge nor words is seen by its colour alone (bone in a sketch) */
+        const bare = !edged && contrast(fill.c, base.c) > 1.35 && !wordIn(r);
+        const paper = whole ? WHITE : toRgb(hsl(fill.c)[0], Math.min(sat, sat > 0.6 ? 0.55 : 0.45), bare ? 0.89 : sat > 0.6 ? 0.925 : 0.965);
         change.push([el, 'fill', css(paper)]);
         painted.push({ r, c: paper, a: 1 });
         papers.push(fill.c);
-      } else if (!keep && fa > 0.5 && light < 0.3 && name !== 'rect' && (isPaper(fill.c) || stroke && stroke.a > 0.3 && hsl(stroke.c)[2] > 0.45 && nearPaper(fill.c))) {
-        hole = true;
-        change.push([el, 'fill', '#fff']);
-        painted.push({ r, el, c: WHITE, a: 1 });
+        if (bare) bones[css(fill.c)] = paper;  // a narrow piece of the same bone gets the same colour
+        turned = paper;
+      } else if (!asked && !keep && !sample && fa > 0.5 && light < 0.3 && (isPaper(fill.c) || nearPaper(fill.c) && (edged || sat > 0.12 && contrast(fill.c, base.c) < 1.5)) && ((spot = place(el)).thing < 0.6 || !holes && (edged || name === 'path' || name === 'polygon') || el.hasAttribute('data-paper') || marker(r))) {
+        /* a line drawing on the paper, or the paper's colour laid over a part that is gone. In a drawing about films the same colour on bone is a lesion and stays dark. */
+        turned = edged ? WHITE : bones[css(fill.c)] || isPaper(fill.c) && spot.paper || toRgb(hsl(fill.c)[0], Math.min(sat, 0.35), 0.9);
+        change.push([el, 'fill', css(turned)]);
+        painted.push({ r, el, c: turned, a: 1 });
+      } else if (tint && (asked || (spot = spot || place(el)).thing < 0.6 || solid && !film)) {
+        turned = sat < 0.1 ? [226, 232, 240] : toRgb(hsl(fill.c)[0], Math.min(sat, 0.6), 0.91);
+        change.push([el, 'fill', css(turned)]);
+        painted.push({ r, el, c: turned, a: Math.min(1, fa) });
       } else if (fa > 0.02 && name !== 'line' && name !== 'polyline') {
-        painted.push({ r, el, c: fill.c, a: Math.min(1, fa) });
+        painted.push({ r, el, c: fill.c, a: Math.min(1, fa), thing: true });
         /* white and pale shapes would vanish on white paper */
         if (!(stroke && stroke.a * +st.strokeOpacity > 0.3 && parseFloat(st.strokeWidth) > 0)) {
           const paper = behind(r[0] - 1.5, my), top = mix(fill.c, Math.min(1, fa), paper);
@@ -152,15 +184,23 @@ const BdsDiagram = {};
           else if (contrast(top, paper) < 1.4 && contrast(fill.c, base.c) * fa > 1.2) change.push([el, 'stroke', css(readable(fill.c, paper, 2.2))], [el, 'stroke-width', '1'], [el, 'stroke-opacity', '1']);
         }
       }
-      if (stroke && parseFloat(st.strokeWidth) > 0) {
-        const around = behind(name === 'line' ? mx : r[0] - 1, name === 'line' ? my : my);
-        const now = readable(stroke.c, around, panel ? 1.8 : 2.6), sa = stroke.a * +st.strokeOpacity * op;
+      const twin = el.previousElementSibling, inside = sw >= 5 && !kept && nearPaper(stroke.c) && twin && twin.getAttribute('d') && twin.getAttribute('d') === el.getAttribute('d') && (!holes || (spot = spot || place(el)).thing < 0.6);
+      if (inside) {
+        /* an arm or a tube drawn as two lines, a thick one and a thinner one in the colour of the paper on it */
+        change.push([el, 'stroke', '#fff']);
+      } else if (sw > 0) {
+        const open = fa < 0.02 || name === 'line' || name === 'polyline', at = open && (spot = spot || place(el));
+        const beside = look(r[0] - 1, my), around = !open ? beside.c : at.thing < 0.6 ? at.over : at.on[at.on.length >> 1];
+        /* a pale line on something see-through, which was dark before and is pale now */
+        const lost = open && lum(stroke.c) > 0.6 && at.on.filter(q => contrast(stroke.c, q) < 1.35).length * 2 > at.on.length;
+        /* what was faint on dark stays faint on white; a line on a thing that has not changed stays as it is */
+        const soft = faint(stroke.c) && (turned || open) && (panel || (spot = spot || place(el)).thing < 0.4);
+        const now = el.hasAttribute('data-paper') ? WHITE : kept && open ? stroke.c : !turned && !lost && (open ? at.thing >= 0.6 : beside.thing) ? stroke.c : soft ? (isPaper(stroke.c) ? turned || spot.paper : [203, 213, 225]) : readable(stroke.c, around, panel ? 1.8 : 2.6), sa = stroke.a * +st.strokeOpacity * op;
         if (now !== stroke.c) change.push([el, 'stroke', css(now)]);
         /* a see-through line that could be seen on dark must be seen on white */
         if (sa < 0.95 && contrast(mix(stroke.c, sa, base.c), base.c) > 1.7 && contrast(mix(now, sa, around), around) < 1.6) change.push([el, 'stroke-opacity', String(Math.min(1, sa + 0.4))]);
       }
     });
-    if (films && hole) return false;
     change.forEach(([el, prop, value]) => el.style.setProperty(prop, value));
     svg.style.background = '#fff';
     svg.dataset.light = '1';

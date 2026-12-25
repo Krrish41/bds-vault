@@ -15,9 +15,9 @@
   },
   "portals": {
     "surgery": {
-      "name": "General Surgery Pro",
+      "name": "General Surgery",
       "folder": "General Surgery",
-      "shortName": "Surgery Pro",
+      "shortName": "General Surgery",
       "paper": "Year III",
       "year": 3,
       "accentPrimary": "#14b8a6",
@@ -34,7 +34,7 @@
           "code": "RSN Notes",
           "title": "Class lecture notes, General Surgery",
           "authors": "",
-          "pages": "Page numbers are pages of the notes."
+          "pages": ""
         },
         {
           "code": "TGN Notes",
@@ -103,9 +103,9 @@
       ]
     },
     "medicine": {
-      "name": "General Medicine Pro",
+      "name": "General Medicine",
       "folder": "General Medicine",
-      "shortName": "Medicine Pro",
+      "shortName": "General Medicine",
       "paper": "Year III",
       "year": 3,
       "accentPrimary": "#6366f1",
@@ -171,9 +171,9 @@
       ]
     },
     "pathology": {
-      "name": "Oral Pathology Pro",
+      "name": "Oral Pathology",
       "folder": "Oral Pathology",
-      "shortName": "Pathology Pro",
+      "shortName": "Oral Pathology",
       "paper": "Year III",
       "year": 3,
       "accentPrimary": "#c084fc",
@@ -235,9 +235,9 @@
       "storeKey": "oral_pathology"
     },
     "prosthodontics": {
-      "name": "Prosthodontics Pro",
+      "name": "Prosthodontics",
       "folder": "Prosthodontics",
-      "shortName": "Prosthodontics Pro",
+      "shortName": "Prosthodontics",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#38bdf8",
@@ -297,9 +297,9 @@
       ]
     },
     "omfs": {
-      "name": "Oral and Maxillofacial Surgery Pro",
+      "name": "Oral and Maxillofacial Surgery",
       "folder": "Oral Surgery",
-      "shortName": "Oral Surgery Pro",
+      "shortName": "Oral Surgery",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#f59e0b",
@@ -353,9 +353,9 @@
       ]
     },
     "perio": {
-      "name": "Periodontology Pro",
+      "name": "Periodontology",
       "folder": "Periodontology",
-      "shortName": "Periodontology Pro",
+      "shortName": "Periodontology",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#06b6d4",
@@ -415,9 +415,9 @@
       ]
     },
     "ortho": {
-      "name": "Orthodontics Pro",
+      "name": "Orthodontics",
       "folder": "Orthodontics",
-      "shortName": "Orthodontics Pro",
+      "shortName": "Orthodontics",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#8b5cf6",
@@ -466,10 +466,10 @@
       ]
     },
     "omr": {
-      "name": "Oral Medicine and Radiology Pro",
+      "name": "Oral Medicine and Radiology",
       "folder": "Oral Medicine and Radiology",
       "films": true,
-      "shortName": "OMR Pro",
+      "shortName": "Oral Medicine",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#3b82f6",
@@ -524,9 +524,9 @@
       ]
     },
     "pedo": {
-      "name": "Pedodontics Pro",
+      "name": "Pedodontics",
       "folder": "Pedodontics",
-      "shortName": "Pedodontics Pro",
+      "shortName": "Pedodontics",
       "paper": "Year IV",
       "year": 4,
       "accentPrimary": "#f43f5e",
