@@ -737,6 +737,5 @@ What it should be (with the book and page, if it is a correction):
 
   Object.assign(window, { CoreEngine, BdsTimer, showToast, openFeedbackModal: openFeedback });
   addStyle();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => BdsTimer.init());
-  else BdsTimer.init();
+  document.addEventListener('DOMContentLoaded', () => BdsTimer.init());
 })(window);

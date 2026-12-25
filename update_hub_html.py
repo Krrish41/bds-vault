@@ -73,11 +73,11 @@ PAGE = """<!DOCTYPE html>
         root.style.colorScheme = theme;
     })();
     </script>
+    <script defer src="portal-core/core-engine.js?v=@@V@@"></script>
+    <script defer src="hub.js?v=@@V@@"></script>
     <link rel="stylesheet" href="portal-core/core-shell.css?v=@@V@@">
     <link rel="stylesheet" href="hub.css?v=@@V@@">
     @@ACCENT@@
-    <link rel="preload" href="portal-core/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="portal-core/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="hub" data-topics="hub-topics.js?v=@@TOPICS_V@@">
     <a class="skip-link" href="#main">Skip to the subjects</a>
@@ -109,8 +109,6 @@ PAGE = """<!DOCTYPE html>
     <footer class="hub-end">Free, and made by a BDS student. Study notes, not advice for treating a patient.</footer>
     <template id="labText"><table class="lab"><thead><tr><th>Test</th><th>Normal</th><th>Safe for treatment</th><th>Beyond that</th></tr></thead><tbody>@@LAB@@</tbody></table></template>
     <script>window.HUB_SUBJECTS = @@SUBJECTS@@;</script>
-    <script src="portal-core/core-engine.js?v=@@V@@"></script>
-    <script src="hub.js?v=@@V@@"></script>
     <script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".subject h3 a, .go-on"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>

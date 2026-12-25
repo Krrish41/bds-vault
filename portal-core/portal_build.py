@@ -85,11 +85,12 @@ PAGE = """<!DOCTYPE html>
         if (get('bds.read.pages') === '0') root.classList.add('no-cites');
     })();
     </script>
+    <script defer src="portal-core/core-engine.js?v=@@CORE_V@@"></script>
+    <script defer src="portal-core/diagrams.js?v=@@CORE_V@@"></script>
+    <script defer src="portal-core/portal-app.js?v=@@CORE_V@@"></script>
     <link rel="stylesheet" href="portal-core/core-shell.css?v=@@CORE_V@@">
     <link rel="stylesheet" href="portal-core/portal-app.css?v=@@CORE_V@@">
     @@ACCENT@@
-    <link rel="preload" href="portal-core/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="portal-core/newsreader-600.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="dark is-dashboard">
     <a class="skip-link" href="#mainContent">Skip to the notes</a>
@@ -105,9 +106,6 @@ PAGE = """<!DOCTYPE html>
     const CHAPTERS = @@CHAPTERS@@;
     const PORTAL = @@PORTAL@@;
     </script>
-    <script src="portal-core/core-engine.js?v=@@CORE_V@@"></script>
-    <script src="portal-core/diagrams.js?v=@@CORE_V@@"></script>
-    <script src="portal-core/portal-app.js?v=@@CORE_V@@"></script>
 </body>
 </html>
 """
@@ -378,6 +376,13 @@ class Portal:
         for ch in light:  # tags that only repeat the topic's own fields are rebuilt by the search
             if set(ch.get("tags") or []) <= {ch.get("category"), ch.get("slug"), ch.get("id"), self.key}:
                 ch.pop("tags", None)
+            if ch["slug"] == re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", ch["title"].lower())):  # CoreEngine.slug() gives the same
+                del ch["slug"]
+        # the books a topic quotes, as numbers in the list of sources, so the line under its title is complete at once
+        codes = [(n, re.compile(r"\b%s\b" % re.escape(s["code"].split(" ")[0]))) for n, s in enumerate(self.t.get("sources", [])) if s["code"]]
+        for short, ch in zip(light, chapters):
+            text = json.dumps(ch, ensure_ascii=False).replace("\\n", " ")
+            short["books"] = [n for n, code in codes if code.search(text)]
         files, written, size = [], set(), 0
         for n, start in enumerate(range(0, len(chapters), CHUNK_SIZE)):
             part = {start + i: {k: v for k, v in ch.items() if k not in LIGHT_FIELDS}

@@ -15,6 +15,7 @@
 
 const E = CoreEngine, { store, esc, icon } = E;
 const topics = CHAPTERS;
+topics.forEach(t => { t.slug = t.slug || E.slug(t.title); });   // only addresses that differ from the title are sent
 const NOTE = PORTAL.storeKey + '_notes_';
 const mine = name => `bds.${PORTAL.key}.${name}`;
 
@@ -115,15 +116,13 @@ function topicPage(i, wanted) {
   E.showPage(i);
   page().innerHTML = `<div class="page topic">
     <header class="topic-head"><a class="topic-cat" href="#/contents/${E.slug(t.category)}">${icon('left', 16)}${esc(t.category)}</a><h1>${esc(t.title)}</h1>
-      <div class="topic-line"><p><span>Topic ${i + 1} of ${total}</span><span>${t.readMinutes} min</span><span id="topicBooks"></span></p><div class="topic-tools">${doneButton()}${readingMenu()}</div></div></header>
+      <div class="topic-line"><p><span>Topic ${i + 1} of ${total}</span><span>${t.readMinutes} min</span>${booksOf(t)}</p><div class="topic-tools">${doneButton()}${readingMenu()}</div></div></header>
     <div class="tabs" id="tabs"></div><div id="tabPage" role="tabpanel" tabindex="-1"></div></div>`;
   readingButtons();
   when([i], el('tabPage'), () => {
     const words = E.searchWords();
     if (!wanted && words.length) wanted = tabWith(t, words);
     if (hasTab(t, wanted)) tabAt = wanted;
-    const text = JSON.stringify(t), codes = PORTAL.sources.map(s => s.code).filter(c => c && new RegExp('\\b' + c.split(' ')[0] + '\\b').test(text));
-    if (codes.length) el('topicBooks').innerHTML = `<button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="The names of these books">${codes.map(c => esc(c.split(' ')[0])).join(', ')}</button>`;
     drawTabs(t);
     drawTab();
     land();
@@ -132,6 +131,7 @@ function topicPage(i, wanted) {
   });
 }
 
+const booksOf = t => t.books.length ? `<span><button type="button" class="link" data-testid="source-legend" onclick="CoreEngine.openBooks()" title="The names of these books">${t.books.map(n => esc(PORTAL.sources[n].code.split(' ')[0])).join(', ')}</button></span>` : '';
 const doneButton = () => { const done = E.isDone(topicAt); return `<button type="button" class="btn done-btn${done ? ' on' : ''}" aria-pressed="${done}" onclick="CoreEngine.toggleDone(topicAt)">${done ? 'Done' : 'Mark as done'}</button>`; };
 
 function drawTabs(t) {
