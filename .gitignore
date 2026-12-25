@@ -1,71 +1,67 @@
-# OS & IDE
+# The same file in all ten repos. Change it in bds-vault; the build copies it.
+
+# System, editor and caches
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
-
-# Temporary files
-*.tmp
-*.log
-scratch/
-*.png
-test_*.mjs
-*.cjs
-scratch_*.cjs
-node_modules/
-package-lock.json
-
-# Python & caches
 __pycache__/
 *.py[cod]
+*$py.class
+*.class
+.pytest_cache/
+node_modules/
+package.json
+package-lock.json
 
-# UI Consistency audit and tests
-_ui_audit/
-tests_ui_consistency/
-CHANGELOG_CONSISTENCY.md
+# Notes, plans and tools that stay on the computer
+AGENTS.md
+CLAUDE.md
 GEMINI.md
+.claude/
+.agents/
+.agent/
+.cursor/
+.gemini/
+.antigravity/
+.user_uploaded/
+.system_generated/
+.playwright-cli/
+prompts/
 guidelines.md
-
 DESIGN.md
 TEST_PLAN.md
 CODEBASE_MAP.md
-
-site_manifest*.json
 PORTAL_SPEC.md
+CHANGELOG_CONSISTENCY.md
+site_manifest*.json
 sync_portal_core*
-
-# Core generator helpers (preserve only the 3 canonical synced files in git)
 portal-core/brand-*.svg
 portal-core/generate_brand_icons.js
 portal-core/registry_builder.py
 
-# Agent / instruction files (keep local, never upload to GitHub)
-AGENTS.md
-CLAUDE.md
-.claude/
-.cursor/
-.gemini/
-.antigravity/
-prompts/
-
-# Local tooling, audits and specs
-.playwright-cli/
-
-# Scratch, caches and test artifacts
-package.json
-.pytest_cache/
-generate_*.py
-test_*.py
+# Scratch files, logs, tests and screenshots
+*.tmp
+*.log
 *.txt
+*.cjs
+test_*.mjs
+test_*.py
+generate_*.py
+scratch/
+_ui_audit/
+tests_ui_consistency/
 extracted_diagrams/
 extracted_preview/
-.user_uploaded/
-.system_generated/
+*.png
+!/apple-touch-icon.png
+!/icon-*.png
 
-# Secrets and editor/OS files
+# Books, scans and keys; only the finished notes are published
+/materials/
+/docs/
+*.pdf
+!/*_Master_Notes.pdf
 .env
 .env.*
-
-# Raw source PDFs stay local
-*.pdf

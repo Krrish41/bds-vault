@@ -30,7 +30,7 @@ def question_lists(q):
 
 
 def topic_markdown(t, level=2):
-    """One sorted topic as Markdown lines. `level` is the heading level of its title; tools/scripts/chapter_pdfs.py uses it too."""
+    """One sorted topic as Markdown lines. `level` is the heading level of its title; the PDF of a single chapter uses another one."""
     big, small = "#" * level, "#" * (level + 1)
     out = [f"{big} {t['title']}", "", f"*{t['category']}*"]
     if t["ask"]:
@@ -264,7 +264,10 @@ def finish_pdf(raw, final, topics, footer):
         for xref, (kind, value) in ramps.items():  # the line above loses colour ramps; put them back
             if kind != "null" and doc.xref_get_key(xref, "Resources/Pattern")[0] == "null":
                 doc.xref_set_key(xref, "Resources/Pattern", value)
-    doc.save(final, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
+    # no dates and no random number in the file: the same notes give the same bytes, so git never keeps a second copy of them
+    doc.set_metadata({**doc.metadata, "creator": "BDS Clinical Vault", "producer": None, "creationDate": None, "modDate": None})
+    doc.xref_set_key(-1, "ID", "null")
+    doc.save(final, garbage=4, deflate=True, deflate_fonts=True, use_objstms=1, no_new_id=True)
     pages = doc.page_count
     doc.close()
     return pages

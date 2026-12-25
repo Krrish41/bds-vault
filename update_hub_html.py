@@ -3,7 +3,7 @@
 BDS Clinical Vault: builds the hub page.
 
 Reads   portal-core/design-tokens.json   names, colours, icons, descriptions, marking schemes
-        topics.snapshot.json             every topic of every portal (sync_portal_core.py --full refreshes it)
+        topics.snapshot.json             every topic of every portal: their topics.json files in one
 Writes  index.html, hub-topics.js (the list the search reads), sw.js, favicon.svg
 
 hub.css and hub.js are written by hand. The bar, the menus, the dialogs and the timer are the portals' own

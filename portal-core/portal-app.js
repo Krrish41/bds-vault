@@ -2,7 +2,7 @@
  * BDS Clinical Vault: everything inside a portal's frame. One file for all portals.
  *
  * What differs between subjects comes from the PORTAL and CHAPTERS objects that portal_build.py writes into index.html,
- * never from code here. The text of a topic arrives as finished HTML; the shape is described in tools/guides/04.
+ * never from code here. The text of a topic arrives as finished HTML; Portal.build() in portal_build.py names its parts.
  *
  *   1. Values and small helpers    6. Tab: diagrams          11. Dashboard
  *   2. Addresses and pages         7. Tab: viva              12. Whole-subject pages

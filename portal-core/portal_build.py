@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Builds every BDS Clinical Vault portal.
 
-Edited only in bds-vault/portal-core and copied to each portal by the sync script, like the other
-portal-core files. A portal's own build_master_suite.py holds only that subject's facts and calls
+Edited only in bds-vault/portal-core and copied to each portal, like the other portal-core files. A portal's own build_master_suite.py holds only that subject's facts and calls
 Portal.build(), which writes index.html, data/, topics.json, sw.js, the Markdown edition and the PDF.
 
     topic_content.py   sorts a topic into answer, questions, viva points, drawing; marks book references
@@ -600,7 +599,7 @@ class Portal:
         return rows
 
     def topics(self, chapters, *, analogies=None, flashcards=None, presets=None, diagram=None):
-        """The sorted topics. Also used by tools/scripts/chapter_pdfs.py for the chapter PDFs."""
+        """The sorted topics. Also used for the PDF of a single chapter."""
         self.facts = {**getattr(self, "facts", {}), "analogies": analogies or {}, "flashcards": flashcards or {}, "presets": presets or {}, "diagram": diagram}
         ids = {ch["id"] for ch in chapters}
         lost = [f"{name}: {k}" for name in ("analogies", "flashcards", "presets") for k in self.facts[name] if k not in ids]
