@@ -504,13 +504,13 @@ class Portal:
             self.write("data/spotters.js", body)
             extra = {"file": "data/spotters.js?v=" + hashlib.sha256(body.encode("utf-8")).hexdigest()[:10], "count": len(spotters)}
         portal = {
-            "key": self.key, "storeKey": f["store_key"], "name": f["name"], "logo": self.icon("sideIcon"),
-            "hubUrl": self.tokens["portals"]["vault"]["liveUrl"] + "#" + self.key, "pdfUrl": t["pdfName"], "searchPlaceholder": f["search"],
+            "key": self.key, "storeKey": f["store_key"], "name": t["name"], "logo": self.icon("sideIcon"),
+            "hubUrl": self.tokens["portals"]["vault"]["liveUrl"] + "#" + self.key, "pdfUrl": t["pdfName"], "searchPlaceholder": "Search topics and notes",
             "speech": f["speech"], "scheme": self.scheme(f["rubric"]), "spotters": extra, "sheet": f["sheet"],
             "sources": t.get("sources", []), "store": store, "dashboard": self.dashboard(),
         }
         fill = {
-            "HTML_DATA": " data-films" if t.get("films") else "", "ICON_V": self.icon_version(), "CORE_V": self.core_version(), "NAME": html.escape(f["name"]),
+            "HTML_DATA": " data-films" if t.get("films") else "", "ICON_V": self.icon_version(), "CORE_V": self.core_version(), "NAME": html.escape(t["name"]),
             "ABOUT": html.escape(t["description"], quote=True), "URL": t["liveUrl"], "KEY": self.key, "STORE": f["store_key"], "ACCENT": self.accent_style(),
             "PLAYER": self.player_html(), "PDF": t["pdfName"], "CHAPTERS": _script_json(light), "PORTAL": _script_json(portal),
         }
@@ -544,7 +544,7 @@ class Portal:
                 sys.exit("Formula marks (LaTeX) in the text of: " + t["title"])
         return out
 
-    def build(self, chapters, subject, rubric, *, name=None, store_key=None, search="Search topics and notes",
+    def build(self, chapters, subject, rubric, *, store_key=None,
               analogies=None, flashcards=None, presets=None, diagram=None, speech=(), spotters=(), footer=None):
         """Write everything this portal publishes.
 
@@ -559,7 +559,7 @@ class Portal:
         """
         t = self.t
         sheet = next((i for i, ch in enumerate(chapters) if "cheat_sheet" in ch["id"]), len(chapters) - 1)
-        self.facts = {"rubric": rubric, "name": name or t["name"], "store_key": store_key or self.key, "search": search, "speech": list(speech), "sheet": sheet}
+        self.facts = {"rubric": rubric, "store_key": store_key or self.key, "speech": list(speech), "sheet": sheet}
         sorted_topics = self.topics(chapters, analogies=analogies, flashcards=flashcards, presets=presets, diagram=diagram)
         spots = [{"title": s["title"], "clue": s["clue"], "answer": s["diagnosis"], "note": s.get("viva_pearl")} for s in spotters]
         topics = [self.finish(x) for x in sorted_topics]
