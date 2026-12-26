@@ -93,9 +93,10 @@
 
   /* ============================== 2. Dialogs and short messages ============================== */
 
+  /* The last but one line: in a very low window the title would leave no room for the text, so the whole dialog moves. */
   const STYLE = `
     html:has(dialog.bds-dialog[open]) { overflow: hidden; }
-    .bds-dialog { width: min(560px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: hidden; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 14px; }
+    .bds-dialog { --wide: 560px; inset: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l); width: min(var(--wide), 100vw - 24px - var(--safe-l) - var(--safe-r)); max-width: none; max-height: calc(100dvh - 24px - var(--safe-t) - var(--safe-b)); margin: auto; padding: 0; overflow: hidden; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 14px; }
     html[data-theme="light"] .bds-dialog, html[data-theme="light"] .bds-toast { background: #fff; }
     .bds-dialog[open] { display: flex; flex-direction: column; animation: bdsIn 0.16s ease-out; }
     .bds-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
@@ -105,7 +106,7 @@
     html[data-theme="light"] .bds-dialog.scrolled .bds-dialog-top { box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1); }
     .bds-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 8px 20px; }
     .bds-dialog-pick:not(:empty) { padding: 0 20px 14px; }
-    .bds-dialog-head h2 { margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+    .bds-dialog-head h2 { margin: 0; font-size: min(1.1rem, 7vw); font-weight: 700; line-height: 1.3; }
     .bds-dialog-head button { display: flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; color: var(--text-secondary); background: none; border: 0; border-radius: 8px; cursor: pointer; }
     .bds-dialog-head button:hover { color: var(--text-primary); }
     .bds-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 20px 20px; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
@@ -119,8 +120,9 @@
     .bds-btn.primary, .bds-dialog-body a.bds-btn.primary { color: #fff; background: var(--accent-btn-bg, #0f766e); border-color: var(--accent-btn-bg, #0f766e); }
     .bds-btn.primary:hover { background: var(--accent-btn-hover, #115e59); }
     .bds-walk { font-size: 2.2rem; font-weight: 700; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-    #bdsToasts { position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; z-index: 300; display: grid; gap: 8px; width: max-content; max-width: min(420px, calc(100vw - 32px)); transform: translateX(-50%); pointer-events: none; }
+    #bdsToasts { position: fixed; bottom: calc(20px + var(--safe-b)); left: 50%; z-index: 300; display: grid; gap: 8px; width: max-content; max-width: min(420px, calc(100vw - 32px)); transform: translateX(-50%); pointer-events: none; }
     .bds-toast { padding: 12px 16px; font-size: 0.92rem; line-height: 1.4; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: bdsIn 0.16s ease-out; }
+    @media (max-height: 259px) { .bds-dialog[open] { display: block; overflow-y: auto; } .bds-dialog-body { overflow: visible; } }
     @media (prefers-reduced-motion: reduce) { .bds-dialog[open], .bds-toast { animation: none; } .bds-dialog-top { transition: none; } }`;
 
   function addStyle() {
@@ -150,9 +152,10 @@
     }
     box.querySelector('h2').textContent = title;
     box.querySelector('.bds-dialog-pick').innerHTML = top || '';
-    box.lastElementChild.innerHTML = html;
+    const body = box.querySelector('.bds-dialog-body');   // not the last part: a message may stand behind it
+    body.innerHTML = html;
     if (!box.open) box.showModal();
-    box.lastElementChild.scrollTop = 0;
+    box.scrollTop = body.scrollTop = 0;
     return box;
   }
 
@@ -165,6 +168,10 @@
       box.setAttribute('role', 'status');
       document.body.append(box);
     }
+    /* An open dialog covers the whole page, so then it stands in the dialog; otherwise above the player. */
+    const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body, player = host === document.body && document.querySelector('.player:not(.hidden)');
+    if (box.parentNode !== host) host.append(box);
+    box.style.bottom = player ? window.innerHeight - player.getBoundingClientRect().top + 10 + 'px' : '';
     while (box.children.length > 1) box.firstChild.remove();
     const toast = document.createElement('div');
     toast.className = 'bds-toast';
@@ -180,6 +187,49 @@
     no.onclick = () => box.close();
     no.focus();
   }
+
+  /* ------------------------------ where a menu may stand ------------------------------ */
+
+  /* Every menu and every list asks here, so none can stand outside the screen: tools/tests/check_edges.py opens them all, at every size.
+     This is the part of the window that is free: below the top bar, also while the bar is away (in a dialog: below the edge), clear of the notch
+     and the home bar of a phone. An empty box that nobody sees (.clear-room) fills what is clear of them. */
+  const clear = document.createElement('i');
+  clear.className = 'clear-room';
+  document.body.append(clear);
+  function room(button) {
+    const at = clear.getBoundingClientRect(), bar = !button.closest('dialog') && document.querySelector('.portal-topbar');
+    return { top: bar ? bar.offsetHeight + 4 : at.top + 10, right: at.right - 10, bottom: at.bottom - 10, left: at.left + 10 };
+  }
+
+  /* A menu under a button ends where the button ends (.pop). A button far on the left has no room for that: then the menu begins where the page
+     begins. And when a part of it would be below the window, behind the player or, after the phone was turned, above the window, the page moves.
+     It is never taller than what is free. On a phone on its side the player leaves too little room, so there the menu lies over it. */
+  function hang(menu) {
+    menu.style.right = menu.style.maxHeight = '';
+    const box = menu.closest('.content-area, .portal-topbar'), start = box.getBoundingClientRect().left + parseFloat(getComputedStyle(box).paddingLeft), at = menu.getBoundingClientRect();
+    if (at.left < start) menu.style.right = at.left - start + 'px';
+    if (box.matches('.portal-topbar')) return;
+    const player = window.innerHeight > 479 && document.querySelector('.player:not(.hidden)'), free = room(menu), end = player ? player.getBoundingClientRect().top - 10 : free.bottom, tall = Math.min(at.height, end - free.top);
+    if (tall < at.height) menu.style.maxHeight = tall + 'px';
+    const off = Math.min(Math.max(0, at.top + tall - end), at.top - free.top);   // its beginning is seen in any case
+    if (off) window.scrollBy({ top: off, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  /* The lists of the player open upwards from their button, up to the top bar. Where that is too little, in a low window, they stand at its foot, over the player. */
+  function reach(list, button) {
+    const free = room(button), above = button.getBoundingClientRect().top - 10 - free.top, over = above < 140;
+    list.style.bottom = over ? list.closest('.player-pick').getBoundingClientRect().bottom - free.bottom + 'px' : '';
+    list.style.maxHeight = Math.min(440, over ? free.bottom - free.top : above) + 'px';
+  }
+  /* The phone was turned while a menu was open. The event "resize" is not enough: a phone may report its new size first and the new place of the
+     notch a moment later. The empty box changes with both. When only its height changes, the address bar of a phone comes or goes, because the
+     reader moves the page: then a menu stays where it is, or the page would jump back to it. */
+  let wide = 0;
+  new ResizeObserver(() => {
+    const menu = document.querySelector('.pop:not([hidden])'), list = document.querySelector('.player-menu:not([hidden])'), turned = wide !== clear.offsetWidth;
+    wide = clear.offsetWidth;
+    if (menu && turned) hang(menu);
+    if (list) reach(list, list.closest('.player-pick').querySelector('[aria-haspopup]'));
+  }).observe(clear);
 
   const copy = (text, done) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
     .then(() => showToast(done)).catch(() => showToast('This browser did not allow copying. Select the text and copy it.'));
@@ -461,7 +511,10 @@ What it should be (with the book and page, if it is a correction):
       this.watchScroll();
       this.showProgress();
       BdsTimer.init();
-      if (store.get('bds.player.small') === '1') this.togglePlayerSize(true);
+      /* The styles need to know how much of the window the player covers. */
+      const dock = byId('masterAudioDock');
+      let high = 0;
+      new ResizeObserver(() => { if (high !== dock.offsetHeight) document.documentElement.style.setProperty('--dock', (high = dock.offsetHeight) + 'px'); }).observe(dock);
     },
 
     drawPanel() {
@@ -483,11 +536,13 @@ What it should be (with the book and page, if it is a correction):
       scrim.dataset.testid = 'drawer-scrim';
       scrim.onclick = () => this.drawer(false);
       document.body.append(scrim);
+      window.matchMedia('(max-width: 1023px)').addEventListener('change', () => this.drawer(false));   // a tablet was turned: from here on the panel stands beside the page
       box.querySelector('.panel-close').onclick = () => this.drawer(false);
 
       const field = byId('search');
       field.oninput = () => { clearTimeout(this._typing); this._typing = setTimeout(() => this.runSearch(), 120); };
-      byId('searchClear').onclick = () => { field.value = ''; this.runSearch(); field.focus(); };
+      field.onfocus = () => { if (this._searching) { box.classList.add('searching'); this.fieldUp(); } };
+      byId('searchClear').onclick = () => { field.value = ''; field.focus(); this.runSearch(); };
       byId('openAll').onclick = () => {
         const all = [...document.querySelectorAll('#topicList .cat')], open = !all.every(d => d.open);
         all.forEach(d => { d.open = open; });
@@ -534,10 +589,11 @@ What it should be (with the book and page, if it is a correction):
     runSearch() {
       const query = byId('search').value.trim(), words = this.words(query), count = byId('searchCount'), had = this._searching;
       this._searching = query.length > 1;
+      if (!this._searching || document.activeElement === byId('search')) byId('sidebar').classList.toggle('searching', this._searching);   // not when the notes have been read after a topic was chosen
       byId('searchClear').hidden = !query;
       count.hidden = !this._searching;
       byId('openAll').hidden = this._searching;
-      if (!this._searching) { if (had) this.listTopics(); this.showCurrentRow(); return; }
+      if (!this._searching) { if (had) this.listTopics(); this.showCurrentRow(); this.fieldUp(); return; }
       const deep = query.length > 2 && this.topics.some(t => !t.ready);
       const hits = this.search(words), shown = hits.slice(0, 150);
       count.textContent = (hits.length === 1 ? '1 topic' : `${hits.length} topics`) + (deep ? ', reading the notes…' : hits.length > shown.length ? ', the first 150 are shown' : '');
@@ -545,13 +601,19 @@ What it should be (with the book and page, if it is a correction):
       byId('topicList').innerHTML = this.parts().flatMap(p => p.cats).map(c => ({ c, items: c.items.filter(i => by.has(i)) })).filter(x => x.items.length)
         .map(({ c, items }) => `<p class="part-name">${esc(c.key)}</p>${items.map(i => this.rowHtml(i, words, by.get(i))).join('')}`).join('') || `<p class="part-name">Nothing found. ${this.meantHtml(query) || 'Try one word, or a shorter one.'}</p>`;
       const other = byId('topicList').querySelector('[data-meant]');
-      if (other) other.onclick = () => { byId('search').value = other.textContent; this.runSearch(); byId('search').focus(); };
+      if (other) other.onclick = () => { byId('search').value = other.textContent; byId('search').focus(); this.runSearch(); };
       byId('panelTopics').scrollTop = 0;
+      this.fieldUp();
       if (deep) {
         clearTimeout(this._deep);
         this._deep = setTimeout(() => this.need(this.topics.map((_, i) => i)).then(() => { if (byId('search').value.trim() === query) this.runSearch(); })
           .catch(() => { count.textContent = `${hits.length} titles. The notes could not be searched without a connection.`; }), 350);
       }
+    },
+    /* In a low window the whole panel moves. While somebody types, the field stands at its upper edge, and what is found right below it. */
+    fieldUp() {
+      const panel = byId('sidebar'), field = byId('search');
+      if (document.activeElement === field) panel.scrollTop += field.getBoundingClientRect().top - panel.getBoundingClientRect().top - (parseFloat(getComputedStyle(panel).scrollPaddingTop) || 0);
     },
     meantHtml(query) { const other = this.meant(query); return other && `Did you mean <span class="whole"><button type="button" class="link" data-meant>${esc(other)}</button>?</span>`; },
     /* The words being searched for, so that the topic page can show where they are. */
@@ -616,7 +678,7 @@ What it should be (with the book and page, if it is a correction):
       if (!row) return;
       row.classList.add('on');
       row.querySelector('a').setAttribute('aria-current', 'page');
-      const box = byId('panelTopics'), at = row.getBoundingClientRect(), view = box.getBoundingClientRect();
+      const list = byId('panelTopics'), box = getComputedStyle(list).overflowY === 'visible' ? byId('sidebar') : list, at = row.getBoundingClientRect(), view = box.getBoundingClientRect();   // in a low window the whole panel moves
       if (at.top < view.top + 40 || at.bottom > view.bottom) box.scrollTop += at.top - view.top - view.height / 3;
     },
 
@@ -649,9 +711,11 @@ What it should be (with the book and page, if it is a correction):
       let last = 0;
       const root = document.documentElement, phone = window.matchMedia('(max-width: 767px)');
       window.addEventListener('scroll', () => {
-        const y = Math.max(0, window.scrollY);
+        const y = Math.max(0, window.scrollY), menu = document.querySelector('.pop:not([hidden])');
+        /* A menu that the reader has left behind closes. Otherwise the page would go back to it when the phone is turned, and the bar would never leave. */
+        if (menu && menu.getBoundingClientRect().bottom < byId('portalTopBar').offsetHeight) this.pop();
         if (!phone.matches || y < 80) root.classList.remove('bar-away');
-        else if (y > last + 8 && !document.querySelector('.pop:not([hidden])')) root.classList.add('bar-away');
+        else if (y > last + 8 && !menu) root.classList.add('bar-away');
         else if (y < last - 8) root.classList.remove('bar-away');
         if (Math.abs(y - last) > 8) last = y;
       }, { passive: true });
@@ -664,6 +728,7 @@ What it should be (with the book and page, if it is a correction):
 
     drawer(open) {
       const box = byId('sidebar'), was = box.classList.contains('open');
+      if (!was) box.classList.remove('searching');   // the search is over: its links are back, but not while the panel still slides away
       if (open === was) return;
       box.classList.toggle('open', open);
       byId('drawerScrim').classList.toggle('open', open);
@@ -671,6 +736,13 @@ What it should be (with the book and page, if it is a correction):
       byId('mainView').inert = open;
       byId('drawerOpen').setAttribute('aria-expanded', String(open));
       if (open) { this.showCurrentRow(); box.querySelector('.panel-close').focus({ preventScroll: true }); } else byId('drawerOpen').focus({ preventScroll: true });
+    },
+
+    /* Another page is opened: what stood over the old one goes with it. */
+    clearAway() {
+      this.pop();
+      if (byId('sidebar')) this.drawer(false);
+      document.querySelectorAll('.bds-dialog[open]').forEach(d => d.close());
     },
 
     openSearch() {
@@ -686,6 +758,7 @@ What it should be (with the book and page, if it is a correction):
         if (!p.hidden && !open && button === 'key' && b) b.focus();
         p.hidden = !open;
         if (b) b.setAttribute('aria-expanded', String(open));
+        if (open) hang(p);
       });
     },
 
@@ -746,7 +819,7 @@ What it should be (with the book and page, if it is a correction):
         if (!menu.hidden && !open && focusBack) pill.focus();
         menu.hidden = !open;
         pill.setAttribute('aria-expanded', String(open));
-        if (open) opened = menu;
+        if (open) { opened = menu; reach(menu, pill); }
       });
       if (opened) (opened.querySelector('[aria-selected="true"]') || opened.querySelector('[role="option"]')).focus({ preventScroll: true });
       if (this._playerMenuReady) return;
@@ -782,7 +855,7 @@ What it should be (with the book and page, if it is a correction):
       btn.title = now ? 'Show all player controls' : 'Make the player smaller';
       btn.setAttribute('aria-label', btn.title);
       btn.setAttribute('aria-expanded', String(!now));
-      store.set('bds.player.small', now ? '1' : '0');
+      if (typeof small !== 'boolean') store.set('bds.player.small', now ? '1' : '0');
     }
   };
 
@@ -816,23 +889,35 @@ What it should be (with the book and page, if it is a correction):
     button.setAttribute('aria-expanded', 'false');
     if (focusBack) button.focus({ preventScroll: true });
   }
-  /* The list hangs on the window, so no card or dialog cuts it off. It opens upwards when there is more room above. */
+  /* The list hangs on the window, so no card or dialog cuts it off. It opens upwards when there is more room above, and lies over its button when
+     neither side shows two names and a part of the third, as on a phone on its side. While somebody types, the page may be moved, and the button with
+     it out of the window: then the list stands at that edge. */
+  function placeChoice() {
+    const { button, list } = choosing, at = button.getBoundingClientRect(), free = room(button), gap = 6, moved = list.scrollTop;
+    const inside = y => Math.max(free.top - gap, Math.min(y, free.bottom + gap)), from = inside(at.top), to = inside(at.bottom);
+    const wide = Math.max(at.width, Math.min(300, free.right - free.left));
+    Object.assign(list.style, { maxHeight: 'none', width: wide + 'px' });   // first its width: the names wrap in it
+    const wish = Math.min(list.offsetHeight, 480), below = free.bottom - to - gap, above = from - gap - free.top, up = below < wish && above > below;
+    let height = Math.min(wish, up ? above : below);
+    const end = share => o => o.offsetTop + o.offsetHeight * share, names = optionsIn(list).map(end(0.6)), over = height < wish && names.filter(y => y <= height).length < 3;
+    if (over) height = Math.min(wish, free.bottom - free.top);
+    /* A list that goes on ends within a name, just below its letters, or below a heading: it can be read, and shows that there is more. */
+    if (list.scrollHeight > height + 4) height = Math.max(...[...names, ...[...list.querySelectorAll('p')].map(end(0.9))].filter(y => y <= height + 2), Math.min(height, 100));
+    Object.assign(list.style, { maxHeight: height + 'px', left: Math.max(free.left, Math.min(at.left, free.right - wide)) + 'px', top: over ? Math.max(free.top, Math.min(to + gap, free.bottom - height)) + 'px' : up ? 'auto' : to + gap + 'px', bottom: up && !over ? window.innerHeight - from + gap + 'px' : 'auto' });
+    list.scrollTop = moved;
+    choosing.top = at.top;
+    return height;
+  }
   function openChoice(box) {
     closeChoice();
-    const button = box.firstElementChild, list = box.lastElementChild, at = button.getBoundingClientRect(), gap = 6, edge = 10, field = list.querySelector('input');
+    const button = box.firstElementChild, list = box.lastElementChild, field = list.querySelector('input');
+    button.scrollIntoView({ block: 'nearest', behavior: 'instant' });   // opened with a key, it may stand outside the window
     list.hidden = false;
     if (field && field.value) { field.value = ''; searchChoice(list, ''); }
-    list.style.maxHeight = 'none';
-    const wish = Math.min(list.offsetHeight, 480), below = window.innerHeight - at.bottom - gap - edge, bar = !box.closest('dialog') && document.querySelector('.portal-topbar'), above = at.top - gap - (bar ? bar.getBoundingClientRect().bottom + 4 : edge), up = below < wish && above > below;
-    let height = Math.min(wish, up ? above : below);
-    /* A list that goes on ends in the middle of a name, so it shows that there is more. */
-    if (list.scrollHeight > height + 4) height = Math.max(...[...list.querySelectorAll('[role="option"]')].map(o => o.offsetTop + o.offsetHeight / 2).filter(y => y <= height), Math.min(height, 100));
-    const page = document.documentElement.clientWidth, wide = Math.max(at.width, Math.min(300, page - 2 * edge));
-    Object.assign(list.style, { maxHeight: height + 'px', width: wide + 'px', left: Math.min(at.left, page - edge - wide) + 'px', top: up ? 'auto' : at.bottom + gap + 'px', bottom: up ? window.innerHeight - at.top + gap + 'px' : 'auto' });
     button.setAttribute('aria-expanded', 'true');
-    choosing = { box, button, list, top: at.top };
-    const on = list.querySelector('[aria-selected="true"]');
-    list.scrollTop = on.offsetTop - (height - on.offsetHeight) / 2;
+    choosing = { box, button, list, wide: clear.offsetWidth, tall: clear.offsetHeight };
+    const height = placeChoice(), on = list.querySelector('[aria-selected="true"]'), head = field ? list.firstElementChild.offsetHeight : 0;
+    list.scrollTop = on.offsetTop + on.offsetHeight / 2 - (height + head) / 2;   // in the middle of what the search field leaves
     on.focus({ preventScroll: true });
   }
   function choose(option) {
@@ -855,14 +940,26 @@ What it should be (with the book and page, if it is a correction):
   const typingIn = () => choosing && document.activeElement === choosing.list.querySelector('input');
   document.addEventListener('input', e => { if (typingIn() && choosing.list.contains(e.target)) searchChoice(choosing.list, e.target.value); });
   document.addEventListener('change', e => { if (e.target.closest('.choice-list')) e.stopPropagation(); }, true);  // the field is not the choice
-  /* On a phone the keyboard covers the lower half: while somebody types, the list stands at the top. */
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
-    const v = window.visualViewport;
-    if (typingIn() && v.height < window.innerHeight * 0.8) Object.assign(choosing.list.style, { top: v.offsetTop + 10 + 'px', bottom: 'auto', maxHeight: v.height - 20 + 'px' });
+  /* The keyboard of a phone covers the lower half of the window, or makes the window lower: while somebody types, the list stands at the top. When
+     the keyboard goes, the list finds its place again. When the phone is turned, it closes. */
+  function keepChoice() {
+    if (!choosing) return;
+    const v = window.visualViewport, top = clear.getBoundingClientRect().top + 10;
+    choosing.tall = Math.max(choosing.tall, clear.offsetHeight);
+    if (choosing.wide !== clear.offsetWidth) closeChoice();
+    else if (typingIn() && v.height < choosing.tall * 0.8) Object.assign(choosing.list.style, { top: v.offsetTop + top + 'px', bottom: 'auto', maxHeight: v.height - top - 10 + 'px' });
+    else placeChoice();
+  }
+  window.addEventListener('resize', keepChoice);
+  window.visualViewport.addEventListener('resize', keepChoice);
+  window.visualViewport.addEventListener('scroll', () => { if (typingIn()) keepChoice(); });
+  /* The keyboard covers the end of the side panel, too. The list there gets as much more room at its end, so that the last topic can be brought above it. */
+  window.visualViewport.addEventListener('resize', () => {
+    const v = window.visualViewport, under = v.scale > 1.01 ? 0 : Math.max(0, Math.round(clear.getBoundingClientRect().bottom - v.offsetTop - v.height));
+    document.documentElement.style.setProperty('--keys', under + 'px');
   });
   const moved = e => { if (choosing && !typingIn() && !choosing.list.contains(e.target) && Math.abs(choosing.button.getBoundingClientRect().top - choosing.top) > 4) closeChoice(); };
   window.addEventListener('scroll', moved, { capture: true, passive: true });
-  window.addEventListener('resize', () => { if (!typingIn()) closeChoice(); });
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (choosing && !choosing.box.isConnected) choosing = null;
@@ -918,8 +1015,15 @@ What it should be (with the book and page, if it is a correction):
   /* Paper is white: a page printed from dark mode is printed in its light version, words and drawings. */
   let printing = false;
   const dress = theme => { CoreEngine.setTheme(theme); if (CoreEngine.config) CoreEngine.config.onThemeChange(theme); };
-  window.addEventListener('beforeprint', () => { if (document.documentElement.dataset.theme !== 'light') { printing = true; dress('light'); } });
-  window.addEventListener('afterprint', () => { if (printing) { printing = false; dress('dark'); } });
+  const offPaper = () => document.querySelectorAll('.only-paper').forEach(p => p.remove());
+  window.addEventListener('beforeprint', () => {
+    if (document.documentElement.dataset.theme !== 'light') { printing = true; dress('light'); }
+    document.querySelectorAll('pre').forEach(p => p.style.setProperty('--chars', Math.max(...p.textContent.split('\n').map(line => line.length))));   // a chart made of letters gets letters that fit on the paper
+    /* A field to type in shows on paper only what has room in it, so there its words stand as text. */
+    offPaper();
+    document.querySelectorAll('main textarea').forEach(f => { const p = document.createElement('p'); p.className = 'prose note-text only-paper'; p.textContent = f.value; f.after(p); });
+  });
+  window.addEventListener('afterprint', () => { offPaper(); if (printing) { printing = false; dress('dark'); } });
 
   window.addEventListener('keydown', e => {
     if (!CoreEngine.config || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -930,10 +1034,16 @@ What it should be (with the book and page, if it is a correction):
       CoreEngine.drawer(false);
       return;
     }
+    /* These keys move the page by what the window shows. The bars and the player cover a part of that, and the lines behind them would be skipped. */
+    document.documentElement.classList.toggle('paging', /^(PageDown|PageUp| )$/.test(e.key));
     if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
     if (e.key === '/') { e.preventDefault(); CoreEngine.openSearch(); }
     if (e.key === '[' || e.key === ']') { const a = byId(e.key === '[' ? 'topicPrev' : 'topicNext'); if (!a.hidden) a.click(); }
   });
+
+  window.addEventListener('keyup', () => document.documentElement.classList.remove('paging'));
+  /* Enter in a search puts the keyboard of a phone away, so that what was found can be seen. */
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'search' && !e.target.closest('.choice-list')) e.target.blur(); });
 
   Object.assign(window, { CoreEngine, BdsTimer, showToast, openFeedbackModal: openFeedback });
   addStyle();

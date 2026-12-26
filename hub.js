@@ -175,7 +175,7 @@
     if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); field.focus(); }
     if (e.key === 'Escape') { E.pop(null, 'key'); if (document.activeElement === field && field.value) { field.value = ''; search(); } }
   });
-  window.addEventListener('hashchange', readAddress);
+  window.addEventListener('hashchange', () => { E.clearAway(); readAddress(); });
   window.addEventListener('pageshow', e => { if (e.persisted) { E.setTheme(store.get('bds.theme') || 'dark'); showProgress(); } });
   E.setTheme(document.documentElement.dataset.theme);
   readAddress();

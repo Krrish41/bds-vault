@@ -67,7 +67,7 @@ PAGE = """<!DOCTYPE html>
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=@@ICON_V@@">
     <link rel="manifest" href="manifest.json?v=@@ICON_V@@">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="@@NAME@@">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#121514" id="metaThemeColor">

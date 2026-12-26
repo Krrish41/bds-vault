@@ -450,7 +450,8 @@ const BdsDiagram = {};
       if (hidden) BdsDiagram.hide(d, (left, text) => { say.textContent = (text ? text + '. ' : '') + (left ? `${left} hidden.` : 'All labels shown.'); }, only);
     };
 
-    const whole = () => Math.min(view.clientWidth, view.clientHeight / ratio);
+    /* The whole view, also where the scroll bars of a laptop stand while the drawing is larger: they go when it fits. */
+    const whole = () => { const r = view.getBoundingClientRect(); return Math.min(Math.floor(r.width), Math.floor(r.height) / ratio); };
     const least = () => whole() * 0.5, most = () => Math.max(natural, whole()) * 6;
     /* A button with nothing left to do turns grey. It keeps the focus, so the keys go on working. */
     const mark = () => Object.entries({ out: width <= least() + 1, fit: Math.abs(width - whole()) < 1, in: width >= most() - 1 }).forEach(([n, off]) => button(n).setAttribute('aria-disabled', String(off)));
@@ -568,11 +569,12 @@ const BdsDiagram = {};
       } else tap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
     });
     const turned = () => { if (isWhole() || width < whole()) begin(); else mark(); };
-    window.addEventListener('resize', turned);
+    const watch = new ResizeObserver(turned);   // not the event "resize": the notch may report its new place a moment later
+    watch.observe(view, { box: 'border-box' });   // its frame, because the scroll bars of a laptop come and go inside it
 
     /* The Back button of a phone closes the view, not the page. */
     history.pushState({ ...history.state, zoom: true }, '');
-    const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); window.removeEventListener('resize', turned); if (box.open) box.close(); box.remove(); if (others) others.closed(); return true; };
+    const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); watch.disconnect(); if (box.open) box.close(); box.remove(); if (others) others.closed(); return true; };
     const back = () => clear();
     window.addEventListener('popstate', back);
     const close = then => {

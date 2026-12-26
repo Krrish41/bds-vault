@@ -61,6 +61,7 @@ function openAddress(first) {
   const [path, query] = window.location.hash.replace(/^#\/?/, '').split('?');
   const [name, slug] = path.split('/');
   if (history.state && history.state.inside) history.back();   // a set of cards that was open is over; its place in the history goes too
+  E.clearAway();
   here++;
   topicAt = -1;
   leavePage();
@@ -170,7 +171,7 @@ function openTab(name) {
   history.replaceState(history.state, '', E.link(topicAt, name === 'master' ? '' : name));
   drawTab();
   if (stuck) {
-    const start = el('tabPage').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16 - (document.documentElement.classList.contains('bar-away') ? 0 : el('portalTopBar').offsetHeight);
+    const start = el('tabPage').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16 - parseFloat(getComputedStyle(bar).top);
     window.scrollTo(0, Math.max(start, places[name] || 0));
   }
 }
@@ -229,7 +230,7 @@ function readingButtons() {
     const sw = el('pagesSwitch');
     if (sw) sw.setAttribute('aria-checked', String(!root.classList.contains('no-cites')));
   };
-  document.querySelectorAll('.sizes button').forEach(b => { b.onclick = () => { store.set('bds.read.size', b.dataset.size); root.style.setProperty('--read', b.dataset.size); mark(); }; });
+  document.querySelectorAll('.sizes button').forEach(b => { b.onclick = () => { store.set('bds.read.size', b.dataset.size); root.style.setProperty('--read', b.dataset.size); mark(); growNotes(); }; });
   if (el('pagesSwitch')) el('pagesSwitch').onclick = () => { store.set('bds.read.pages', root.classList.toggle('no-cites') ? '0' : '1'); mark(); };
   mark();
 }
@@ -639,6 +640,17 @@ TAB.exam = (t, box) => { const inner = document.createElement('div'); inner.clas
 
 /* ============================== 10. Tab: notes ============================== */
 
+/* The field is as high as its words need, also after the phone was turned or the letters got another size. Its sheet keeps its height while the field
+   is measured: otherwise the page is short for a moment, and jumps while somebody types in a long note. */
+function growNotes() {
+  const field = el('notes'), sheet = field && field.parentElement;
+  if (!field) return;
+  sheet.style.minHeight = sheet.offsetHeight + 'px';
+  field.style.height = 'auto';
+  field.style.height = Math.max(320, field.scrollHeight + 4) + 'px';
+  sheet.style.minHeight = '';
+}
+
 TAB.notes = (t, box) => {
   box.innerHTML = `<section class="sheet notes"><h2>Your notes</h2><textarea id="notes" aria-label="Your notes on this topic" placeholder="Type here. Every change is saved at once."></textarea>
     <p class="notes-line"><span id="notesState" role="status"></span><span id="notesCount"></span></p>
@@ -646,19 +658,22 @@ TAB.notes = (t, box) => {
     <p class="small">Your notes stay in this browser on this device. Clearing the browser's data removes them, so save a file now and then.</p></section>`;
   const field = el('notes'), i = topicAt;
   field.value = store.get(NOTE + t.id) || '';
-  const grow = () => { field.style.height = 'auto'; field.style.height = Math.max(320, field.scrollHeight + 4) + 'px'; };
   const count = () => { const n = (field.value.match(/\S+/g) || []).length; el('notesCount').textContent = many(n, 'word'); box.querySelectorAll('[data-do]').forEach(b => { b.disabled = !n; }); };
   field.oninput = () => {
     const ok = store.set(NOTE + t.id, field.value);
     el('notesState').textContent = ok ? 'Saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved: this browser does not allow it. Copy your text before you leave.';
     count();
-    grow();
+    growNotes();
     E.showProgress();
   };
   box.querySelector('[data-do=copy]').onclick = () => E.copy(field.value, 'Notes copied');
   box.querySelector('[data-do=save]').onclick = () => E.saveFile(`${topics[i].slug.slice(0, 60)}-notes.txt`, `${t.title}\n\n${field.value}\n`);
   count();
-  grow();
+  growNotes();   // at once: the place where the reader left the tab may be far down
+  let wide = field.offsetWidth;
+  const watch = new ResizeObserver(() => { if (wide !== field.offsetWidth) { wide = field.offsetWidth; growNotes(); } });
+  watch.observe(field);
+  onLeaveTab(() => watch.disconnect());
 };
 
 /* ============================== 11. Dashboard ============================== */
@@ -820,12 +835,11 @@ function finder(box, o) {
   box.querySelector('.find-field button').onclick = () => { field.value = s.q = ''; changed(); field.focus(); };
   box.addEventListener('change', e => { if (e.target.id === 'findFrom') { s.from = e.target.dataset.value; list.dataset.now = s.from; changed(); } });
   box.addEventListener('click', e => { const b = e.target.closest('[data-only]'); if (b) { s.only = b.dataset.only; if (!s.only) delete s.only; changed(); } });
-  /* The arrow keys go from the field into the results and back. Enter puts the keyboard of a phone away. */
+  /* The arrow keys go from the field into the results and back. */
   const home = box.parentElement;
   home.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target === field && e.key === 'Escape' && field.value) { e.stopPropagation(); return box.querySelector('.find-field button').click(); }
-    if (e.target === field && e.key === 'Enter') return field.blur();
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' || e.target !== field && !e.target.matches('.hit')) return;
     const all = [field, ...home.querySelectorAll('.hit')], to = all[all.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)];
     if (to) { e.preventDefault(); to.focus(); }
@@ -1240,7 +1254,10 @@ function playPart(i, part) {
   if (!voiceBlocks(i, part).length) part = 'master';
   voiceTopic = i;
   voicePart = part;
-  el('masterAudioDock').classList.remove('hidden');
+  const dock = el('masterAudioDock');
+  /* As the reader left it. In a very low window, a laptop with the page enlarged to 300%, it opens small, because the large one leaves nothing of the text. */
+  if (dock.classList.contains('hidden')) E.togglePlayerSize(window.innerHeight < 300 || store.get('bds.player.small') === '1');
+  dock.classList.remove('hidden');
   el('audioDockTrackTitle').textContent = VOICE_PARTS.find(p => p[0] === part)[1];
   el('audioDockChapterTitle').textContent = `${i + 1}. ${topics[i].title}`;
   window.speechSynthesis.cancel();
