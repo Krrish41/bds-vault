@@ -27,6 +27,7 @@ _REF_WORDS = (r"references?|notes?|tables?|figs?|figures?|box(?:es)?|charts?|gra
               r"ed|edition|vol|continued|contd|repeated|onwards?|cf|e\.g|i\.e|with|from|for|at|after|before|under|by|only|compiled|arranged|read|images?|magnified|"
               r"AAPD|IADT|WHO|guidelines?|fluoride therapy|restorative|science transfer|flowcharts?|GPT ?\d?|OMS|points|remember|conclusion|unnumbered")
 _PAGE = r"\bpp?\.? ?\d+[a-z]?(?: ?[-\u2013] ?p?\d+[a-z]?)?"
+_TO = re.compile(r"(?<=\d) ?[-\u2013] ?p?(?=\d)")  # p21-p22 and p21–p22 are shown as p21-22, the usual form
 
 
 class Citations:
@@ -55,7 +56,7 @@ class Citations:
             inner = m.group("in")
             if not self.is_ref(inner):
                 return m.group(0)
-            return CITE_ON + re.sub(r"\s+", " ", re.sub(r"[*`\ue010\ue011]", "", inner)).strip(" ;,.") + CITE_OFF
+            return CITE_ON + _TO.sub("-", re.sub(r"\s+", " ", re.sub(r"[*`\ue010\ue011]", "", inner))).strip(" ;,.") + CITE_OFF
         # `[TPR p49]`   *(TPR p49)*   (*TPR p49*)   [TPR p49]   (p49)
         for shape in (r"`\[(?P<in>[^\]`\n]{1,160})\]`", r"\*\((?P<in>[^()*\n]{1,160})\)\*", r"\((?P<in>\*[^()*\n]{1,160}\*)\)",
                       r"`\((?P<in>[^()`\n]{1,160})\)`", r"(?<!\])\[(?P<in>[^\[\]\n]{1,160})\](?!\()", r"\((?P<in>[^()\n]{1,160})\)"):
@@ -79,11 +80,14 @@ _LIKELY = re.compile(r"\blikely\b.*\bquestions?\b|\bexam questions?\b", re.I)
 _VIVA = re.compile(r"\bviva\b|rapid[- ]?(?:review|fire)|one-?liners?", re.I)
 _DRAW = re.compile(r"must-?\s?draw|^diagrams?\b|\bdraw in exam\b|^what to draw$", re.I)
 _VIVA_NAME = re.compile(r"\b(?:high-?yield|quick|examiner|q&a|viva|voce|pearls?|points?|rapid|review|fire|one-?liners?|drill|must-?\s?draw|diagrams?|revision|recall|sheet|and|for)\b|[&:()/-]", re.I)
-_KIND = (("long", re.compile(r"\blong\b|\bessays? ?\(?1[05]|15 ?-?marks?", re.I)), ("short", re.compile(r"\bshort\b|5 ?-?marks?", re.I)),
+_KIND = (("long", re.compile(r"\blong\b|^\W*essays?\b|\bessays? ?\(?1[05]|15 ?-?marks?", re.I)), ("short", re.compile(r"\bshort\b|5 ?-?marks?", re.I)),
          ("brief", re.compile(r"\bbrief\b|\bvery short\b|\b2(?:-3)? ?-?marks?", re.I)))
 _NOTE = re.compile(r"past (?:university |question )*papers?|\bpredicted\b|question bank|\brepeated\b|\breview questions?\b|papers? (?:are|were) staged|printed (?:in|at)", re.I)
 _PLAIN_NOTE = re.compile(r"^[\s*_.:;,()\-\u2013\u2014]*(?:note:?)?[\s*_]*(?:predicted|likely questions|no past (?:university |question )*papers?(?: (?:are|were))?(?: available)?(?: for this topic)?"
                          r"|all (?:the )?(?:wordings|questions)(?: below)? are (?:labelled )?(?:\[?predicted\]?)|except where stated|available|staged(?: locally)?|and|[\s*_.:;,()\[\]\-\u2013\u2014])*$", re.I)
+
+# A remark beside the questions: how to answer them, what the chapter itself asks, where the rest of the answer stands
+_REMARK = re.compile(r"^(?![-*] |\d+[.)] )(?:.*\b(?:essays?|questionnaire|self-assessment|topics?|sections? \d)\b|\W*(?:source|see also)\b)", re.I)
 
 
 def _kind(label):
@@ -109,6 +113,14 @@ def _clean_item(q):
     q = re.sub(r"\s*[*_]*[(\[]predicted[)\]][*_]*(?=[.,;]?\s*$)", "", q, flags=re.I)
     q = re.sub(r"\((?i:predicted); ", "(", q)
     return re.sub(r"\s*;\s*$", "", q).strip()
+
+
+def _once(questions):
+    """Each question once: many of the textbook's own stand among the predicted ones too."""
+    first = {}
+    for q in questions:
+        first.setdefault(re.sub(r"[^\w()]+", " ", q).lower().strip(), q)
+    return list(first.values())
 
 
 def read_questions(content):
@@ -148,8 +160,8 @@ def read_questions(content):
                 found[kind].append(m.group(1))
                 printed |= set() if guessed else {kind}
                 continue
-        if inside and line and _NOTE.search(line) and not line.startswith((">", "|")):
-            kind = None
+        if inside and line and (_NOTE.search(line) or _REMARK.match(line)) and not line.startswith((">", "|")):
+            kind = _kind(line) if line.endswith(":") else None  # "Question bank (TPR p3174), short notes answered here:" and then the list
             guessed = guessed or bool(_PLAIN_NOTE.match(_bare(line))) or line.startswith("**Predicted**")
             if not _PLAIN_NOTE.match(_bare(line)):
                 note.append(re.sub(r"^\*(?!\*)(.*)(?<!\*)\*$", r"\1", re.sub(r":$", ".", line)))
@@ -157,7 +169,7 @@ def read_questions(content):
         if line:
             inside = False
         rest.append(raw)
-    out = {k: [q for q in map(_clean_item, v) if q] for k, v in found.items()}
+    out = {k: _once(q for q in map(_clean_item, v) if q) for k, v in found.items()}
     text = " ".join(note)
     text = re.sub(r"\bstaged(?: locally)?\b", "available", text)
     text = re.sub(r"\s*\(Predicted\)", "", text)
@@ -166,20 +178,23 @@ def read_questions(content):
     if text:
         names = [n for k, n in (("long", "long answers"), ("short", "short notes"), ("brief", "brief answers")) if out[k] and k not in printed]
         if names and "redicted" not in text:
-            text += " The %s are predicted." % " and the ".join(names)
+            text += " All of these questions are predicted." if len(names) == sum(map(bool, out.values())) else " The %s are predicted." % " and the ".join(names)
         out["note"] = text
     return (out if any(out[k] for k in found) else None), "\n".join(rest).strip()
 
 
+_DEFINITION = re.compile(r"\bdefinitions?\b", re.I)
+
+
 def _rest_title(title, rest):
-    """The name of what follows the questions in the same section."""
+    """The name of what follows the questions in the same section. "" if its own first heading is the name: "Definitions" is only what holds one."""
     t = _NUMBER.sub("", title)
     t = re.sub(r"\((?:printed|predicted|repeated)(?: and (?:printed|predicted|repeated))?\)", "", t, flags=re.I)
     t = re.sub(r"^.*?\bquestions?\b\s*(?:[,&:]|and\b|with\b|plus\b)?\s*", "", t, flags=re.I).strip(" ,&:-")
-    if t:
-        return t[0].upper() + t[1:]
-    m = re.match(r"^#{2,6}\s*(.+?)\s*$", rest.split("\n")[0].strip())
-    return "Definitions" if rest.lstrip().startswith(">") or not m else ""
+    head = re.match(r"^#{2,6}\s*(.+?)\s*$", rest.split("\n")[0].strip())
+    if head and not _DEFINITION.search(head.group(1)) and (not t or _DEFINITION.search(t) and not re.search(r"(?m)^\s*>", rest) and not _DEFINITION.search(rest)):
+        return ""
+    return t[0].upper() + t[1:] if t else "Definitions"
 
 
 def _same(a, b):
@@ -205,8 +220,8 @@ def sort_sections(sections, must_draw=""):
                     continue
                 if not title:  # the rest starts with its own heading: that heading names the section
                     first, _, body = rest.partition("\n")
-                    title = re.sub(r"^#+\s*", "", first).strip()
-                    body = body.strip()
+                    title, page = re.match(r"^#+\s*(.+?)\s*(\*\([^()]*\)\*)?\s*$", first.strip()).groups()
+                    body = (page + "\n\n" if page else "") + body.strip()
         elif _VIVA.search(title) or _DRAW.search(title):
             keep = []
             for part in re.split(r"\n\s*\n", body):
@@ -231,7 +246,7 @@ def sort_sections(sections, must_draw=""):
                 draw.append(("**%s.** " % m.group(1).strip() if m else "") + body[0].upper() + body[1:])
             else:
                 name = re.sub(r"\s+", " ", _VIVA_NAME.sub(" ", title)).strip(" ,.")
-                quick.append(("### %s\n" % re.sub(r"^[^:]*:\s*", "", title).strip() if len(name) > 3 else "") + body)
+                quick.append(("### %s\n" % re.sub(r"^[^:]*:\s*|\s*\(viva sheet\)$", "", title, flags=re.I).strip() if len(name) > 3 else "") + body)
             continue
         # a "Must-draw" line inside an ordinary section
         lines = body.split("\n")

@@ -126,8 +126,12 @@ pre { font: 7.6pt/1.4 Consolas, 'Courier New', monospace; white-space: pre; back
 .asked { font-size: 9pt; }
 .asked .kind { font-weight: 700; margin: 2mm 0 .6mm; break-after: avoid; }
 .asked ol { margin-top: 0; }
-blockquote { background: #f3f6f4; border-radius: 1.6mm; padding: 2.4mm 3.4mm; margin: 2mm 0; break-inside: avoid; }
-blockquote p { margin: 0; }
+blockquote { background: #f3f6f4; border-radius: 1.6mm; padding: 0 3.4mm; margin: 2mm 0; }
+blockquote p { margin: 0; padding: 2.4mm 0; break-inside: avoid; }
+blockquote p + p { border-top: .6pt solid #cfd6d3; }
+blockquote p + .more { padding-top: 0; border-top: 0; }
+.name { display: block; }
+.by { white-space: nowrap; }
 img, svg, table { max-width: 100%; }
 .table { margin: 0; }
 

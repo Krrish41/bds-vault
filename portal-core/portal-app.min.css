@@ -109,7 +109,13 @@ h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.4; }
 .prose li::marker { color: var(--text-muted); }
 .prose strong, .prose b { font-weight: 650; color: var(--text-primary); }
 .prose code, .lead code, .points code { font: inherit; font-weight: 600; color: var(--text-primary); }
-.prose blockquote { padding: 12px 16px; color: var(--text-primary); background: var(--tint); border-radius: 10px; }
+
+.prose blockquote { padding: 0 16px; color: var(--text-primary); background: var(--tint); border-radius: 10px; }
+.prose blockquote p { padding: 12px 0; }
+.prose blockquote p + p { border-top: 1px solid var(--border-color); }
+.prose blockquote p + .more { padding-top: 0; border-top: 0; }
+.prose .name { display: block; margin-bottom: 2px; line-height: 1.4; }
+.prose .by { white-space: nowrap; }
 .prose .formula { padding: 12px 16px; font-weight: 600; color: var(--text-primary); background: var(--accent-light); border-radius: 10px; overflow-x: auto; }
 .prose pre { padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', monospace; font-size: 0.82em; line-height: 1.45; color: var(--text-primary); background: var(--bg-base); border: 1px solid var(--border-color); border-radius: 10px; }
 .cite { font-size: 0.8em; color: var(--text-muted); }
@@ -391,6 +397,8 @@ html:has(.zoom[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .page { hyphens: auto; -webkit-hyphens: auto; }
   .prose ul, .prose ol { padding-left: 1.2em; }
   .prose li ul, .prose li ol { padding-left: 0.8em; }
+  .prose blockquote { padding: 0 10px; }
+  .cite nobr { white-space: normal; }
   .fold > div, .fold > ol { padding: 4px 8px 10px; }
 }
 @media (pointer: coarse) { .topic-cat { margin-top: -10px; padding: 10px 0; } .deck-line a { margin: -6px 0; padding: 6px 0; } .sheet h2 a { padding: 7px 0; } .to-top { width: 44px; } }
@@ -405,7 +413,7 @@ html:has(.zoom[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .sheet, .qa-list, .cats { padding: 0; border: 0; background: none; }
   .answer > section { break-inside: auto; }
   .answer h2, .prose h3, .prose h4 { break-after: avoid; }
-  .table, tr, .paper, .one-table { break-inside: avoid; }
+  .table, tr, .paper, .one-table, .prose blockquote p { break-inside: avoid; }
 
   .table, .prose pre, .prose .formula { overflow: visible; }
   .more-left, .more-right { -webkit-mask-image: none; mask-image: none; }

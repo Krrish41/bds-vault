@@ -1369,7 +1369,7 @@ function speakable(html) {
   const box = document.createElement('div');
   box.innerHTML = html;
   box.querySelectorAll('.cite, pre, svg').forEach(x => x.remove());
-  box.querySelectorAll('p, ul, ol, li, div, h3, h4, blockquote, br').forEach(x => { x.before('\n'); x.after('\n'); });
+  box.querySelectorAll('p, ul, ol, li, div, h3, h4, blockquote, .name, br').forEach(x => { x.before('\n'); x.after('\n'); });
   box.querySelectorAll('tr').forEach(r => r.replaceWith('\n' + [...r.children].map(c => c.textContent.trim().replace(/([.,;:]?)\s*\n\s*/g, (_, end) => (end || ',') + ' ')).filter(Boolean).join(', ') + '.\n'));
   let s = box.textContent;
   SAY.forEach(([rx, full]) => { s = s.replace(rx, full); });

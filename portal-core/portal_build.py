@@ -536,7 +536,7 @@ class Portal:
         out = {k: t[k] for k in LIGHT_FIELDS if t.get(k)}
         made = {
             "lead": inline(t["lead"]), "ask": inline(t["ask"]),
-            "sections": [{"title": inline(s["title"]), "html": block(s["content"])} for s in t["sections"]],
+            "sections": [{"title": inline(s["title"]), "html": block(s["content"], s["title"])} for s in t["sections"]],
             "tables": [{"title": inline(x["title"]), "html": table(x["headers"], x["rows"])} for x in t["tables"]],
             "questions": {k: ([inline(q) for q in v] if isinstance(v, list) else inline(v)) for k, v in (t["questions"] or {}).items()},
             "simple": t["simple"] and {"title": inline(t["simple"]["title"]), "html": block(t["simple"]["text"])},
