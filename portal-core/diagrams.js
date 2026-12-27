@@ -363,10 +363,10 @@ const BdsDiagram = {};
       const b = t.getBBox(), m = root.multiply(t.getScreenCTM());
       const p = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
       const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
-      return { n, text: t.textContent.trim(), x: Math.min(...xs), y: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) };
+      return { n, el: t, text: t.textContent.trim(), x: Math.min(...xs), y: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) };
     }).filter(t => t.r - t.x > 1);
-    const join = (g, t) => Object.assign(g, { x: Math.min(g.x, t.x), y: Math.min(g.y, t.y), r: Math.max(g.r, t.r), b: Math.max(g.b, t.b), text: g.text + ' ' + t.text, words: g.words.concat(t.n) });
-    const alone = t => ({ x: t.x, y: t.y, r: t.r, b: t.b, size: t.b - t.y, text: t.text, words: [t.n] });
+    const join = (g, t) => Object.assign(g, { x: Math.min(g.x, t.x), y: Math.min(g.y, t.y), r: Math.max(g.r, t.r), b: Math.max(g.b, t.b), text: g.text + ' ' + t.text, words: g.words.concat(t.n), els: g.els.concat(t.el) });
+    const alone = t => ({ x: t.x, y: t.y, r: t.r, b: t.b, size: t.b - t.y, text: t.text, words: [t.n], els: [t.el] });
     if (same) return same.map(of => words.filter(t => of.includes(t.n)).reduce((g, t) => g ? join(g, t) : alone(t), null)).filter(Boolean);
     const high = t => t.b - t.y;
     const head = words.filter(t => t.y < H * 0.2 && t.r - t.x > W * 0.2).sort((a, b) => high(b) - high(a) || a.y - b.y)[0];
@@ -385,18 +385,20 @@ const BdsDiagram = {};
 
   /* Covers every label, or only the labels in "only" (see covered). A tap, Enter or Space uncovers one. tell(how many are left, the label just shown) */
   BdsDiagram.hide = function (drawing, tell, only) {
-    const covers = [], open = (cover, text) => {
+    const covers = [], open = (cover, g) => {
       cover.remove();
       covers.splice(covers.indexOf(cover), 1);
-      tell(covers.length, text);
+      g.els.forEach(e => e.removeAttribute('aria-hidden'));
+      tell(covers.length, g.text);
     };
-    const ready = (cover, text) => {
+    const ready = (cover, g) => {
       cover.classList.add('cover');
       cover.setAttribute('role', 'button');
       cover.setAttribute('tabindex', '0');
       cover.setAttribute('aria-label', 'Hidden label ' + (covers.length + 1));
-      cover.addEventListener('click', e => { e.stopPropagation(); open(cover, text); });
-      cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const next = covers[covers.indexOf(cover) + 1] || covers[0]; open(cover, text); if (next && next !== cover) next.focus(); } });
+      g.els.forEach(e => e.setAttribute('aria-hidden', 'true'));   // covered for a screen reader too
+      cover.addEventListener('click', e => { e.stopPropagation(); open(cover, g); });
+      cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const next = covers[covers.indexOf(cover) + 1] || covers[0]; open(cover, g); if (next && next !== cover) next.focus(); } });
       covers.push(cover);
     };
     labelsOf(drawing, only).forEach(g => {
@@ -405,7 +407,7 @@ const BdsDiagram = {};
       if (drawing.dataset.light) r.classList.add('on-white');
       r.dataset.words = g.words.join(' ');
       drawing.append(r);
-      ready(r, g.text);
+      ready(r, g);
     });
     tell(covers.length, '');
     return covers.length;
@@ -431,6 +433,7 @@ const BdsDiagram = {};
     box.querySelector('strong').textContent = title;
     document.body.append(box);
     box.showModal();
+    CoreEngine.seatToasts();
     const view = box.querySelector('.zoom-view'), paper = box.querySelector('.zoom-paper'), say = box.querySelector('[role=status]'), button = n => box.querySelector(`[data-do=${n}]`);
     let natural = 800, ratio = 0.6, width = 0, fitted = 0, gone = false;
 
@@ -572,13 +575,17 @@ const BdsDiagram = {};
     const watch = new ResizeObserver(turned);   // not the event "resize": the notch may report its new place a moment later
     watch.observe(view, { box: 'border-box' });   // its frame, because the scroll bars of a laptop come and go inside it
 
+    /* The page has other colours now: the drawing follows, and keeps its size and the labels that are covered. */
+    box.draw = () => { const on = canHide && button('hide').getAttribute('aria-pressed') === 'true'; draw(on, on ? BdsDiagram.covered(paper) : undefined); };
+
     /* The Back button of a phone closes the view, not the page. */
-    history.pushState({ ...history.state, zoom: true }, '');
+    CoreEngine.keepStep({ ...history.state, zoom: true }, undefined, true);
     const clear = () => { if (gone) return false; gone = true; if (labels) labels.closed(button('hide').getAttribute('aria-pressed') === 'true' ? BdsDiagram.covered(paper) : null); window.removeEventListener('popstate', back); watch.disconnect(); if (box.open) box.close(); box.remove(); if (others) others.closed(); return true; };
     const back = () => clear();
     window.addEventListener('popstate', back);
     const close = then => {
       if (!clear()) return;
+      if (!(history.state && history.state.zoom)) return void (then && then());   // another page has been opened meanwhile: there is nothing to go back to
       if (then) window.addEventListener('popstate', () => setTimeout(then), { once: true });
       history.back();
     };

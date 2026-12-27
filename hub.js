@@ -19,7 +19,7 @@
       foot.innerHTML = done ? `${done} of ${s.total} done` : `${s.total} topics`;
       const bar = document.querySelector(`#${key} .bar`);
       bar.hidden = !done;
-      bar.firstElementChild.style.width = `${done / s.total * 100}%`;
+      E.fillBar(bar.firstElementChild, done, s.total);
     });
     const of = keys.filter(k => SUBJECTS[k].year === year), total = of.reduce((n, k) => n + SUBJECTS[k].total, 0), done = of.reduce((n, k) => n + doneIn(k), 0);
     el('yearDone').textContent = (done ? `${done} of ` : '') + `${total.toLocaleString('en')} topics${done ? ' done' : ''}`;
@@ -28,7 +28,7 @@
 
   /* The last topic that was opened in any portal */
   function goOn() {
-    const last = store.json('bds.last', null), box = el('goOn'), s = last && SUBJECTS[last.key];
+    const last = store.json('bds.last', null), box = el('goOn'), s = last && keys.includes(last.key) && SUBJECTS[last.key];
     box.hidden = !s;
     if (!s) return;
     box.href = `${s.url}#/topic/${last.slug}`;
@@ -46,15 +46,16 @@
       tab.tabIndex = on ? 0 : -1;
       el('grid' + n).hidden = !on;
     });
-    if (keep) { store.set('bds.hub.year', String(y)); history.replaceState(null, '', '#/year/' + y); }
+    if (keep) { store.set('bds.hub.year', String(y)); E.keepStep(null, '#/year/' + y); }
     showProgress();
   }
 
   /* #/year/4 opens a year, #omfs a subject: the portals link back here with their own name. */
   function readAddress() {
     const hash = window.location.hash.replace(/^#\/?/, ''), asked = hash.match(/^year\/([34])$/);
-    if (SUBJECTS[hash]) { showYear(SUBJECTS[hash].year); store.set('bds.hub.year', String(year)); el(hash).scrollIntoView({ block: 'center' }); return; }
-    showYear(asked ? +asked[1] : +store.get('bds.hub.year') || (keys.find(k => doneIn(k)) ? SUBJECTS[keys.find(k => doneIn(k))].year : 4));
+    if (keys.includes(hash)) { showYear(SUBJECTS[hash].year); store.set('bds.hub.year', String(year)); el(hash).scrollIntoView({ block: 'center' }); return; }
+    const kept = [3, 4].find(y => String(y) === store.get('bds.hub.year')), read = keys.find(k => doneIn(k));
+    showYear(asked ? +asked[1] : kept || (read ? SUBJECTS[read].year : 4));
   }
 
   /* ------------------------------ search ------------------------------ */
@@ -64,30 +65,30 @@
 
   function withTopics(then) {
     if (topics) return then();
-    const file = document.createElement('script');
-    file.src = document.body.dataset.topics;
-    file.onload = () => {
-      topics = keys.flatMap(key => (window.HUB_TOPICS[key] || { t: [] }).t.map(([title, slug, cat]) => ({ key, title, slug, group: window.HUB_TOPICS[key].c[cat] })));
-      topics.forEach(t => { t.text = E.fold(`${t.title} ${t.group} ${SUBJECTS[t.key].name}`); t.low = E.fold(t.title); });
+    E.loadFile(document.body.dataset.topics).then(() => {
+      if (!topics) {
+        topics = keys.flatMap(key => (window.HUB_TOPICS[key] || { t: [] }).t.map(([title, slug, cat]) => ({ key, title, slug, group: window.HUB_TOPICS[key].c[cat] })));
+        topics.forEach(t => { t.text = E.fold(`${t.title} ${t.group} ${SUBJECTS[t.key].name}`); t.low = E.fold(t.title); });
+      }
       then();
-    };
-    file.onerror = () => { el('foundCount').textContent = 'The topic list did not load. Check the connection and try again.'; };
-    document.head.append(file);
+    }, () => { el('foundCount').textContent = 'The topic list did not load. Check the connection and try again.'; });
   }
 
   function search() {
     const words = E.words(field.value), on = field.value.trim().length > 1;
+    E.keepStep({ ...history.state, find: field.value, all });   // a phone may throw the page away meanwhile: Back from a topic still finds the search
     el('searchClear').hidden = !field.value;
     el('home').hidden = on;
     el('found').hidden = !on;
     if (!on) return;
+    if (!topics) el('foundCount').textContent = 'Reading the list of topics…';
     withTopics(() => {
       const hits = topics.filter(t => E.holds(t.text, words)), title = t => E.holds(t.low, words);
       hits.sort((a, b) => title(b) - title(a));
       el('foundCount').textContent = hits.length ? `${hits.length === 1 ? '1 topic' : hits.length + ' topics'} found` : 'Nothing found. Try one word, or a shorter one.';
       const other = hits.length ? '' : E.nearest(field.value, known || (known = E.wordsIn(topics.map(t => t.title + ' ' + t.group))));
       if (other) {
-        el('foundCount').innerHTML = `Nothing found. Did you mean <span class="whole"><button type="button" class="link" id="meant">${esc(other)}</button>?</span>`;
+        el('foundCount').innerHTML = 'Nothing found. ' + E.didYouMean(other, 'id="meant"');
         el('meant').onclick = () => { field.value = other; search(); field.focus(); };
       }
       el('foundList').innerHTML = keys.map(key => {
@@ -100,15 +101,10 @@
 
   /* ------------------------------ study tools ------------------------------ */
 
-  function dueIn(key) {
-    const now = new Date(), today = Math.floor((now - now.getTimezoneOffset() * 60000) / 864e5);
-    return Object.values(store.json(`bds.${key}.cards`, {})).reduce((n, of) => n + Object.values(of).filter(c => c[1] <= today).length, 0);
-  }
-
   function chooseSubject(button) {
     const page = button.dataset.page;
     const list = y => `<p>Year ${y === 3 ? 'III' : 'IV'}</p>` + keys.filter(k => SUBJECTS[k].year === y).map(k => {
-      const due = page === 'flashcards' ? dueIn(k) : 0;
+      const due = page === 'flashcards' ? E.dueIn(k) : 0;
       return `<a href="${SUBJECTS[k].url}#/${page}" data-subject="${k}">${iconOf(k)}${esc(SUBJECTS[k].name)}${due ? `<small>${due} due</small>` : ''}</a>`;
     }).join('');
     E.dialog('hubTool', button.textContent.trim(), `<div class="choose">${list(year)}${list(year === 3 ? 4 : 3)}</div>`);
@@ -130,9 +126,10 @@
   const MINE = /^(bds\.(?!focus|hub)|\w+_(completed_topics|notes_))/;
   function saveWork() {
     const work = {};
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (MINE.test(k)) work[k] = localStorage.getItem(k); }
+    try { Object.keys(localStorage).filter(k => MINE.test(k)).forEach(k => { work[k] = store.get(k); }); } catch (e) { /* this browser keeps nothing */ }
     if (!Object.keys(work).length) return E.showToast('There is nothing to save yet.');
-    E.saveFile(`bds-vault-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ bdsVault: 1, work }), 'application/json');
+    /* The day of the reader: toISOString() alone tells the one of Greenwich, and that is yesterday in India until half past five. */
+    E.saveFile(`bds-vault-${new Date(E.today() * 864e5).toISOString().slice(0, 10)}.json`, JSON.stringify({ bdsVault: 1, work }), 'application/json');
     E.showToast('Saved: your progress, notes, flashcards and exam attempts from every subject.');
   }
   function bringBack(file) {
@@ -140,9 +137,9 @@
       const work = JSON.parse(text).work, names = Object.keys(work).filter(k => MINE.test(k) && typeof work[k] === 'string');
       if (!names.length) throw 0;
       E.ask('Bring your work back', 'What is in the file replaces the same things on this device. Everything else stays.', 'Bring it back', () => {
-        const kept = names.every(k => store.set(k, work[k]));
+        const kept = names.map(k => store.set(k, work[k])).every(Boolean);   // each is tried: what is short may still have room
         E.showToast(kept ? 'Your work is back.' : 'This browser did not have room for everything.');
-        showProgress();
+        catchUp();
       });
     }).catch(() => E.showToast('This is not a file saved from here.'));
   }
@@ -172,13 +169,16 @@
   el('workFile').onchange = e => { if (e.target.files[0]) bringBack(e.target.files[0]); e.target.value = ''; };
   window.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); field.focus(); }
+    if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); E.pop(); field.focus(); field.select(); }
     if (e.key === 'Escape') { E.pop(null, 'key'); if (document.activeElement === field && field.value) { field.value = ''; search(); } }
   });
   window.addEventListener('hashchange', () => { E.clearAway(); readAddress(); });
-  window.addEventListener('pageshow', e => { if (e.persisted) { E.setTheme(store.get('bds.theme') || 'dark'); showProgress(); } });
+  const catchUp = () => { E.setTheme(store.get('bds.theme') || 'dark'); showProgress(); };   // the Back button, or another window that has changed something
+  window.addEventListener('pageshow', e => { if (e.persisted) { E.clearAway(); catchUp(); } });   // the list of subjects that was left open is over
+  window.addEventListener('storage', catchUp);
   E.setTheme(document.documentElement.dataset.theme);
   readAddress();
+  if (history.state && history.state.find) { field.value = history.state.find; all = history.state.all || ''; }
   if (field.value) search();
-  if ('serviceWorker' in navigator && window.location.protocol === 'https:') window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  E.keepPage('bds.hub', () => E.pageFiles());   // the list of topics is kept as soon as somebody has searched
 })();

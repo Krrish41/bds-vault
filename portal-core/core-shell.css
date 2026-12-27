@@ -33,6 +33,7 @@
   --tint-2: rgba(255, 255, 255, 0.09);
   --tint-3: rgba(255, 255, 255, 0.14);
   --warn: #fbbf24;
+  --found: rgba(251, 191, 36, 0.32);   /* the words of a search */
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   --read: 1;
   color-scheme: dark;
@@ -42,6 +43,7 @@ html[data-theme="light"] {
   --tint-2: rgba(15, 23, 42, 0.07);
   --tint-3: rgba(15, 23, 42, 0.12);
   --warn: #92400e;
+  --found: rgba(146, 64, 14, 0.32);
   --shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
   color-scheme: light;
 }
@@ -50,7 +52,13 @@ html[data-theme="light"] .pop, html[data-theme="light"] .player-menu, html[data-
 /* ------------------------------ 2. Base ------------------------------ */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; -webkit-text-size-adjust: 100%; }
+/* The place of the scroll bar stays when a dialog, the side panel or a short page takes the bar away. Otherwise the whole page jumps to the side. */
+html { scrollbar-gutter: stable; scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; -webkit-text-size-adjust: 100%; }
+/* While a dialog or the side panel darkens the page, that place is as dark as the page beside it: 40% of --bg-base. */
+@media screen {
+  html:is(.drawer, :has(.bds-dialog[open])) { background: #070808; }
+  html[data-theme="light"]:is(.drawer, :has(.bds-dialog[open])) { background: #626362; }
+}
 /* On the page, not only on body: otherwise a phone counts a wide table as page width and stops scrolling halfway. */
 html { overflow-x: hidden; }
 /* A word that is longer than its line breaks, wherever it stands: with large letters on a small phone that is an ordinary word. */
@@ -63,7 +71,7 @@ a { color: inherit; }
 svg { flex: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
-main:focus-visible { outline: none; }
+main:focus-visible, .stack:focus-visible { outline: none; }
 /* The bars and the player lie over the page. What the Tab key reaches stands clear of them. So does the line in which somebody types, and Page Down moves
    by what can be seen (core-engine.js sets .paging while the key is down). Never as scroll-padding all the time: the page would jump whenever the Tab key
    reaches a bar. */
@@ -86,7 +94,8 @@ html:is(.paging, :has(main :is(input, textarea):focus)):has(.tabs) { scroll-padd
 .panel-brand { display: flex; align-items: center; flex: none; min-height: var(--bar-h); padding: calc(5px + var(--safe-t)) 8px 5px 16px; border-bottom: 1px solid var(--border-color); }
 .panel-brand a { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; text-decoration: none; }
 .panel-brand a > svg, .panel-brand a > span:first-child svg { display: block; width: 38px; height: 38px; }
-.panel-brand strong { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
+.panel-brand a > span:last-child { min-width: 0; }   /* the name never runs into the button beside it */
+.panel-brand strong { display: block; font-size: 0.95rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .panel-links { flex: none; padding: 8px; }
 .panel-link { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 10px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; }
 .panel-link:hover { background: var(--tint); color: var(--text-primary); }
@@ -98,7 +107,7 @@ html:is(.paging, :has(main :is(input, textarea):focus)):has(.tabs) { scroll-padd
 .panel-search input::placeholder { color: var(--text-muted); opacity: 1; }
 .panel-search input:placeholder-shown { padding-right: 8px; }   /* the button that clears it is not there yet */
 .panel-search input:focus { outline: 2px solid var(--accent-primary); outline-offset: -1px; }
-.panel-search button { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; color: var(--text-muted); }
+.panel-search > button { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; color: var(--text-muted); }
 .panel-search p { margin-top: 6px; font-size: 0.8rem; color: var(--text-muted); }
 .panel-progress { flex: none; padding: 0 16px 12px; font-size: 0.8rem; color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
 .panel-progress p { display: flex; justify-content: space-between; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
@@ -159,10 +168,9 @@ html[data-theme="light"] .theme-btn .sun { display: block; }
 .btn.quiet { padding: 0 10px; background: none; border-color: transparent; color: var(--text-secondary); }
 .btn.quiet:hover { background: var(--tint-2); color: var(--text-primary); }
 .btn.quiet.on { color: var(--accent-primary); }
-.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.btn[disabled], .btn[aria-disabled="true"], .player-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
 
 /* A button that looks like a link in a line of text */
-.whole { white-space: nowrap; }
 .link { color: var(--text-secondary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .link:hover { color: var(--accent-primary); text-decoration-color: currentColor; }
 /* The field to search with (CoreEngine.findField). */
@@ -260,6 +268,7 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
 .player .player-menu [role="option"][aria-selected="true"] { color: var(--accent-primary); font-weight: 600; }
 .player-menu [aria-selected="true"]::after, .choice-list [aria-selected="true"]::after { content: ""; width: 6px; height: 11px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .player-window { grid-area: 1 / 3; justify-self: end; display: flex; margin-right: -8px; }
+@supports not (container-type: inline-size) { .player-size { display: none; } }   /* an iPhone with iOS 15: the player is always the large one */
 @container (max-width: 679.98px) {
   .player button.player-pill { padding: 0 10px; gap: 4px; font-size: 0.84rem; }
   .player-inner { column-gap: 8px; }
@@ -284,6 +293,7 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
   .player button.player-play { width: 44px; height: 44px; }
   .player-progress input { height: 24px; }
 }
+@media (pointer: coarse) { .player .player-progress input { height: 32px; } }
 @container (max-width: 379.98px) { .player-pill svg { display: none; } }
 @container (min-width: 680px) and (max-width: 859.98px) {
   .player-inner { grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1fr); }
@@ -294,11 +304,13 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
   .player-skip { width: 42px; }
 }
 @container (max-width: 279.98px) { .player button.player-pill { min-width: 44px; padding: 0 5px; font-size: 0.8rem; } .player-part [role="option"] small { display: none; } }
-@container (max-width: 259.98px) { .player-skip { display: none; } }   /* the list under the title leads to every section */
+@container (max-width: 259.98px) { .player-skip, .player.small .player-part { display: none; } }   /* the list under the title leads to every section; small, there is no room for the title, it stands in the large one */
 
 /* ------------------------------ 6. Topic lists: side panel and dashboard ------------------------------ */
 
 .part-name { padding: 14px 8px 4px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.tight .in-group { display: none; }   /* fitNames() in core-engine.js */
+.in-notes { margin-top: 16px; padding: 14px 8px 0; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-color); }   /* the topics below it hold the words in their text only */
 .cat > summary { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 8px; font-size: 0.86rem; font-weight: 600; line-height: 1.3; color: var(--text-secondary); list-style: none; cursor: pointer; border-radius: 8px; }
 .cat > summary::-webkit-details-marker { display: none; }
 .cat > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 2px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); transition: transform 0.12s ease; }
@@ -307,6 +319,8 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
 .cat > summary > span { flex: 1; min-width: 0; }
 .cat > summary > small { flex: none; font-size: 0.78rem; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .row { display: flex; align-items: flex-start; border-radius: 8px; content-visibility: auto; contain-intrinsic-size: auto 40px; }
+.landing main :is(.row, .thumb, .hit), #topicList.landing .row { content-visibility: visible; }   /* arrive() in portal-app.js, inPlace() in core-engine.js */
+html.landing { overflow-anchor: none; }   /* arrive() holds the place; a shift by the browser would look like the reader's */
 .row:hover { background: var(--tint); }
 .row.on { background: var(--accent-light); }
 .tick { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 38px; }
@@ -325,8 +339,8 @@ html[data-theme="light"] .player { --bg-surface-2: #ffffff; --player-edge: #94a3
 .row .min { flex: none; font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .panel-topics .min { display: none; }
 .row .has-note { flex: none; margin-top: 3px; color: var(--warn); }
-mark { padding: 0 1px; color: var(--text-primary); background: color-mix(in srgb, var(--warn) 32%, transparent); border-radius: 2px; }
-::highlight(found) { background: color-mix(in srgb, var(--warn) 32%, transparent); }
+mark { padding: 0 1px; color: var(--text-primary); background: var(--found); border-radius: 2px; }
+::highlight(found) { background: var(--found); }
 
 /* ------------------------------ 7. Small screens ------------------------------ */
 
@@ -343,21 +357,25 @@ mark { padding: 0 1px; color: var(--text-primary); background: color-mix(in srgb
   .bar-up { display: inline-flex; }
   .portal-sidebar { width: min(88vw, 340px + var(--safe-l)); padding: 0 0 var(--safe-b) var(--safe-l); visibility: hidden; transform: translateX(-100%); transition: transform 0.2s ease, visibility 0s linear 0.2s; }
   .portal-sidebar.open { visibility: visible; transform: none; transition-delay: 0s; }
-  .drawer-scrim { position: fixed; inset: 0; z-index: 90; display: block; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  .drawer-scrim { position: fixed; inset: 0; z-index: 90; display: block; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
   .drawer-scrim.open { opacity: 1; pointer-events: auto; }
   html.drawer { overflow: hidden; }
 }
 @media (max-width: 1023px), (pointer: coarse) {
   .bar-btn { min-width: 44px; height: 44px; }
   .panel-link, .cat > summary, .btn { min-height: 44px; }
+  .panel-brand a { min-height: 44px; }
+  .panel-brand strong { font-size: min(0.95rem, 5.9vw); }   /* follows the width: a name is one word, and it should not break */
   .panel-search input { height: 44px; }
   .panel-search > svg { top: 14px; }
-  .panel-search button, .tick { width: 44px; height: 44px; }
+  .panel-search > button, .tick { width: 44px; height: 44px; }
+  .link { padding: 7px 0; }
+  .panel-search .link { padding: 6px 0 8px; margin: -6px 0 -8px; }   /* as large, without pushing the topics down */
   .row a { padding: 12px 10px 12px 0; }
   .panel-topics-head button { min-height: 44px; }
   /* Somebody searches, and the keyboard takes half of the window: what stands around the field gives way to the topics that are found */
   .searching :is(.panel-links, .panel-progress, .panel-topics-head) { display: none; }
-  .searching .panel-search { margin-top: 8px; margin-bottom: 4px; }
+  .searching .panel-search { margin-top: 8px; margin-bottom: 8px; }
   input, textarea, select { font-size: 16px !important; }
 }
 @media (max-width: 767px) {
@@ -384,6 +402,8 @@ mark { padding: 0 1px; color: var(--text-primary); background: color-mix(in srgb
 /* A phone whose reader made the page larger, to 150 or 200%. What stands somewhere else as well, or can be missed, gives way to the words. */
 @media (max-width: 279px) {
   #topicPrev, #topicNext, .row .num, .row .min, .panel-brand a > span:first-child { display: none; }
+  .panel-brand strong { font-size: min(0.95rem, 6.9vw); }
+  .row a { padding-right: 2px; }
   .timer-pop { padding: 12px 10px; }
   .timer-pop .btn { padding: 0 6px; }
 }
@@ -402,6 +422,16 @@ mark { padding: 0 1px; color: var(--text-primary); background: color-mix(in srgb
   .portal-sidebar.searching { scroll-padding-top: 4px; }
   .searching .panel-brand { position: static; }
   .player-then { position: static; }
+}
+/* The contrast colours of Windows take every background away, and with it whatever is chosen, switched on or played. Here these get the marking colours of that theme. */
+@media (forced-colors: active) {
+  .on, [role="tab"][aria-selected="true"], [aria-pressed="true"], .mark-row input:checked + span { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  .on *, [role="tab"][aria-selected="true"] *, [aria-pressed="true"] * { color: inherit !important; }
+  .bar, .player-progress input, .player.small .player-inner::before, [role="switch"] i { forced-color-adjust: none; --tint-2: Canvas; --border-strong: CanvasText; --accent-strong: Highlight; --accent-primary: Highlight; --accent-btn-bg: Highlight; --ink: Highlight; }
+  .bar { border: 1px solid CanvasText; }
+  mark { forced-color-adjust: none; background: Mark; color: MarkText; }
+  ::highlight(found) { background: Mark; color: MarkText; }
+  html [role="switch"] i::after { background: Canvas; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }

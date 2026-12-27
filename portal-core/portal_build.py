@@ -9,6 +9,7 @@ Portal.build(), which writes index.html, data/, topics.json, sw.js, the Markdown
     print_notes.py     the Markdown edition and the pages of the PDF
     core-shell.css, core-engine.js    the frame: side panel, top bar, search, player, timer
     portal-app.css, portal-app.js     the pages inside it
+    *.min.css, *.min.js               what browsers load: the same files without their comments, written by lean(). Never edit them
 """
 
 import glob
@@ -37,10 +38,10 @@ CHUNK_SIZE = 12
 # Fields the dashboard, side panel and router need before a topic is opened.
 LIGHT_FIELDS = ("id", "slug", "title", "category", "readMinutes", "tags")
 
-PAGE_FILES = ("core-shell.css", "portal-app.css", "core-engine.js", "diagrams.js", "portal-app.js")
+SOURCES = ("core-shell.css", "portal-app.css", "core-engine.js", "diagrams.js", "portal-app.js")
 
-_FILLED = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">%s</svg>'
-_LINE = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+_FILLED = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">%s</svg>'
+_LINE = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
 ICONS = {
     "play": _FILLED % '<polygon points="6 4 20 12 6 20 6 4"/>',
     "prev_track": _LINE % (16, 16, "2.3", '<polygon points="19 20 9 12 19 4 19 20" fill="currentColor"/><line x1="5" y1="19" x2="5" y2="5"/>'),
@@ -84,10 +85,10 @@ PAGE = """<!DOCTYPE html>
         if (get('bds.read.pages') === '0') root.classList.add('no-cites');
     })();
     </script>
-    <script defer src="portal-core/core-engine.js?v=@@CORE_V@@"></script>
-    <script defer src="portal-core/portal-app.js?v=@@CORE_V@@"></script>
-    <link rel="stylesheet" href="portal-core/core-shell.css?v=@@CORE_V@@">
-    <link rel="stylesheet" href="portal-core/portal-app.css?v=@@CORE_V@@">
+    <script defer src="portal-core/core-engine.min.js?v=@@CORE_V@@"></script>
+    <script defer src="portal-core/portal-app.min.js?v=@@CORE_V@@"></script>
+    <link rel="stylesheet" href="portal-core/core-shell.min.css?v=@@CORE_V@@">
+    <link rel="stylesheet" href="portal-core/portal-app.min.css?v=@@CORE_V@@">
     @@ACCENT@@
 </head>
 <body class="dark is-dashboard">
@@ -101,6 +102,15 @@ PAGE = """<!DOCTYPE html>
         @@PLAYER@@
     </div>
     <script>
+    // What stands here until the page is drawn, and when it cannot be drawn: a file of code did not come, or the browser is too old for it. That is why this part is written in the old way.
+    (function (box) {
+        box.innerHTML = '<div class="page"><div class="wait first" role="status"><i></i><i></i><i></i><span class="hide">Loading</span></div></div>';
+        window.addEventListener('load', function () {
+            if (!box.querySelector('h1')) box.innerHTML = '<div class="page" role="alert"><header class="page-head"><h1>This page did not load</h1><p>Check the connection and try again. If that does not help, your browser may be too old for this page. You can also <a href="@@PDF@@">download the notes as a PDF</a>.</p></header><p><button type="button" class="btn primary" onclick="location.reload()">Try again</button></p></div>';
+        });
+    })(document.getElementById('mainContent'));
+    </script>
+    <script>
     const CHAPTERS = @@CHAPTERS@@;
     const PORTAL = @@PORTAL@@;
     </script>
@@ -109,7 +119,9 @@ PAGE = """<!DOCTYPE html>
 """
 
 # sw.js. Keeps opened topics readable without a connection. The page is always asked from the network first,
-# so nobody is left on an old version; files with ?v= in their address never change and are kept.
+# so nobody is left on an old version; files with ?v= in their address never change and are kept. The newest start page
+# waits as "?next" beside the one that is kept, until its files are here, too: keepPage() in core-engine.js. What is kept is a help and never a
+# hindrance: when the browser cannot read its own store, the line brings the file.
 SERVICE_WORKER = """// Written by portal-core/portal_build.py. Do not edit here.
 const KEEP = 'bds.@@KEY@@';
 const OLD = /^(?:surgery|medicine-pro|pathology-pro|omr_pro|omfs_pro|ortho_pro|pedo_pro|perio_pro|prosthodontics_pro)/;
@@ -127,18 +139,39 @@ const save = (request, answer) => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url), home = new URL(self.registration.scope);
   if (e.request.method !== 'GET' || !url.href.startsWith(home.href) || /\\.(pdf|md)$/.test(url.pathname)) return;
-  if (e.request.mode === 'navigate') {
-    const page = new Request(home.href);
-    const fresh = fetch(e.request).then(a => save(page, a));
-    const late = new Promise((_, no) => setTimeout(no, 5000));
-    e.respondWith(Promise.race([fresh, late]).catch(() => caches.match(page).then(kept => kept || fresh)));
+  if (e.request.mode === 'navigate' && /^(index\\.html)?$/.test(url.pathname.slice(home.pathname.length))) {   // not a picture that is opened in a tab of its own
+    const fresh = fetch(e.request).then(a => save(new Request(home.href + '?next'), a));   // takes its place when its files are here, too: keepPage() in core-engine.js
+    const late = new Promise((_, no) => setTimeout(no, 5000)), kept = () => caches.match(home.href).catch(() => {});
+    e.respondWith(Promise.race([fresh, late]).then(a => a.ok ? a : kept().then(k => k || a), () => kept().then(k => k || fresh)));
     return;
   }
   if (url.search.startsWith('?v=') || /\\.(woff2|png|jpe?g|webp|svg)$/.test(url.pathname)) {
-    e.respondWith(caches.match(e.request).then(kept => kept || fetch(e.request).then(a => save(e.request, a))));
+    e.respondWith(caches.match(e.request).catch(() => {}).then(kept => kept || fetch(e.request).then(a => save(e.request, a))));
   }
 });
 """
+
+def lean(folder, names, write=True):
+    """The scripts and styles as browsers load them, core-engine.min.js beside core-engine.js: without the comments, which are a fifth of what travels. All else stays, and every line
+    keeps its number, so an error in the one is found in the other. Returns the names that were old. portals.py compares the two word by word before anything is copied."""
+    old = []
+    for name in names:
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            text = f.read()
+        text = re.sub(r"^[ \t]*/\*(?:(?!\*/).)*\*/[ \t]*$", lambda m: "\n" * m.group().count("\n"), text, flags=re.M | re.S)   # a comment on lines of its own
+        text = re.sub(r"(?:^|[ \t]{2,})(?://|/\*(?=(?:(?!\*/).)*\*/[ \t]*$)) .*$|[ \t]+$", "", text, flags=re.M)   # one at the end of a line, after two blanks or more
+        path = os.path.join(folder, name.replace(".", ".min."))
+        there = ""
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:   # its words, not its line ends: git gives a fresh copy on Windows others
+                there = f.read()
+        if there != text:
+            old.append(os.path.basename(path))
+            if write:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text)
+    return old
+
 
 def load_tokens():
     with open(os.path.join(CORE_DIR, "design-tokens.json"), "r", encoding="utf-8") as f:
@@ -433,11 +466,11 @@ class Portal:
         return bool(codes) and any(re.search(r"\b(%s)\b" % codes, json.dumps(ch, ensure_ascii=False).replace("\\n", " ")) for ch in chapters)
 
     def core_version(self):
-        """Short hash of the shared files, so browsers never mix old and new ones."""
+        """Short hash of the shared files, so browsers never mix old and new ones. A new comment changes nothing for them."""
         h = hashlib.sha256()
-        for name in PAGE_FILES:
-            with open(os.path.join(CORE_DIR, name), "rb") as f:
-                h.update(f.read())
+        for name in SOURCES:
+            with open(os.path.join(CORE_DIR, name.replace(".", ".min.")), encoding="utf-8") as f:   # not its bytes: they are others on Windows after a fresh copy from GitHub
+                h.update(f.read().encode("utf-8"))
         return h.hexdigest()[:10]
 
     # --------------------------------------------------------------- build
@@ -567,7 +600,7 @@ class Portal:
         """index.html."""
         f, t = self.facts, self.t
         light, store = self.split_chapters(topics)
-        store["drawing"] = "portal-core/diagrams.js?v=" + self.core_version()  # comes with the first topic; the start page does without it
+        store["drawing"] = "portal-core/diagrams.min.js?v=" + self.core_version()  # comes with the first topic; the start page does without it
         extra = {}
         if spotters:
             body = "window.BDS_SPOTTERS = %s;\n" % _script_json([{k: v if k == "at" else inline(self.cites.mark(v)) for k, v in s.items() if v} for s in spotters])
@@ -628,6 +661,7 @@ class Portal:
         store_key   first part of the reader's saved notes and progress; never change it for a published portal
         """
         t = self.t
+        lean(CORE_DIR, SOURCES)
         sheet = next((i for i, ch in enumerate(chapters) if "cheat_sheet" in ch["id"]), len(chapters) - 1)
         self.facts = {"rubric": rubric, "store_key": store_key or self.key, "speech": list(speech), "sheet": sheet}
         sorted_topics = self.topics(chapters, analogies=analogies, flashcards=flashcards, presets=presets, diagram=diagram)

@@ -20,12 +20,20 @@
   const HUB = 'https://krrish41.github.io/bds-vault/';
   const EMAIL = 'krrish4173@gmail.com';
 
-  /* What the reader saved lives in this browser. Reading or writing it can fail (private window, full disk), and must never stop the page. */
+  /* What the reader saved lives in this browser. Reading or writing it can fail (private window, full disk), and must never stop the page: then what was chosen or written
+     holds as long as the page is open, and set() says false. */
+  const unsaved = new Map();
   const store = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } },
+    get(key) { if (unsaved.has(key)) return unsaved.get(key); try { return localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); unsaved.delete(key); return true; } catch (e) { unsaved.set(key, String(value)); return false; } },
     json(key, other) { try { return JSON.parse(store.get(key)) || other; } catch (e) { return other; } }
   };
+  const canKeep = 'serviceWorker' in navigator && window.isSecureContext && window.location.protocol !== 'file:' && 'caches' in window;   // files, for reading without a connection
+  /* The step in the history of the browser that the page stands on, or a new one. Safari allows a page a hundred changes in half a minute and throws at
+     the next: then this one is not kept, and that is all. */
+  function keepStep(state, address, added) { try { history[added ? 'pushState' : 'replaceState'](state, '', address); } catch (e) { /* too many at once */ } }
+  /* A link that is pressed together with one of these keys opens in another tab or window, or is saved, and this page stays as it is. */
+  const apart = e => e.ctrlKey || e.metaKey || e.shiftKey || e.altKey;
 
   const ICON = {
     close: '<path d="M18 6 6 18M6 6l12 12"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', panel: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
@@ -86,6 +94,8 @@
     });
     return changed ? out.join(' ') : '';
   }
+  /* "mark" finds the link again. The question mark belongs to it: what is asked can be a whole title, and has as many lines as it needs. */
+  const didYouMean = (word, mark) => `Did you mean <button type="button" class="link" ${mark}>${esc(word)}?</button>`;
   const wordsIn = texts => new Set(texts.flatMap(t => t.toLowerCase().match(/[\p{L}]{4,}/gu) || []));
 
   /* The field to type in, the same on every page. */
@@ -120,8 +130,11 @@
     .bds-btn.primary, .bds-dialog-body a.bds-btn.primary { color: #fff; background: var(--accent-btn-bg, #0f766e); border-color: var(--accent-btn-bg, #0f766e); }
     .bds-btn.primary:hover { background: var(--accent-btn-hover, #115e59); }
     .bds-walk { font-size: 2.2rem; font-weight: 700; line-height: 1.2; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-    #bdsToasts { position: fixed; bottom: calc(20px + var(--safe-b)); left: 50%; z-index: 300; display: grid; gap: 8px; width: max-content; max-width: min(420px, calc(100vw - 32px)); transform: translateX(-50%); pointer-events: none; }
-    .bds-toast { padding: 12px 16px; font-size: 0.92rem; line-height: 1.4; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: bdsIn 0.16s ease-out; }
+    #bdsToasts { position: fixed; top: calc(6px + var(--safe-t)); bottom: max(20px + var(--safe-b), var(--dock, 0px) + 10px); left: 50%; z-index: 300; display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: min(420px, calc(100vw - 32px)); transform: translateX(-50%); pointer-events: none; }
+    dialog #bdsToasts { bottom: calc(20px + var(--safe-b)); }
+    .bds-toast:first-child { margin-top: auto; }   /* down at the player; without room it stops at the top edge */
+    .bds-toast { flex: none; padding: 12px 16px; font-size: 0.92rem; line-height: 1.4; color: var(--text-primary); background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: bdsIn 0.16s ease-out; }
+    @media (max-height: 399px) { .bds-toast:not(:last-child) { display: none; } .bds-toast:last-child { margin-top: auto; } }
     @media (max-height: 259px) { .bds-dialog[open] { display: block; overflow-y: auto; } .bds-dialog-body { overflow: visible; } }
     @media (prefers-reduced-motion: reduce) { .bds-dialog[open], .bds-toast { animation: none; } .bds-dialog-top { transition: none; } }`;
 
@@ -147,17 +160,32 @@
       const body = box.lastElementChild;
       body.addEventListener('scroll', () => box.classList.toggle('scrolled', body.scrollTop > 1), { passive: true });
       box.querySelector('button').onclick = () => box.close();
-      box.addEventListener('click', e => { if (e.target === box) box.close(); });
-      document.body.append(box);
+      let from = null;   // where the finger or the mouse went down: words that are selected up to a place beside the dialog do not close it
+      box.addEventListener('pointerdown', e => { from = e.target; });
+      box.addEventListener('click', e => { if (e.target === box && from === box) box.close(); });
     }
     box.querySelector('h2').textContent = title;
     box.querySelector('.bds-dialog-pick').innerHTML = top || '';
     const body = box.querySelector('.bds-dialog-body');   // not the last part: a message may stand behind it
     body.innerHTML = html;
-    if (!box.open) box.showModal();
+    if (!box.open) {
+      const menu = document.activeElement && document.activeElement.closest('.pop');
+      if (menu) document.querySelector(`[data-pop="${menu.id}"]`).focus();   // chosen in a menu, which is gone when the dialog gives the focus back
+      document.body.append(box);   // the last one in the page is the one on top
+      box.showModal();
+      seatToasts();
+    }
     box.scrollTop = body.scrollTop = 0;
     return box;
   }
+
+  /* A message stands above the player (--dock in the style). An open dialog covers the whole page, so then it stands in the dialog, also when that
+     opens or closes a moment later. */
+  function seatToasts() {
+    const box = byId('bdsToasts'), host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+    if (box && box.parentNode !== host) host.append(box);
+  }
+  document.addEventListener('close', seatToasts, true);
 
   function showToast(message, seconds) {
     addStyle();
@@ -168,10 +196,7 @@
       box.setAttribute('role', 'status');
       document.body.append(box);
     }
-    /* An open dialog covers the whole page, so then it stands in the dialog; otherwise above the player. */
-    const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body, player = host === document.body && document.querySelector('.player:not(.hidden)');
-    if (box.parentNode !== host) host.append(box);
-    box.style.bottom = player ? window.innerHeight - player.getBoundingClientRect().top + 10 + 'px' : '';
+    seatToasts();
     while (box.children.length > 1) box.firstChild.remove();
     const toast = document.createElement('div');
     toast.className = 'bds-toast';
@@ -204,11 +229,13 @@
   /* A menu under a button ends where the button ends (.pop). A button far on the left has no room for that: then the menu begins where the page
      begins. And when a part of it would be below the window, behind the player or, after the phone was turned, above the window, the page moves.
      It is never taller than what is free. On a phone on its side the player leaves too little room, so there the menu lies over it. */
+  let wide = 0, high = 0, low = false;   // the free part of the window when the menu was placed; under 300 px or not
   function hang(menu) {
     menu.style.right = menu.style.maxHeight = '';
+    high = clear.offsetHeight;
     const box = menu.closest('.content-area, .portal-topbar'), start = box.getBoundingClientRect().left + parseFloat(getComputedStyle(box).paddingLeft), at = menu.getBoundingClientRect();
     if (at.left < start) menu.style.right = at.left - start + 'px';
-    if (box.matches('.portal-topbar')) return;
+    if (box.matches('.portal-topbar')) return document.documentElement.classList.remove('bar-away');   // pressed while the bar was leaving
     const player = window.innerHeight > 479 && document.querySelector('.player:not(.hidden)'), free = room(menu), end = player ? player.getBoundingClientRect().top - 10 : free.bottom, tall = Math.min(at.height, end - free.top);
     if (tall < at.height) menu.style.maxHeight = tall + 'px';
     const off = Math.min(Math.max(0, at.top + tall - end), at.top - free.top);   // its beginning is seen in any case
@@ -222,32 +249,54 @@
   }
   /* The phone was turned while a menu was open. The event "resize" is not enough: a phone may report its new size first and the new place of the
      notch a moment later. The empty box changes with both. When only its height changes, the address bar of a phone comes or goes, because the
-     reader moves the page: then a menu stays where it is, or the page would jump back to it. */
-  let wide = 0;
+     reader moves the page: then a menu stays where it is, or the page would jump back to it. A window that loses a quarter of its height is shared
+     with another app. */
   new ResizeObserver(() => {
-    const menu = document.querySelector('.pop:not([hidden])'), list = document.querySelector('.player-menu:not([hidden])'), turned = wide !== clear.offsetWidth;
+    const menu = document.querySelector('.pop:not([hidden])'), list = document.querySelector('.player-menu:not([hidden])'), turned = wide !== clear.offsetWidth || clear.offsetHeight < high * 0.75;
     wide = clear.offsetWidth;
+    if (low !== (low = window.innerHeight < 300) && document.querySelector('.player:not(.hidden)')) CoreEngine.fitPlayer();   // first the player, because a menu ends above it
     if (menu && turned) hang(menu);
+    if (CoreEngine._titleWatch && CoreEngine._barHigh !== byId('portalTopBar').offsetHeight) CoreEngine.watchTitle();   // the notch is at another side
     if (list) reach(list, list.closest('.player-pick').querySelector('[aria-haspopup]'));
   }).observe(clear);
+
+  /* The Back button of an Android phone closes what stands over the page, a menu, a list or the side panel, and not the page. A dialog does that by itself. */
+  let closer = null;
+  function guard() {
+    const open = choosing && choosing.box.isConnected || document.querySelector('.pop:not([hidden]), .player-menu:not([hidden]), html.drawer');
+    if (!open && closer) closer = void closer.destroy();
+    if (!open || closer || !window.CloseWatcher) return;
+    closer = new CloseWatcher();
+    closer.onclose = () => {
+      closer = null;
+      if (choosing) closeChoice(true);
+      else if (document.querySelector('.player-menu:not([hidden])')) CoreEngine.togglePlayerMenu(null, true);
+      else if (document.querySelector('.pop:not([hidden])')) CoreEngine.pop(null, 'key');
+      else CoreEngine.drawer(false);
+    };
+  }
 
   const copy = (text, done) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
     .then(() => showToast(done)).catch(() => showToast('This browser did not allow copying. Select the text and copy it.'));
 
+  /* A site on the home screen of an iPhone shows a download on a screen from which no way leads back (bugs.webkit.org, 231892 and 236943). There the file goes through the
+     list for sharing, which has "Save to Files". */
   function saveFile(name, text, type) {
+    const file = new File([text], name, { type: type || 'text/plain;charset=utf-8' });
+    if (navigator.standalone && navigator.canShare && navigator.canShare({ files: [file] })) return void navigator.share({ files: [file] }).catch(() => {});
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain;charset=utf-8' }));
+    a.href = URL.createObjectURL(file);
     a.download = name;
     a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);   // an iPhone asks first and reads the file only after the answer (bugs.webkit.org, 211234)
   }
 
   /* ============================== 3. Feedback ============================== */
 
   function openFeedback() {
     const ua = navigator.userAgent, pick = (list, other) => (list.find(([rx]) => rx.test(ua)) || [0, other])[1];
-    const system = pick([[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Windows'], [/Mac OS X/, 'Mac'], [/Linux/, 'Linux']], 'Unknown device');
-    const browser = pick([[/Edg\//, 'Edge'], [/Firefox\//, 'Firefox'], [/SamsungBrowser/, 'Samsung Internet'], [/Chrome\//, 'Chrome'], [/Safari\//, 'Safari']], 'unknown browser');
+    const system = pick([[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Windows'], [/Mac OS X/, navigator.maxTouchPoints > 1 ? 'iPad' : 'Mac'], [/Linux/, 'Linux']], 'Unknown device');
+    const browser = pick([[/Edg(A|iOS)?\//, 'Edge'], [/Firefox\/|FxiOS/, 'Firefox'], [/SamsungBrowser/, 'Samsung Internet'], [/Chrome\/|CriOS/, 'Chrome'], [/Safari\//, 'Safari']], 'unknown browser');
     const topic = CoreEngine.topics[CoreEngine.current];
     const where = CoreEngine.config ? CoreEngine.config.name : 'BDS Clinical Vault';
     const text = `Page: ${where}${topic ? ', topic ' + (CoreEngine.current + 1) + ', ' + topic.title : ''}
@@ -276,8 +325,8 @@ What it should be (with the book and page, if it is a correction):
     KEY: 'bds.focus.timer',
 
     getState() {
-      const s = store.json(this.KEY, null);
-      return s && s.status ? s : { status: 'idle', durationMinutes: 25, remainingSeconds: 25 * 60, targetEndTime: null };
+      const s = store.json(this.KEY, null), whole = s && /^(idle|paused|running)$/.test(s.status) && s.remainingSeconds >= 0 && (s.status !== 'running' || s.targetEndTime > 0);
+      return whole ? s : { status: 'idle', durationMinutes: 25, remainingSeconds: 25 * 60, targetEndTime: null };
     },
     save(s) {
       s.lastUpdated = Date.now();
@@ -308,11 +357,12 @@ What it should be (with the book and page, if it is a correction):
 
     render() {
       const s = this.getState(), running = s.status === 'running', left = this.left(s);
-      if (running && !this.clock) this.clock = setInterval(() => this.render(), 500);
+      if (running && !this.clock) { this.clock = setInterval(() => this.render(), 500); this.openSound(); }
       if (!running && this.clock) this.clock = clearInterval(this.clock);
       if (running && left <= 0) {
+        const late = Date.now() - s.targetEndTime;
         this.save({ ...s, status: 'idle', remainingSeconds: (s.durationMinutes || 25) * 60, targetEndTime: null });
-        this.finished();
+        if (late < 3600000) this.finished();   // not when the page is opened again the next day
         return;
       }
       const put = (names, text) => names.forEach(n => { const el = byId(n); if (el && el.textContent !== text) el.textContent = text; });
@@ -325,9 +375,21 @@ What it should be (with the book and page, if it is a correction):
       [25, 50].forEach(m => ['timer' + m, 'btnPreset' + m, 'overflowPreset' + m].forEach(n => { const el = byId(n); if (el) ['on', 'active'].forEach(c => el.classList.toggle(c, s.durationMinutes === m)); }));
     },
 
+    /* An iPhone lets a page make a sound only with what was opened while something was being pressed, and says nothing when it refuses. So the first press while a clock runs
+       opens it, on every page the reader goes to, and it waits. */
+    async wake() { this.audio = this.audio || new (window.AudioContext || window.webkitAudioContext)(); await this.audio.resume(); },
+    openSound() {
+      const open = () => this.wake().then(() => this.rings || this.audio.suspend()).catch(() => {}), now = navigator.userActivation;
+      if (!now || now.isActive) open();   // an iPhone before iOS 16.4 does not say whether something is being pressed: it is tried, and again at the next press
+      if (!now || !now.isActive) document.addEventListener('click', open, { once: true, capture: true });
+    },
     chime() {
-      try {
-        const audio = new (window.AudioContext || window.webkitAudioContext)();
+      const asked = Date.now();
+      this.rings = true;
+      setTimeout(() => { this.rings = false; if (this.audio) this.audio.suspend(); }, 2500);
+      this.wake().then(() => {
+        if (Date.now() - asked > 1000) return;   // it was allowed much later, by another press
+        const audio = this.audio;
         [523.25, 659.25, 783.99, 1046.5].forEach((note, i) => {
           const from = audio.currentTime + i * 0.15, sound = audio.createOscillator(), level = audio.createGain();
           sound.frequency.value = note;
@@ -338,7 +400,7 @@ What it should be (with the book and page, if it is a correction):
           sound.start(from);
           sound.stop(from + 0.85);
         });
-      } catch (e) {}
+      }).catch(() => {});
     },
 
     finished() {
@@ -353,6 +415,7 @@ What it should be (with the book and page, if it is a correction):
       box.addEventListener('close', () => clearInterval(timer), { once: true });
       walk.onclick = () => {
         const end = Date.now() + 180000;
+        this.openSound();
         walk.hidden = true;
         clock.hidden = false;
         timer = setInterval(() => {
@@ -368,7 +431,7 @@ What it should be (with the book and page, if it is a correction):
 
   const CoreEngine = {
     config: null, topics: [], current: -1,
-    store, esc, icon, dialog, ask, copy, choice, saveFile, showToast, fold, holds, nearest, wordsIn, findField,
+    store, canKeep, keepStep, apart, esc, icon, dialog, ask, copy, choice, saveFile, showToast, seatToasts, fold, holds, nearest, wordsIn, didYouMean, findField,
 
     /* The page starts with titles only. A topic's text comes with the file it lives in, when it is first needed,
        and the code for drawings (diagrams.js) with the first topic. */
@@ -393,7 +456,8 @@ What it should be (with the book and page, if it is a correction):
       const from = this.config.store, files = [...new Set(indexes.filter(i => !this.topics[i].ready).map(i => from.files[Math.floor(i / from.size)]))];
       if (!this.has([])) files.unshift(from.drawing);
       const next = () => files.length ? this.loadFile(files.shift()).then(next) : null;
-      return Promise.all([next(), next(), next(), next()]);
+      /* That something did not come is told when nothing is on its way any more. Who tried again before that met the files of the first try, and failed with them. */
+      return Promise.allSettled([next(), next(), next(), next()]).then(all => { if (all.some(x => x.reason)) throw new Error('not loaded'); });
     },
 
     /* Which topics are done. Older names of the same list are still read and written. */
@@ -415,11 +479,18 @@ What it should be (with the book and page, if it is a correction):
       const id = this.topics[i].id, map = { ...this.done() };
       if (map[id]) delete map[id]; else map[id] = true;
       const saved = JSON.stringify(map);
-      if (!store.set(`bds.${this.config.portalKey}.progress`, saved)) return showToast('This browser does not allow saving, so the mark cannot be kept.');
+      const kept = store.set(`bds.${this.config.portalKey}.progress`, saved);
       store.set(`${this.config.storeKey}_completed_topics`, saved);
       this.showProgress();
-      this.config.onDone(i, !!map[id]);
+      this.config.onDone(i, !!map[id] && kept);
+      if (!kept) showToast('This browser does not allow saving. The mark is gone when the page is closed.');
     },
+
+    /* The flashcards seen in a subject, {topic: {card: [step, day it is due]}}, for the portals and the hub. What has another shape, from a file that somebody changed by hand,
+       is left out: it would stop the page. */
+    cardsOf(key) { return Object.fromEntries(Object.entries(store.json(`bds.${key}.cards`, {})).map(([topic, list]) => [topic, Object.fromEntries(Object.entries(list || {}).filter(([, c]) => Array.isArray(c) && c.every(Number.isFinite)))])); },
+    today() { const now = new Date(); return Math.floor((now - now.getTimezoneOffset() * 60000) / 864e5); },
+    dueIn(key) { const now = this.today(); return Object.values(this.cardsOf(key)).reduce((n, list) => n + Object.values(list).filter(c => c[1] <= now).length, 0); },
 
     hasNote(i) { return !!(store.get(`${this.config.storeKey}_notes_${this.topics[i].id}`) || '').trim(); },
 
@@ -460,10 +531,42 @@ What it should be (with the book and page, if it is a correction):
 
     words: wordsOf,
     pattern(words) { return new RegExp('(' + words.map(spelled).join('|') + ')', 'gi'); },
+    phrase(words) { return new RegExp(words.map(spelled).join('\\W+'), 'i'); },   // where they stand together
     markWords(text, words) {
       if (!words || !words.length) return esc(text);
       return text.split(this.pattern(words)).map((part, k) => k % 2 ? `<mark>${esc(part)}</mark>` : esc(part)).join('');
     },
+
+    /* On a slow or metered connection the whole subject is loaded only when the reader says so. */
+    thrifty() { const c = navigator.connection; return !!c && (c.saveData || /2g|3g/.test(c.effectiveType || '')); },
+    /* What a page needs to open: itself, its scripts and styles, both typefaces, and whatever else is named. */
+    pageFiles: (...more) => [...new Set(['./', ...[...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href), 'portal-core/jakarta.woff2', 'portal-core/newsreader-600.woff2', ...more].map(u => new URL(u, document.baseURI).href))],
+    /* sw.js, and after every start a look at what it has kept under this name, for reading without a connection. The first visit loads the page before sw.js is in charge, so
+       what the page needs (own) is kept here. Later the copy changes only as a whole: the newest start page waits as "?next" until every file that was kept is here in the
+       version it names. On a weak or paid line that may take until another day, and so long the old page opens with its old files. Says true when the copy has changed. */
+    async keepPage(name, own) {
+      if (!canKeep) return false;
+      if (document.readyState !== 'complete') await new Promise(go => window.addEventListener('load', go, { once: true }));
+      if (navigator.standalone && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // as an app on the Home Screen an iPhone may keep it for good
+      try {
+        await navigator.serviceWorker.register('sw.js');
+        const c = await caches.open(name), have = new Set((await c.keys()).map(r => r.url)), start = new URL('./', document.baseURI).href, plain = u => u.split('?')[0];
+        const add = files => Promise.all(files.filter(u => !have.has(u)).map(u => c.add(u).then(() => have.add(u))));
+        await add(own());
+        const next = await c.match(start + '?next');
+        if (!next) return false;
+        const text = await next.clone().text(), named = rx => [...text.matchAll(rx)].map(m => new URL(m[1], start).href), all = named(/"([^"\s]+\?v=\w+)"/g);
+        const names = new Set([...have].map(plain)), code = named(/(?:src|href)="([^"\s]+\.(?:js|css)\?v=\w+)"/g), rest = all.filter(u => names.has(plain(u)) && !have.has(u) && !code.includes(u));
+        if (rest.length && this.thrifty()) return false;
+        await add([...code, ...rest]);
+        await c.put(start, next);
+        await c.delete(start + '?next');
+        const old = [...have].filter(u => u.includes('?v=') && !all.includes(u));
+        await Promise.all(old.map(u => c.delete(u)));
+        return old.length > 0;
+      } catch (e) { return false; }   // no connection, or no room: the copy stays as it was
+    },
+    sizeOf(bytes) { return bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`; },
 
     /* The words of a topic without marks, for the search. */
     textOf(t) {
@@ -480,23 +583,23 @@ What it should be (with the book and page, if it is a correction):
     headOf(t) { return t._head || (t._head = fold(t.title + ' ' + t.category + ' ' + (t.tags || []).join(' '))); },
     /* The line of text around the words, with the words marked. */
     around(text, words) {
-      const m = new RegExp(words.map(spelled).join('\\W+'), 'i').exec(text) || this.pattern(words).exec(text), at = m ? m.index : 0;
+      const m = this.phrase(words).exec(text) || this.pattern(words).exec(text), at = m ? m.index : 0;
       const from = at < 40 ? 0 : text.indexOf(' ', at - 40) + 1;
       return (from ? '… ' : '') + this.markWords(from + 110 < text.length ? text.slice(from, from + 110).replace(/\s\S*$/, '') : text.slice(from), words) + (from + 110 < text.length ? ' …' : '');
     },
     /* "Did you mean": the same query with words that are in the titles. */
     meant(query) { return nearest(query, this._known || (this._known = wordsIn(this.topics.map(t => t.title + ' ' + t.category)))); },
 
-    /* [{i, found}]: all topics that hold every word. "found" is the line of text around the first one, when the title does not hold them all. */
+    /* [{i, inside}]: all topics that hold every word: first those with the words in the title, then those with the words in the name of their group, then those that have them
+       in the text ("inside"). Only the first of them are shown, so a topic that is named like the search has to be among these. */
     search(words) {
-      const out = [];
+      const title = [], group = [], inside = [];
       this.topics.forEach((t, i) => {
         const head = this.headOf(t);
-        if (holds(head, words)) return out.push({ i });
-        const text = this.textOf(t);
-        if (text && words.every(w => t._low.includes(w) || head.includes(w))) out.push({ i, found: this.around(text, words) });
+        if (holds(head, words)) return (holds(t._title || (t._title = fold(t.title)), words) ? title : group).push({ i });
+        if (this.textOf(t) && words.every(w => t._low.includes(w) || head.includes(w))) inside.push({ i, inside: true });
       });
-      return out;
+      return title.concat(group, inside);
     },
 
     /* ============================== 6. Side panel and top bar ============================== */
@@ -521,9 +624,9 @@ What it should be (with the book and page, if it is a correction):
       const cfg = this.config, box = byId('sidebar');
       box.setAttribute('aria-label', 'Topics and search');
       box.innerHTML = `
-        <div class="panel-brand" data-testid="sidebar-brand"><a href="#/"><span>${cfg.logo}</span><span><strong>${esc(cfg.name)}</strong></span></a>
+        <div class="panel-brand" data-testid="sidebar-brand"><a href="#/"><span aria-hidden="true">${cfg.logo}</span><span><strong>${esc(cfg.name)}</strong></span></a>
           <button type="button" class="bar-btn panel-close" data-testid="drawer-close" aria-label="Close the side panel">${icon('close', 20)}</button></div>
-        <nav class="panel-links"><a class="panel-link" data-testid="back-to-vault" href="${cfg.hubUrl || HUB}">${icon('left')}BDS Clinical Vault</a>
+        <nav class="panel-links" aria-label="Start pages"><a class="panel-link" data-testid="back-to-vault" href="${cfg.hubUrl || HUB}">${icon('left')}BDS Clinical Vault</a>
           <a class="panel-link" id="panelHome" data-testid="nav-dashboard" href="#/">Dashboard</a></nav>
         <div class="panel-search" data-testid="sidebar-search">${icon('search', 16)}<input type="search" id="search" data-testid="search" placeholder="${esc(cfg.searchPlaceholder)}" aria-label="Search topics and notes" autocomplete="off" enterkeyhint="search">
           <button type="button" id="searchClear" aria-label="Clear the search" hidden>${icon('close', 16)}</button><p id="searchCount" role="status" hidden></p></div>
@@ -546,8 +649,9 @@ What it should be (with the book and page, if it is a correction):
       byId('openAll').onclick = () => {
         const all = [...document.querySelectorAll('#topicList .cat')], open = !all.every(d => d.open);
         all.forEach(d => { d.open = open; });
+        this.keepOpen(all, open);
       };
-      byId('panelTopics').addEventListener('click', e => { if (e.target.closest('a')) this.drawer(false); });
+      byId('panelTopics').addEventListener('click', e => { if (e.target.closest('a') && !apart(e)) this.drawer(false); });
       this.listTopics();
     },
 
@@ -563,59 +667,88 @@ What it should be (with the book and page, if it is a correction):
     },
 
     /* The rows of a group are made when it is opened: a subject can have a thousand. */
-    fillOnOpen(box, remember) {
+    fillOnOpen(box) {
       box.addEventListener('toggle', e => {
         const group = e.target.closest('.cat');
         if (!group) return;
         const rows = group.lastElementChild;
         if (group.open && !rows.firstChild) rows.innerHTML = this.catOf(group.dataset.cat).items.map(i => this.rowHtml(i)).join('');
-        if (remember && !this._searching) {
-          this._open[group.dataset.cat] = !group.open;
-          store.set(`bds.${this.config.portalKey}.collapsedGroups`, JSON.stringify(this._open));
-          this.nameOpenAll();
-        }
+        if (box.id === 'topicList' && !this._searching) this.nameOpenAll();
       }, true);
+    },
+    /* What the reader opened or closed is remembered, not the group that opens by itself around the open topic: with those the list would grow every day. */
+    keepOpen(groups, open) {
+      groups.forEach(d => { this._open[d.dataset.cat] = !open; });
+      store.set(`bds.${this.config.portalKey}.collapsedGroups`, JSON.stringify(this._open));
     },
     catOf(key) { return this.parts().flatMap(p => p.cats).find(c => c.key === key); },
     nameOpenAll() { byId('openAll').textContent = [...document.querySelectorAll('#topicList .cat')].every(d => d.open) ? 'Close all' : 'Open all'; },
 
     listTopics() {
       const list = byId('topicList');
-      if (!this._listReady) { this.fillOnOpen(list, true); this._listReady = true; }
+      if (!this._listReady) {
+        this._listReady = true;
+        this.fillOnOpen(list);
+        list.addEventListener('click', e => { const head = e.target.closest('.cat > summary'); if (head) this.keepOpen([head.parentElement], !head.parentElement.open); });
+      }
       list.innerHTML = this.parts().map(p => (p.name ? `<p class="part-name">${esc(p.name)}</p>` : '') + p.cats.map(c => this.groupHtml(c, this.isOpen(c))).join('')).join('');
       this.nameOpenAll();
     },
 
     runSearch() {
-      const query = byId('search').value.trim(), words = this.words(query), count = byId('searchCount'), had = this._searching;
+      const query = byId('search').value.trim(), words = this.words(query), count = byId('searchCount'), had = this._searching, late = this._asked === query;   // late: the same words again, now that the notes are here
+      clearTimeout(this._deep);   // a search that is given up does not load the notes
       this._searching = query.length > 1;
+      this._asked = this._searching ? query : '';
       if (!this._searching || document.activeElement === byId('search')) byId('sidebar').classList.toggle('searching', this._searching);   // not when the notes have been read after a topic was chosen
       byId('searchClear').hidden = !query;
       count.hidden = !this._searching;
       byId('openAll').hidden = this._searching;
       if (!this._searching) { if (had) this.listTopics(); this.showCurrentRow(); this.fieldUp(); return; }
-      const deep = query.length > 2 && this.topics.some(t => !t.ready);
+      const more = query.length > 2 && this.topics.some(t => !t.ready), offer = more && !this._readAll && this.thrifty(), deep = more && !offer;
       const hits = this.search(words), shown = hits.slice(0, 150);
-      count.textContent = (hits.length === 1 ? '1 topic' : `${hits.length} topics`) + (deep ? ', reading the notes…' : hits.length > shown.length ? ', the first 150 are shown' : '');
-      const by = new Map(shown.map(h => [h.i, h.found]));
-      byId('topicList').innerHTML = this.parts().flatMap(p => p.cats).map(c => ({ c, items: c.items.filter(i => by.has(i)) })).filter(x => x.items.length)
-        .map(({ c, items }) => `<p class="part-name">${esc(c.key)}</p>${items.map(i => this.rowHtml(i, words, by.get(i))).join('')}`).join('') || `<p class="part-name">Nothing found. ${this.meantHtml(query) || 'Try one word, or a shorter one.'}</p>`;
-      const other = byId('topicList').querySelector('[data-meant]');
-      if (other) other.onclick = () => { byId('search').value = other.textContent; byId('search').focus(); this.runSearch(); };
-      byId('panelTopics').scrollTop = 0;
-      this.fieldUp();
-      if (deep) {
-        clearTimeout(this._deep);
-        this._deep = setTimeout(() => this.need(this.topics.map((_, i) => i)).then(() => { if (byId('search').value.trim() === query) this.runSearch(); })
-          .catch(() => { count.textContent = `${hits.length} titles. The notes could not be searched without a connection.`; }), 350);
-      }
+      const list = inside => {   // in the order of the book, each with the line that holds the words, when its title does not
+        const some = new Set(shown.filter(h => !!h.inside === inside).map(h => h.i));
+        return this.parts().flatMap(p => p.cats).map(c => ({ c, items: c.items.filter(i => some.has(i)) })).filter(x => x.items.length)
+          .map(({ c, items }) => `<p class="part-name in-group">${esc(c.key)}</p>${items.map(i => this.rowHtml(i, words, inside && this.around(this.textOf(this.topics[i]), words))).join('')}`).join('');
+      }, named = list(false), inside = list(true);
+      const other = hits.length ? '' : this.meant(query);
+      const draw = () => {   // the offer stands in the line with the number, as on the big pages: the topics begin right below it
+        count.innerHTML = (hits.length === 1 ? '1 topic' : `${hits.length} topics`) + (deep ? ', reading the notes…' : '') + (offer ? `. <button type="button" class="link" data-read>Search the notes too (${this.sizeOf(this.config.store.bytes)})</button>` : '');
+        byId('topicList').innerHTML = named + (named && inside && '<p class="in-notes">Inside the notes</p>') + inside + (hits.length > shown.length ? '<p class="in-notes">Only the first 150 are shown. Add a word to narrow it down.</p>' : '') ||
+          `<p class="part-name">Nothing found. ${other ? didYouMean(other, 'data-meant') : 'Try one word, or a shorter one.'}</p>`;
+      };
+      if (late) this.inPlace(draw); else { draw(); byId('panelTopics').scrollTop = 0; this.fieldUp(); this.fitNames(); }
+      const ask = byId('topicList').querySelector('[data-meant]'), read = count.querySelector('[data-read]');
+      if (read) read.onclick = () => { this._readAll = true; byId('search').focus(); this.runSearch(); };
+      if (ask) ask.onclick = () => { byId('search').value = other; byId('search').focus(); this.runSearch(); };
+      if (deep) this._deep = setTimeout(() => this.need(this.topics.map((_, i) => i)).then(() => { if (byId('search').value.trim() === query) this.runSearch(); })
+        .catch(() => { if (byId('search').value.trim() === query) this.inPlace(() => { count.textContent = `${hits.length === 1 ? '1 title' : `${hits.length} titles`}. The notes could not be searched without a connection.`; }); }), 350);
+    },
+    /* The notes came later, and the reader may be in the list already: the topic they see first stays where it is, and the focus stays in its row. For somebody who still types, the field stays in sight. */
+    inPlace(change) {
+      const box = byId('topicList'), list = byId('panelTopics'), on = document.activeElement, mine = box.contains(on) && on.closest('.row'), row = r => box.querySelector(`.row[data-i="${r.dataset.i}"]`);
+      const field = byId('search'), hidden = () => field.getBoundingClientRect().top < byId('sidebar').getBoundingClientRect().top, typing = on === field && !hidden();
+      const edge = Math.max(0, list.getBoundingClientRect().top), first = [...box.querySelectorAll('.row')].find(r => r.getBoundingClientRect().bottom > edge + 1), was = first && first.getBoundingClientRect().top;
+      box.classList.add('landing');   // rows that are not on the screen have a guessed height, and with this class their real one
+      change();
+      const now = first && row(first), same = mine && row(mine);
+      if (now) [list, byId('sidebar')].forEach(s => { s.scrollTop += now.getBoundingClientRect().top - was; });   // in a low window the whole panel moves
+      if (same) same.querySelector(on.matches('.tick') ? '.tick' : 'a').focus({ preventScroll: true });
+      if (typing && hidden()) { this.fieldUp(); this.fitNames(); }
+      requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('landing')));
+    },
+    /* With the keyboard open on a small phone there may be no room for the name of a group and a topic: then the topics come without the names. Asked when the list is drawn and not when the keyboard goes, so the list does not jump. */
+    fitNames() {
+      const panel = byId('sidebar'), first = byId('topicList').querySelector('.row'), v = window.visualViewport;
+      panel.classList.remove('tight');
+      panel.classList.toggle('tight', !!first && first.getBoundingClientRect().top + 24 > (v.scale > 1.01 ? window.innerHeight : v.offsetTop + v.height));
     },
     /* In a low window the whole panel moves. While somebody types, the field stands at its upper edge, and what is found right below it. */
     fieldUp() {
       const panel = byId('sidebar'), field = byId('search');
       if (document.activeElement === field) panel.scrollTop += field.getBoundingClientRect().top - panel.getBoundingClientRect().top - (parseFloat(getComputedStyle(panel).scrollPaddingTop) || 0);
     },
-    meantHtml(query) { const other = this.meant(query); return other && `Did you mean <span class="whole"><button type="button" class="link" data-meant>${esc(other)}</button>?</span>`; },
     /* The words being searched for, so that the topic page can show where they are. */
     searchWords() { return this._searching ? this.words(byId('search').value) : []; },
 
@@ -659,11 +792,11 @@ What it should be (with the book and page, if it is a correction):
       up.dataset.testid = home ? 'topbar-hub' : 'topbar-dashboard';
       up.title = home ? 'BDS Clinical Vault' : cfg.name + ' dashboard';
       up.setAttribute('aria-label', up.title);
-      up.innerHTML = home ? `${cfg.dashboard.hubIcon}<span class="hub-name">BDS Clinical Vault</span>` : cfg.dashboard.barIcon;
+      up.innerHTML = (home ? `${cfg.dashboard.hubIcon}<span class="hub-name">BDS Clinical Vault</span>` : cfg.dashboard.barIcon).replace('<svg', '<svg aria-hidden="true"');
       [['topicPrev', i - 1], ['topicNext', i + 1]].forEach(([id, to]) => { const a = byId(id); a.hidden = !topic; if (this.topics[to]) a.href = this.link(to); else a.hidden = true; });
       this.showCurrentRow();
       this.showProgress();
-      this.watchTitle();
+      this.watchTitle(null);
     },
 
     showCurrentRow() {
@@ -682,11 +815,13 @@ What it should be (with the book and page, if it is a correction):
       if (at.top < view.top + 40 || at.bottom > view.bottom) box.scrollTop += at.top - view.top - view.height / 3;
     },
 
+    /* How far a bar is filled. What has begun can be seen: one topic of 971 would be a third of a pixel. */
+    fillBar(bar, done, total) { bar.style.width = done ? `max(6px, ${done / total * 100}%)` : '0'; },
     /* Every place that shows how far the reader is. */
     showProgress() {
       const map = this.done(), done = this.doneCount(), total = this.topics.length;
       byId('panelCount').textContent = `${done} of ${total}`;
-      byId('panelBar').style.width = `${total ? done / total * 100 : 0}%`;
+      this.fillBar(byId('panelBar'), done, total);
       document.querySelectorAll('.row').forEach(row => {
         const i = +row.dataset.i, mark = row.querySelector('.has-note'), has = this.hasNote(i);
         row.querySelector('.tick').setAttribute('aria-checked', String(!!map[this.topics[i].id]));
@@ -696,13 +831,14 @@ What it should be (with the book and page, if it is a correction):
       document.querySelectorAll('.cat[data-cat]').forEach(d => { const cat = this.catOf(d.dataset.cat); d.querySelector('summary small').textContent = `${this.doneCount(cat.items)}/${cat.items.length}`; });
     },
 
-    /* The name of the page is in the top bar only while its heading is out of sight. */
-    watchTitle() {
+    /* The name of the page is in the top bar only while its heading is out of sight. land() in portal-app.js calls this when the page is drawn; showPage() comes before that, and
+       the heading it could find belongs to the page that is being left. */
+    watchTitle(head = document.querySelector('#mainContent h1')) {
       if (this._titleWatch) this._titleWatch.disconnect();
-      const head = document.querySelector('#mainContent h1');
       document.documentElement.classList.remove('titled');
       if (!head) return;
-      this._titleWatch = new IntersectionObserver(([e]) => document.documentElement.classList.toggle('titled', !e.isIntersecting && e.boundingClientRect.top < 100), { rootMargin: '-60px 0px 0px 0px' });
+      const bar = this._barHigh = byId('portalTopBar').offsetHeight;
+      this._titleWatch = new IntersectionObserver(all => { const e = all.pop(); document.documentElement.classList.toggle('titled', !e.isIntersecting && e.boundingClientRect.top < bar); }, { rootMargin: `-${bar}px 0px 0px 0px` });   // the last one: on a busy device several come at once
       this._titleWatch.observe(head);
     },
 
@@ -736,16 +872,20 @@ What it should be (with the book and page, if it is a correction):
       byId('mainView').inert = open;
       byId('drawerOpen').setAttribute('aria-expanded', String(open));
       if (open) { this.showCurrentRow(); box.querySelector('.panel-close').focus({ preventScroll: true }); } else byId('drawerOpen').focus({ preventScroll: true });
+      guard();
     },
 
     /* Another page is opened: what stood over the old one goes with it. */
     clearAway() {
+      closeChoice();
       this.pop();
-      if (byId('sidebar')) this.drawer(false);
-      document.querySelectorAll('.bds-dialog[open]').forEach(d => d.close());
+      if (byId('sidebar')) { this.drawer(false); this.togglePlayerMenu(null); }
+      document.querySelectorAll('dialog[open]').forEach(d => d.close());
     },
 
     openSearch() {
+      this.pop();
+      this.togglePlayerMenu(null);
       if (window.matchMedia('(max-width: 1023px)').matches) this.drawer(true); else this.setPanel(false);
       byId('search').focus();
       byId('search').select();
@@ -760,6 +900,7 @@ What it should be (with the book and page, if it is a correction):
         if (b) b.setAttribute('aria-expanded', String(open));
         if (open) hang(p);
       });
+      guard();
     },
 
     toggleTheme() {
@@ -822,6 +963,7 @@ What it should be (with the book and page, if it is a correction):
         if (open) { opened = menu; reach(menu, pill); }
       });
       if (opened) (opened.querySelector('[aria-selected="true"]') || opened.querySelector('[role="option"]')).focus({ preventScroll: true });
+      guard();
       if (this._playerMenuReady) return;
       this._playerMenuReady = true;
       document.addEventListener('click', e => {
@@ -847,6 +989,9 @@ What it should be (with the book and page, if it is a correction):
       }, true);
     },
 
+    /* As the reader left it. In a very low window, a laptop with the page enlarged to 300% or a phone shared by two apps, it is small, because the large one
+       leaves nothing of the text. */
+    fitPlayer() { this.togglePlayerSize(window.innerHeight < 300 || store.get('bds.player.small') === '1'); },
     togglePlayerSize(small) {
       const player = byId('masterAudioDock'), btn = player.querySelector('.player-size');
       this.togglePlayerMenu(null);
@@ -888,6 +1033,7 @@ What it should be (with the book and page, if it is a correction):
     list.hidden = true;
     button.setAttribute('aria-expanded', 'false');
     if (focusBack) button.focus({ preventScroll: true });
+    guard();
   }
   /* The list hangs on the window, so no card or dialog cuts it off. It opens upwards when there is more room above, and lies over its button when
      neither side shows two names and a part of the third, as on a phone on its side. While somebody types, the page may be moved, and the button with
@@ -919,6 +1065,7 @@ What it should be (with the book and page, if it is a correction):
     const height = placeChoice(), on = list.querySelector('[aria-selected="true"]'), head = field ? list.firstElementChild.offsetHeight : 0;
     list.scrollTop = on.offsetTop + on.offsetHeight / 2 - (height + head) / 2;   // in the middle of what the search field leaves
     on.focus({ preventScroll: true });
+    guard();
   }
   function choose(option) {
     const { box, button, list } = choosing;
@@ -1012,6 +1159,9 @@ What it should be (with the book and page, if it is a correction):
     if (tick) CoreEngine.toggleDone(+tick.closest('.row').dataset.i);
   });
 
+  /* "Skip to the notes". The address stays, because it says which page is open. */
+  document.addEventListener('click', e => { const skip = e.target.closest('.skip-link'); if (skip) { e.preventDefault(); byId(skip.hash.slice(1)).focus(); } });
+
   /* Paper is white: a page printed from dark mode is printed in its light version, words and drawings. */
   let printing = false;
   const dress = theme => { CoreEngine.setTheme(theme); if (CoreEngine.config) CoreEngine.config.onThemeChange(theme); };
@@ -1029,7 +1179,7 @@ What it should be (with the book and page, if it is a correction):
     if (!CoreEngine.config || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Escape') {
       const field = byId('search');
-      if (document.activeElement === field && field.value) { field.value = ''; CoreEngine.runSearch(); return; }
+      if (document.activeElement === field && field.value) { e.preventDefault(); field.value = ''; CoreEngine.runSearch(); return; }   // only that: the panel stays
       CoreEngine.pop(null, 'key');
       CoreEngine.drawer(false);
       return;
@@ -1044,6 +1194,10 @@ What it should be (with the book and page, if it is a correction):
   window.addEventListener('keyup', () => document.documentElement.classList.remove('paging'));
   /* Enter in a search puts the keyboard of a phone away, so that what was found can be seen. */
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.type === 'search' && !e.target.closest('.choice-list')) e.target.blur(); });
+
+  /* A style that a weak line has lost is asked for once more. It has no rules, or none that may be read. */
+  const isLost = link => { try { return !link.sheet.cssRules.length; } catch (e) { return true; } };
+  window.addEventListener('load', () => document.querySelectorAll('link[rel=stylesheet]').forEach(l => { if (isLost(l)) l.replaceWith(l.cloneNode()); }));
 
   Object.assign(window, { CoreEngine, BdsTimer, showToast, openFeedbackModal: openFeedback });
   addStyle();

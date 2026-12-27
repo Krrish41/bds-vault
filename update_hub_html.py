@@ -5,6 +5,7 @@ BDS Clinical Vault: builds the hub page.
 Reads   portal-core/design-tokens.json   names, colours, icons, descriptions, marking schemes
         topics.snapshot.json             every topic of every portal: their topics.json files in one
 Writes  index.html, hub-topics.js (the list the search reads), sw.js, favicon.svg
+        hub.min.css, hub.min.js          hub.css and hub.js without their comments: what browsers load
 
 hub.css and hub.js are written by hand. The bar, the menus, the dialogs and the timer are the portals' own
 (portal-core/core-shell.css and core-engine.js). A new subject needs an entry in design-tokens.json and nothing here.
@@ -73,10 +74,10 @@ PAGE = """<!DOCTYPE html>
         root.style.colorScheme = theme;
     })();
     </script>
-    <script defer src="portal-core/core-engine.js?v=@@V@@"></script>
-    <script defer src="hub.js?v=@@V@@"></script>
-    <link rel="stylesheet" href="portal-core/core-shell.css?v=@@V@@">
-    <link rel="stylesheet" href="hub.css?v=@@V@@">
+    <script defer src="portal-core/core-engine.min.js?v=@@V@@"></script>
+    <script defer src="hub.min.js?v=@@V@@"></script>
+    <link rel="stylesheet" href="portal-core/core-shell.min.css?v=@@V@@">
+    <link rel="stylesheet" href="hub.min.css?v=@@V@@">
     @@ACCENT@@
 </head>
 <body class="hub" data-topics="hub-topics.js?v=@@TOPICS_V@@">
@@ -92,7 +93,7 @@ PAGE = """<!DOCTYPE html>
         </div>
         <input type="file" id="workFile" accept="application/json,.json" hidden>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="intro"><h1>BDS exam notes for Year III and Year IV</h1><p>@@COUNT@@ topics in @@SUBJECT_COUNT@@ subjects: 15-mark answers, viva questions, flashcards, labelled diagrams and audio.</p></section>
         <div class="find" role="search">@@SEARCH@@<input type="search" id="search" data-testid="search" placeholder="Search every topic" aria-label="Search every topic" autocomplete="off" enterkeyhint="search"><button type="button" id="searchClear" aria-label="Clear the search" hidden>@@CLOSE@@</button></div>
         <div class="found" id="found" hidden><p id="foundCount" role="status"></p><div class="found" id="foundList"></div></div>
@@ -106,9 +107,17 @@ PAGE = """<!DOCTYPE html>
             <section class="quick"><h2>Quick reference</h2><div class="lines"><button type="button" data-do="lab" data-testid="lab-values"><span>Lab values and the limits for treatment</span></button><button type="button" data-do="marks" data-testid="marking-schemes"><span>How the 15 marks of an answer are given</span></button></div></section>
         </div>
     </main>
+    <script>
+    // A file of code did not come, or the browser is too old for it: the page says why its search and its buttons do nothing. That is why this part is written in the old way.
+    window.addEventListener('load', function () {
+        if (document.querySelector('[role=tab][aria-selected]')) return;
+        document.querySelector('.find').hidden = true;
+        document.querySelector('.intro').insertAdjacentHTML('beforeend', '<div role="alert"><p>The search and the study tools did not load. Check the connection and try again. The subjects can be opened all the same.</p><p><button type="button" class="btn primary" onclick="location.reload()">Try again</button></p></div>');
+    });
+    </script>
     <template id="labText"><table class="lab"><thead><tr><th>Test</th><th>Normal</th><th>Safe for treatment</th><th>Beyond that</th></tr></thead><tbody>@@LAB@@</tbody></table></template>
     <script>window.HUB_SUBJECTS = @@SUBJECTS@@;</script>
-    <script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".subject h3 a, .go-on"}, "eagerness": "moderate"}]}</script>
+    <script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".subject h2 a, .go-on"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>
 """
@@ -135,13 +144,20 @@ def line_icon(name, size=18):
             % (' class="%s"' % name if name in ("moon", "sun") else "", size, size, shape))
 
 
+def quiet(svg):
+    """An icon beside its name: a screen reader passes it by."""
+    return svg.replace("<svg ", '<svg aria-hidden="true" ', 1)
+
+
 def card(key, token, total):
-    return (f'<article class="subject" id="{key}" data-testid="hub-card-{key}" style="--ink-d: {token["accentInkDark"]}; --ink-l: {token["accentInkLight"]}">{portal_build.icon_svg(token, "card_" + key)}'
-            f'<h3><a href="{token["liveUrl"]}" data-testid="launch-portal">{esc(token["name"])}</a></h3><p>{esc(token["description"])}</p>'
+    return (f'<article class="subject" id="{key}" data-testid="hub-card-{key}" style="--ink-d: {token["accentInkDark"]}; --ink-l: {token["accentInkLight"]}">{quiet(portal_build.icon_svg(token, "card_" + key))}'
+            f'<h2><a href="{token["liveUrl"]}" data-testid="launch-portal">{esc(token["name"])}</a></h2><p>{esc(token["description"])}</p>'
             f'<footer><span class="how-far">{total} topics</span><div class="bar" hidden><i></i></div><a href="{token["liveUrl"]}{token["pdfName"]}" target="_blank" rel="noopener" data-testid="portal-pdf" aria-label="{esc(token["name"])}: all notes as a PDF">PDF</a></footer></article>')
 
 
 def main():
+    portal_build.lean(portal_build.CORE_DIR, portal_build.SOURCES)
+    portal_build.lean(HERE, ("hub.css", "hub.js"))
     tokens = json.loads(read("portal-core", "design-tokens.json"))
     topics = json.loads(read("topics.snapshot.json"))["portals"]
     vault = portal_build.Portal("vault", HERE)
@@ -160,10 +176,10 @@ def main():
     facts = {k: {"name": t["name"], "year": t["year"], "url": t["liveUrl"], "total": len(topics[k]), "store": t.get("storeKey", k), "scheme": t["markingScheme"]} for k, t in subjects}
     grids = "".join(f'<div class="grid" id="grid{y}" role="tabpanel" aria-labelledby="year{y}" data-testid="year-panel-{y}">' + "".join(card(k, t, len(topics[k])) for k, t in subjects if t["year"] == y) + "</div>" for y in YEARS)
     lab = "".join(f'<tr><td>{esc(a)}</td><td data-of="Normal">{esc(b)}</td><td data-of="Safe">{esc(c)}</td><td data-of="Beyond">{esc(d)}</td></tr>' for a, b, c, d in LAB)
-    ours = "".join(read(*p) for p in (("hub.css",), ("hub.js",), ("portal-core", "core-shell.css"), ("portal-core", "core-engine.js")))
+    ours = "".join(read(*p) for p in (("hub.min.css",), ("hub.min.js",), ("portal-core", "core-shell.min.css"), ("portal-core", "core-engine.min.js")))
     fill = {
         "ABOUT": f"Free exam notes for BDS Year III and Year IV: {total:,} topics in {WORDS[len(subjects)]} subjects, with 15-mark answers, viva questions, flashcards, labelled diagrams and audio.",
-        "URL": tokens["portals"]["vault"]["liveUrl"], "REPO": portal_build.VAULT_REPO, "ACCENT": vault.accent_style(), "ICON": vault.icon("barIcon"), "ICON_V": vault.icon_version(),
+        "URL": tokens["portals"]["vault"]["liveUrl"], "REPO": portal_build.VAULT_REPO, "ACCENT": vault.accent_style(), "ICON": quiet(vault.icon("barIcon")), "ICON_V": vault.icon_version(),
         "V": hashlib.sha256(ours.encode("utf-8")).hexdigest()[:10], "TOPICS_V": hashlib.sha256(list_js.encode("utf-8")).hexdigest()[:10],
         "COUNT": f"{total:,}", "SUBJECT_COUNT": WORDS[len(subjects)], "CLOCK": line_icon("clock", 19), "MOON": line_icon("moon"), "SUN": line_icon("sun"), "SEARCH": line_icon("search", 20), "CLOSE": line_icon("close"),
         "DOTS": re.search(r"const DOTS = '([^']+)'", read("portal-core", "core-engine.js")).group(1),

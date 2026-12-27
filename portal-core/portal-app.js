@@ -27,7 +27,16 @@ const el = id => document.getElementById(id);
 const page = () => el('mainContent');
 const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
 const bare = html => { const box = document.createElement('div'); box.innerHTML = html; return box.textContent.trim(); };
-const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+/* What was pressed is gone when the next step of an exam or the next drawing is drawn. The keyboard goes on at the button of the same name, or at the beginning of the new step. */
+function nextStep(box, draw) {
+  const b = document.activeElement, inside = b !== box && box.contains(b);
+  draw();
+  const now = document.activeElement;
+  if (!inside || now !== box && box.contains(now)) return;
+  const same = b.dataset.do && box.querySelector(`[data-do="${b.dataset.do}"]`);
+  if (!same) box.tabIndex = -1;
+  (same || box).focus({ preventScroll: true });
+}
 const shuffled = list => list.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
 /* A short name for a question, so that what the reader knew or missed is found again after an update. */
@@ -52,46 +61,123 @@ const PAGES = {
     if (i < 0) notFound(slug); else topicPage(i, params.get('tab'));
   },
   simulator: (_, params) => examPage(params), spotters: (_, params) => spottersPage(params), flashcards: (_, params) => cardsPage(params), diagrams: (_, params) => diagramsPage(params), 'my-notes': () => notesPage(),
-  cheatsheet: (_, params) => { const q = params.toString(); history.replaceState(null, '', E.link(PORTAL.sheet) + (q ? '?' + q : '')); askedOn('sheet', params); topicPage(PORTAL.sheet); },
-  audio: () => { history.replaceState(null, '', '#/'); dashboard(); voiceWalk(); },
-  notes: () => { dashboard(); window.location.href = PORTAL.pdfUrl; }
+  cheatsheet: (_, params) => { const q = params.toString(); E.keepStep(null, E.link(PORTAL.sheet) + (q ? '?' + q : '')); askedOn('sheet', params); topicPage(PORTAL.sheet); },
+  audio: () => { E.keepStep(null, '#/'); dashboard(); voiceWalk(); },
+  notes: () => { E.keepStep(null, '#/'); dashboard(); window.location.href = PORTAL.pdfUrl; }   // Back leads to the dashboard, not to the PDF again
 };
 
 function openAddress(first) {
   const [path, query] = window.location.hash.replace(/^#\/?/, '').split('?');
   const [name, slug] = path.split('/');
-  if (history.state && history.state.inside) history.back();   // a set of cards that was open is over; its place in the history goes too
-  E.clearAway();
+  const steps = history.state ? !!history.state.inside + !!history.state.zoom : 0;
+  if (steps) {   // a set of cards or a large drawing that was open is over; its place in the history goes too, and the page under it opens where it stood
+    window.addEventListener('popstate', () => openAddress(first), { once: true });
+    history.go(-steps);
+    if (first !== true) return;
+  }
+  if (first !== true) E.clearAway();   // at the start only the end of a session can be open, and that has to be seen
   here++;
   topicAt = -1;
   leavePage();
+  stay();
+  to = {};
   document.documentElement.classList.remove('bar-away');
   let word = slug || '';
   try { word = decodeURIComponent(word); } catch (e) { /* a broken address is looked up as it is */ }
-  (PAGES[name] || PAGES[''])(word.trim().toLowerCase(), new URLSearchParams(query || ''));
-  if (first !== true) page().focus({ preventScroll: true });
+  PAGES[Object.keys(PAGES).includes(name) ? name : ''](word.trim().toLowerCase(), new URLSearchParams(query || ''));
+  shown = pathNow();
+  if (first !== true && !page().contains(document.activeElement)) page().focus({ preventScroll: true });
 }
 
-/* Going back returns to the place on the page; anything else opens at the top. */
-function land() {
-  const y = (history.state && history.state.y) || 0;
-  window.scrollTo(0, y);
+/* Going back, or a refresh, returns to the place on the page: the row, drawing or section that stood there stands there again, whatever has changed above it, and what was open is open.
+   Anything else opens at the top. A step in the history of the browser holds what standing() gives:
+     y      how far the page was scrolled
+     place  [which row, drawing or section, how far it stood from the top of the window, the number of the link in it that was opened with a key]
+     open   [[group, how many drawings or hits it showed]]; "" is the list of hits or the whole gallery, "#3" the fourth fold of the page
+   A page is not always there at once: a topic loads, the last card and the letters come later. "to" is where it has to stand until it does, or until the reader does something. */
+let to = null, late = 0;   // {}: the page still loads
+let put = 0, moved = 0;   // where arrive() has put the page; something else has moved it
+let shown = '';   // whose page is drawn: for some milliseconds after Back or a tap the address is new already and the page is still the old one
+const pathNow = () => window.location.hash.split('?')[0];
+const NAMED = ['i', 'at', 'n', 'slug', 'name'], PLACES = 'section[id], ' + NAMED.map(k => `[data-${k}]`).join();
+const folds = () => [...page().querySelectorAll('details:not([data-slug])')];
+function standing(near) {
+  const from = [near, ...document.elementsFromPoint(window.innerWidth / 2, window.innerHeight / 2)].find(x => x && page().contains(x) && x.closest(PLACES));
+  const b = from && from.closest(PLACES), key = b && NAMED.find(k => b.dataset[k] !== undefined);
+  return { y: Math.round(window.scrollY),
+    place: b && [b.id ? '#' + CSS.escape(b.id) : `${b.tagName}[data-${key}="${CSS.escape(b.dataset[key])}"]`, Math.round(b.getBoundingClientRect().top), from === near && near.matches(':focus-visible') ? linksIn(b).indexOf(near) : undefined],
+    open: [...page().querySelectorAll('[data-slug][open], #gallery, .hits')].map(x => [x.dataset.slug || '', x.querySelectorAll('.thumb, .hit').length]).concat(folds().flatMap((d, n) => d.open ? [['#' + n]] : [])) };
 }
+const linksIn = b => [b, ...b.querySelectorAll('a[href], button')];
+const openThen = () => to && history.state && history.state.open && new Map(history.state.open);
+const unfold = open => open && folds().forEach((d, n) => { if (open.has('#' + n)) d.open = true; });
+
+/* The page of an address is drawn. first: what it shows when nobody has been here before. */
+function land(first) {
+  const then = history.state || {};
+  E.watchTitle();
+  unfold(openThen());
+  if ('y' in then) return goTo(then);
+  stay();
+  if (first) first.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+}
+function goTo(then) {
+  stay();
+  to = then;
+  late = setTimeout(giveUp, 10000);
+  arrive();
+  if (!to) return;
+  grown.observe(page());
+  document.fonts.ready.then(() => { if (to === then) arrive(); });
+}
+/* The page has become shorter and the place is gone. But not while something is still on its way: on a weak line a long gallery fills for a minute. */
+function giveUp() { if (page().querySelector('.wait')) late = setTimeout(giveUp, 10000); else { arrive(); stay(); } }
+/* Rows out of sight have a guessed height (content-visibility); with this class they get their real one. */
+function arrive() {
+  if (moved) return;
+  document.documentElement.classList.add('landing');
+  const { y, place } = to, b = place && [...page().querySelectorAll(place[0])].find(x => x.getClientRects().length), off = () => b && y ? b.getBoundingClientRect().top - place[1] : window.scrollY - y;
+  const end = document.documentElement.scrollHeight - window.innerHeight, go = top => window.scrollTo(0, Math.max(0, Math.min(top, end)));   // never beyond the end: an iPhone believes in such a place for a moment (bugs.webkit.org, 179735)
+  go(y);
+  if (b && y) go(window.scrollY + off());
+  put = window.scrollY;
+  if (place && !b || Math.abs(off()) > 2 || page().querySelector('.wait') || document.fonts.status === 'loading') return;   // not all of it is here
+  stay();
+  const link = b && linksIn(b)[place[2]];
+  if (link) link.focus({ preventScroll: true });
+}
+function stay() {
+  to = null;
+  clearTimeout(late);
+  clearTimeout(moved);
+  moved = 0;
+  grown.disconnect();
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!to) document.documentElement.classList.remove('landing'); }));
+}
+const grown = new ResizeObserver(() => { if (to) arrive(); });
+['wheel', 'pointerdown', 'keydown'].forEach(n => window.addEventListener(n, () => { if (to && 'y' in to) stay(); }, { capture: true, passive: true }));
+/* The status bar of an iPhone, a screen reader and in some browsers the scroll bar send nothing but the scroll itself. It counts when the page stays away: with much to do, an iPhone tells the old place
+   for a moment after arrive() (bugs.webkit.org, 236312). Its own bars come and go by less than 120 px. */
+const away = () => to && 'y' in to && Math.abs(window.scrollY - put) > 120;
+window.addEventListener('scroll', () => {
+  if (moved || !away()) return;
+  moved = setTimeout(() => { moved = 0; if (away()) { stay(); keepNow(); } else if (to) arrive(); }, 300);
+}, { passive: true });
 
 const running = new Set();   // things that must stop when the page changes
 function leavePage() { running.forEach(stop => stop()); running.clear(); }
 
 const loading = '<div class="wait" role="status"><i></i><i></i><i></i><span class="hide">Loading</span></div>';
 
-/* Calls draw() when the topics are here, unless the reader has moved on. */
-function when(indexes, box, draw) {
+/* Calls draw() when the topics are here, unless the reader has moved on. also(): a promise of something else that has to come first. */
+function when(indexes, box, draw, also) {
   const at = here;
-  if (E.has(indexes)) return draw();
+  if (E.has(indexes) && !also) return draw();
   box.innerHTML = loading;
-  E.need(indexes).then(() => { if (at === here) draw(); }).catch(() => {
+  Promise.all([E.need(indexes), also && also()]).then(() => { if (at === here) draw(); }).catch(() => {
     if (at !== here) return;
-    box.innerHTML = '<div class="sheet"><p>This part did not load. Check the connection and try again.</p><p><button type="button" class="btn primary">Try again</button></p></div>';
-    box.querySelector('button').onclick = () => when(indexes, box, draw);
+    box.innerHTML = '<div class="sheet" role="alert"><p>This part did not load. Check the connection and try again.</p><p><button type="button" class="btn primary">Try again</button></p></div>';
+    box.querySelector('button').onclick = () => when(indexes, box, draw, also);
   });
 }
 
@@ -111,8 +197,10 @@ const hasTab = (t, name) => name === 'layman' ? !!(t.simple || t.points) : name 
   : name === 'viva' ? !!(t.viva || t.quick) : name === 'quiz' ? deckOf(topics.indexOf(t)).length > 0 : TABS.some(([n]) => n === name);
 const tabWord = (t, name, word) => name === 'types' && !t.types ? 'Tables' : word;
 
+let toWord = false;   // the topic was chosen in the list of what a search found: it opens at the word
 function topicPage(i, wanted) {
-  const t = topics[i], total = topics.length;
+  const t = topics[i], total = topics.length, search = toWord && !wanted;
+  toWord = false;
   topicAt = i;
   tabAt = 'master';
   places = {};
@@ -120,16 +208,17 @@ function topicPage(i, wanted) {
   page().innerHTML = `<div class="page topic">
     <header class="topic-head"><a class="topic-cat" href="#/contents/${E.slug(t.category)}">${icon('left', 16)}${esc(t.category)}</a><h1>${esc(t.title)}</h1>
       <div class="topic-line"><p><span>Topic ${i + 1} of ${total}</span><span>${t.readMinutes} min</span>${BOOKS}</p><div class="topic-tools">${doneButton()}${readingMenu()}</div></div></header>
-    <div class="tabs" id="tabs"></div><div id="tabPage" role="tabpanel" tabindex="-1"></div></div>`;
+    <div class="tabs" id="tabs"></div><div id="tabPage" tabindex="-1"></div></div>`;
   readingButtons();
   when([i], el('tabPage'), () => {
     const words = E.searchWords();
-    if (!wanted && words.length) wanted = tabWith(t, words);
+    if (search) wanted = tabWith(t, words);
     if (hasTab(t, wanted)) tabAt = wanted;
+    if (search) E.keepStep(history.state, E.link(i, tabAt === 'master' ? '' : tabAt));   // Back and a refresh find the tab that was opened
     drawTabs(t);
     drawTab();
     land();
-    if (words.length) showWords(words);
+    if (words.length) showWords(words, search);
     if (topics[i + 1] && !topics[i + 1].ready) (window.requestIdleCallback || setTimeout)(() => E.need([i + 1]).catch(() => {}));
   });
 }
@@ -155,7 +244,7 @@ function drawTabs(t) {
   };
   bar.querySelector('.to-top').onclick = () => { window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); };
   sideHint(row, true);
-  const watch = new IntersectionObserver(([e]) => bar.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 200), { threshold: 0 });
+  const watch = new IntersectionObserver(all => { const e = all.pop(); bar.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 200); });
   watch.observe(document.querySelector('.topic-head'));
   running.add(() => watch.disconnect());
 }
@@ -165,26 +254,29 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 let places = {};
 function openTab(name) {
   if (name === tabAt || topicAt < 0) return;
-  const bar = el('tabs'), stuck = bar.classList.contains('stuck');
-  places[tabAt] = window.scrollY;
+  const bar = el('tabs'), begin = () => el('tabPage').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16 - parseFloat(getComputedStyle(bar).top);
+  const down = window.scrollY > begin() - 2;   // the title of the topic is out of sight
+  places[tabAt] = standing();
   tabAt = name;
-  history.replaceState(history.state, '', E.link(topicAt, name === 'master' ? '' : name));
+  E.keepStep(history.state, E.link(topicAt, name === 'master' ? '' : name));
   drawTab();
-  if (stuck) {
-    const start = el('tabPage').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16 - parseFloat(getComputedStyle(bar).top);
-    window.scrollTo(0, Math.max(start, places[name] || 0));
-  }
+  const then = places[name];
+  if (then) unfold(new Map(then.open));
+  if (down) { if (then && then.y > begin()) goTo(then); else window.scrollTo(0, begin()); }
+  keepNow();
 }
 
 function drawTab() {
   const t = topics[topicAt], box = el('tabPage'), row = el('tabs').firstElementChild;
   leaveTab();
   row.querySelectorAll('[role=tab]').forEach(b => { const on = b.dataset.tab === tabAt; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on) row.scrollLeft = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2; });
+  box.setAttribute('role', 'tabpanel');   // not before there are tabs: a topic that did not load has none
   box.setAttribute('aria-label', row.querySelector('[aria-selected=true]').textContent);
   box.innerHTML = '';
   TAB[tabAt](t, box);
   if (!['exam', 'notes'].includes(tabAt)) box.insertAdjacentHTML('beforeend', topicEnd());
   tidyTables(box);
+  levels(box);
 }
 let leaveTab = () => {};
 const onLeaveTab = fn => { leaveTab(); const stop = () => { running.delete(stop); leaveTab = () => {}; fn(); }; leaveTab = stop; running.add(stop); };
@@ -217,6 +309,17 @@ function sideHint(box, arrows) {
   mark();
 }
 function tidyTables(box) { box.querySelectorAll('.table').forEach(b => { b.tabIndex = 0; sideHint(b); if (!b.classList.contains('more-right')) b.removeAttribute('tabindex'); }); }
+/* For whoever hears the page, headings go down one level at a time, also where the notes leave one out. What they look like stays. */
+function levels(box) {
+  let above = [];   // [its own level, the level that is told]
+  box.querySelectorAll('h2, h3, h4').forEach(h => {
+    const own = +h.tagName[1];
+    above = above.filter(a => a[0] < own);
+    const told = above.length ? above[above.length - 1][1] + 1 : 2;
+    if (told !== own) h.setAttribute('aria-level', told);
+    above.push([own, told]);
+  });
+}
 
 /* Reading options, remembered on the device */
 const SIZES = [['0.92', 'Small'], ['1', 'Normal'], ['1.13', 'Large'], ['1.27', 'Largest']];
@@ -235,14 +338,15 @@ function readingButtons() {
   mark();
 }
 
-/* After a search: the tab that holds the words, and the words marked in it. */
+/* After a search: the tab that holds the words, the words marked in it as long as the search is on, and the page moved to the first of them. */
 function tabWith(t, words) {
   const parts = { master: [t.lead, t.sections, t.tables], viva: [t.viva, t.quick], layman: [t.simple, t.points], types: [t.types], diagrams: [t.draw], quiz: [t.cards] };
   const count = name => { const text = E.fold(JSON.stringify(parts[name] || '').replace(/<[^>]+>/g, ' ')); return words.filter(w => text.includes(w)).length; };
   return Object.keys(parts).map(n => [count(n), n]).reduce((best, x) => x[0] > best[0] ? x : best)[1];
 }
-function showWords(words, stay) {
-  if (!window.Highlight || !CSS.highlights) return;
+function showWords(words, go) {
+  const marks = window.Highlight && CSS.highlights;   // not in Firefox before version 140, nor on an iPhone before iOS 17.2
+  if (!marks && !go) return;
   const found = [], rx = E.pattern(words), walk = document.createTreeWalker(el('tabPage'), NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) for (const m of walk.currentNode.data.matchAll(rx)) {
     const r = new Range();
@@ -251,13 +355,14 @@ function showWords(words, stay) {
     found.push(r);
   }
   if (!found.length) return;
-  CSS.highlights.set('found', new Highlight(...found));
-  running.add(() => CSS.highlights.delete('found'));
-  if (stay) return;
-  const fold = found[0].startContainer.parentElement.closest('details');
+  if (marks) { marks.set('found', new Highlight(...found)); running.add(() => marks.delete('found')); }
+  if (!go) return;
+  /* To the place where the words stand together, as in the line that the list shows; without one, to the first of them. Never into the list of sections at the top. */
+  const places = found.filter(r => !r.startContainer.parentElement.closest('.jump')), at = places.find(r => r.startContainer.data.slice(r.startOffset).search(E.phrase(words)) === 0) || places[0] || found[0];
+  const near = at.startContainer.parentElement, fold = near.closest('details'), table = near.closest('.table'), box = () => at.getBoundingClientRect();
   if (fold) fold.open = true;
-  const top = found[0].getBoundingClientRect().top;
-  if (top > window.innerHeight * 0.8) window.scrollBy(0, top - window.innerHeight * 0.4);
+  if (table) table.scrollLeft += Math.max(0, box().right - table.getBoundingClientRect().right + 60);   // clear of the shade at its side
+  if (box().top > window.innerHeight * 0.8) window.scrollBy(0, box().top - window.innerHeight * 0.4);
 }
 
 const TAB = {};
@@ -310,7 +415,7 @@ function tablesOf(t) {
 TAB.types = (t, box) => {
   const tables = tablesOf(t);
   box.innerHTML = (t.types ? `<section class="sheet types"><h2>${t.types.title}</h2>${t.types.types.map(x => `<article class="type"><header><h3>${x.name}</h3>${x.badge ? `<p>${x.badge}</p>` : ''}${x.fact ? `<p>${x.fact}</p>` : ''}</header><div class="prose">${x.html}</div></article>`).join('')}</section>` : '') +
-    (tables.length ? `<section class="sheet answer">${t.types ? '<h2 class="group-name">Tables in this topic</h2>' : ''}${tables.map(x => `<div class="one-table">${x.title ? `<h3>${x.title}</h3>` : ''}<div class="prose">${x.html}</div></div>`).join('')}</section>` : '');
+    (tables.length ? `<section class="sheet answer"><h2 class="${t.types ? 'group-name' : 'hide'}">Tables in this topic</h2>${tables.map(x => `<div class="one-table">${x.title ? `<h3>${x.title}</h3>` : ''}<div class="prose">${x.html}</div></div>`).join('')}</section>` : '');
 };
 
 /* ============================== 6. Tab: diagrams ============================== */
@@ -332,6 +437,7 @@ function drawingHtml(t, n) {
 function figure(t, n, title) {
   const box = document.createElement('figure'), it = drawingsOf(t)[n], canHide = !it.src;
   box.className = 'drawing';
+  box.setAttribute('aria-label', it.title);
   box.innerHTML = `${title ? `<h2>${title}</h2>` : ''}<div class="paper"></div><figcaption><button type="button" class="btn" data-do="zoom">Zoom</button>${canHide ? '<button type="button" class="btn" data-do="hide" aria-pressed="false">Hide labels</button>' : ''}<span class="small" role="status"></span></figcaption>`;
   const paper = box.querySelector('.paper'), hide = box.querySelector('[data-do=hide]'), say = box.querySelector('[role=status]');
   const hidden = () => hide && hide.getAttribute('aria-pressed') === 'true';
@@ -349,10 +455,10 @@ function figure(t, n, title) {
   };
   if (hide) hide.onclick = () => setHidden(!hidden());
   const zoom = () => BdsDiagram.open(it.title, () => { const d = document.createElement('div'); d.innerHTML = drawingHtml(t, n); return d.firstElementChild; }, canHide, '',
-    hide && { left: hidden() ? BdsDiagram.covered(paper) : null, closed: left => { if (left || hidden()) setHidden(!!left, left); } });
+    hide && { left: hidden() ? BdsDiagram.covered(paper) : null, closed: left => { if (box.isConnected && (left || hidden())) setHidden(!!left, left); } });
   box.querySelector('[data-do=zoom]').onclick = zoom;
   paper.onclick = e => { if (!e.target.closest('.cover')) zoom(); };
-  box.draw = () => draw();
+  box.draw = () => draw(hidden() ? BdsDiagram.covered(paper) : undefined);   // in other colours: a label that was uncovered stays so
   box.hideLabels = () => hide && !hidden() && hide.click();
   return box;
 }
@@ -366,9 +472,9 @@ TAB.diagrams = (t, box) => {
 
 /* ============================== 7. Tab: viva ============================== */
 
-const missedOf = id => (store.json(mine('missed'), {})[id] || []);
+const missedOf = id => [].concat(store.json(mine('missed'), {})[id] || []);
 function setMissed(id, name, on) {
-  const all = store.json(mine('missed'), {}), list = new Set(all[id] || []);
+  const all = store.json(mine('missed'), {}), list = new Set(missedOf(id));
   if (on) list.add(name); else list.delete(name);
   if (list.size) all[id] = [...list]; else delete all[id];
   store.set(mine('missed'), JSON.stringify(all));
@@ -423,18 +529,27 @@ function sayQuestion(button, v) {
   if (isAudioPlaying) togglePlayPauseAudio();
   const me = saying = { button };
   button.textContent = 'Stop';
-  const say = (html, next) => { const u = newUtterance(speakable(html)); u.onend = u.onerror = () => { if (saying === me) next(); }; window.speechSynthesis.speak(u); };
-  say(v.q, () => { me.wait = setTimeout(() => say(v.a, stopSaying), 2000); });
+  const say = (list, then) => {
+    if (saying !== me) return;
+    clearTimeout(me.wait);
+    if (!list.length) return then();
+    const u = me.now = newUtterance(list[0]);
+    u.onend = () => say(list.slice(1), then);
+    u.onerror = e => { if (saying !== me) return; stopSaying(); if (!CUT_OFF.test(e.error)) showToast(NO_VOICE); };
+    window.speechSynthesis.speak(u);
+    me.wait = setTimeout(() => { if (nobodySpeaks()) { stopSaying(); showToast(NO_VOICE); } }, 2500);
+  };
+  say(breaths(speakable(v.q)), () => { me.wait = setTimeout(() => say(breaths(speakable(v.a || '')), stopSaying), 2000); });
 }
 
 /* ============================== 8. Tab: flashcards ============================== */
 
 /* A card that was known comes back after 1, 3, 7 and then 21 days; one that was not known comes back at once. Saved as {topic: {card: [step, day]}}. */
 const DAYS = [0, 1, 3, 7, 21];
-const cardsSaved = () => store.json(mine('cards'), {});
+const cardsSaved = () => E.cardsOf(PORTAL.key);
 function saveCard(card, knew) {
   const all = cardsSaved(), of = all[card.of] || (all[card.of] = {}), step = knew ? Math.min(4, ((of[card.name] || [0])[0]) + 1) : 0;
-  of[card.name] = [step, today() + DAYS[step]];
+  of[card.name] = [step, E.today() + DAYS[step]];
   store.set(mine('cards'), JSON.stringify(all));
   return DAYS[step];
 }
@@ -454,7 +569,7 @@ function deckOf(i) {
 
 /* Due cards first, then new ones, then those that can still wait. */
 function sorted(cards) {
-  const saved = cardsSaved(), now = today();
+  const saved = cardsSaved(), now = E.today();
   const when = c => { const s = (saved[c.of] || {})[c.name]; return !s ? 1 : s[1] <= now ? 0 : 2; };
   return cards.map((c, n) => [when(c), n, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
@@ -477,7 +592,8 @@ function showDeck(box, cards, again) {
     box.querySelector('[data-do=yes]').onclick = () => next(true);
     let from = null;
     card.onpointerdown = e => { from = [e.clientX, e.clientY]; };
-    card.onpointerup = card.onpointercancel = e => {
+    card.onpointercancel = () => { from = null; };   // the finger moves the page: that is no swipe
+    card.onpointerup = e => {
       if (!from || !turned) return;
       const dx = e.clientX - from[0], dy = e.clientY - from[1];
       from = null;
@@ -524,13 +640,17 @@ TAB.quiz = (t, box) => { const inner = document.createElement('div'); box.append
 /* ============================== 9. Tab: exam ============================== */
 
 const SCHEME = PORTAL.scheme, FULL = 15, MINUTES = 25;
+const minutesFor = p => Math.ceil(p.marks * MINUTES / FULL - 0.5);   // a half goes down: all parts together must fit into the time on the clock
+const inText = name => name.replace(/\p{Lu}(?=\p{Ll})/gu, c => c.toLowerCase());   // the name of a part in the middle of a sentence; "WHO" stays as it is
 const gradeOf = (got, of) => { const p = got / of; return p >= 0.75 ? 'Distinction' : p >= 0.6 ? 'First class' : p >= 0.5 ? 'Pass' : 'Revise again'; };
-const attempts = () => store.json(mine('evaluations'), {});
+/* They may come from an older version of the site, or from a file: what has no marks is left out, and a number is a number. */
+const attempts = () => Object.fromEntries(Object.entries(store.json(mine('evaluations'), {})).map(([id, list]) => [id, [].concat(list).filter(a => a && a.total >= 0)
+  .map(a => ({ ...a, id: String(a.id), total: +a.total, outOf: +a.outOf || FULL, minutes: +a.minutes || 0, timestamp: String(a.timestamp || '') }))]));
 const clockText = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-const dayText = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const dayText = iso => isNaN(new Date(iso)) ? '' : new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 /* Marks per part of one attempt. They are stored on a scale of 10, as the first version of the site did. */
-const partMarks = a => SCHEME.map((p, n) => { const v = (a.scores || {})['criteria_' + (n + 1)]; return v === undefined ? null : Math.round(v * p.marks / 10 * 2) / 2; });
+const partMarks = a => SCHEME.map((p, n) => { const v = parseFloat((a.scores || {})['criteria_' + (n + 1)]); return isNaN(v) ? null : Math.round(v * p.marks / 10 * 2) / 2; });
 function weakest(list) {
   const sums = SCHEME.map((p, n) => { const got = list.map(a => partMarks(a)[n]).filter(v => v !== null); return got.length ? got.reduce((x, y) => x + y, 0) / got.length / p.marks : 2; });
   const low = Math.min(...sums);
@@ -545,28 +665,36 @@ function questionsFor(t) {
 /* An exam in three steps: the question, the clock, the marking. The clock is kept in the browser, so it goes on when the page is closed. */
 function showExam(box, i, startWith, after) {
   const t = topics[i], KEY = mine('exam');
-  let work = store.json(KEY, null), tick = 0, marks = SCHEME.map(() => null);
+  let work = store.json(KEY, null), tick = 0;
   if (work && work.id !== t.id) work = null;
+  const none = () => SCHEME.map(() => null);
+  let marks = work && work.marks && work.marks.length === SCHEME.length ? work.marks : none();
   const questions = questionsFor(t);
+  if (work && !questions.includes(work.question)) work.question = esc(E.plain(String(work.question || '')).trim()) || questions[0];   // the notes have changed since, or it came from a file
   let at = Math.max(0, questions.indexOf(startWith || (work && work.question)));
   const save = () => work ? store.set(KEY, JSON.stringify(work)) : store.set(KEY, 'null');
   const left = () => work.end ? Math.max(0, Math.round((work.end - Date.now()) / 1000)) : work.left;
   const stop = () => { clearInterval(tick); tick = 0; };
   onLeaveTab(stop);
-
-  const first = () => {
-    stop();
-    box.innerHTML = `<section class="sheet"><h2>Write one answer in ${MINUTES} minutes</h2><p class="ask">${questions[at]}</p>
-      <ul class="scheme">${SCHEME.map(p => `<li><span><b>${esc(p.part)}</b><small>${esc(p.look)}</small></span><span>${many(p.marks, 'mark')}<small>${many(Math.round(p.marks / FULL * MINUTES), 'min', 'min')}</small></span></li>`).join('')}</ul>
-      <p class="tools"><button type="button" class="btn primary" data-do="start">Start the clock</button>${questions.length > 1 ? '<button type="button" class="btn" data-do="other">Another question</button>' : ''}<button type="button" class="btn quiet" data-do="mark">Mark an answer I have written</button></p></section>${past()}`;
-    on('start', () => { work = { id: t.id, question: questions[at], end: Date.now() + MINUTES * 60000, left: MINUTES * 60, step: 'write' }; save(); write(); });
-    on('other', () => { at = (at + 1) % questions.length; first(); });
-    on('mark', () => { work = { id: t.id, question: questions[at], step: 'mark' }; marking(); });
-    pastButtons();
+  /* One answer at a time: the one that waits on another topic is not given up without a word. */
+  const free = go => {
+    const other = store.json(KEY, null), of = other && other.id !== t.id && topics.find(x => x.id === other.id);
+    if (of) E.ask('An answer is waiting', `Your answer on "${of.title}" is not marked yet. A new one takes its place.`, 'Start a new one', go); else go();
   };
 
-  const write = () => {
-    box.innerHTML = `<section class="sheet exam-write"><p class="exam-clock" role="timer" aria-label="Time left"></p><p class="ask">${work.question}</p><p>Write on paper, as in the exam. ${SCHEME.map(p => `${esc(p.part)}, ${many(Math.round(p.marks / FULL * MINUTES), 'minute')}`).join('; ')}.</p>
+  const first = () => nextStep(box, () => {
+    stop();
+    box.innerHTML = `<section class="sheet"><h2>Write one answer in ${MINUTES} minutes</h2><p class="ask">${questions[at]}</p>
+      <ul class="scheme">${SCHEME.map(p => `<li><span><b>${esc(p.part)}</b><small>${esc(p.look)}</small></span><span>${many(p.marks, 'mark')}<small>${many(minutesFor(p), 'min', 'min')}</small></span></li>`).join('')}</ul>
+      <p class="tools"><button type="button" class="btn primary" data-do="start">Start the clock</button>${questions.length > 1 ? '<button type="button" class="btn" data-do="other">Another question</button>' : ''}<button type="button" class="btn quiet" data-do="mark">Mark an answer I have written</button></p></section>${past()}`;
+    on('start', () => free(() => { work = { id: t.id, question: questions[at], end: Date.now() + MINUTES * 60000, left: MINUTES * 60, step: 'write' }; save(); write(); }));
+    on('other', () => { at = (at + 1) % questions.length; first(); });
+    on('mark', () => free(() => { work = { id: t.id, question: questions[at], step: 'mark' }; marking(); }));
+    pastButtons();
+  });
+
+  const write = () => nextStep(box, () => {
+    box.innerHTML = `<section class="sheet exam-write"><p class="exam-clock" role="timer" aria-label="Time left"></p><p class="ask">${work.question}</p><p>Write on paper, as in the exam. ${SCHEME.map(p => `${esc(p.part)}, ${many(minutesFor(p), 'minute')}`).join('; ')}.</p>
       <p class="tools"><button type="button" class="btn primary" data-do="end">I have finished</button><button type="button" class="btn" data-do="pause"></button><button type="button" class="btn quiet" data-do="cancel">Stop without marking</button></p></section>`;
     const show = () => {
       const s = left();
@@ -579,40 +707,41 @@ function showExam(box, i, startWith, after) {
     on('pause', () => { work = work.end ? { ...work, left: left(), end: 0 } : { ...work, end: Date.now() + work.left * 1000 }; save(); show(); });
     on('cancel', () => { work = null; save(); first(); });
     stop();
+    BdsTimer.openSound();
     tick = setInterval(show, 500);
     show();
-  };
+  });
 
-  const marking = () => {
+  const marking = () => nextStep(box, () => {
     stop();
     box.innerHTML = `<section class="sheet"><h2>Mark your answer</h2><p class="ask">${work.question}</p>${work.minutes ? `<p class="small">You wrote for ${many(work.minutes, 'minute')}.</p>` : ''}
       <details class="fold"><summary>Compare with the answer in these notes</summary><div class="answer"></div></details>
       ${SCHEME.map((p, n) => `<fieldset class="mark"><legend><b>${esc(p.part)}</b>, out of ${p.marks}</legend><p class="small">${esc(p.look)}</p><div class="mark-row">${Array.from({ length: p.marks * 2 + 1 }, (_, k) => k / 2).map(v => `<label><input type="radio" name="part${n}" value="${v}"${marks[n] === v ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}
       <p class="exam-total" role="status"></p><p class="tools"><button type="button" class="btn primary" data-do="save" disabled>Save this attempt</button><button type="button" class="btn quiet" data-do="cancel">Leave without saving</button></p></section>`;
     const fold = box.querySelector('.fold');
-    fold.addEventListener('toggle', () => { const a = fold.querySelector('.answer'); if (!a.firstChild) { a.innerHTML = answerHtml(t).replace(/ id="part\d+"/g, ''); tidyTables(a); } }, { once: true });
+    fold.addEventListener('toggle', () => { const a = fold.querySelector('.answer'); if (!a.firstChild) { a.innerHTML = answerHtml(t).replace(/ id="part\d+"/g, ''); tidyTables(a); levels(a); } }, { once: true });
     const total = () => {
       const open = marks.filter(m => m === null).length, sum = marks.reduce((x, y) => x + y, 0), low = SCHEME.map((p, n) => marks[n] / p.marks), worst = low.indexOf(Math.min(...low));
-      box.querySelector('.exam-total').innerHTML = open ? `${many(open, 'part')} left to mark` : `<b>${sum} of ${FULL}</b> ${gradeOf(sum, FULL)}${low[worst] < 0.95 ? `. Work on: ${esc(SCHEME[worst].part.toLowerCase())}, ${marks[worst]} of ${SCHEME[worst].marks}.` : '.'}`;
+      box.querySelector('.exam-total').innerHTML = open ? `${many(open, 'part')} left to mark` : `<b>${sum} of ${FULL}</b> ${gradeOf(sum, FULL)}${low[worst] < 0.95 ? `. Work on: ${esc(inText(SCHEME[worst].part))}, ${marks[worst]} of ${SCHEME[worst].marks}.` : '.'}`;
       box.querySelector('[data-do=save]').disabled = open > 0;
       return sum;
     };
-    box.onchange = e => { const m = /^part(\d+)$/.exec(e.target.name); if (m) { marks[+m[1]] = +e.target.value; total(); } };
+    box.onchange = e => { const m = /^part(\d+)$/.exec(e.target.name); if (m) { marks[+m[1]] = +e.target.value; work = { ...work, marks }; save(); total(); } };   // kept, so that a look at another tab costs nothing
     on('save', () => {
       const all = attempts(), sum = total(), now = new Date();
       const one = { id: String(Date.now()), timestamp: now.toISOString(), dateStr: now.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), total: sum, outOf: FULL, gradeLabel: gradeOf(sum, FULL),
         scores: Object.fromEntries(marks.map((m, n) => ['criteria_' + (n + 1), Math.round(m / SCHEME[n].marks * 1000) / 100])), question: bare(work.question), minutes: work.minutes || 0 };
       all[t.id] = [one, ...(all[t.id] || [])].slice(0, 10);
-      if (!store.set(mine('evaluations'), JSON.stringify(all))) return showToast('This browser does not allow saving, so the attempt was not kept.');
+      const kept = store.set(mine('evaluations'), JSON.stringify(all));
       work = null;
       save();
-      marks = SCHEME.map(() => null);
-      showToast(`Saved: ${sum} of ${FULL}, ${gradeOf(sum, FULL)}`);
+      marks = none();
+      showToast(kept ? `Saved: ${sum} of ${FULL}, ${gradeOf(sum, FULL)}` : 'This browser does not allow saving. The attempt is gone when the page is closed.');
       (after || first)();
     });
-    on('cancel', () => { work = null; save(); marks = SCHEME.map(() => null); (after || first)(); });
+    on('cancel', () => { work = null; save(); marks = none(); (after || first)(); });
     total();
-  };
+  });
 
   const past = () => {
     const list = attempts()[t.id] || [];
@@ -632,13 +761,16 @@ function showExam(box, i, startWith, after) {
 
 /* Past attempts: [[topic number, attempt]] */
 function attemptsHtml(list, one) {
-  return `<ul class="attempts">${list.map(([i, a]) => `<li><details><summary><span><b>${a.total} of ${a.outOf || FULL}</b> ${gradeOf(a.total, a.outOf || FULL)}</span><small>${one ? '' : esc(topics[i].title) + ', '}${dayText(a.timestamp)}${a.minutes ? `, ${a.minutes} min` : ''}</small></summary>
+  return `<ul class="attempts">${list.map(([i, a]) => `<li><details><summary><span><b>${a.total} of ${a.outOf || FULL}</b> ${gradeOf(a.total, a.outOf || FULL)}</span><small>${[one ? '' : esc(topics[i].title), dayText(a.timestamp), a.minutes ? `${a.minutes} min` : ''].filter(Boolean).join(', ')}</small></summary>
     ${a.question ? `<p>${esc(a.question)}</p>` : ''}<ul>${partMarks(a).map((m, n) => m === null ? '' : `<li>${esc(SCHEME[n].part)}: ${m} of ${SCHEME[n].marks}</li>`).join('')}</ul><p class="tools">${one ? `<button type="button" class="btn quiet" data-delete="${esc(a.id)}">Delete</button>` : `<a class="btn quiet" href="${E.link(i, 'exam')}">Open this topic</a>`}</p></details></li>`).join('')}</ul>`;
 }
 
 TAB.exam = (t, box) => { const inner = document.createElement('div'); inner.className = 'stack'; box.append(inner); showExam(inner, topicAt); };
 
 /* ============================== 10. Tab: notes ============================== */
+
+/* Safari, and with it every browser of an iPhone, deletes what a site has saved after seven days of use without a visit: webkit.org/tracking-prevention. */
+const KEPT = `in this browser on this device. ${/^Apple/.test(navigator.vendor) && !navigator.standalone ? 'It deletes them when this site is not opened for seven days' : "Clearing the browser's data removes them"}, so save a file now and then.`;
 
 /* The field is as high as its words need, also after the phone was turned or the letters got another size. Its sheet keeps its height while the field
    is measured: otherwise the page is short for a moment, and jumps while somebody types in a long note. */
@@ -655,13 +787,13 @@ TAB.notes = (t, box) => {
   box.innerHTML = `<section class="sheet notes"><h2>Your notes</h2><textarea id="notes" aria-label="Your notes on this topic" placeholder="Type here. Every change is saved at once."></textarea>
     <p class="notes-line"><span id="notesState" role="status"></span><span id="notesCount"></span></p>
     <p class="tools"><button type="button" class="btn" data-do="copy">Copy</button><button type="button" class="btn" data-do="save">Save as a file</button>${topics.some((_, i) => i !== topicAt && E.hasNote(i)) ? '<a class="btn quiet" href="#/my-notes">All your notes</a>' : ''}</p>
-    <p class="small">Your notes stay in this browser on this device. Clearing the browser's data removes them, so save a file now and then.</p></section>`;
+    <p class="small">Your notes stay ${KEPT}</p></section>`;
   const field = el('notes'), i = topicAt;
   field.value = store.get(NOTE + t.id) || '';
   const count = () => { const n = (field.value.match(/\S+/g) || []).length; el('notesCount').textContent = many(n, 'word'); box.querySelectorAll('[data-do]').forEach(b => { b.disabled = !n; }); };
   field.oninput = () => {
     const ok = store.set(NOTE + t.id, field.value);
-    el('notesState').textContent = ok ? 'Saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved: this browser does not allow it. Copy your text before you leave.';
+    el('notesState').textContent = ok ? 'Saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved: this browser does not allow it. Copy your text before you close the page.';
     count();
     growNotes();
     E.showProgress();
@@ -678,11 +810,13 @@ TAB.notes = (t, box) => {
 
 /* ============================== 11. Dashboard ============================== */
 
-let listOf = 'all';   // all, open, done, noted
+let listOf = 'all';
+const LISTS = { all: () => true, open: i => !E.isDone(i), done: i => E.isDone(i), noted: i => E.hasNote(i) };
 
 function dashboard(slug) {
   const d = PORTAL.dashboard, next = E.nextTopic(), t = topics[next.index], due = dueCards();
   E.showPage(-1);
+  if (!itemsOf(slug).some(LISTS[listOf])) listOf = 'all';   // the last topic has left the list that was chosen, or it has none of the group that was asked for
   const tools = [['voice', 'voice-walk', 'Voice Walk', 'audio'], ['exam', 'exam-simulator', 'Exam', 'simulator'], ['spotters', 'spotters', 'Spotters', 'spotters'],
     ['flash', 'flashcards', 'Flashcards', 'flashcards'], ['diagrams', 'schematics', 'Diagrams', 'diagrams'], ['cheat', 'cheat-sheet', 'Cheat sheet', 'cheatsheet']];
   page().innerHTML = `<div class="page dash">
@@ -695,11 +829,11 @@ function dashboard(slug) {
     <section class="dash-offline" id="offline" hidden><h2>Read without internet</h2><p></p><p class="tools"><button type="button" class="btn"></button></p></section></div>`;
   E.fillOnOpen(el('contents'));
   dashNumbers();
-  drawContents(slug);
+  drawContents(slug, openThen());
   offlineCard();
   if (slug) {
     const group = document.querySelector(`#contents [data-slug="${CSS.escape(slug)}"]`);
-    if (group && !(history.state && history.state.y)) return group.scrollIntoView({ block: 'start' });
+    if (group) return land(group);
   }
   land();
 }
@@ -707,21 +841,21 @@ function dashboard(slug) {
 function dashNumbers() {
   const done = E.doneCount(), total = topics.length, noted = topics.filter((_, i) => E.hasNote(i)).length;
   el('dashCount').innerHTML = `<b>${done} of ${total}</b> topics done`;
-  el('dashBar').style.width = `${done / total * 100}%`;
+  E.fillBar(el('dashBar'), done, total);
   el('listOf').innerHTML = [['all', 'All', total], ['open', 'To do', total - done], ['done', 'Done', done], ['noted', 'Notes', noted]].map(([k, word, n]) =>
     `<button type="button" class="word${listOf === k ? ' on' : ''}" aria-pressed="${listOf === k}" data-list="${k}"${n || k === 'all' ? '' : ' disabled'}>${word} <small>${n}</small></button>`).join('') +
     (listOf === 'noted' ? '<a class="btn quiet" href="#/my-notes">Read them on one page</a>' : '');
-  el('listOf').onclick = e => { const b = e.target.closest('[data-list]'); if (b) { listOf = b.dataset.list; dashNumbers(); drawContents(); } };
+  el('listOf').onclick = e => { const b = e.target.closest('[data-list]'); if (b) { listOf = b.dataset.list; dashNumbers(); drawContents(); el('listOf').querySelector('.on').focus({ preventScroll: true }); } };
 }
 
 /* The contents page of a book: groups that open and close. Only open groups are built. */
-function drawContents(slug) {
-  const wanted = { all: () => true, open: i => !E.isDone(i), done: i => E.isDone(i), noted: i => E.hasNote(i) }[listOf], next = E.nextTopic().index;
+function drawContents(slug, kept) {
+  const wanted = LISTS[listOf], next = E.nextTopic().index;
   el('contents').innerHTML = E.parts().map(p => {
     const cats = p.cats.map(c => {
       const items = c.items.filter(wanted);
       if (!items.length) return '';
-      const open = slug ? c.slug === slug : listOf !== 'all' || topics.length <= 40 || c.items.includes(next);
+      const open = kept ? kept.has(c.slug) : slug ? c.slug === slug : listOf !== 'all' || topics.length <= 40 || c.items.includes(next);
       const html = listOf === 'all' ? E.groupHtml(c, open) : E.groupHtml({ ...c, items }, open);
       return html.replace('<details ', `<details data-slug="${c.slug}" `);
     }).join('');
@@ -747,10 +881,6 @@ const itemsOf = from => {
   return part ? part.cats.flatMap(c => c.items) : cat ? cat.items : topics.map((_, i) => i);
 };
 const slugNow = () => E.slug(topics[E.nextTopic().index].category);
-
-/* On a slow or metered connection the whole subject is loaded only when the reader says so. */
-const thrifty = () => { const c = navigator.connection; return !!c && (c.saveData || /2g|3g/.test(c.effectiveType || '')); };
-const size = bytes => bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
 
 /* The search of a page: a field, the list of groups, the filter words, and one line that says what fits.
    name    key in "asked"            hint    words in the field              noun    what is counted, "topic" if left out
@@ -790,9 +920,9 @@ function finder(box, o) {
 
   const keep = () => {
     const [path] = window.location.hash.split('?'), query = new URLSearchParams(Object.entries(s).filter(([k, v]) => v && k !== 'tab')).toString();
-    history.replaceState(history.state, '', path + (query ? '?' + query : ''));
+    E.keepStep(history.state, path + (query ? '?' + query : ''));
   };
-  const show = () => {
+  const show = late => {
     const words = E.words(s.q || ''), all = fit(words, from()), test = (only.find(x => x[0] === s.only) || [])[2];
     hits = test ? all.filter(test) : all;
     if (list && list.dataset.now !== from()) {
@@ -806,32 +936,43 @@ function finder(box, o) {
       b.disabled = !n && !on && !!word;
       b.querySelector('small').textContent = n.toLocaleString('en');
     });
-    const wait = mustRead(), slow = wait && (thrifty() || failed);
-    line.classList.toggle('unseen', !!hits.length && !wait && !(o.says && chosen()));
-    if (hits.length) line.textContent = (chosen() ? `${many(hits.length, noun)} ${hits.length === 1 ? 'fits' : 'fit'}` : many(hits.length, noun)) + (wait && !slow ? `, reading the ${o.what}…` : '');
+    const wait = mustRead(), slow = wait && (E.thrifty() || failed);
+    line.classList.toggle('unseen', !late && !!hits.length && !wait && !(o.says && chosen()));
+    if (hits.length) line.textContent = (chosen() ? `${many(hits.length, noun)} ${hits.length === 1 ? 'fits' : 'fit'}` : many(hits.length, noun)) + (slow ? '.' : wait ? `, reading the ${o.what}…` : '');
     else if (wait && !slow) line.textContent = `Reading the ${o.what}…`;
     else {
       const other = !s.q ? '' : o.known ? E.nearest(s.q, o.known) : E.meant(s.q), wider = from() !== 'all' || s.only ? fit(words, 'all').length : 0;
-      line.innerHTML = `Nothing fits. ${other ? `Did you mean <span class="whole"><button type="button" class="link" data-do="meant">${esc(other)}</button>?</span>` : ''} ${wider ? `<button type="button" class="link" data-do="wider">Look everywhere (${wider})</button>` : ''}`;
+      line.innerHTML = `Nothing fits. ${other ? E.didYouMean(other, 'data-do="meant"') : ''} ${wider ? `<button type="button" class="link" data-do="wider">Look everywhere (${wider})</button>` : ''}`;
       on('meant', () => { s.q = field.value = other; changed(); field.focus(); });
       on('wider', () => { s.from = 'all'; delete s.only; changed(); });
     }
     if (slow) {
-      line.insertAdjacentHTML('beforeend', ` ${failed ? 'The rest did not load.' : ''} <button type="button" class="link" data-do="read">${failed ? 'Try again' : `Also search inside the ${o.what} (${size(PORTAL.store.bytes)})`}</button>`);
+      line.insertAdjacentHTML('beforeend', ` ${failed ? 'The rest did not load.' : ''} <button type="button" class="link" data-do="read">${failed ? 'Try again' : `Search the ${o.what} too (${E.sizeOf(PORTAL.store.bytes)})`}</button>`);
       on('read', () => read());
     }
     if (o.says && hits.length) line.textContent = o.says(hits, chosen());
     o.draw(hits, words, chosen());
-    if (wait && !slow) { clearTimeout(reading); reading = setTimeout(read, 350); }
+    clearTimeout(reading);   // a search that is given up loads nothing
+    if (wait && !slow) reading = setTimeout(() => { if (box.isConnected) read(); }, 350);
   };
-  const on = (name, fn) => { const b = line.querySelector(`[data-do=${name}]`); if (b) b.onclick = fn; };
+  const on = (name, fn) => { const b = line.querySelector(`[data-do=${name}]`); if (b) b.onclick = () => { if (b.matches(':focus-visible')) field.focus(); fn(); }; };   // pressed with a key: the link goes away, and the focus goes into the field
   const read = () => {
     failed = false;
     line.textContent = `Reading the ${o.what}…`;
-    E.need(topics.map((_, i) => i)).catch(() => { failed = true; }).then(() => { if (at === here && box.isConnected) show(); });
+    E.need(topics.map((_, i) => i)).catch(() => { failed = true; }).then(arrived);
+  };
+  /* The rest is here, and the reader may be in the list already. They stay where they are, as when they come back to the page: as many rows, the same one in the same place, and the focus in it. */
+  const arrived = () => {
+    if (at !== here || !box.isConnected) return;
+    const over = document.querySelector('dialog[open]'), on = document.activeElement;
+    if (over) return void over.addEventListener('close', arrived, { once: true });   // a drawing that is open belongs to the list as it is
+    keepNow(on.matches('.hit, .thumb') ? on : undefined);
+    to = {};
+    show(true);
+    if (history.state && 'y' in history.state) goTo(history.state); else stay();
   };
   const changed = () => { box.querySelector('.find-field button').hidden = !field.value; keep(); show(); };
-  field.oninput = () => { clearTimeout(typing); typing = setTimeout(() => { s.q = field.value.trim(); failed = false; changed(); }, 140); };
+  field.oninput = () => { clearTimeout(typing); typing = setTimeout(() => { if (!box.isConnected) return; s.q = field.value.trim(); failed = false; changed(); }, 140); };   // the reader may have left the page meanwhile
   box.querySelector('.find-field button').onclick = () => { field.value = s.q = ''; changed(); field.focus(); };
   box.addEventListener('change', e => { if (e.target.id === 'findFrom') { s.from = e.target.dataset.value; list.dataset.now = s.from; changed(); } });
   box.addEventListener('click', e => { const b = e.target.closest('[data-only]'); if (b) { s.only = b.dataset.only; if (!s.only) delete s.only; changed(); } });
@@ -852,8 +993,8 @@ const lowOf = text => { let low = FOLDED.get(text); if (low === undefined) FOLDE
 
 /* The topics that fit, each a button. state(hit): a few words under the title. */
 function hitList(box, hits, words, state, open) {
-  const few = hits.length <= 14 ? hits : hits.slice(0, 12);
-  const row = (h, n) => `<button type="button" class="hit" data-n="${n}"><span>${E.markWords(topics[h.i].title, words)}</span><small>${[E.markWords(topics[h.i].category, words), state(h)].filter(Boolean).join(', ')}</small>${h.found ? `<small>${E.around(h.found, words)}</small>` : ''}</button>`;
+  const then = openThen(), few = hits.length <= 14 ? hits : hits.slice(0, Math.max(12, then && then.get('') || 0));
+  const row = (h, n) => `<button type="button" class="hit" data-i="${h.i}" data-n="${n}"><span>${E.markWords(topics[h.i].title, words)}</span><small>${[E.markWords(topics[h.i].category, words), state(h)].filter(Boolean).join(', ')}</small>${h.found ? `<small>${E.around(h.found, words)}</small>` : ''}</button>`;
   box.innerHTML = few.map(row).join('') + (few.length < hits.length ? `<button type="button" class="btn quiet" data-do="all">Show all ${hits.length}</button>` : '');
   box.onclick = e => {
     const b = e.target.closest('.hit');
@@ -864,15 +1005,25 @@ function hitList(box, hits, words, state, open) {
 
 /* Something opened inside a page, such as a set of cards or an exam: the Back button returns to the page, with the search as it was. */
 function goInside(page) {
-  if (!(history.state && history.state.inside)) history.pushState({ inside: true }, '');
-  const back = () => { if (!(history.state && history.state.inside)) { leavePage(); here++; page(); } };
+  keepNow(document.activeElement);
+  stay();
+  if (!(history.state && history.state.inside)) E.keepStep({ inside: true }, undefined, true);
+  const address = window.location.hash;   // a link in it leads to another page
+  const back = () => { if (window.location.hash !== address || history.state && history.state.inside) return; leavePage(); here++; to = {}; page(); if (!el('mainContent').contains(document.activeElement)) el('mainContent').focus({ preventScroll: true }); };
   window.addEventListener('popstate', back);
   running.add(() => window.removeEventListener('popstate', back));
   window.scrollTo(0, 0);
+  el('mainContent').focus({ preventScroll: true });
 }
 const goBack = () => history.back();
 
-const dueCards = () => { const now = today(); return Object.values(cardsSaved()).reduce((n, of) => n + Object.values(of).filter(c => c[1] <= now).length, 0); };
+/* A card whose question was changed since is another card: the old one would stay due for ever. */
+function forgetDue(there, now) {
+  const all = cardsSaved(), known = new Set(there.map(c => `${c.of} ${c.name}`));
+  Object.entries(all).forEach(([of, list]) => Object.keys(list).forEach(name => { if (list[name][1] <= now && !known.has(`${of} ${name}`)) delete list[name]; }));
+  store.set(mine('cards'), JSON.stringify(all));
+}
+const dueCards = () => E.dueIn(PORTAL.key);
 const HOW_MANY = [['10', '10 cards'], ['20', '20 cards'], ['40', '40 cards'], ['all', 'All of them']];
 const howMany = s => `<div class="how-many">${E.choice('howMany', 'How many cards', [{ options: HOW_MANY }], HOW_MANY.some(x => x[0] === s.n) ? s.n : '20')}</div>`;
 const cut = (cards, s) => { const n = el('howMany').dataset.value; if (n === '20') delete s.n; else s.n = n; return n === 'all' ? Infinity : +n; };
@@ -918,13 +1069,16 @@ function cardsPage(params) {
   if (due) {
     el('dueGo').textContent = `Start (${due})`;
     el('dueGo').onclick = () => {
-      const now = today(), late = topics.map((t, i) => i).filter(i => Object.values(of(i)).some(c => c[1] <= now));
+      const now = E.today(), late = topics.map((t, i) => i).filter(i => Object.values(of(i)).some(c => c[1] <= now));
       const spots = Object.values(saved['~spotters'] || {}).some(c => c[1] <= now);
       goInside(cardsPage);
-      when(late, box, () => (spots ? loadSpotters() : Promise.resolve([])).then(more => {
-        const cards = late.flatMap(deckOf).concat(more).filter(c => ((saved[c.of] || {})[c.name] || [0, now + 1])[1] <= now);
-        if (cards.length) showDeck(box, shuffled(cards), goBack); else { box.innerHTML = '<section class="sheet"><p>The cards that were due are no longer in the notes.</p></section>'; }
-      }));
+      when(late, box, () => {
+        const there = late.flatMap(deckOf).concat(spots && spotCards || []), cards = there.filter(c => ((saved[c.of] || {})[c.name] || [0, now + 1])[1] <= now);
+        forgetDue(there, now);
+        if (cards.length) return showDeck(box, shuffled(cards), goBack);
+        goBack();
+        showToast('The cards that were due are no longer in the notes.');
+      }, spots && loadSpotters);
     };
   }
   land();
@@ -954,7 +1108,7 @@ function spottersPage(params) {
     ${count && drawings ? `<div class="kinds" role="group" aria-label="Kind of spotter">${kind('clues', 'Clues', count)}${kind('drawings', 'Drawings', drawings)}</div>` : ''}
     <section class="sheet"><h2>${clues ? 'From a clue' : 'From a drawing'}</h2><p>${clues ? 'A description of what lies on the table.' : 'The labels are hidden. Name each part, then tap it.'}</p><div></div><div class="tools"><button type="button" class="btn primary" id="${clues ? 'spotGo' : 'drawGo'}">Start</button>${clues ? howMany(s) : ''}</div><div class="hits"></div></section></div></div>`;
   const box = el('deckBox'), sheet = box.lastElementChild, bar = sheet.children[2];
-  box.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; asked.spotters = { ...(s.q && { q: s.q }), ...(b.dataset.kind === 'drawings' && { kind: 'drawings' }) }; history.replaceState(history.state, '', '#/spotters?' + new URLSearchParams(asked.spotters)); here++; leavePage(); spottersPage(); document.querySelector(`[data-kind=${b.dataset.kind}]`).focus(); }; });
+  box.querySelectorAll('[data-kind]').forEach(b => { b.onclick = () => { if (b.getAttribute('aria-pressed') === 'true') return; asked.spotters = { ...(s.q && { q: s.q }), ...(b.dataset.kind === 'drawings' && { kind: 'drawings' }) }; E.keepStep(history.state, '#/spotters?' + new URLSearchParams(asked.spotters)); here++; leavePage(); spottersPage(); document.querySelector(`[data-kind=${b.dataset.kind}]`).focus(); }; });
   if (clues) clueSearch(box, bar, s); else drawingSearch(box, bar, s, sheet.querySelector('.hits'));
   land();
 }
@@ -976,7 +1130,7 @@ function clueSearch(box, bar, s) {
     el('spotGo').onclick = () => { const set = sorted(shuffled(find.hits())).slice(0, cut(0, s)); goInside(spottersPage); showDeck(box, set, goBack); };
   }).catch(() => {
     if (at !== here) return;
-    bar.innerHTML = '<p class="finder-line">The clues did not load. Check the connection. <button type="button" class="link">Try again</button></p>';
+    bar.innerHTML = '<p class="finder-line" role="alert">The clues did not load. Check the connection. <button type="button" class="link">Try again</button></p>';
     bar.querySelector('button').onclick = () => clueSearch(box, bar, s);
   });
 }
@@ -993,7 +1147,7 @@ function drawingSearch(box, bar, s, list) {
         return when([i], box, () => {
           const own = drawingsOf(topics[i]).map((p, k) => p.svg && !p.map ? k : -1).filter(k => k >= 0), fits = h.whole ? own : own.filter(k => E.holds(E.headOf(topics[i]) + ' ' + lowOf(wordsInDrawings(i)[k]), words));
           left = (fits.length ? fits : own).map(k => [i, k]);
-          if (!left.length) { order.splice(n % order.length, 1); n--; if (order.length) return next(); box.innerHTML = '<section class="sheet"><p>There is no drawing with labels here.</p></section>'; return; }
+          if (!left.length) { order.splice(n % order.length, 1); n--; if (order.length) return next(); goBack(); return showToast('There is no drawing with labels here.'); }
           next();
         });
       }
@@ -1003,7 +1157,7 @@ function drawingSearch(box, bar, s, list) {
       box.insertAdjacentHTML('beforeend', `<p class="tools">${last ? '' : '<button type="button" class="btn primary" data-do="next">Next drawing</button>'}<button type="button" class="btn quiet" data-do="back">Choose others</button></p>`);
       fig.draw();
       fig.hideLabels();
-      if (!last) box.querySelector('[data-do=next]').onclick = () => { next(); window.scrollTo(0, 0); };
+      if (!last) box.querySelector('[data-do=next]').onclick = () => nextStep(box, () => { next(); window.scrollTo(0, 0); });
       box.querySelector('[data-do=back]').onclick = goBack;
       const after = order[(n + 1) % order.length].i;
       if (!topics[after].ready) E.need([after]).catch(() => {});
@@ -1028,16 +1182,16 @@ function examPage(params) {
   page().innerHTML = `<div class="page">${head('Exam', 'One 15-mark question, 25 minutes, then you mark it with the same scheme an examiner uses.')}<div class="stack" id="examBox">
     ${open >= 0 && work ? `<section class="sheet"><h2>An answer is waiting</h2><p>${esc(topics[open].title)}</p><p class="tools"><a class="btn primary" href="${E.link(open, 'exam')}">Go on</a></p></section>` : ''}
     <section class="sheet" id="examFind"><h2>Draw a question</h2><div></div><p class="tools"><button type="button" class="btn primary" id="examGo"></button></p><div class="hits"></div></section>
-    ${list.length ? `<section class="sheet"><h2>Your attempts</h2><p>${many(list.length, 'attempt')}, ${mean} of ${FULL} on average, ${gradeOf(mean, FULL).toLowerCase()}.${weak ? ` Weakest part so far: ${esc(weak.part.toLowerCase())}.` : ''}</p>${attemptsHtml(list.slice(0, 30))}</section>` : ''}</div></div>`;
+    ${list.length ? `<section class="sheet"><h2>Your attempts</h2><p>${many(list.length, 'attempt')}, ${mean} of ${FULL} on average, ${inText(gradeOf(mean, FULL))}.${weak ? ` Weakest part so far: ${esc(inText(weak.part))}.` : ''}</p>${attemptsHtml(list.slice(0, 30))}</section>` : ''}</div></div>`;
   const box = el('examBox'), sheet = el('examFind'), last = i => (tried[topics[i].id] || [])[0], share = a => a.total / (a.outOf || FULL), any = of => of[Math.floor(Math.random() * of.length)];
   const run = (h, hits) => {
     goInside(examPage);
     when([h.i], box, () => {
       const all = questionsFor(topics[h.i]);
       showExam(box, h.i, all.find(q => h.found && E.plain(q) === h.found) || any(all), goBack);
-      box.insertAdjacentHTML('afterbegin', `<p class="deck-line"><span>${esc(topics[h.i].category)}</span>${hits.length > 1 ? '<button type="button" class="link">Draw another</button>' : ''}</p>`);
+      box.insertAdjacentHTML('afterbegin', `<p class="deck-line"><span>${esc(topics[h.i].category)}</span>${hits.length > 1 ? '<button type="button" class="link" data-do="again">Draw another</button>' : ''}</p>`);
       const again = box.querySelector('.deck-line button');
-      if (again) again.onclick = () => run(any(hits.filter(x => x.i !== h.i)), hits);
+      if (again) again.onclick = () => nextStep(box, () => { leaveTab(); run(any(hits.filter(x => x.i !== h.i)), hits); });   // its clock stops at once, not when the next topic is here
     });
   };
   const find = finder(sheet.children[1], {
@@ -1071,7 +1225,7 @@ function diagramsPage(params) {
   }), { rootMargin: '400px 0px' });
   running.add(() => seen.disconnect());
 
-  const grid = (into, hits, words) => {
+  const grid = (into, hits, words, count) => {
     into.innerHTML = '<div class="thumbs"></div><div class="tools"></div>';
     const [thumbs, foot] = into.children;
     let next = 0;
@@ -1080,11 +1234,11 @@ function diagramsPage(params) {
       next += part.length;
       when(part.map(h => h.i), foot, () => {
         const from = thumbs.children.length;
-        thumbs.insertAdjacentHTML('beforeend', part.flatMap(h => drawingsOf(topics[h.i]).map((p, n) => h.whole || E.holds(E.headOf(topics[h.i]) + ' ' + lowOf(wordsInDrawings(h.i)[n]), words) ? `<button type="button" class="thumb" data-at="${h.i}.${n}"><span class="paper"></span><span>${E.markWords(p.title, words)}</span></button>` : '')).join(''));
+        thumbs.insertAdjacentHTML('beforeend', part.flatMap(h => drawingsOf(topics[h.i]).map((p, n) => h.whole || E.holds(E.headOf(topics[h.i]) + ' ' + lowOf(wordsInDrawings(h.i)[n]), words) ? `<button type="button" class="thumb" data-at="${h.i}.${n}" aria-label="${esc(p.title)}"><span class="paper"></span><span>${E.markWords(p.title, words)}</span></button>` : '')).join(''));
         [...thumbs.children].slice(from).forEach(b => { seen.observe(b); b.onclick = () => large(b); });
         foot.innerHTML = next < hits.length ? `<button type="button" class="btn">Show more, ${hits.length - next} left</button>` : '';
-        if (foot.firstChild) foot.firstChild.onclick = () => { more(() => { const b = thumbs.children[from + 24] || thumbs.lastElementChild; if (b) b.focus({ preventScroll: true }); }); };
-        if (then) then();
+        if (foot.firstChild) foot.firstChild.onclick = () => more(at => { const b = thumbs.children[at] || thumbs.lastElementChild; if (b) b.focus({ preventScroll: true }); });   // the first new one
+        if (then) then(from);
       });
     };
     /* The large view leafs through the same drawings. */
@@ -1094,25 +1248,28 @@ function diagramsPage(params) {
       const first = spec(b), can = step => at + step >= 0 && (at + step < thumbs.children.length || next < hits.length);
       BdsDiagram.open(first.title, first.make, first.canHide, first.link, null, {
         can,
-        go: (step, show) => { if (!can(step)) return; const to = () => { if (!thumbs.children[at + step]) return; at += step; show(spec(thumbs.children[at])); }; if (thumbs.children[at + step]) to(); else more(to); },
-        closed: () => { const now = thumbs.children[at]; if (now && now !== b) { now.scrollIntoView({ block: 'center' }); now.focus({ preventScroll: true }); } }
+        go: (step, show) => { if (!can(step) || foot.querySelector('.wait')) return; const to = () => { if (!thumbs.children[at + step]) return; at += step; show(spec(thumbs.children[at])); }; if (thumbs.children[at + step]) to(); else more(to); },
+        closed: () => {   // the page goes to the drawing that was seen last, and Back returns to that one
+          const now = thumbs.children[at], keep = () => keepNow(now);
+          if (now && now !== b) { now.scrollIntoView({ block: 'center' }); now.focus({ preventScroll: true }); }
+          if (history.state && history.state.zoom) window.addEventListener('popstate', keep, { once: true }); else keep();
+        }
       });
     };
-    more();
+    const again = () => { if (thumbs.children.length < count && next < hits.length) more(again); };   // as many as there were when the reader left
+    more(again);
   };
   const byGroup = () => {
     box.innerHTML = E.parts().map(p => (p.name ? `<h2 class="part-name">${esc(p.name)}</h2>` : '') + `<div class="cats">${p.cats.map(c => `<details class="cat plain" data-slug="${c.slug}"><summary><span>${esc(c.name)}</span><small>${c.items.length}</small></summary><div></div></details>`).join('')}</div>`).join('');
-    const now = box.querySelector(`[data-slug="${slugNow()}"]`);
-    if (now) now.open = true;
+    const open = openThen() || new Map([[slugNow(), 0]]);
+    box.querySelectorAll('.cat').forEach(group => { if (open.has(group.dataset.slug)) { group.open = true; fill(group, open.get(group.dataset.slug)); } });
   };
-  box.addEventListener('toggle', e => {
-    const group = e.target, inner = group.lastElementChild;
-    if (group.matches('.cat') && group.open && !inner.firstChild) grid(inner, itemsOf(group.dataset.slug).map(i => ({ i, whole: true })), []);
-  }, true);
+  const fill = (group, count) => { const inner = group.lastElementChild; if (group.open && !inner.firstChild) grid(inner, itemsOf(group.dataset.slug).map(i => ({ i, whole: true })), [], count); };
+  box.addEventListener('toggle', e => { if (e.target.matches('.cat')) fill(e.target); }, true);
   finder(box.previousElementSibling, {
     name: 'diagrams', hint: 'Find a diagram', what: 'drawings', inside: wordsInDrawings,
     only: [['done', 'Topics done', h => E.isDone(h.i)], ['open', 'To do', h => !E.isDone(h.i)]],
-    draw: (hits, words, chosen) => { if (chosen) grid(box, hits, words); else byGroup(); }
+    draw: (hits, words, chosen) => { const then = openThen(); if (chosen) grid(box, hits, words, then && then.get('')); else byGroup(); }
   });
   land();
 }
@@ -1149,22 +1306,24 @@ function sheetSearch(box, t) {
       });
       article.querySelectorAll(':scope > .lead, :scope > .fold').forEach(x => { x.hidden = chosen; });
       if (window.CSS && CSS.highlights) CSS.highlights.delete('found');
-      if (words.length) showWords(words, true);
+      if (words.length) showWords(words);   // the page stays: somebody is typing in the field above
     }
   });
 }
 
 function notesPage() {
   E.showPage(-1, 'Your notes');
-  const list = topics.map((t, i) => i).filter(i => E.hasNote(i)), text = i => store.get(NOTE + topics[i].id);
-  page().innerHTML = `<div class="page">${head('Your notes', list.length ? `${many(list.length, 'topic')} with notes. They are kept only in this browser on this device.` : 'Nothing yet. Open a topic and choose Notes to write your first one.')}
+  const list = topics.map((t, i) => i).filter(i => E.hasNote(i)), text = i => store.get(NOTE + topics[i].id) || '';
+  page().innerHTML = `<div class="page">${head('Your notes', list.length ? `${many(list.length, 'topic')} with notes. They stay ${KEPT}` : 'Nothing yet. Open a topic and choose Notes to write your first one.')}
     ${list.length ? `<div class="tools">${E.findField('noteSearch', 'Search your notes')}<button type="button" class="btn" id="noteFile">Save all as a file</button></div>` : '<p><a class="btn primary" href="#/">All topics</a></p>'}
     <p id="noNotes" role="status" hidden>No note has these words.</p><div class="stack" id="noteList">${list.map(i => `<section class="sheet" data-i="${i}"><h2><a href="${E.link(i, 'notes')}">${esc(topics[i].title)}</a></h2><p class="note-text">${esc(text(i))}</p></section>`).join('')}</div></div>`;
   if (list.length) {
     const field = el('noteSearch'), clear = field.nextElementSibling;
-    field.oninput = () => { const words = E.words(field.value); clear.hidden = !field.value; let n = 0; document.querySelectorAll('#noteList > section').forEach(s => { s.hidden = !E.holds(E.fold(s.textContent), words); n += !s.hidden; }); el('noNotes').hidden = n > 0; };
+    field.oninput = () => { const words = E.words(field.value); clear.hidden = !field.value; let n = 0; document.querySelectorAll('#noteList > section').forEach(s => { s.hidden = !E.holds(E.fold(s.textContent), words); n += !s.hidden; }); el('noNotes').hidden = n > 0; E.keepStep({ ...history.state, find: field.value }); };
     clear.onclick = () => { field.value = ''; field.oninput(); field.focus(); };
     el('noteFile').onclick = () => E.saveFile(`${PORTAL.key}-notes.txt`, `${PORTAL.name}: your notes\n\n` + list.map(i => `${i + 1}. ${topics[i].title}\n\n${text(i).trim()}\n`).join('\n\n'));
+    field.value = (history.state && history.state.find) || '';
+    if (field.value) field.oninput();
   }
   land();
 }
@@ -1172,6 +1331,11 @@ function notesPage() {
 /* ============================== 13. Voice Walk ============================== */
 
 let voices = [], voice = null, voiceTopic = -1, voicePart = 'master', isAudioPlaying = false;
+let voiceAsk = 0, voiceFails = 0;   // counts what was asked for, so that a slow topic does not start after "close"; sentences in a row that could not be said
+let voiceSeen = 0, voiceQuiet = 0, voiceLate = 0;   // when voiceWatch() last looked; how often it has heard nobody; when the sentence has to be over
+const NO_VOICE = 'The voice does not answer. Try again, choose another voice in the player, or check the connection.';
+const CUT_OFF = /^(interrupted|canceled)$/;   // a telephone call: not a fault of the voice
+const nobodySpeaks = () => window.speechSynthesis.speaking === false && window.speechSynthesis.pending === false;
 let rate = 1, voiceAt = [], sentences = [], sentenceAt = 0, utteranceNow = null, voiceTotal = 0, voiceSpent = 0, voiceTick = 0;
 
 function findVoices() {
@@ -1195,6 +1359,7 @@ function findVoices() {
 function onVoiceSelected(key) {
   store.set('bds_curated_voice_key', key);
   voice = (voices.find(v => v[0] === key) || [])[2] || null;
+  voiceFails = 0;
   if (isAudioPlaying) { window.speechSynthesis.cancel(); speakSentence(); }
 }
 
@@ -1204,11 +1369,23 @@ function speakable(html) {
   const box = document.createElement('div');
   box.innerHTML = html;
   box.querySelectorAll('.cite, pre, svg').forEach(x => x.remove());
-  box.querySelectorAll('tr').forEach(r => r.replaceWith([...r.children].map(c => c.textContent.trim()).filter(Boolean).join(', ') + '.\n'));
-  box.querySelectorAll('p, li, h3, h4, blockquote, br, span').forEach(x => x.after('\n'));
+  box.querySelectorAll('p, ul, ol, li, div, h3, h4, blockquote, br').forEach(x => { x.before('\n'); x.after('\n'); });
+  box.querySelectorAll('tr').forEach(r => r.replaceWith('\n' + [...r.children].map(c => c.textContent.trim().replace(/([.,;:]?)\s*\n\s*/g, (_, end) => (end || ',') + ' ')).filter(Boolean).join(', ') + '.\n'));
   let s = box.textContent;
   SAY.forEach(([rx, full]) => { s = s.replace(rx, full); });
   return s.replace(/[ \t]+([.,;:])/g, '$1').replace(/\(\s*\)/g, '').replace(/[ \t]{2,}/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+}
+
+/* What is said in one breath: a sentence, or a part of a long one, because voices from the internet fall silent after fifteen seconds. A line ends one, too: headings and
+   the points of a list have no full stop. A full stop inside a number (0.5 mm) or after a short form (G. V. Black, e.g.) does not. */
+const SENTENCE = /.+?(?:[.!?]+["'\u201d\u2019)\]]*(?=\s+[^a-z\d\s]|\s*$)|$)/g, PART = /.{1,180}$|.{60,179}[,;:.](?=\s)|.{1,180}(?=\s)|.{180}/g;
+const SHORT = /(?:^|[\s(.])(?:[A-Za-z]|Dr|Mr|St|vs|cf|viz|al|Fig|No|Vol|approx)\.$/;
+function breaths(text) {
+  return text.split('\n').flatMap(line => {
+    const all = [];
+    (line.match(SENTENCE) || []).forEach(s => { if (all.length && SHORT.test(all[all.length - 1])) all[all.length - 1] += s; else all.push(s); });
+    return all.flatMap(s => s.trim().match(PART) || []);
+  }).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
 }
 
 /* What can be listened to in a topic, in blocks: the sections of the answer, or the questions of the viva. */
@@ -1223,12 +1400,18 @@ function voiceBlocks(i, part) {
 const secondsOf = blocks => Math.max(10, blocks.reduce((n, b) => n + b.text.split(/\s+/).length, 0) / 145 * 60);
 const voiceTopicNow = () => topicAt >= 0 ? topicAt : voiceTopic >= 0 ? voiceTopic : E.nextTopic().index;
 
+/* An iPhone lets a page speak only while a button is being pressed, until it has done so once, and says nothing when it refuses. A topic that has to be loaded first would
+   come too late, so an empty word is said in time. */
+function wakeVoice() { if (/^Apple/.test(navigator.vendor) && 'speechSynthesis' in window && !isAudioPlaying && !saying) window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); }
+
 /* The headphones: starts the open topic at once, with the part whose tab is open. Pressed again, it pauses. */
+const voiceLoads = ask => { if (ask === voiceAsk) showToast('The topic did not load. Check the connection.'); };   // not when the player was closed meanwhile
 function voiceWalk() {
   const closed = el('masterAudioDock').classList.contains('hidden');
   if (isAudioPlaying || !closed && (topicAt < 0 || topicAt === voiceTopic)) return togglePlayPauseAudio();
-  const i = voiceTopicNow();
-  E.need([i]).then(() => playPart(i, voiceBlocks(i, tabAt).length && topicAt >= 0 && tabAt !== 'master' && ['layman', 'viva'].includes(tabAt) ? tabAt : 'master')).catch(() => showToast('The topic did not load. Check the connection.'));
+  const i = voiceTopicNow(), ask = ++voiceAsk;
+  wakeVoice();
+  E.need([i]).then(() => ask === voiceAsk && playPart(i, voiceBlocks(i, tabAt).length && topicAt >= 0 && tabAt !== 'master' && ['layman', 'viva'].includes(tabAt) ? tabAt : 'master')).catch(() => voiceLoads(ask));
 }
 
 /* The list above the player: what to listen to, and where to go on in it. */
@@ -1249,24 +1432,28 @@ function onVoicePart(value) {
 
 function playPart(i, part) {
   if (!('speechSynthesis' in window)) return showToast('This browser cannot read aloud. Try Chrome, Edge or Safari.');
-  if (!topics[i].ready) return void E.need([i]).then(() => playPart(i, part)).catch(() => showToast('The topic did not load. Check the connection.'));
+  const ask = ++voiceAsk;
+  if (!topics[i].ready) {
+    wakeVoice();
+    return void E.need([i]).then(() => { if (ask === voiceAsk) playPart(i, part); }).catch(() => voiceLoads(ask));
+  }
   stopSaying();
   if (!voiceBlocks(i, part).length) part = 'master';
   voiceTopic = i;
   voicePart = part;
   const dock = el('masterAudioDock');
-  /* As the reader left it. In a very low window, a laptop with the page enlarged to 300%, it opens small, because the large one leaves nothing of the text. */
-  if (dock.classList.contains('hidden')) E.togglePlayerSize(window.innerHeight < 300 || store.get('bds.player.small') === '1');
+  if (dock.classList.contains('hidden')) E.fitPlayer();
   dock.classList.remove('hidden');
   el('audioDockTrackTitle').textContent = VOICE_PARTS.find(p => p[0] === part)[1];
   el('audioDockChapterTitle').textContent = `${i + 1}. ${topics[i].title}`;
+  dock.querySelectorAll('.player-skip').forEach((b, k) => b.setAttribute('aria-disabled', String(!topics[k ? i + 1 : i - 1])));
   window.speechSynthesis.cancel();
   clearInterval(voiceTick);
   voiceAt = voiceBlocks(i, part);
   sentences = [];
   voiceAt.forEach(b => {
     b.at = sentences.length;
-    sentences.push(...(b.text.match(/[^.!?\n]+[.!?\n]+(?:\s+|$)|[^.!?\n]+$/g) || [b.text]).map(s => s.trim()).filter(s => /[\p{L}\p{N}]/u.test(s)));
+    sentences.push(...breaths(b.text));
   });
   sentenceAt = 0;
   voiceSpent = 0;
@@ -1275,7 +1462,20 @@ function playPart(i, part) {
   voiceClock();
   voiceButtons();
   speakSentence();
-  voiceTick = setInterval(() => { if (isAudioPlaying) { voiceSpent = Math.min(voiceTotal, voiceSpent + 0.5); voiceClock(); } }, 500);
+  voiceSeen = Date.now();
+  voiceTick = setInterval(voiceWatch, 500);
+}
+
+/* The clock, and whether the voice is still there. A phone that was in a pocket, a voice that stops in the middle and a browser that wants a tap first send no word of it:
+   then the sentence is said again. The time is read from the clock of the device, because a browser looks less often after a page in the background. */
+function voiceWatch() {
+  const now = Date.now(), since = Math.min(60, (now - voiceSeen) / 1000), engine = window.speechSynthesis;
+  voiceSeen = now;
+  if (!isAudioPlaying) return;
+  voiceQuiet = nobodySpeaks() ? voiceQuiet + 1 : 0;
+  if (voiceQuiet > 3 || now > voiceLate) { utteranceNow = null; engine.cancel(); return voiceTrouble('silent'); }
+  voiceSpent = Math.min(voiceTotal, voiceSpent + since);
+  voiceClock();
 }
 
 function voiceClock() {
@@ -1306,10 +1506,23 @@ function speakSentence() {
   }
   // cancel() also ends the old sentence: only the current one may move on
   const u = utteranceNow = newUtterance(sentences[sentenceAt]);
-  u.onend = () => { if (isAudioPlaying && u === utteranceNow) { sentenceAt++; speakSentence(); } };
-  // a browser that waits for a tap before it speaks: show the play button instead of running through the text in silence
-  u.onerror = e => { if (e.error === 'not-allowed' && u === utteranceNow) { isAudioPlaying = false; voiceButtons(); } else u.onend(); };
+  voiceQuiet = 0;
+  voiceLate = Date.now() + 10000 + u.text.length * 250 / rate;
+  u.onend = () => { if (isAudioPlaying && u === utteranceNow) { voiceFails = 0; sentenceAt++; speakSentence(); } };
+  u.onerror = e => { if (isAudioPlaying && u === utteranceNow) voiceTrouble(e.error); };
   window.speechSynthesis.speak(u);
+}
+
+/* The sentence was not said. What was cut off is said again, what this voice cannot say is left out. When three fail in a row, or the browser waits for a tap, the play button
+   comes back, instead of running through the whole text in silence. */
+function voiceTrouble(why) {
+  const cut = CUT_OFF.test(why), again = cut || why === 'silent', tap = why === 'not-allowed';
+  if (!tap && ++voiceFails < 3) { if (!again) sentenceAt++; return speakSentence(); }
+  if (!tap && !again) sentenceAt = Math.max(0, sentenceAt - 2);
+  voiceFails = 0;
+  isAudioPlaying = false;
+  voiceButtons();
+  if (!tap && !cut) showToast(NO_VOICE);
 }
 
 function togglePlayPauseAudio() {
@@ -1317,7 +1530,7 @@ function togglePlayPauseAudio() {
   if (!isAudioPlaying && sentenceAt === 0 && voiceSpent) return playPart(voiceTopic, voicePart);
   isAudioPlaying = !isAudioPlaying;
   // cancel() stops at once; playing again starts from the same sentence
-  if (!isAudioPlaying) window.speechSynthesis.cancel();
+  if (isAudioPlaying) stopSaying(); else window.speechSynthesis.cancel();
   voiceButtons();
   speakSentence();
 }
@@ -1343,12 +1556,15 @@ function onAudioScrub(value) {
 function changeTrack(step) {
   const next = voiceTopic + step;
   if (!topics[next]) return;
-  if (topicAt === voiceTopic) window.location.hash = E.link(next, tabAt === 'master' ? '' : tabAt);
+  /* The page goes along, unless the reader is busy on it: writing something, or looking at what lies over it. */
+  const busy = document.querySelector('dialog[open], html.drawer, main :is(input, textarea):focus, #search:focus');
+  if (topicAt === voiceTopic && !busy) window.location.hash = E.link(next, tabAt === 'master' ? '' : tabAt);
   playPart(next, voicePart);
 }
 const prevAudioTrack = () => changeTrack(-1), nextAudioTrack = () => changeTrack(1);
 
 function closeAudioDock() {
+  voiceAsk++;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   clearInterval(voiceTick);
   isAudioPlaying = false;
@@ -1368,25 +1584,13 @@ function voiceButtons() {
 /* ============================== 14. Offline copy ============================== */
 
 const KEEP = 'bds.' + PORTAL.key;
-const canKeep = 'serviceWorker' in navigator && window.isSecureContext && window.location.protocol !== 'file:' && 'caches' in window;
-const addresses = list => [...new Set(list.map(u => new URL(u, document.baseURI).href))];
 /* What the page needs to show the topics opened so far, and everything the subject has. */
-const ownFiles = () => addresses(['./', ...[...document.querySelectorAll('script[src], link[rel=stylesheet]')].map(x => x.src || x.href), PORTAL.store.drawing, 'portal-core/jakarta.woff2', 'portal-core/newsreader-600.woff2']);
-const allFiles = () => addresses([...ownFiles(), 'portal-core/jakarta-ext.woff2', ...PORTAL.store.files, ...(PORTAL.spotters.file ? [PORTAL.spotters.file] : []), ...PORTAL.store.pictures]);
-
-/* After every start. The first visit loads the page before sw.js is in charge, and an update brings new files: what the page needs is kept
-   at once, so that opened topics can be read again without a connection. Old copies of files that have a newer version are thrown away. */
-function keepPage() {
-  caches.open(KEEP).then(async c => {
-    const have = (await c.keys()).map(r => r.url), now = new Set(allFiles()), names = new Set([...now].map(u => u.split('?')[0]));
-    have.filter(u => u.includes('?v=') && names.has(u.split('?')[0]) && !now.has(u)).forEach(u => c.delete(u));
-    await Promise.all(ownFiles().filter(u => !have.includes(u)).map(u => c.add(u)));
-  }).catch(() => {});
-}
+const ownFiles = () => E.pageFiles(PORTAL.store.drawing);
+const allFiles = () => E.pageFiles(PORTAL.store.drawing, 'portal-core/jakarta-ext.woff2', ...PORTAL.store.files, ...(PORTAL.spotters.file ? [PORTAL.spotters.file] : []), ...PORTAL.store.pictures);
 
 function offlineCard() {
   const card = el('offline');
-  if (!canKeep) return;
+  if (!E.canKeep) return;
   const [text, button] = [card.querySelector('p'), card.querySelector('button')], size = `about ${Math.max(1, Math.round(PORTAL.store.bytes / 1e6))} MB`;
   caches.open(KEEP).then(c => c.keys()).then(keys => {
     const have = new Set(keys.map(r => r.url)), missing = () => allFiles().filter(u => !have.has(u));
@@ -1413,13 +1617,13 @@ function offlineCard() {
 /* ============================== 15. Start ============================== */
 
 function onDone(i, done) {
-  document.querySelectorAll('.done-btn').forEach(b => { b.outerHTML = doneButton(); });
+  document.querySelectorAll('.done-btn').forEach(b => { const on = E.isDone(topicAt); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Done' : 'Mark as done'; });   // the button itself stays, and the focus with it
   if (el('dashCount')) dashNumbers();
   if (i === topicAt && done) showToast('Marked as done');
 }
 
 function onThemeChange() {
-  document.querySelectorAll('.drawing').forEach(f => f.draw());
+  document.querySelectorAll('.drawing, .zoom').forEach(f => f.draw());
   document.querySelectorAll('.thumb .paper svg').forEach(s => { const b = s.closest('.thumb'), [i, n] = b.dataset.at.split('.').map(Number); const paper = s.parentElement; paper.innerHTML = drawingHtml(topics[i], n); BdsDiagram.suit(paper.firstElementChild); paper.style.background = BdsDiagram.ground(paper.firstElementChild); });
 }
 
@@ -1430,12 +1634,38 @@ findVoices();
 
 history.scrollRestoration = 'manual';
 let keepPlace = 0;
-const keepNow = () => { clearTimeout(keepPlace); history.replaceState({ ...history.state, y: Math.round(window.scrollY) }, ''); };
-window.addEventListener('scroll', () => { clearTimeout(keepPlace); keepPlace = setTimeout(keepNow, 120); }, { passive: true });
-document.addEventListener('click', e => { if (e.target.closest('a[href]')) keepNow(); }, true);  // a tap right after scrolling
+const keepNow = near => { clearTimeout(keepPlace); if (!to && shown === pathNow()) E.keepStep({ ...history.state, ...standing(near) }); };
+const keepSoon = () => { clearTimeout(keepPlace); keepPlace = setTimeout(keepNow, 120); };
+window.addEventListener('scroll', keepSoon, { passive: true });
+document.addEventListener('toggle', keepSoon, true);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a) keepNow(a);   // a tap right after scrolling
+  if (a) toWord = !!a.closest('#topicList') && E.searchWords().length > 0 && !E.apart(e);
+  if (a && a.hash === '#/audio') wakeVoice();
+}, true);
 window.addEventListener('hashchange', openAddress);
-document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute('href') === (window.location.hash || '#/')) { window.scrollTo(0, 0); E.drawer(false); } });
-window.addEventListener('beforeunload', () => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); });
+/* The Back button may bring this page back just as it was left, and another window may change what is saved: colours, marks and notes follow. */
+const sameTheme = () => { const theme = store.get('bds.theme'); if (theme && theme !== document.documentElement.dataset.theme) { E.setTheme(theme); onThemeChange(); } };
+function follow(key) {   // the name of what has changed; null: it may be anything
+  const about = (name, all) => key === null || (all ? key.startsWith(name) : key === name), field = el('notes');
+  if (about('bds.theme')) sameTheme();
+  if (about(mine('progress')) || about(NOTE, true)) { E.showProgress(); onDone(-1); }
+  if (field && field.value !== (store.get(NOTE + topics[topicAt].id) || '') && !(document.hasFocus() && document.activeElement === field)) drawTab();   // not while somebody types in it
+  if (el('noteList') && about(NOTE, true)) notesPage();
+}
+window.addEventListener('pageshow', e => { if (e.persisted) follow(null); });
+window.addEventListener('storage', e => follow(e.key));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a || E.apart(e) || a.getAttribute('href') !== (window.location.hash || '#/')) return;
+  if (!toWord) { window.scrollTo(0, 0); return E.drawer(false); }
+  e.preventDefault();   // the topic that was found is open already: it opens again, at the word
+  E.keepStep(null);
+  openAddress();
+});
+/* Another page: the voice stops, and when Back brings this one, the player waits at the same sentence. Not "beforeunload": an iPhone does not send it. */
+window.addEventListener('pagehide', () => { stopSaying(); if (isAudioPlaying) togglePlayPauseAudio(); });
 openAddress(true);
 
-if (canKeep) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(keepPage).catch(() => {}));
+E.keepPage(KEEP, ownFiles).then(changed => { if (changed && el('offline')) offlineCard(); });

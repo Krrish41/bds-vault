@@ -56,6 +56,7 @@ portal-core/portal_build.py      building blocks shared by the portal build scri
 portal-core/*.woff2              the two site fonts (SIL Open Font License, see FONT-LICENSES.md)
 update_hub_html.py               builds index.html, hub-topics.js, sw.js and favicon.svg
 hub.css, hub.js                  the look and the workings of the hub page
+*.min.css, *.min.js              built: the same files without comments, which is what the pages load
 topics.snapshot.json             the topic list of all subjects
 ```
 
