@@ -2,7 +2,7 @@
 
 # BDS Clinical Vault
 
-Exam notes for Third and Final Year BDS: **2,656 topics in 9 subjects**, each written as a 15-mark university answer with the book and page beside every fact.
+Exam notes for Third and Final Year BDS: **2,656 topics in 9 subjects**, written as 15-mark university answers. The Year IV notes name the book and page they come from.
 
 **[Open the vault](https://krrish41.github.io/bds-vault/)**
 
@@ -36,7 +36,7 @@ If it helps you, please **star this repository**. It helps students find it.
 
 - **Pick a year.** Year III has 3 subjects and 66 topics; Year IV has 6 subjects and 2,590 topics. A progress line shows how far you are in each subject.
 - **Search every topic** of all 9 subjects from one box (press `/`). British and American spelling both work, and small slips are caught.
-- **Study tools for every subject:** Voice Walk, Exam, Spotters, Flashcards, Diagrams and the cheat sheet, each with search and filters.
+- **Study tools for every subject:** Voice Walk reads the notes aloud. Exam, Spotters, Flashcards, Diagrams and the cheat sheet can be searched.
 - **Quick reference:** laboratory values with the limits for treatment, and how the 15 marks are given in each subject.
 - Your progress stays in your browser. There is no account. You can save it to a file and bring it back on another device.
 
